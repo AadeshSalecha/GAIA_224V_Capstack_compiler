@@ -1,0 +1,170 @@
+orphan_id,orphan_name,country,match,candidates
+TARA-00111,bKash Limited (2019 follow-on),Bangladesh,none,
+TARA-00134,BRAC (BRAC Foundation),Bangladesh,close,TARA-06447 | Bayer Foundation | Foundation / Philanthropy | Indonesia || TARA-KE-KCBFOUNDATION | KCB Foundation | Foundation / Philanthropy | Kenya || TARA-06562 | Trafigura Foundation | Foundation / Philanthropy | Indonesia
+TARA-00405,Japan International Cooperation Agency (JICA),Japan,exact,TARA-00392 | Japan International Cooperation Agency (JICA) | Bilateral Development Finance Institution | Japan
+TARA-00908,Export-Import Bank of Thailand (EXIM Thailand),Thailand,close,TARA-01698 | Export-Import Bank of Thailand | State-Owned / Policy Bank | Thailand || DHAMANA-UG-EXPORTIMPORTINDIA | Export-Import Bank of India | Bilateral Development Finance Institution | Uganda || TARA-02154 | Export-Import Bank of China | Bilateral Development Finance Institution | global
+TARA-00240,Bank Mandiri,Indonesia,close,TARA-00303 | Bank Mandiri (PT Bank Mandiri Tbk) | Commercial Bank (Private Domestic) | Indonesia || TARA-00247 | Bank Panin | Commercial Bank (Private Domestic) | Indonesia
+TARA-01343,Mt Carmel Rural Bank Inc,Philippines,close,"TARA-01306 | Diamond Rural Bank, Inc. | Rural / Community Bank | Philippines || TARA-01302 | Common Wealth Rural Bank Inc | Rural / Community Bank | Philippines"
+TARA-00296,Komunal Indonesia,Indonesia,none,
+TARA-00298,PT Sarana Multi Infrastruktur (SMI),Indonesia,close,TARA-00272 | PT Sarana Multi Infrastruktur (PT SMI) | State-Owned / Policy Bank | Indonesia
+TARA-00277,WOM Finance (PT Wahana Ottomitra Multiartha Tbk),Indonesia,exact,TARA-00210 | WOM Finance (PT Wahana Ottomitra Multiartha Tbk) | Non-Bank Financial Institution (NBFI) | Indonesia
+TARA-00100,Commercial Bank of Ceylon PLC,Bangladesh,close,TARA-00086 | Commercial Bank of Ceylon PLC (Bangladesh) | Commercial Bank (International) | Bangladesh || TARA-00410 | NRB Commercial Bank PLC | Commercial Bank (Private Domestic) | Bangladesh || DHAMANA-TZ-DCBCOMMERCIAL | DCB COMMERCIAL BANK PLC | Commercial Bank (Private Domestic) | Tanzania
+TARA-00101,Habib Bank Limited,Bangladesh,exact,TARA-01187 | HBL (Habib Bank Limited) | Commercial Bank (Private Domestic) | Pakistan
+TARA-00300,BPDLH (Badan Pengelola Dana Lingkungan Hidup),Indonesia,exact,TARA-00205 | BPDLH (Badan Pengelola Dana Lingkungan Hidup) | Bilateral Development Finance Institution | Indonesia
+TARA-00301,PT Geo Dipa Energi,Indonesia,exact,TARA-00275 | PT Geo Dipa Energi | Strategic Corporate / Captive Finance | Indonesia
+TARA-00105,BURO Bangladesh (Bangladesh Unemployed Rehabilitation Organisation),Bangladesh,none,
+TARA-00880,KASIKORNBANK Public Company Limited (KBank),Thailand,close,TARA-01693 | KASIKORNBANK Public Company Limited | Commercial Bank (Private Domestic) | Thailand || TARA-01631 | Bangkok Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand || TARA-01696 | TISCO Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01673,B.Grimm Power Public Company Limited,Thailand,exact,TARA-01682 | B.Grimm Power Public Company Limited | Strategic Corporate / Captive Finance | Thailand
+TARA-01655,Thai Credit Bank Public Company Limited,Thailand,exact,TARA-01648 | Thai Credit Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01662,National Credit Guarantee Agency (NaCGA),Thailand,exact,TARA-01630 | National Credit Guarantee Agency (NaCGA) | Credit Guarantor (non-DFI) | Thailand
+TARA-00109,BRAC (Bangladesh Rural Advancement Committee),Bangladesh,exact,TARA-MRA-00065 | brac | Microfinance Institution (MFI) | Bangladesh
+TARA-00112,CODEC,Bangladesh,none,
+TARA-02878,PT BANK OCBC NISP TBK,Indonesia,close,TARA-02880 | PT Bank SMBC Indonesia Tbk | Commercial Bank (Private Domestic) | Indonesia
+TARA-03185,BTPN Syariah,Indonesia,close,TARA-03860 | BTPN Syariah Ventura | Asset Manager / Fund | Indonesia
+TARA-00141,BRAC,Bangladesh,exact,TARA-MRA-00065 | brac | Microfinance Institution (MFI) | Bangladesh
+TARA-03836,GO FUND,Japan,exact,TARA-03175 | GO Fund | Asset Manager / Fund | Japan
+TARA-00406,Nippon Export and Investment Insurance (NEXI),Japan,exact,TARA-00393 | Nippon Export and Investment Insurance (NEXI) | State-Owned / Policy Bank | Japan
+TARA-00408,Japan Finance Corporation (JFC),Japan,exact,TARA-00395 | Japan Finance Corporation (JFC) | State-Owned / Policy Bank | Japan
+TARA-00106,RDRS Bangladesh (Rangpur Dinajpur Rural Service),Bangladesh,none,
+TARA-00412,Social Islami Bank PLC (SIBL),Bangladesh,close,TARA-00080 | Social Islami Bank PLC | Commercial Bank (Private Domestic) | Bangladesh || TARA-00076 | Global Islami Bank PLC | Commercial Bank (Private Domestic) | Bangladesh || TARA-00079 | Shahjalal Islami Bank PLC | Commercial Bank (Private Domestic) | Bangladesh
+TARA-00413,Standard Bank PLC (converted to Islamic 2023),Bangladesh,none,
+TARA-00414,"Bangladesh""",Bangladesh,exact,TARA-00086 | Commercial Bank of Ceylon PLC (Bangladesh) | Commercial Bank (International) | Bangladesh || TARA-00012 | GSP Finance Company (Bangladesh) Limited | Non-Bank Financial Institution (NBFI) | Bangladesh || TARA-00475 | Pegasus Capital (Bangladesh) | Asset Manager / Fund | Bangladesh || TARA-00087 | Habib Bank Limited (Bangladesh) | Commercial Bank (International) | Bangladesh
+TARA-00421,National Housing Finance & Investments Limited,Bangladesh,close,TARA-00020 | National Housing Finance and Investments Limited (NHFIL) | Non-Bank Financial Institution (NBFI) | Bangladesh || TARA-00022 | FAS Finance & Investment Limited | Non-Bank Financial Institution (NBFI) | Bangladesh || TARA-00007 | Phoenix Finance and Investments Limited | Non-Bank Financial Institution (NBFI) | Bangladesh
+TARA-00424,Far-East Finance & Investment Limited,Bangladesh,close,TARA-00018 | Fareast Finance & Investment Limited | Non-Bank Financial Institution (NBFI) | Bangladesh || TARA-00022 | FAS Finance & Investment Limited | Non-Bank Financial Institution (NBFI) | Bangladesh || TARA-00015 | Uttara Finance and Investments Limited | Non-Bank Financial Institution (NBFI) | Bangladesh
+TARA-00433,BRAC (microfinance arm),Bangladesh,close,"TARA-01554 | RAFI Micro-finance, Inc. | Microfinance Institution (MFI) | Philippines"
+TARA-00436,UDDIPAN,Bangladesh,none,
+TARA-00204,PT Indonesia Infrastructure Finance (IIF),Indonesia,close,TARA-00299 | PT Indonesia Infrastructure Finance (PT IIF) | Bilateral Development Finance Institution | Indonesia || TARA-00498 | IIF (Indonesia Infrastructure Finance) | Bilateral Development Finance Institution | Indonesia
+TARA-00474,VIPB Asset Management — PE arm,Bangladesh,close,TARA-02260 | Impax Asset Management | Asset Manager / Fund | global || TARA-02585 | UBS Asset Management | Asset Manager / Fund | global || TARA-03562 | SSI Asset Management | Asset Manager / Fund | Vietnam
+TARA-00493,ME SOLshare Ltd. (Bangladesh + Singapore HQ),Bangladesh,none,
+TARA-00495,BRI (Bank Rakyat Indonesia),Indonesia,close,TARA-00241 | Bank Rakyat Indonesia (BRI) | Commercial Bank (Private Domestic) | Indonesia || TARA-00302 | Bank BRI (PT Bank Rakyat Indonesia Tbk) | Commercial Bank (Private Domestic) | Indonesia
+TARA-00500,Adira Finance,Indonesia,close,TARA-06077 | Aditama Finance | Non-Bank Financial Institution (NBFI) | Indonesia || TARA-00481 | Daraz Finance | Non-Bank Financial Institution (NBFI) | Bangladesh || TARA-00211 | Mandiri Utama Finance | Non-Bank Financial Institution (NBFI) | Indonesia
+TARA-00502,PT PNM (Permodalan Nasional Madani),Indonesia,exact,TARA-00201 | PT PNM (Permodalan Nasional Madani) | Apex / Wholesale Fund | Indonesia
+TARA-00508,MDI Ventures,Indonesia,exact,TARA-00198 | MDI Ventures | Asset Manager / Fund | Indonesia
+TARA-00516,Allied Bank Ltd.,Pakistan,close,TARA-01147 | Allied Bank Limited (ABL) | Commercial Bank (Private Domestic) | Pakistan || TARA-KE-SPIRE | Spire Bank Ltd | Commercial Bank (Private Domestic) | Kenya
+TARA-00522,Habib Metropolitan Bank Ltd.,Pakistan,close,TARA-01181 | Habib Metropolitan Bank Limited (HabibMetro) | Commercial Bank (Private Domestic) | Pakistan
+TARA-00530,Bank Makramah Limited (formerly Summit Bank Ltd.),Pakistan,none,
+TARA-00547,Advans Pakistan Microfinance Bank Limited,Pakistan,close,TARA-00553 | Lolc Microfinance Bank Limited (Pak Oman Microfinance Bank Limited) | Microfinance Institution (MFI) | Pakistan || TARA-00552 | NRSP Microfinance Bank Limited | Microfinance Institution (MFI) | Pakistan || TARA-03066 | Tameer Microfinance BANK Limited | Microfinance Institution (MFI) | Pakistan
+TARA-00556,HBL Microfinance Bank Limited (formerly The First Micro Finance Bank Ltd.),Pakistan,close,TARA-00553 | Lolc Microfinance Bank Limited (Pak Oman Microfinance Bank Limited) | Microfinance Institution (MFI) | Pakistan
+TARA-00659,National Rural Support Programme (NRSP),Pakistan,close,TARA-01168 | NRSP (National Rural Support Programme) | Foundation / Philanthropy | Pakistan || TARA-01169 | SRSP (Sarhad Rural Support Programme) | Foundation / Philanthropy | Pakistan
+TARA-00295,Xurya Daya Indonesia,Indonesia,exact,TARA-00285 | Xurya Daya Indonesia | Strategic Corporate / Captive Finance | Indonesia
+TARA-00531,United Bank Ltd.,Pakistan,close,TARA-01146 | United Bank Limited (UBL) | Commercial Bank (Private Domestic) | Pakistan || TARA-KE-SPIRE | Spire Bank Ltd | Commercial Bank (Private Domestic) | Kenya
+TARA-00762,China Banking Corporation (China Bank),Philippines,close,TARA-01225 | China Banking Corporation | Commercial Bank (Private Domestic) | Philippines
+TARA-00764,Union Bank of the Philippines (UnionBank),Philippines,close,TARA-01243 | Union Bank of the Philippines | Commercial Bank (Private Domestic) | Philippines || TARA-00773 | Land Bank of the Philippines (LandBank) | Bilateral Development Finance Institution | Philippines
+TARA-00771,Philippine Savings Bank (PSBank),Philippines,close,TARA-01497 | Philippine Savings Bank | Rural / Community Bank | Philippines
+TARA-00776,Overseas Filipino Bank (OFBank),Philippines,none,
+TARA-00851,Navegar,Philippines,close,TARA-03002 | Navegar II | Asset Manager / Fund | Philippines || TARA-03006 | Navegar III | Asset Manager / Fund | Philippines || TARA-03000 | Navegar I LP | Asset Manager / Fund | Philippines
+TARA-00863,Maya (Voyager Innovations),Philippines,none,
+TARA-00864,Salmon,Philippines,none,
+TARA-00879,Bangkok Bank PCL (BBL),Thailand,close,TARA-01781 | Bangkok Bank – HCMC Branch | Commercial Bank (International) | Vietnam
+TARA-00881,Siam Commercial Bank PCL (SCB / SCBX),Thailand,close,TARA-01019 | Asia Commercial Bank (ACB) | Commercial Bank (Private Domestic) | Vietnam || TARA-01796 | Siam Commercial Bank – HCMC Branch | Commercial Bank (International) | Vietnam
+TARA-00882,Krungthai Bank PCL (KTB),Thailand,none,
+TARA-00883,Bank of Ayudhya PCL (Krungsri / BAY),Thailand,none,
+TARA-00884,TMBThanachart Bank PCL (ttb),Thailand,none,
+TARA-00885,Kiatnakin Phatra Bank PCL (KKP),Thailand,none,
+TARA-00418,Karmasangsthan Bank,Bangladesh,close,TARA-00095 | Karmashangosthan Bank | State-Owned / Policy Bank | Bangladesh
+TARA-00886,TISCO Bank PCL,Thailand,close,TARA-00067 | SBAC Bank PLC | Commercial Bank (Private Domestic) | Bangladesh || TARA-00052 | IFIC Bank PLC | Commercial Bank (Private Domestic) | Bangladesh
+TARA-00887,CIMB Thai Bank PCL,Thailand,none,
+TARA-00888,United Overseas Bank (Thai) PCL,Thailand,close,TARA-01650 | United Overseas Bank (Thai) Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-00890,Thai Credit Bank PCL,Thailand,close,TARA-KE-CREDIT | Credit Bank PLC | Commercial Bank (Private Domestic) | Kenya || TARA-03070 | Thai Credit Retail Bank | Commercial Bank (Private Domestic) | Thailand
+TARA-00891,ICBC (Thai) PCL,Thailand,none,
+TARA-00892,Standard Chartered Bank (Thai) PCL,Thailand,close,DHAMANA-TZ-STANDARDCHARTEREDTANZANIA | STANDARD CHARTERED BANK TANZANIA LTD | Commercial Bank (Private Domestic) | Tanzania || TARA-01241 | Standard Chartered Bank | Commercial Bank (Private Domestic) | Philippines || TARA-KE-STANDARDCHARTEREDKENYA | Standard Chartered Bank Kenya Limited | Commercial Bank (Private Domestic) | Kenya
+TARA-00203,PT Sarana Multi Infrastruktur (PT SMI),Indonesia,exact,TARA-00272 | PT Sarana Multi Infrastruktur (PT SMI) | State-Owned / Policy Bank | Indonesia
+TARA-00905,Government Savings Bank (GSB),Thailand,close,TARA-01639 | Government Savings Bank | State-Owned / Policy Bank | Thailand
+TARA-00906,Government Housing Bank (GHB),Thailand,close,TARA-01685 | Government Housing Bank of Thailand (GHB) | Strategic Corporate / Captive Finance | Thailand || TARA-01639 | Government Savings Bank | State-Owned / Policy Bank | Thailand
+TARA-00910,Islamic Bank of Thailand (ibank),Thailand,close,TARA-01644 | Islamic Bank of Thailand | State-Owned / Policy Bank | Thailand
+TARA-00916,Srisawad Corporation PCL (SAWAD),Thailand,none,
+TARA-00917,Muangthai Capital PCL (MTC),Thailand,none,
+TARA-00921,Asia Sermkij Leasing PCL (ASK),Thailand,close,TARA-00926 | Saksiam Leasing PCL | Non-Bank Financial Institution (NBFI) | Thailand
+TARA-00974,Krungsri Finnovate,Thailand,exact,TARA-01671 | Krungsri Finnovate | Asset Manager / Fund | Thailand
+TARA-00996,Energy Absolute PCL (EA),Thailand,none,
+TARA-01004,Krungsri Auto (Bank of Ayudhya) — EV / New Car HP,Thailand,none,
+TARA-00404,Japan Bank for International Cooperation (JBIC),Japan,exact,TARA-00391 | Japan Bank for International Cooperation (JBIC) | Bilateral Development Finance Institution | Japan
+TARA-00407,Development Bank of Japan (DBJ),Japan,exact,TARA-00394 | Development Bank of Japan (DBJ) | State-Owned / Policy Bank | Japan
+TARA-01009,Kiatnakin Phatra (KKP) — Auto Loan,Thailand,none,
+TARA-01010,Toyota Leasing (Thailand) — captive,Thailand,close,TARA-00914 | Toyota Leasing (Thailand) Co. | Strategic Corporate / Captive Finance | Thailand
+TARA-01012,Government Savings Bank (GSB) — GSB Go Green,Thailand,close,TARA-01639 | Government Savings Bank | State-Owned / Policy Bank | Thailand
+TARA-01013,Kasikornbank (KBank) — Solar / Green Home,Thailand,none,
+TARA-00519,BankIslami Pakistan Ltd.,Pakistan,close,TARA-01150 | Bank Islami Pakistan Limited | Commercial Bank (Private Domestic) | Pakistan
+TARA-01022,Eximbank (Export-Import Bank of Vietnam),Vietnam,close,DHAMANA-UG-EXPORTIMPORTINDIA | Export-Import Bank of India | Bilateral Development Finance Institution | Uganda || TARA-02154 | Export-Import Bank of China | Bilateral Development Finance Institution | global
+TARA-01028,Indovina Bank,Vietnam,close,TARA-01759 | Indovina Bank Ltd. (IVB) | Commercial Bank (Private Domestic) | Vietnam || TARA-00369 | Oita Bank | Rural / Community Bank | Japan
+TARA-01030,MB Bank (Military Bank),Vietnam,close,TARA-06233 | Thai Military Bank | Commercial Bank (Private Domestic) | Thailand
+TARA-01037,Sacombank (Saigon Commercial Bank),Vietnam,close,TARA-01740 | SCB (SaiGon Commercial JSB) | Commercial Bank (Private Domestic) | Vietnam || TARA-01743 | Sacombank (SaigonThuong Tin Commercial JSB) | Commercial Bank (Private Domestic) | Vietnam || TARA-01019 | Asia Commercial Bank (ACB) | Commercial Bank (Private Domestic) | Vietnam
+TARA-01044,Techcombank,Vietnam,close,TARA-01043 | Tech Bank | Commercial Bank (Private Domestic) | Vietnam || TARA-02557 | The Pan African Bank (Ecobank) | Commercial Bank (International) | global
+TARA-01046,Vietnam Public Bank,Vietnam,none,
+TARA-01048,ANZ Bank (Vietnam) Limited,Vietnam,close,TARA-01751 | ANZ Bank (Vietnam) Limited (ANZVL) | Commercial Bank (International) | Vietnam || TARA-01756 | CIMB Bank (Vietnam) Limited | Commercial Bank (International) | Vietnam || TARA-01757 | Woori Bank Vietnam Limited | Commercial Bank (International) | Vietnam
+TARA-01050,HSBC Vietnam,Vietnam,close,TARA-01758 | United Overseas Bank (Vietnam) Limited (UOB Vietnam) | Commercial Bank (International) | Vietnam || TARA-02896 | CPC Vietnam | Strategic Corporate / Captive Finance | Vietnam || TARA-01049 | Citi Vietnam | Commercial Bank (International) | Vietnam
+TARA-01065,CEP (Center for Education Promotion),Vietnam,none,
+TARA-01068,TYM (Tinh Thuong Microfinance Institution),Vietnam,close,TARA-01828 | TYM (Tinh Thuong One-Member LLC Microfinance Institution) | Microfinance Institution (MFI) | Vietnam || TARA-01831 | Thanh Hoa Microfinance Institution | Microfinance Institution (MFI) | Vietnam
+TARA-01079,ACB Leasing (Asia Commercial Bank Leasing Company Limited),Vietnam,close,TARA-01710 | Siam Commercial Bank Public Company Limited (SCB) | Commercial Bank (Private Domestic) | Thailand
+TARA-01081,"Chailease International Leasing Co., Ltd. (CILC)",Vietnam,close,TARA-01852 | Chailease International Leasing Company Limited | Non-Bank Financial Institution (NBFI) | Vietnam
+TARA-01084,VietinBank Leasing Company Limited,Vietnam,exact,TARA-01848 | VietinBank Leasing Company Limited | Non-Bank Financial Institution (NBFI) | Vietnam
+TARA-01087,Techcom Capital (Techcom Fund Management),Vietnam,none,
+TARA-01109,AIA Vietnam,Vietnam,close,TARA-01049 | Citi Vietnam | Commercial Bank (International) | Vietnam || TARA-02847 | Allianz General Insurance (vietnam) CO LTD | Insurance Company | Vietnam || TARA-01072 | JACCS Vietnam | Non-Bank Financial Institution (NBFI) | Vietnam
+TARA-01111,Bao Viet Holdings (Bao Viet Group),Vietnam,close,TARA-01856 | Bao Viet Holdings (Bao Viet Insurance) | Strategic Corporate / Captive Finance | Vietnam
+TARA-01234,Land Bank of the Philippines,Philippines,close,TARA-01243 | Union Bank of the Philippines | Commercial Bank (Private Domestic) | Philippines || TARA-00773 | Land Bank of the Philippines (LandBank) | Bilateral Development Finance Institution | Philippines || TARA-00774 | Development Bank of the Philippines (DBP) | Bilateral Development Finance Institution | Philippines
+TARA-01114,Manulife Vietnam,Vietnam,none,
+TARA-00889,Land and Houses Bank PCL (LH Bank),Thailand,none,
+TARA-01039,SeABank (Southeast Asia Commercial Joint Stock Bank),Vietnam,close,TARA-03052 | Southeast ASIA Commercial Joint Stock BANK | Commercial Bank (Private Domestic) | Vietnam || TARA-01731 | SeABank (Southeast Asia Commercial JSB) | Commercial Bank (Private Domestic) | Vietnam || TARA-02857 | ASIA Commercial Joint Stock BANK | Commercial Bank (Private Domestic) | Vietnam
+TARA-01608,CENPELCO Employees Multipurpose Cooperative (CENEMPCO),Philippines,close,TARA-01578 | CENECO Employees Multi-Purpose Cooperative (CEMPCO) | Rural / Community Bank | Philippines
+TARA-01626,Small and Medium Enterprise Development Bank of Thailand (SME D Bank),Thailand,none,
+TARA-01632,KASIKORNBANK Public Company Limited,Thailand,exact,TARA-01693 | KASIKORNBANK Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01633,The Siam Commercial Bank Public Company Limited,Thailand,close,TARA-01710 | Siam Commercial Bank Public Company Limited (SCB) | Commercial Bank (Private Domestic) | Thailand || TARA-01648 | Thai Credit Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand || TARA-01696 | TISCO Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01635,CIMB Thai Bank Public Company Limited,Thailand,exact,TARA-01695 | CIMB Thai Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01642,Export-Import Bank of Thailand,Thailand,exact,TARA-01698 | Export-Import Bank of Thailand | State-Owned / Policy Bank | Thailand
+TARA-01643,SME Development Bank of Thailand,Thailand,exact,TARA-01699 | SME Development Bank of Thailand | State-Owned / Policy Bank | Thailand
+TARA-01646,Bank of Ayudhya Public Company Limited (Krungsri),Thailand,exact,TARA-01681 | Bank of Ayudhya Public Company Limited (Krungsri) | Commercial Bank (Private Domestic) | Thailand
+TARA-01652,Krungthai Bank Public Company Limited,Thailand,exact,TARA-01645 | Krungthai Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01653,Bank of Ayudhya Public Company Limited (Krungsri),Thailand,exact,TARA-01681 | Bank of Ayudhya Public Company Limited (Krungsri) | Commercial Bank (Private Domestic) | Thailand
+TARA-01654,Kiatnakin Phatra Bank Public Company Limited,Thailand,exact,TARA-01647 | Kiatnakin Phatra Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01656,ICBC (Thai) Public Company Limited,Thailand,exact,TARA-01649 | ICBC (Thai) Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01657,United Overseas Bank (Thai) Public Company Limited,Thailand,exact,TARA-01650 | United Overseas Bank (Thai) Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01666,BCPG Public Company Limited (parent of Lomligor),Thailand,close,TARA-01708 | BCPG Public Company Limited | Strategic Corporate / Captive Finance | Thailand
+TARA-01669,PTT Public Company Limited,Thailand,exact,TARA-01709 | PTT Public Company Limited | Strategic Corporate / Captive Finance | Thailand
+TARA-01676,KASIKORNBANK Public Company Limited (KBank),Thailand,close,TARA-01693 | KASIKORNBANK Public Company Limited | Commercial Bank (Private Domestic) | Thailand || TARA-01631 | Bangkok Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand || TARA-01696 | TISCO Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01677,Bangkok Bank Public Company Limited,Thailand,exact,TARA-01631 | Bangkok Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01678,Government Housing Bank of Thailand (GHB),Thailand,exact,TARA-01685 | Government Housing Bank of Thailand (GHB) | Strategic Corporate / Captive Finance | Thailand
+TARA-01679,Public Debt Management Office (PDMO) — Ministry of Finance Thailand,Thailand,exact,TARA-01684 | Public Debt Management Office (PDMO) — Ministry of Finance Thailand | Strategic Corporate / Captive Finance | Thailand
+TARA-01689,Validus (Thailand operations),Thailand,exact,TARA-01663 | Validus (Thailand operations) | Non-Bank Financial Institution (NBFI) | Thailand
+TARA-01690,SMK (Thailand) — life microinsurance,Thailand,exact,TARA-01664 | SMK (Thailand) — life microinsurance | Microfinance Institution (MFI) | Thailand
+TARA-01691,SBI-FMO Emerging Asian Financial Sector Fund — Thai portfolio investees,Thailand,exact,TARA-01665 | SBI-FMO Emerging Asian Financial Sector Fund — Thai portfolio investees | Non-Bank Financial Institution (NBFI) | Thailand
+TARA-01692,BCPG Public Company Limited (parent of Lomligor),Thailand,close,TARA-01708 | BCPG Public Company Limited | Strategic Corporate / Captive Finance | Thailand
+TARA-01694,The Siam Commercial Bank Public Company Limited,Thailand,close,TARA-01710 | Siam Commercial Bank Public Company Limited (SCB) | Commercial Bank (Private Domestic) | Thailand || TARA-01648 | Thai Credit Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand || TARA-01696 | TISCO Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01712,True Money (True Corporation fintech),Thailand,none,
+TARA-01713,MBK Guarantee Co. Ltd.,Thailand,none,
+TARA-01714,Pico Finance Sector (648 BOT-registered providers),Thailand,exact,TARA-01661 | Pico Finance Sector (648 BOT-registered providers) | Non-Bank Financial Institution (NBFI) | Thailand
+TARA-01715,Charoen Pokphand Group (CP Group),Thailand,exact,TARA-01667 | Charoen Pokphand Group (CP Group) | Strategic Corporate / Captive Finance | Thailand
+TARA-01716,Charoen Pokphand Foods (CPF),Thailand,exact,TARA-01668 | Charoen Pokphand Foods (CPF) | Strategic Corporate / Captive Finance | Thailand
+TARA-01717,PTT Public Company Limited,Thailand,exact,TARA-01709 | PTT Public Company Limited | Strategic Corporate / Captive Finance | Thailand
+TARA-01718,SCG (Siam Cement Group),Thailand,exact,TARA-01670 | SCG (Siam Cement Group) | Strategic Corporate / Captive Finance | Thailand
+TARA-01719,True Corporation,Thailand,exact,TARA-01672 | True Corporation | Strategic Corporate / Captive Finance | Thailand
+TARA-01775,Citibank N.A. – HCMC Branch,Vietnam,close,TARA-01761 | Citibank N.A. – Hanoi Branch | Commercial Bank (International) | Vietnam || TARA-01787 | CTBC Bank – HCMC Branch | Commercial Bank (International) | Vietnam || TARA-01797 | Bank SinoPac – HCMC Branch | Commercial Bank (International) | Vietnam
+TARA-01783,BNP Paribas – HCMC Branch,Vietnam,close,TARA-01766 | BNP Paribas – Hanoi Branch | Commercial Bank (International) | Vietnam || TARA-01788 | DBS Bank – HCMC Branch | Commercial Bank (International) | Vietnam || TARA-01784 | BPCE IOM – HCMC Branch | Commercial Bank (International) | Vietnam
+TARA-01793,KEB Hana Bank – HCMC Branch,Vietnam,close,TARA-01770 | KEB Hana Bank – Hanoi Branch | Commercial Bank (International) | Vietnam || TARA-01785 | Busan Bank – HCMC Branch | Commercial Bank (International) | Vietnam || TARA-01233 | KEB Hana Bank - Manila Branch | Commercial Bank (Private Domestic) | Philippines
+TARA-01674,BCPG Public Company Limited,Thailand,exact,TARA-01708 | BCPG Public Company Limited | Strategic Corporate / Captive Finance | Thailand
+TARA-01804,Taipei Fubon Bank – Binh Duong Branch,Vietnam,close,TARA-01774 | Taipei Fubon Bank – Hanoi Branch | Commercial Bank (International) | Vietnam
+TARA-01711,Easy Buy (Cetelem Thailand),Thailand,exact,TARA-01658 | Easy Buy (Cetelem Thailand) | Non-Bank Financial Institution (NBFI) | Thailand
+TARA-01636,TISCO Bank Public Company Limited,Thailand,exact,TARA-01696 | TISCO Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01637,Land and Houses Bank Public Company Limited,Thailand,exact,TARA-01697 | Land and Houses Bank Public Company Limited | Commercial Bank (Private Domestic) | Thailand
+TARA-01641,Government Housing Bank,Thailand,close,TARA-01639 | Government Savings Bank | State-Owned / Policy Bank | Thailand || TARA-01685 | Government Housing Bank of Thailand (GHB) | Strategic Corporate / Captive Finance | Thailand
+TARA-01675,PTT Public Company Limited,Thailand,exact,TARA-01709 | PTT Public Company Limited | Strategic Corporate / Captive Finance | Thailand
+TARA-02367,Nippon Life,Japan,none,
+TARA-02780,MUFG,Japan,exact,TARA-02342 | Mitsubishi UFJ Financial Group (MUFG) | Commercial Bank (International) | Japan
+TARA-02837,"1ST Valley BANK Inc., A Development BANK",Philippines,exact,"TARA-01467 | 1st Valley Bank, Inc. (A Development Bank) | Rural / Community Bank | Philippines"
+TARA-02870,"BANK CIMB Niaga, PT TBK",Indonesia,none,
+TARA-02876,"BANK Maybank Indonesia, PT TBK",Indonesia,close,"TARA-02871 | BANK Danamon Indonesia, PT TBK | Commercial Bank (Private Domestic) | Indonesia || TARA-05910 | PT BANK RAYA INDONESIA Tbk | Commercial Bank (Private Domestic) | Indonesia || TARA-02869 | PT Bank Buana Indonesia Tbk | Commercial Bank (Private Domestic) | Indonesia"
+TARA-02890,Capsquare ASIA Partners FUND II,Indonesia,close,"TARA-02891 | Capsquare ASIA Partners FUND II, L.P. | Asset Manager / Fund | Indonesia"
+TARA-02916,"Excelsior Capital Vietnam Partners II, L.P.",Vietnam,close,"TARA-02918 | Excelsior Capital Vietnam Partners, LP | Asset Manager / Fund | Vietnam || TARA-02915 | Excelsior Capital Vietnam Partners II | Asset Manager / Fund | Vietnam || TARA-02914 | Excelsior Capital Vietnam Partners | Asset Manager / Fund | Vietnam"
+TARA-02917,"Excelsior Capital Vietnam Partners II, LP",Vietnam,close,"TARA-02918 | Excelsior Capital Vietnam Partners, LP | Asset Manager / Fund | Vietnam || TARA-02915 | Excelsior Capital Vietnam Partners II | Asset Manager / Fund | Vietnam || TARA-02914 | Excelsior Capital Vietnam Partners | Asset Manager / Fund | Vietnam"
+TARA-02923,"Falcon House Partners FUND II, LP",Indonesia,close,"TARA-02922 | Falcon House Partners FUND II, L.P | Asset Manager / Fund | Indonesia || TARA-02924 | Falcon House Partners Indonesia FUND I, LP | Asset Manager / Fund | Indonesia"
+TARA-02942,HO CHI MINH CITY Developmentjoint Stock Commercial BANK,Vietnam,close,TARA-01027 | Ho Chi Minh City Development Bank (HDBank) | Commercial Bank (Private Domestic) | Vietnam
+TARA-03004,Navegar II L.P.,Philippines,close,TARA-03007 | Navegar III L.P. | Asset Manager / Fund | Philippines || TARA-03005 | Navegar II LP | Asset Manager / Fund | Philippines || TARA-03000 | Navegar I LP | Asset Manager / Fund | Philippines
+TARA-03103,Indonesia Investment Authority (INA),Indonesia,exact,TARA-02701 | Indonesia Investment Authority (INA) | Sovereign Wealth Fund | Indonesia
+TARA-03766,Minato,Japan,none,
+TARA-03876,Capital X,Japan,close,TARA-03919 | Capital S | Asset Manager / Fund | Vietnam || TARA-03239 | 9capital | Asset Manager / Fund | Japan || TARA-02035 | Capital One | Commercial Bank (Private Domestic) | global
+TARA-03916,Maybank Securities Public Company,Thailand,close,TARA-00964 | Maybank Securities (Thailand) | Non-Bank Financial Institution (NBFI) | Thailand
+TARA-05890,PT BANK MAYBANK INDONESIA Tbk,Indonesia,close,TARA-05910 | PT BANK RAYA INDONESIA Tbk | Commercial Bank (Private Domestic) | Indonesia || TARA-02869 | PT Bank Buana Indonesia Tbk | Commercial Bank (Private Domestic) | Indonesia || TARA-05891 | PT BANK PAN INDONESIA Tbk | Commercial Bank (Private Domestic) | Indonesia
+TARA-05892,PT BANK CIMB NIAGA Tbk,Indonesia,close,TARA-05903 | PT BANK SINARMAS Tbk | Commercial Bank (Private Domestic) | Indonesia || TARA-05895 | PT BANK BUMI ARTA Tbk | Commercial Bank (Private Domestic) | Indonesia || TARA-05920 | PT BANK IBK INDONESIA Tbk | Commercial Bank (Private Domestic) | Indonesia
+TARA-05893,PT BANK OCBC NISP Tbk,Indonesia,close,TARA-02880 | PT Bank SMBC Indonesia Tbk | Commercial Bank (Private Domestic) | Indonesia
+TARA-05896,PT BANK HSBC INDONESIA,Indonesia,close,TARA-05911 | PT BANK SBI INDONESIA | Commercial Bank (Private Domestic) | Indonesia || TARA-05922 | PT BANK CTBC INDONESIA | Commercial Bank (Private Domestic) | Indonesia || TARA-00496 | PT. Bank DBS Indonesia | Commercial Bank (Private Domestic) | Indonesia
+TARA-06204,NRSP Bank Limited,Pakistan,close,TARA-00528 | Silk Bank Limited | Commercial Bank (Private Domestic) | Pakistan || TARA-00512 | Sindh Bank Limited | Commercial Bank (Private Domestic) | Pakistan || TARA-00527 | Samba Bank Limited | Commercial Bank (Private Domestic) | Pakistan
+"Jakarta 12920""",Indonesia,,exact,TARA-02809 | PT SMI – Green programs (Indonesia) | State-Owned / Policy Bank | Indonesia

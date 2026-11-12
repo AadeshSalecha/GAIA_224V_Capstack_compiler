@@ -1,0 +1,116 @@
+orphan_id,orphan_name,country,verdict,canonical_id,confidence,note
+TARA-00111,bKash Limited (2019 follow-on),Bangladesh,variant,TARA-00136,high,bKash follow-on
+TARA-00134,BRAC (BRAC Foundation),Bangladesh,variant,TARA-MRA-00065,medium,BRAC NGO row
+TARA-00908,Export-Import Bank of Thailand (EXIM Thailand),Thailand,variant,TARA-01698,high,EXIM Thailand
+TARA-00240,Bank Mandiri,Indonesia,variant,TARA-00303,high,Bank Mandiri
+TARA-01343,Mt Carmel Rural Bank Inc,Philippines,different,,high,rural bank
+TARA-00296,Komunal Indonesia,Indonesia,variant,TARA-00294,high,Komunal
+TARA-00298,PT Sarana Multi Infrastruktur (SMI),Indonesia,variant,TARA-00272,high,PT SMI
+TARA-00100,Commercial Bank of Ceylon PLC,Bangladesh,variant,TARA-00086,high,Commercial Bank of Ceylon BD
+TARA-00105,BURO Bangladesh (Bangladesh Unemployed Rehabilitation Organisation),Bangladesh,different,,high,BURO MFI
+TARA-00880,KASIKORNBANK Public Company Limited (KBank),Thailand,variant,TARA-01693,high,KBank
+TARA-00112,CODEC,Bangladesh,different,,high,CODEC NGO/MFI
+TARA-02878,PT BANK OCBC NISP TBK,Indonesia,variant,TARA-00231,high,OCBC NISP
+TARA-03185,BTPN Syariah,Indonesia,variant,TARA-05937,high,BTPN Syariah bank
+TARA-00106,RDRS Bangladesh (Rangpur Dinajpur Rural Service),Bangladesh,different,,high,RDRS NGO
+TARA-00412,Social Islami Bank PLC (SIBL),Bangladesh,variant,TARA-00080,high,SIBL
+TARA-00413,Standard Bank PLC (converted to Islamic 2023),Bangladesh,variant,TARA-00081,high,Standard Bank PLC BD
+TARA-00421,National Housing Finance & Investments Limited,Bangladesh,variant,TARA-00020,high,NHFIL
+TARA-00424,Far-East Finance & Investment Limited,Bangladesh,variant,TARA-00018,high,Fareast Finance
+TARA-00433,BRAC (microfinance arm),Bangladesh,variant,TARA-MRA-00065,medium,BRAC microfinance arm
+TARA-00436,UDDIPAN,Bangladesh,different,,high,Uddipan MFI
+TARA-00204,PT Indonesia Infrastructure Finance (IIF),Indonesia,variant,TARA-00299,high,PT IIF
+TARA-00474,VIPB Asset Management — PE arm,Bangladesh,variant,TARA-00467,medium,VIPB Asset Mgmt
+TARA-00493,ME SOLshare Ltd. (Bangladesh + Singapore HQ),Bangladesh,variant,TARA-00110,high,ME SOLshare
+TARA-00495,BRI (Bank Rakyat Indonesia),Indonesia,variant,TARA-00241,high,BRI
+TARA-00500,Adira Finance,Indonesia,variant,TARA-00192,high,Adira Finance
+TARA-00516,Allied Bank Ltd.,Pakistan,variant,TARA-01147,high,ABL
+TARA-00522,Habib Metropolitan Bank Ltd.,Pakistan,variant,TARA-01181,high,HabibMetro
+TARA-00530,Bank Makramah Limited (formerly Summit Bank Ltd.),Pakistan,variant,TARA-01148,high,Bank Makramah
+TARA-00547,Advans Pakistan Microfinance Bank Limited,Pakistan,variant,TARA-01206,high,Advans Pakistan MFB
+TARA-00556,HBL Microfinance Bank Limited (formerly The First Micro Finance Bank Ltd.),Pakistan,variant,TARA-01180,high,HBL MFB
+TARA-00659,National Rural Support Programme (NRSP),Pakistan,variant,TARA-01168,high,NRSP
+TARA-00531,United Bank Ltd.,Pakistan,variant,TARA-01146,high,UBL
+TARA-00762,China Banking Corporation (China Bank),Philippines,variant,TARA-01225,high,China Bank
+TARA-00764,Union Bank of the Philippines (UnionBank),Philippines,variant,TARA-01243,high,UnionBank
+TARA-00771,Philippine Savings Bank (PSBank),Philippines,variant,TARA-01497,high,PSBank
+TARA-00776,Overseas Filipino Bank (OFBank),Philippines,variant,TARA-01262,high,OFBank
+TARA-00851,Navegar,Philippines,variant,TARA-01523,medium,Navegar manager row
+TARA-00863,Maya (Voyager Innovations),Philippines,variant,TARA-01530,high,Maya/Voyager
+TARA-00864,Salmon,Philippines,variant,TARA-03031,high,Salmon
+TARA-00879,Bangkok Bank PCL (BBL),Thailand,variant,TARA-01631,high,Bangkok Bank PCL
+TARA-00881,Siam Commercial Bank PCL (SCB / SCBX),Thailand,variant,TARA-01710,high,SCB PCL
+TARA-00882,Krungthai Bank PCL (KTB),Thailand,variant,TARA-01645,high,Krungthai
+TARA-00883,Bank of Ayudhya PCL (Krungsri / BAY),Thailand,variant,TARA-01681,high,Krungsri
+TARA-00884,TMBThanachart Bank PCL (ttb),Thailand,variant,TARA-01634,high,ttb
+TARA-00885,Kiatnakin Phatra Bank PCL (KKP),Thailand,variant,TARA-01647,high,KKP
+TARA-00418,Karmasangsthan Bank,Bangladesh,variant,TARA-00095,high,Karmashangosthan Bank
+TARA-00886,TISCO Bank PCL,Thailand,variant,TARA-01696,high,TISCO
+TARA-00887,CIMB Thai Bank PCL,Thailand,variant,TARA-01695,high,CIMB Thai
+TARA-00888,United Overseas Bank (Thai) PCL,Thailand,variant,TARA-01650,high,UOB Thai
+TARA-00890,Thai Credit Bank PCL,Thailand,variant,TARA-01648,high,Thai Credit Bank
+TARA-00891,ICBC (Thai) PCL,Thailand,variant,TARA-01649,high,ICBC Thai
+TARA-00892,Standard Chartered Bank (Thai) PCL,Thailand,variant,TARA-01638,high,StanChart Thai
+TARA-00905,Government Savings Bank (GSB),Thailand,variant,TARA-01639,high,GSB
+TARA-00906,Government Housing Bank (GHB),Thailand,variant,TARA-01685,high,GHB
+TARA-00910,Islamic Bank of Thailand (ibank),Thailand,variant,TARA-01644,high,ibank
+TARA-00916,Srisawad Corporation PCL (SAWAD),Thailand,variant,TARA-01701,high,Srisawad
+TARA-00917,Muangthai Capital PCL (MTC),Thailand,variant,TARA-01687,high,Muangthai Capital
+TARA-00921,Asia Sermkij Leasing PCL (ASK),Thailand,variant,TARA-01703,high,Asia Sermkij Leasing
+TARA-00996,Energy Absolute PCL (EA),Thailand,variant,TARA-01680,high,Energy Absolute
+TARA-01004,Krungsri Auto (Bank of Ayudhya) — EV / New Car HP,Thailand,variant,TARA-00913,high,Krungsri Auto
+TARA-01009,Kiatnakin Phatra (KKP) — Auto Loan,Thailand,variant,TARA-01647,medium,KKP auto product line
+TARA-01010,Toyota Leasing (Thailand) — captive,Thailand,variant,TARA-00914,high,Toyota Leasing Thailand
+TARA-01012,Government Savings Bank (GSB) — GSB Go Green,Thailand,variant,TARA-01639,medium,GSB green loan product
+TARA-01013,Kasikornbank (KBank) — Solar / Green Home,Thailand,variant,TARA-01693,medium,KBank solar product
+TARA-00519,BankIslami Pakistan Ltd.,Pakistan,variant,TARA-01150,high,BankIslami
+TARA-01022,Eximbank (Export-Import Bank of Vietnam),Vietnam,variant,TARA-01749,high,Vietnam Eximbank
+TARA-01028,Indovina Bank,Vietnam,variant,TARA-01759,high,Indovina Bank
+TARA-01030,MB Bank (Military Bank),Vietnam,variant,TARA-01737,high,MB Bank
+TARA-01037,Sacombank (Saigon Commercial Bank),Vietnam,variant,TARA-01743,high,Sacombank
+TARA-01044,Techcombank,Vietnam,variant,TARA-01734,high,Techcombank
+TARA-01046,Vietnam Public Bank,Vietnam,variant,TARA-01755,high,Public Bank Vietnam
+TARA-01048,ANZ Bank (Vietnam) Limited,Vietnam,variant,TARA-01751,high,ANZ Vietnam
+TARA-01050,HSBC Vietnam,Vietnam,variant,TARA-01753,high,HSBC Vietnam
+TARA-01065,CEP (Center for Education Promotion),Vietnam,different,,high,CEP microfinance NGO
+TARA-01068,TYM (Tinh Thuong Microfinance Institution),Vietnam,variant,TARA-01828,high,TYM MFI
+TARA-01079,ACB Leasing (Asia Commercial Bank Leasing Company Limited),Vietnam,variant,TARA-01847,high,ACB Leasing
+TARA-01081,"Chailease International Leasing Co., Ltd. (CILC)",Vietnam,variant,TARA-01852,high,Chailease Vietnam
+TARA-01087,Techcom Capital (Techcom Fund Management),Vietnam,variant,TARA-01094,high,Techcom Capital
+TARA-01109,AIA Vietnam,Vietnam,variant,TARA-01821,high,AIA Vietnam
+TARA-01111,Bao Viet Holdings (Bao Viet Group),Vietnam,variant,TARA-01856,high,Bao Viet
+TARA-01234,Land Bank of the Philippines,Philippines,variant,TARA-00773,high,LandBank
+TARA-01114,Manulife Vietnam,Vietnam,variant,TARA-01822,high,Manulife Vietnam
+TARA-00889,Land and Houses Bank PCL (LH Bank),Thailand,variant,TARA-01697,high,LH Bank
+TARA-01039,SeABank (Southeast Asia Commercial Joint Stock Bank),Vietnam,variant,TARA-01731,high,SeABank
+TARA-01608,CENPELCO Employees Multipurpose Cooperative (CENEMPCO),Philippines,different,,high,employees multipurpose coop
+TARA-01626,Small and Medium Enterprise Development Bank of Thailand (SME D Bank),Thailand,variant,TARA-01699,high,SME D Bank
+TARA-01633,The Siam Commercial Bank Public Company Limited,Thailand,variant,TARA-01710,high,SCB
+TARA-01666,BCPG Public Company Limited (parent of Lomligor),Thailand,variant,TARA-01708,high,BCPG
+TARA-01676,KASIKORNBANK Public Company Limited (KBank),Thailand,variant,TARA-01693,high,KBank
+TARA-01692,BCPG Public Company Limited (parent of Lomligor),Thailand,variant,TARA-01708,high,BCPG
+TARA-01694,The Siam Commercial Bank Public Company Limited,Thailand,variant,TARA-01710,high,SCB
+TARA-01712,True Money (True Corporation fintech),Thailand,variant,TARA-00983,high,TrueMoney/Ascend Money
+TARA-01713,MBK Guarantee Co. Ltd.,Thailand,possible_miss,,low,MBK credit guarantee co; not in DB
+TARA-01775,Citibank N.A. – HCMC Branch,Vietnam,variant,TARA-01021,medium,Citibank Vietnam HCMC
+TARA-01783,BNP Paribas – HCMC Branch,Vietnam,possible_miss,,low,BNP HCMC branch; only Hanoi branch row
+TARA-01793,KEB Hana Bank – HCMC Branch,Vietnam,possible_miss,,low,KEB Hana HCMC branch; only Hanoi row
+TARA-01804,Taipei Fubon Bank – Binh Duong Branch,Vietnam,possible_miss,,low,Fubon Binh Duong branch; only Hanoi row
+TARA-01641,Government Housing Bank,Thailand,variant,TARA-01685,high,GHB
+TARA-02367,Nippon Life,Japan,variant,TARA-00331,high,Nippon Life
+TARA-02870,"BANK CIMB Niaga, PT TBK",Indonesia,variant,TARA-00224,high,CIMB Niaga
+TARA-02876,"BANK Maybank Indonesia, PT TBK",Indonesia,variant,TARA-00226,high,Maybank Indonesia
+TARA-02890,Capsquare ASIA Partners FUND II,Indonesia,variant,TARA-02891,high,Capsquare fund II
+TARA-02916,"Excelsior Capital Vietnam Partners II, L.P.",Vietnam,variant,TARA-02915,medium,Excelsior Vietnam II
+TARA-02917,"Excelsior Capital Vietnam Partners II, LP",Vietnam,variant,TARA-02915,medium,Excelsior Vietnam II
+TARA-02923,"Falcon House Partners FUND II, LP",Indonesia,variant,TARA-02922,high,Falcon House II
+TARA-02942,HO CHI MINH CITY Developmentjoint Stock Commercial BANK,Vietnam,variant,TARA-01027,high,HDBank
+TARA-03004,Navegar II L.P.,Philippines,variant,TARA-03005,high,Navegar II LP
+TARA-03766,Minato,Japan,possible_miss,,low,Minato Japan; ambiguous (Capital/Bank/Partners exist)
+TARA-03876,Capital X,Japan,possible_miss,,low,Capital X Japan; unclear entity
+TARA-03916,Maybank Securities Public Company,Thailand,variant,TARA-00964,medium,Maybank Securities Thailand
+TARA-05890,PT BANK MAYBANK INDONESIA Tbk,Indonesia,variant,TARA-00226,high,Maybank Indonesia
+TARA-05892,PT BANK CIMB NIAGA Tbk,Indonesia,variant,TARA-00224,high,CIMB Niaga
+TARA-05893,PT BANK OCBC NISP Tbk,Indonesia,variant,TARA-00231,high,OCBC NISP
+TARA-05896,PT BANK HSBC INDONESIA,Indonesia,variant,TARA-00229,high,HSBC Indonesia
+TARA-06204,NRSP Bank Limited,Pakistan,variant,TARA-00552,medium,NRSP Bank = renamed NRSP MFB

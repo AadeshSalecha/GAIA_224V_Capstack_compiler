@@ -1,0 +1,9 @@
+{
+  "name": "Example: Pakistan C&I rooftop solar portfolio",
+  "country": "geo:pakistan",
+  "sectors": ["sector:power_ci_solar"],
+  "slots": [
+    {"instrument": "instr:senior_debt", "amount_usd": 15000000, "tenor_years": 7, "currency": "ccy:pkr"},
+    {"instrument": "instr:guarantee", "amount_usd": 8000000, "tenor_years": 12}
+  ]
+}

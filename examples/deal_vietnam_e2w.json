@@ -1,0 +1,10 @@
+{
+  "name": "Example: Vietnam electric two-wheeler AssetCo",
+  "country": "geo:vietnam",
+  "sectors": ["sector:mob_e2w", "sector:mob_battery_swap"],
+  "slots": [
+    {"instrument": "instr:senior_debt", "amount_usd": 20000000, "tenor_years": 5, "currency": "ccy:vnd"},
+    {"instrument": "instr:subordinated_debt", "amount_usd": 5000000, "tenor_years": 7},
+    {"instrument": "instr:guarantee", "amount_usd": 10000000}
+  ]
+}

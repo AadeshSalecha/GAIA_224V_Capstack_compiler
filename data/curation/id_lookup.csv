@@ -1,0 +1,105 @@
+list,query_name,canonical_id,gaia_name,inferred_country,category,has_evidence,match_type,note
+dfi,IFC,TARA-02271,International Finance Corporation (IFC),Spine,Multilateral Development Bank (MDB),yes (D),entity,"Spine row; its category and text are thin. IFC-related rows below are programmes, not IFC."
+dfi,IFC,TARA-06316,IFC Managed Co-Lending Portfolio Program (MCPP),Global,Multilateral Development Bank (MDB),yes (D),fund_or_facility,IFC-managed co-lending programme (MCPP)
+dfi,IFC,TARA-06391,Finland-IFC Blended Finance for Climate Program,Global,Multilateral Development Bank (MDB),yes (DT),fund_or_facility,Finland-IFC blended finance programme
+dfi,IFC,TARA-06392,Korea Green Resilient and Innovative Development (K-GRID) - IFC,Global,Multilateral Development Bank (MDB),no,fund_or_facility,Korea-IFC K-GRID programme
+dfi,US DFC,TARA-02594,U.S. International Development Finance Corporation (DFC),Spine,Bilateral Development Finance Institution,yes (DT),entity,Chosen by evidence (dossier+transactions); proposed primary of merge group DFC
+dfi,US DFC,TARA-02593,U.S. Development Finance Corporation,Spine,Multilateral Development Bank (MDB),no,duplicate_of_entity,Duplicate of 02594; mis-tagged MDB
+dfi,FMO,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Pakistan,Bilateral Development Finance Institution,no,entity,Only FMO row; tagged Pakistan (country-run) - no Spine/Global FMO row. No evidence attached.
+dfi,FMO,TARA-06287,ACTIAM-FMO SME Finance Fund I,Global,Apex / Wholesale Fund,yes (DT),fund_or_facility,"ACTIAM-FMO SME Finance Fund I - fund, not FMO"
+dfi,FMO,TARA-01665,SBI-FMO Emerging Asian Financial Sector Fund — Thai portfolio investees,Thailand,Non-Bank Financial Institution (NBFI),yes (DT),fund_or_facility,"SBI-FMO Emerging Asian Financial Sector Fund - fund, not FMO"
+dfi,British International Investment (BII),TARA-01056,BII (British International Investment),Vietnam,Bilateral Development Finance Institution,yes (DWT),entity,"Proposed primary (has dossier, web research, transactions); Vietnam country-run row"
+dfi,British International Investment (BII),TARA-02021,British International Investment,Spine,REVIEW,no,duplicate_of_entity,Spine duplicate; category REVIEW
+dfi,British International Investment (BII),TARA-02022,British International Investment (BII - former CDC Group),Spine,Asset Manager / Fund,no,duplicate_of_entity,Spine duplicate (former CDC Group); tagged Asset Manager
+dfi,Norfund,TARA-01062,Norfund,Spine,Bilateral Development Finance Institution,yes (DT),entity,Spine row
+dfi,Norfund,TARA-06254,KLP Norfund Investments,Global,Asset Manager / Fund,yes (DT),fund_or_facility,"KLP Norfund Investments - joint fund, not Norfund itself"
+dfi,Proparco,TARA-01063,Proparco,Spine,Bilateral Development Finance Institution,yes (DT),entity,Proposed primary (evidence)
+dfi,Proparco,TARA-02502,Société de Promotion et de Participation pour la Coopération Economique (Proparco),Spine,Bilateral Development Finance Institution,no,duplicate_of_entity,"Full French legal name, empty row"
+dfi,DEG,TARA-02087,DEG,Spine,Bilateral Development Finance Institution,yes (DT),entity,Proposed primary (evidence)
+dfi,DEG,TARA-02088,DEG – Deutsche Investitions- und Entwicklungsgesellschaft,Spine,Bilateral Development Finance Institution,no,duplicate_of_entity,Full-name duplicate with website
+dfi,BIO (Belgian Investment Company for Developing Countries),TARA-01993,BIO,Spine,Asset Manager / Fund,yes (T),entity,"Spine row named just ""BIO""; tagged Asset Manager (looks like a mis-tag, BIO is a bilateral DFI - inference). Other ""Bio"" name hits (LOTTE Bio CVC, SBI Bio Life Science) are unrelated."
+dfi,Finnfund,TARA-02166,Finnfund,Spine,Bilateral Development Finance Institution,no,entity,
+dfi,Swedfund,TARA-02533,Swedfund,Spine,Bilateral Development Finance Institution,yes (D),entity,
+dfi,IFU (Denmark),TARA-02254,IFU (Denmark),Spine,Bilateral Development Finance Institution,no,entity,
+dfi,SIFEM,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Spine,Bilateral Development Finance Institution,no,entity,
+interview,Standard Chartered,TARA-03925,Standard Chartered Bangladesh,Bangladesh,Commercial Bank (International),yes (DT),subsidiary,Country subsidiary/branch.  No global/Spine Standard Chartered parent row exists.
+interview,Standard Chartered,TARA-05971,STANDARD CHARTERED BANK,Indonesia,Commercial Bank (International),no,subsidiary,Country subsidiary/branch. Indonesia branch row No global/Spine Standard Chartered parent row exists.
+interview,Standard Chartered,TARA-01241,Standard Chartered Bank,Philippines,Commercial Bank (Private Domestic),no,subsidiary,Country subsidiary/branch. Philippines branch row No global/Spine Standard Chartered parent row exists.
+interview,Standard Chartered,TARA-00090,Standard Chartered Bank Pakistan Limited (SCBPL),Pakistan,Commercial Bank (Private Domestic),yes (DT),subsidiary,Country subsidiary/branch.  No global/Spine Standard Chartered parent row exists.
+interview,Standard Chartered,TARA-01638,Standard Chartered Bank (Thai) Public Company Limited,Thailand,Commercial Bank (Private Domestic),yes (D),subsidiary,Country subsidiary/branch.  No global/Spine Standard Chartered parent row exists.
+interview,Standard Chartered,TARA-KE-STANDARDCHARTEREDKENYA,Standard Chartered Bank Kenya Limited,Kenya,Commercial Bank (Private Domestic),no,subsidiary,Country subsidiary/branch.  No global/Spine Standard Chartered parent row exists.
+interview,Standard Chartered,DHAMANA-TZ-STANDARDCHARTEREDTANZANIA,STANDARD CHARTERED BANK TANZANIA LTD,Tanzania,Commercial Bank (Private Domestic),no,subsidiary,Country subsidiary/branch.  No global/Spine Standard Chartered parent row exists.
+interview,Standard Chartered,DHAMANA-UG-STANDARDCHARTEREDUGANDA,Standard Chartered Bank Uganda Limited,Uganda,Commercial Bank (Private Domestic),no,subsidiary,Country subsidiary/branch.  No global/Spine Standard Chartered parent row exists.
+interview,Standard Chartered,TARA-KE-STANDARDCHARTEREDINVESTMENTSERVI,Standard Chartered Investment Services Limited,Kenya,Asset Manager / Fund,no,subsidiary,Kenya investment services arm
+interview,Standard Chartered,DHAMANA-UG-STANDARDCHARTEREDUGANDASTAFFPROV,STANDARD CHARTERED BANK UGANDA LIMITED STAFF PROVIDENT FUND,Uganda,Pension Fund,no,fund_or_facility,Uganda staff provident fund of the bank
+interview,"OCB (Orient Commercial Bank, Vietnam)",TARA-01736,OCB (Orient Commercial JSB),Vietnam,Commercial Bank (Private Domestic),no,entity,Proposed primary of merge group OCB
+interview,"OCB (Orient Commercial Bank, Vietnam)",TARA-03013,Orient Commercial Joint Stock BANK,Vietnam,Commercial Bank (Private Domestic),no,duplicate_of_entity,"Full-name duplicate (carries DFI-client text: 8 transactions with DEG, IFC)"
+interview,BRAC Bank,TARA-00045,BRAC Bank PLC,Bangladesh,Strategic Corporate / Captive Finance,yes (DT),entity,Tagged Strategic Corporate / Captive Finance (looks like a mis-tag for a commercial bank - inference). Other BRAC rows are the NGO/MFI and subsidiaries.
+interview,City Bank (Bangladesh),TARA-00047,City Bank PLC,Bangladesh,Strategic Corporate / Captive Finance,yes (DWT),entity,City Bank PLC; tagged Strategic Corporate / Captive Finance (probable mis-tag). Nishi-Nippon City Bank (Japan) and Siam City Bank (Thailand) are other banks.
+interview,HSBC,TARA-02659,HSBC,Spine,Commercial Bank (International),no,entity,Spine group row (thin)
+interview,HSBC,TARA-00088,HSBC Bangladesh,Bangladesh,Commercial Bank (International),no,subsidiary,"Local subsidiary/branch; recorded as related, not merged"
+interview,HSBC,TARA-03028,RSF HSBC Bangladesh,Bangladesh,Commercial Bank (International),no,subsidiary,"Local subsidiary/branch; recorded as related, not merged"
+interview,HSBC,TARA-00229,HSBC Indonesia,Indonesia,Commercial Bank (Private Domestic),no,subsidiary,"Local subsidiary/branch; recorded as related, not merged"
+interview,HSBC,TARA-00780,HSBC Philippines,Philippines,Commercial Bank (International),yes (W),subsidiary,"Local subsidiary/branch; recorded as related, not merged"
+interview,HSBC,TARA-00894,"HSBC, Bangkok Branch",Thailand,Commercial Bank (International),no,subsidiary,"Local subsidiary/branch; recorded as related, not merged"
+interview,HSBC,TARA-01753,HSBC Vietnam Limited (Hongkong-Shanghai Bank Vietnam),Vietnam,Commercial Bank (International),no,subsidiary,"Local subsidiary/branch; recorded as related, not merged"
+interview,HSBC,TARA-02240,HSBC Global Asset Management,Spine,Commercial Bank (International),no,subsidiary,"HSBC division/business line, Spine"
+interview,HSBC,TARA-02241,"HSBC, HSBC Innovation Banking",Spine,Commercial Bank (International),no,subsidiary,"HSBC division/business line, Spine"
+interview,DBS,TARA-02785,DBS Bank,Spine,Commercial Bank (International),no,entity,Spine row
+interview,DBS,TARA-01788,DBS Bank – HCMC Branch,Vietnam,Commercial Bank (International),no,subsidiary,HCMC branch
+interview,DBS,TARA-00496,PT. Bank DBS Indonesia,Indonesia,Commercial Bank (Private Domestic),no,subsidiary,Indonesia subsidiary
+interview,Bank Central Asia (BCA),TARA-00223,Bank Central Asia (BCA),Indonesia,Commercial Bank (Private Domestic),yes (DW),entity,
+interview,Bank Central Asia (BCA),TARA-05936,PT BANK BCA SYARIAH,Indonesia,Commercial Bank (Private Domestic),no,subsidiary,BCA Syariah - subsidiary
+interview,Bank Central Asia (BCA),TARA-05928,PT BANK DIGITAL BCA,Indonesia,Commercial Bank (Private Domestic),no,subsidiary,Digital BCA - subsidiary
+interview,Bank Central Asia (BCA),TARA-00194,PT BCA Finance,Indonesia,Non-Bank Financial Institution (NBFI),yes (W),subsidiary,BCA Finance - subsidiary
+interview,UOB,TARA-02787,UOB,Spine,Commercial Bank (International),no,entity,Spine parent row
+interview,UOB,TARA-00251,Bank UOB Indonesia,Indonesia,Commercial Bank (Private Domestic),no,subsidiary,Local subsidiary/branch/affiliate
+interview,UOB,TARA-01244,"United Overseas Bank Limited, Manila Branch",Philippines,Commercial Bank (Private Domestic),no,subsidiary,Local subsidiary/branch/affiliate
+interview,UOB,TARA-01650,United Overseas Bank (Thai) Public Company Limited,Thailand,Commercial Bank (Private Domestic),no,subsidiary,Local subsidiary/branch/affiliate
+interview,UOB,TARA-01758,United Overseas Bank (Vietnam) Limited (UOB Vietnam),Vietnam,Commercial Bank (International),no,subsidiary,Local subsidiary/branch/affiliate; 01051 and 01758 are duplicates of each other (merge group UOBVN)
+interview,UOB,TARA-01051,UOB Vietnam,Vietnam,Commercial Bank (International),no,subsidiary,Local subsidiary/branch/affiliate; 01051 and 01758 are duplicates of each other (merge group UOBVN)
+interview,UOB,TARA-06568,UOB Venture Management Private Limited,Indonesia,Asset Manager / Fund,no,subsidiary,Local subsidiary/branch/affiliate
+interview,UOB,TARA-00953,UOB Asset Management (Thailand),Thailand,Asset Manager / Fund,no,subsidiary,Local subsidiary/branch/affiliate
+interview,MUFG,TARA-00344,MUFG Bank,Japan,Commercial Bank (Private Domestic),yes (DWT),entity,MUFG Bank (Japan); has dossier/web/transactions
+interview,MUFG,TARA-02342,Mitsubishi UFJ Financial Group (MUFG),Japan,Commercial Bank (International),yes (W),entity,"Mitsubishi UFJ Financial Group (holding company), tagged Japan"
+interview,MUFG,TARA-05970,"MUFG BANK, LTD",Indonesia,Commercial Bank (International),no,subsidiary,Foreign branch or group company
+interview,MUFG,TARA-01762,MUFG Bank Ltd. – Hanoi Branch,Vietnam,Commercial Bank (International),no,subsidiary,Foreign branch or group company
+interview,MUFG,TARA-01777,MUFG Bank Ltd. – HCMC Branch,Vietnam,Commercial Bank (International),no,subsidiary,Foreign branch or group company
+interview,MUFG,TARA-00783,"MUFG Bank, Manila",Philippines,Commercial Bank (International),no,subsidiary,Foreign branch or group company
+interview,MUFG,TARA-00896,"MUFG Bank, Bangkok",Thailand,Commercial Bank (International),yes (D),subsidiary,Foreign branch or group company
+interview,MUFG,TARA-00349,Mitsubishi UFJ Trust and Banking,Japan,Commercial Bank (Private Domestic),no,subsidiary,Foreign branch or group company
+interview,MUFG,TARA-00339,Mitsubishi UFJ Asset Management (MUAM),Japan,Asset Manager / Fund,no,subsidiary,Foreign branch or group company
+interview,MUFG,TARA-00380,Mitsubishi UFJ Morgan Stanley Securities Co. Ltd.,Japan,Strategic Corporate / Captive Finance,no,subsidiary,Foreign branch or group company
+interview,MUFG,TARA-03336,MUFG Innovation Partners,Japan,Asset Manager / Fund,no,subsidiary,Foreign branch or group company
+interview,ADB (Asian Development Bank),TARA-01949,Asian Development Bank,Spine,Multilateral Development Bank (MDB),yes (D),entity,Spine row
+interview,ADB (Asian Development Bank),TARA-00852,ADB Ventures,Philippines,Asset Manager / Fund,yes (WT),fund_or_facility,"ADB fund/window, not ADB itself"
+interview,ADB (Asian Development Bank),TARA-06220,ADB-Private Sector Window,Philippines,Multilateral Development Bank (MDB),yes (W),fund_or_facility,"ADB fund/window, not ADB itself"
+interview,ADB (Asian Development Bank),TARA-06232,Asian Development Fund (ADF),Philippines,Multilateral Development Bank (MDB),no,fund_or_facility,"ADB fund/window, not ADB itself"
+interview,ADB (Asian Development Bank),TARA-06434,ADB Frontier,Thailand,Asset Manager / Fund,yes (W),fund_or_facility,"ADB fund/window, not ADB itself"
+interview,AIIB,TARA-00499,AIIB (Asian Infrastructure Investment Bank),Vietnam,Multilateral Development Bank (MDB),yes (DW),entity,Proposed primary (dossier + web research); Vietnam country-run row
+interview,AIIB,TARA-01950,Asian Infrastructure Investment Bank,Spine,Multilateral Development Bank (MDB),yes (D),duplicate_of_entity,"Spine row (duplicate of 00499, richer description)"
+interview,New Development Bank,TARA-02361,New Development Bank,Spine,Multilateral Development Bank (MDB),no,entity,Spine row
+interview,BIDV,TARA-01016,BIDV (Bank for Investment and Development of Vietnam JSC),Vietnam,Commercial Bank (Private Domestic),yes (DWT),entity,Tagged Commercial Bank (Private Domestic); BIDV is state-controlled
+interview,BIDV,TARA-01080,BIDV-Sumi Trust Leasing Company Limited (BSL),Vietnam,Non-Bank Financial Institution (NBFI),yes (D),subsidiary,"BIDV-Sumi Trust Leasing, joint venture"
+interview,Green Climate Fund (GCF),TARA-01189,Green Climate Fund (GCF),Pakistan,Multilateral Development Bank (MDB),yes (DWT),entity,Tagged Pakistan (project-derived row)
+interview,Monetary Authority of Singapore / FAST-P,,,,,,not_in_gaia,"No MAS or FAST-P row. Name hits for ""Fast"" and ""MAS"" are unrelated companies."
+interview,PIDG (Private Infrastructure Development Group),TARA-06524,Private Infrastructure Development Group (PIDG),Bangladesh,Asset Manager / Fund,yes (WT),entity,"Tagged Bangladesh (AVPN-derived row), category Asset Manager / Fund"
+interview,GuarantCo,TARA-06289,GuarantCo,Global,Credit Guarantor (non-DFI),yes (DT),entity,Global layer
+interview,Dhamana Guarantee Company,TARA-KE-DHAMANAGUARANTEE,Dhamana Guarantee Company,Kenya,Credit Guarantor (non-DFI),yes (W),entity,Proposed primary of merge group DHAMANA
+interview,Dhamana Guarantee Company,DHAMANA-TZ-DHAMANAGUARANTEE,Dhamana Guarantee Company Limited,Tanzania,Credit Guarantor (non-DFI),no,duplicate_of_entity,Tanzania run row (medium-confidence duplicate)
+interview,CGIF (Credit Guarantee and Investment Facility),TARA-01629,Credit Guarantee and Investment Facility (CGIF),Thailand,Credit Guarantor (non-DFI),yes (DT),entity,Tagged Thailand
+interview,MIGA,TARA-06404,Multilateral Investment Guarantee Agency (MIGA),Global,Multilateral Development Bank (MDB),yes (DT),entity,
+interview,MIGA,TARA-06390,IDA MIGA Guarantee Facility (MGF),Global,Multilateral Development Bank (MDB),yes (DT),fund_or_facility,IDA-MIGA Guarantee Facility
+interview,MIGA,TARA-06364,MIGA Fund for Advancing Sustainability (FASTF),Global,Multilateral Development Bank (MDB),yes (DT),fund_or_facility,MIGA FASTF fund
+interview,"NCGCL (National Credit Guarantee Company Limited, Pakistan)",TARA-00701,National Credit Guarantee Company Limited,Pakistan,Credit Guarantor (non-DFI),yes (DW),entity,Empty description; has dossier and web research
+interview,Green Guarantee Company,,,,,,not_in_gaia,"No row. The ""green guarantees"" rows (Tamwilcom, Finnvera, EKF) are national agencies, not this entity."
+interview,PT SMI (Sarana Multi Infrastruktur),TARA-00272,PT Sarana Multi Infrastruktur (PT SMI),Indonesia,Strategic Corporate / Captive Finance,yes (DW),entity,Proposed primary of merge group PTSMI; tagged Strategic Corporate
+interview,PT SMI (Sarana Multi Infrastruktur),TARA-00497,PT SMI (Sarana Multi Infrastruktur),Indonesia,Bilateral Development Finance Institution,no,duplicate_of_entity,"Duplicate; tagged Bilateral DFI, empty text"
+interview,PT SMI (Sarana Multi Infrastruktur),TARA-02809,PT SMI – Green programs (Indonesia),Indonesia,State-Owned / Policy Bank,no,fund_or_facility,PT SMI green programmes (programme row)
+interview,Alterra,TARA-01915,Alterra,Spine,REVIEW,no,entity,"Name-only Spine row, category REVIEW, no description or website: identity unconfirmed (inference: Alterra climate fund)"
+interview,Lightrock,TARA-02311,Lightrock,Spine,REVIEW,no,entity,"Spine row, category REVIEW"
+interview,LeapFrog Investments,TARA-02303,LeapFrog Investments,Spine,Asset Manager / Fund,no,entity,"Spine row, no text"
+interview,LeapFrog Investments,TARA-02967,Leapfrog II Inclusion Holdings,Indonesia,Asset Manager / Fund,no,fund_or_facility,Leapfrog II Inclusion Holdings - portfolio/fund vehicle (Indonesia)
+interview,Climate Policy Initiative (CPI),TARA-02075,CPI,Spine,REVIEW,no,entity,"Name-only row ""CPI"", Spine, category REVIEW, no description: identity unconfirmed"
+interview,Electrum (Indonesia),TARA-00288,Electrum,Indonesia,Strategic Corporate / Captive Finance,yes (DW),entity,Gojek-TBS EV joint venture
+interview,Ecofy (India),,,,,,not_in_gaia,"No row found by name, alias or imported_name search."

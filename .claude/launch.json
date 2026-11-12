@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "capstack-web",
+      "runtimeExecutable": "/Users/aadeshsalecha/Documents/GitHub/GAIA_224V/.venv/bin/python",
+      "runtimeArgs": ["-m", "uvicorn", "capstack.app:app", "--port", "8000", "--app-dir", "/Users/aadeshsalecha/Documents/GitHub/GAIA_224V"],
+      "port": 8000
+    }
+  ]
+}

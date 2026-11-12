@@ -1,0 +1,17 @@
+# Secrets and connection strings
+.env
+
+# Exported GAIA data and anything interview-derived. Internal to Hyfin; never commit.
+data/snapshot/
+data/private/
+
+# Local Postgres volume
+pgdata/
+
+__pycache__/
+*.pyc
+.venv/
+
+# Local tool state
+.claude/scheduled_tasks.lock
+.DS_Store

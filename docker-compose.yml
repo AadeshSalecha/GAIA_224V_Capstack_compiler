@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: gaia224v-db
+    environment:
+      POSTGRES_USER: gaia
+      POSTGRES_PASSWORD: gaia_local
+      POSTGRES_DB: gaia224v
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gaia -d gaia224v"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

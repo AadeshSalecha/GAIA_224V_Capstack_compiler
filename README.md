@@ -1,0 +1,50 @@
+# GAIA 224V: capital-stack compiler
+
+Matches climate-asset deals to capital providers from Hyfin's GAIA database, using constraint solving over each provider's mandate. CS224V final project (Stanford, Fall 2026).
+
+Status (2026-11-12): the database, the mandate layer, the matching pipeline and a local web page are built and run end to end. Nothing has been evaluated against expert shortlists yet. Start at [PLAN.md](PLAN.md); run instructions are in [docs/08_as_built.md](docs/08_as_built.md).
+
+## Quick start
+
+```bash
+docker compose up -d
+.venv/bin/pip install -r requirements.txt
+./scripts/build_all.sh
+.venv/bin/python -m uvicorn capstack.app:app --port 8000
+```
+
+Then open <http://localhost:8000>, load the example brief and press "Find providers". This needs a `.env` (see `.env.example`) and a snapshot under `data/snapshot/`; [docs/08_as_built.md](docs/08_as_built.md) explains both.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| [PLAN.md](PLAN.md) | Phases and pointers. Read first. |
+| [db/schema.sql](db/schema.sql) | The local Postgres schema. |
+| `scripts/` | Export from Supabase, load, build mandate clauses. |
+| `capstack/`, `web/` | The matching pipeline (intake, SQL shortlist, Z3 verdict, explanation) and the web page. |
+| `examples/`, `tests/` | Example deals and solver tests. |
+| [docs/](docs/) | One reference doc per phase. |
+| [ROADMAP.md](ROADMAP.md) | What is deliberately out of scope. |
+| `data/curation/` | Duplicate merge map, name-to-id lookups, review categories, new providers. |
+| `data/snapshot/`, `data/private/` | Exported GAIA data and interview material. Git-ignored. |
+
+## Data rules applied on import
+
+These change what the data says, so they are stated here as well as in the docs.
+
+- **Scope.** About 4,700 of GAIA's 12,265 institutions are imported. Rural and community banks, MFIs, money lenders and digital lenders are left out unless they have research evidence or another signal (energy flag, Hyfin tier, a check size, DFI funding). The global layer is imported in full, after its uncategorised rows were given a category. Details: [docs/01_import.md](docs/01_import.md).
+- **Merged duplicates.** Rows that describe the same institution are merged into one, keeping all text, and their names are stored as aliases. `gaia.provider_id_map` records every merge. Details: [docs/02_merge_and_aliases.md](docs/02_merge_and_aliases.md).
+- **Deals before 2000 are dropped.** They do not describe an investor's mandate today.
+- **Deal amount sanity cap.** A deal amount above USD 1 billion, or a programme-level total, is kept but flagged `amount_suspect` and excluded from every ticket-size statistic. An amount of zero is treated as missing. Details: [docs/03_deal_history.md](docs/03_deal_history.md).
+- **Dates and confidence.** Every mandate fact carries the date it was true (`as_of`), the date it was collected (`captured_at`), a confidence level and a source kind. GAIA records fact dates only for sector tags and their evidence, so `as_of` is empty for most imported fields; it is never back-filled from an import timestamp.
+- **Restrictions need a human.** A clause that restricts a provider ("ASEAN+3 only", "no equity") can rule it out only after a person has validated it. Until then it makes the verdict inconclusive, not ineligible.
+- **Mandates read by a model.** For about 940 researched institutions, a language model turned GAIA's text into typed clauses. Each clause keeps a verbatim quote, and clauses whose quote was not found in the source text were discarded.
+- **No personal data.** Contact columns, decision-maker names and the warm-intro tables are not imported.
+
+## Sources
+
+- GAIA on Supabase (project `mpraefffesshegofgfbr`), read-only.
+- `AadeshSalecha/GAIA_TARA`: DFI deal file on `main`; schema notes on `retain-gaia-db`; regulatory mandate map and category priors on `claude/charming-pasteur-yr9qor`.
+- Investor interviews in Hyfin's Drive (private).
+- Method: SatIR (<https://arxiv.org/abs/2604.08849>) and VERDICT (<https://arxiv.org/abs/2609.03366>).

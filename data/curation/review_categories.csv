@@ -1,0 +1,453 @@
+canonical_id,name,inferred_country,proposed_category,keep,confidence,basis,note
+DHAMANA-UG-ACELIAFRICA,Aceli Africa,Uganda,Apex / Wholesale Fund,yes,high,gaia_text,Lender-incentive facility for agri-SME lenders
+DHAMANA-UG-BALLOONVENTURES,Balloon Ventures Limited,Uganda,Non-Bank Financial Institution (NBFI),yes,medium,gaia_text,Lends USD 10-100k to SMEs
+DHAMANA-UG-REKINDLEASSETRECONSTRUCTIONFUND,Rekindle Asset Reconstruction Fund Limited,Uganda,Asset Manager / Fund,yes,medium,gaia_text,CMA-listed ICVC fund vehicle
+DHAMANA-UG-SPIRO,Spiro,Uganda,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,"E-motorcycle operating company (borrower, not provider)"
+DHAMANA-UG-ZEMBOMOTORCYCLESSMC,Zembo Motorcycles SMC Ltd,Uganda,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,E-boda operator; borrower
+TARA-00029,Citizens,Spine,Commercial Bank (Private Domestic),yes,low,well_known,Probably Citizens Financial Group (US bank)
+TARA-00876,Department of Energy (DOE),Philippines,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Government policy department
+TARA-00878,Energy Regulatory Commission (ERC),Philippines,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Regulator
+TARA-01137,Small and Medium Enterprises Development Authority (SMEDA),Pakistan,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Policy/BDS authority; no lending
+TARA-01860,20 Gates,Spine,UNKNOWN,review,low,web,Web search did not surface a firm named 20 Gates; unresolved
+TARA-01861,24AM,Spine,UNKNOWN,review,low,web,Web search found no firm named 24AM; unresolved
+TARA-01862,26 North,Spine,Asset Manager / Fund,yes,medium,well_known,26North Partners investment firm
+TARA-01866,8090,Spine,Asset Manager / Fund,yes,medium,web,"8090 Industries: New York venture firm investing in hard-tech/industrial startups, also steers founders to debt; https://f4.fund/firms/8090-industries"
+TARA-01868,Academy Asset Mgt,Spine,Asset Manager / Fund,yes,medium,well_known,Asset manager by name
+TARA-01869,A-CAP,Spine,UNKNOWN,review,low,web,Web search found no climate fund named A-CAP; unresolved
+TARA-01871,Accrete,Spine,Asset Manager / Fund,yes,medium,gaia_text,Early-stage credit investor
+TARA-01874,Acumen,Spine,Asset Manager / Fund,yes,medium,well_known,Impact investor (nonprofit fund)
+TARA-01875,Adenia,Spine,Asset Manager / Fund,yes,high,well_known,Adenia Partners Africa PE
+TARA-01879,Advantus,Spine,Asset Manager / Fund,yes,medium,well_known,Advantus Capital Management (Securian insurance asset manager)
+TARA-01880,Adventist Health System,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,well_known,Hospital operator
+TARA-01883,Affiliated Managers Group,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager holding
+TARA-01886,Aflak ( / Sound Point Capital partnership),Spine,Asset Manager / Fund,yes,medium,gaia_text,Credit partnership with Sound Point
+TARA-01887,AfrAsia Bank,Spine,Commercial Bank (Private Domestic),yes,high,well_known,Mauritius bank
+TARA-01890,Africa Finance Corporation (AFC),Spine,Multilateral Development Bank (MDB),yes,medium,well_known,Pan-African infrastructure DFI (multilateral by treaty)
+TARA-01891,Africa50,Spine,Asset Manager / Fund,yes,high,well_known,AfDB-sponsored infrastructure investment platform
+TARA-01895,African Infrastructure Investment Managers (AIIM),Spine,Asset Manager / Fund,yes,high,well_known,Infrastructure fund manager
+TARA-01896,AfricInvest,Spine,Asset Manager / Fund,yes,high,well_known,PE manager
+TARA-01897,AgDevCo,Spine,Asset Manager / Fund,yes,high,well_known,Agribusiness investor (impact)
+TARA-01898,AI Collaborative,Spine,UNKNOWN,review,low,web,Web search found no org named AI Collaborative; unresolved
+TARA-01901,AIMCo (Alberta Investment Management Corp),Spine,Pension Fund,yes,high,well_known,Manages Alberta pensions; duplicate of TARA-02632 AIMCo (Canada)
+TARA-01903,Alagna,Spine,UNKNOWN,review,low,web,Web search found no investor named Alagna; unresolved
+TARA-01905,Alliance Bernstein / Carval,Spine,Asset Manager / Fund,yes,medium,well_known,AllianceBernstein CarVal credit
+TARA-01909,Allspring IM,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-01910,Allspring SF(Formerly Wells Cap SF),Spine,Asset Manager / Fund,yes,medium,well_known,Likely duplicate of Allspring IM
+TARA-01914,AlphaMundi Group Ltd.,Spine,Asset Manager / Fund,yes,high,well_known,Impact investment manager
+TARA-01915,Alterra,Spine,Asset Manager / Fund,yes,medium,well_known,Likely Alterra (Mubadala/UAE climate fund)
+TARA-01916,Amalgamated Bank,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US bank
+TARA-01917,Amalgamated Banks of South Africa (ABSA),Spine,Commercial Bank (Private Domestic),yes,high,well_known,Duplicate of TARA-02790 ABSA Group
+TARA-01918,American Century,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-01919,American Family,Spine,Insurance Company,yes,high,well_known,Insurer
+TARA-01921,Americo,Spine,Insurance Company,yes,high,well_known,Life insurer
+TARA-01922,Ameritas,Spine,Insurance Company,yes,high,well_known,Insurer
+TARA-01925,Angel Oak,Spine,Asset Manager / Fund,yes,high,well_known,Credit manager
+TARA-01926,Angelo Gordon,Spine,Asset Manager / Fund,yes,high,well_known,Alternative manager
+TARA-01928,A.P. Moller,Spine,Strategic Corporate / Captive Finance,yes,low,well_known,A.P. Moller Holding / APM Capital; corporate investor
+TARA-01935,Aquiline,Spine,Asset Manager / Fund,yes,high,well_known,PE firm
+TARA-01942,Arena,Spine,Asset Manager / Fund,yes,medium,well_known,Arena Investors (credit)
+TARA-01945,ARM-Harith Infrastructure Investment,Spine,Asset Manager / Fund,yes,high,well_known,Infrastructure fund manager
+TARA-01946,Arosa,Spine,Asset Manager / Fund,yes,low,well_known,Arosa Capital Management (credit); unverified
+TARA-01947,Aruwa Capital Management,Spine,Asset Manager / Fund,yes,high,well_known,Nigerian fund manager
+TARA-01951,Atalaya,Spine,Asset Manager / Fund,yes,high,well_known,Alternative credit manager
+TARA-01953,Athora,Spine,Insurance Company,yes,high,well_known,Life insurer/reinsurer
+TARA-01954,Athyrium,Spine,Asset Manager / Fund,yes,high,well_known,Healthcare investment manager
+TARA-01955,Atlas SP,Spine,Asset Manager / Fund,yes,medium,well_known,Atlas SP Partners (credit)
+TARA-01957,AustralianSuper,Spine,Pension Fund,yes,high,well_known,Super fund
+TARA-01960,Avi Levy,Spine,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Individual
+TARA-01965,Axonic,Spine,Asset Manager / Fund,yes,high,well_known,Credit manager
+TARA-01969,Baird,Spine,Non-Bank Financial Institution (NBFI),yes,medium,well_known,Baird financial services / asset manager
+TARA-01971,Banc of California,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Bank with venture debt arm
+TARA-01975,Bardin Hill,Spine,Asset Manager / Fund,yes,high,well_known,Credit manager
+TARA-01977,Barrow Hanley,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-01979,Bayshore,Spine,UNKNOWN,review,low,web,Web search found no Bayshore climate investor; unresolved
+TARA-01980,Bayview,Spine,Asset Manager / Fund,yes,medium,well_known,Bayview Asset Management
+TARA-01983,Bergman,Spine,UNKNOWN,review,low,web,Web search found no investor named Bergman; unresolved
+TARA-01984,Berkeley Energy,Spine,Asset Manager / Fund,yes,high,well_known,Renewable energy fund manager
+TARA-01985,Berkshire Hathaway,Spine,Insurance Company,yes,high,well_known,Insurance-led conglomerate
+TARA-01986,bettervest GmbH,Spine,Non-Bank Financial Institution (NBFI),yes,medium,well_known,Crowdinvesting platform for energy efficiency
+TARA-01987,BEV,Spine,Asset Manager / Fund,yes,medium,well_known,Likely Breakthrough Energy Ventures
+TARA-01988,Beyond zero,Spine,Asset Manager / Fund,yes,medium,web,"Probably BeyondNetZero, General Atlantic climate growth-equity fund (New York); https://impactalpha.com/general-atlantics-beyondnetzero-mobilizes-3-5-billion-climate-fund/"
+TARA-01999,BLOC power,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,web,"BlocPower: US building-electrification company (New York); a borrower/operating company, not a fund; https://mcj.vc/portfolio/blocpower"
+TARA-02001,Blue earth,Spine,Asset Manager / Fund,yes,high,web,"Blue Earth Capital, Swiss impact/climate asset manager; duplicate of TARA-02003 (Blue Earth Capital AG); https://www.esgtoday.com/blue-earth-capital-raises-378-million-for-private-equity-climate-impact-strategy/"
+TARA-02003,Blue Earth Capital AG,Spine,Asset Manager / Fund,yes,high,well_known,Impact asset manager
+TARA-02004,Blue Elephant,Spine,UNKNOWN,review,low,web,Ambiguous: Blue Elephant Energy (Antin-backed renewables developer) vs Blue Elephant Capital (Beijing edtech VC); unresolved
+TARA-02005,Blue like Orange,Spine,Asset Manager / Fund,yes,medium,well_known,Blue like an Orange Sustainable Capital
+TARA-02006,Blue Owl,Spine,Asset Manager / Fund,yes,high,well_known,Alternative manager
+TARA-02018,Bridge Bank,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US venture bank
+TARA-02019,Brighthouse Financial,Spine,Insurance Company,yes,high,well_known,Life insurer
+TARA-02021,British International Investment,Spine,Bilateral Development Finance Institution,yes,high,gaia_text,UK DFI
+TARA-02029,Camco Clean Energy,Spine,Asset Manager / Fund,yes,high,web,"Camco Clean Energy: UK climate/impact fund manager (REPP 2, TIDES, P-REC); https://www.preqin.com/data/profile/fund-manager/camco-clean-energy/235231"
+TARA-02030,Campus Energypolis,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,R&D innovation hub
+TARA-02031,Canada Revenue Agency (CRA),Spine,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Tax authority
+TARA-02033,Capchase,Spine,Non-Bank Financial Institution (NBFI),yes,high,gaia_text,Working-capital provider
+TARA-02035,Capital One,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US bank
+TARA-02037,CarbonFix,Spine,Asset Manager / Fund,yes,medium,gaia_text,Early-stage climate funder
+TARA-02038,Cardworks,Spine,Non-Bank Financial Institution (NBFI),yes,low,well_known,Card servicer/fintech; weak fit
+TARA-02043,Celsius Industries,Spine,Asset Manager / Fund,yes,medium,gaia_text,Climate tech investor
+TARA-02044,Ceniarth LLC,Spine,Family Office,yes,medium,well_known,Impact family office
+TARA-02046,Cerberus,Spine,Asset Manager / Fund,yes,high,well_known,Alternative manager; duplicate of TARA-02047
+TARA-02047,"Cerberus Capital Management, L.P.",Spine,Asset Manager / Fund,yes,high,well_known,Duplicate of TARA-02046
+TARA-02050,China Development Bank,Spine,State-Owned / Policy Bank,yes,high,gaia_text,Policy bank
+TARA-02051,China Investment Corporation (CIC),Spine,Sovereign Wealth Fund,yes,high,well_known,SWF
+TARA-02053,Chris Larsen,Spine,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Individual
+TARA-02056,CircularIT Ventures,Spine,Asset Manager / Fund,yes,medium,gaia_text,Circular economy VC
+TARA-02057,Circulate Capital,Spine,Asset Manager / Fund,yes,high,gaia_text,Circular economy fund manager
+TARA-02062,Climate Fund Managers,Spine,Asset Manager / Fund,yes,high,well_known,Climate fund manager
+TARA-02063,Climate Investment Funds,Spine,Apex / Wholesale Fund,yes,high,gaia_text,MDB-hosted climate funds
+TARA-02064,Climate Lead,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,web,"Climate Lead: San Francisco nonprofit advising climate philanthropists, does not itself deploy capital; https://www.idealist.org/en/nonprofit/dcec7a5f10554b288956fecd807adafd-climate-lead-san-francisco"
+TARA-02065,Climate United,Spine,Apex / Wholesale Fund,yes,medium,well_known,US GGRF national nonprofit funding lenders
+TARA-02068,Columbia Lake Partners,Spine,Asset Manager / Fund,yes,medium,gaia_text,Growth debt provider
+TARA-02070,Congruent,Spine,Asset Manager / Fund,yes,medium,well_known,Congruent Ventures
+TARA-02071,Cool Climate Collective,Spine,Asset Manager / Fund,yes,medium,web,Cool Climate Collective: US early-stage climate-tech angel syndicate / SEC-registered private fund adviser (San Francisco Bay Area); https://altss.com/profile/cool-climate-collective
+TARA-02072,Copenhagen Infrastructure Partners (CIP),Spine,Asset Manager / Fund,yes,high,well_known,Infrastructure fund manager
+TARA-02074,CoVentures,Spine,Asset Manager / Fund,yes,medium,gaia_text,Climate credit platform
+TARA-02075,CPI,Spine,ECOSYSTEM_ORG,yes,high,owner_confirmed,"Climate Policy Initiative: a think tank, not a capital provider. Owner instruction 2026-11-11: keep in the database as an important organisation for Hyfin. Import with is_capital_provider = false; add alias ""Climate Policy Initiative""."
+TARA-02077,CPV (Capricorn Partners / family wealth),Spine,Asset Manager / Fund,yes,medium,gaia_text,Belgian impact manager
+TARA-02078,CREO,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,web,"Probably CREO Syndicate: New York nonprofit network of family offices/asset owners for climate (a gateway to capital providers, not itself one); https://www.weforum.org/organizations/creo-syndicate/"
+TARA-02079,CrossBoundary Access,Spine,Asset Manager / Fund,yes,high,well_known,CrossBoundary fund
+TARA-02080,CrossBoundary Energy,Spine,Asset Manager / Fund,yes,high,well_known,C&I solar financier
+TARA-02082,Curve Point Capital,Spine,Asset Manager / Fund,yes,medium,gaia_text,Small-scale investor
+TARA-02084,Decarbonization Partners,Spine,Asset Manager / Fund,yes,high,gaia_text,BlackRock/Temasek growth equity
+TARA-02086,Deetken Impact,Spine,Asset Manager / Fund,yes,high,well_known,Impact fund manager
+TARA-02089,Deliberate Capital,Spine,Asset Manager / Fund,yes,medium,gaia_text,Ocean/water investor
+TARA-02090,Dev Engine,Spine,Non-Bank Financial Institution (NBFI),yes,low,gaia_text,Development finance platform
+TARA-02091,Developing World Markets,Spine,Asset Manager / Fund,yes,medium,well_known,Impact asset manager
+TARA-02092,Development Bank of South Africa (DBSA),Spine,State-Owned / Policy Bank,yes,high,well_known,SA state DFI
+TARA-02095,Dodge & Cox,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-02096,DOE GGRF+,Spine,Apex / Wholesale Fund,yes,medium,gaia_text,US federal GGRF funding intermediaries
+TARA-02098,DOEN,Spine,Foundation / Philanthropy,yes,high,well_known,Dutch foundation
+TARA-02099,DPI,Spine,UNKNOWN,review,low,web,Ambiguous acronym; possibly Development Partners International (London Africa PE) but not confirmed; unresolved
+TARA-02101,DWS Alternative Infrastructure,Spine,Asset Manager / Fund,yes,high,gaia_text,Fund manager
+TARA-02102,DWS Internatinal S.A.,Spine,Asset Manager / Fund,yes,high,well_known,DWS entity
+TARA-02103,DWS Private Debt,Spine,Asset Manager / Fund,yes,high,gaia_text,Fund manager
+TARA-02105,Eagle Point Funding,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Consulting firm
+TARA-02106,Earth Finance,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Project finance consultancy
+TARA-02108,Trade and Development Bank (TDB),Spine,Multilateral Development Bank (MDB),yes,high,well_known,Regional (COMESA) DFI
+TARA-02109,EcoShift Collective,Spine,UNKNOWN,review,low,web,Web search found no EcoShift Collective; unresolved
+TARA-02110,ECOWAS Bank for Investment and Development (EBID),Spine,Multilateral Development Bank (MDB),yes,high,well_known,Regional DFI
+TARA-02111,ECOWAS Centre for Renewable Energy and Energy Efficiency (ECREEE),Spine,NOT_A_CAPITAL_PROVIDER,no,medium,well_known,Regional technical centre
+TARA-02115,EDFI Management Company,Spine,Asset Manager / Fund,yes,medium,well_known,Manages EDFI facilities e.g. ElectriFI
+TARA-02121,EIC Accelerator,Spine,Asset Manager / Fund,yes,medium,gaia_text,EU grant and equity programme
+TARA-02123,EIP / David,Spine,Asset Manager / Fund,yes,medium,gaia_text,Infrastructure investor
+TARA-02124,Element,Spine,UNKNOWN,review,low,web,Ambiguous: possibly Elemental Impact but name does not match; unresolved
+TARA-02125,Elemental Impact,Spine,Asset Manager / Fund,yes,medium,gaia_text,Climate tech investor
+TARA-02126,Emerald Strategy Group,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Energy transition advisory
+TARA-02127,Emerging Africa Infrastructure Fund (EAIF),Spine,Asset Manager / Fund,yes,high,well_known,PIDG infrastructure debt fund
+TARA-02128,Emerson Collective,Spine,Foundation / Philanthropy,yes,medium,gaia_text,Philanthropic/investing LLC
+TARA-02129,Empower New Energy,Spine,Asset Manager / Fund,yes,high,web,"Empower New Energy: Norwegian impact investor/platform (Empower Invest AIF) funding small renewables in Africa, Oslo; https://norwegianafrican.no/member/empower-new-energy-as"
+TARA-02132,Enel X,Spine,Strategic Corporate / Captive Finance,yes,low,well_known,Utility subsidiary; may finance projects
+TARA-02133,Energise Africa,Spine,Non-Bank Financial Institution (NBFI),yes,medium,well_known,Crowdfunding platform
+TARA-02135,Engie,Spine,Strategic Corporate / Captive Finance,yes,low,well_known,Utility; duplicate-ish of Engie New Ventures
+TARA-02136,"Engie New Ventures (corporate VC, family-like governance)",Spine,Strategic Corporate / Captive Finance,yes,high,gaia_text,Corporate VC
+TARA-02137,Enterprise Ireland,Spine,State-Owned / Policy Bank,yes,medium,gaia_text,Irish state investment agency
+TARA-02138,E.ON Innovation,Spine,Strategic Corporate / Captive Finance,yes,medium,well_known,Corporate venture arm
+TARA-02140,EQT Active Core Infrastructure,Spine,Asset Manager / Fund,yes,high,gaia_text,EQT fund
+TARA-02143,EQT Value-Add Infrastructure,Spine,Asset Manager / Fund,yes,high,gaia_text,EQT fund
+TARA-02145,Equity Bank Group,Spine,Commercial Bank (Private Domestic),yes,high,well_known,Kenyan bank
+TARA-02146,Ethic,Spine,Asset Manager / Fund,yes,medium,gaia_text,Nature-based investor
+TARA-02148,European Bank for Reconstruction and Development,Spine,Multilateral Development Bank (MDB),yes,high,gaia_text,MDB
+TARA-02151,EXIST,Spine,Asset Manager / Fund,yes,medium,gaia_text,German govt startup grant programme
+TARA-02153,Export Development Canada (EDC),Spine,State-Owned / Policy Bank,yes,high,well_known,ECA
+TARA-02158,Farnam Street,Spine,Asset Manager / Fund,yes,medium,gaia_text,Non-dilutive capital provider
+TARA-02162,Finance In Motion,Spine,Asset Manager / Fund,yes,high,well_known,Impact fund manager
+TARA-02164,FinDev Canada (DFIC),Spine,Bilateral Development Finance Institution,yes,high,well_known,Canadian DFI
+TARA-02165,Fingreegreen,Spine,UNKNOWN,review,low,web,Web search found nothing for Fingreegreen; unresolved
+TARA-02167,First Citizens,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US bank
+TARA-02169,First Republic,Spine,Commercial Bank (Private Domestic),yes,medium,well_known,Failed US bank (2023); keep for recall
+TARA-02174,"Foreign, Commonwealth, and Development Office (FCDO)",Spine,Bilateral Development Finance Institution,yes,high,well_known,UK donor ministry
+TARA-02177,FOUNT,Spine,Asset Manager / Fund,yes,medium,web,"Probably FOUNT, Amsterdam impact investment manager (emerging-market funds); https://allbusiness.africa/investors/fount"
+TARA-02178,Franklin Resources,Spine,Asset Manager / Fund,yes,high,well_known,Franklin Templeton parent
+TARA-02180,Frontier Investment Management (FIM),Spine,Asset Manager / Fund,yes,high,well_known,Impact fund manager
+TARA-02181,FSD,Spine,Foundation / Philanthropy,yes,low,well_known,Possibly FSD Africa (UK-funded)
+TARA-02182,Future Fund (Australia),Spine,Sovereign Wealth Fund,yes,high,well_known,Australian SWF
+TARA-02183,Gaia Impact Investors,Spine,Asset Manager / Fund,yes,medium,well_known,Impact manager; distinct from this database
+TARA-02184,Galvanize,Spine,Asset Manager / Fund,yes,high,well_known,Galvanize Climate; duplicate of TARA-02185
+TARA-02185,Galvanize Climate Solutions,Spine,Asset Manager / Fund,yes,high,gaia_text,Duplicate of TARA-02184
+TARA-02186,Galway Sustainable Capital,Spine,Asset Manager / Fund,yes,high,gaia_text,Infrastructure investor
+TARA-02187,GEAPP,Spine,Apex / Wholesale Fund,yes,medium,well_known,Global Energy Alliance for People and Planet
+TARA-02188,Gemcorp,Spine,Asset Manager / Fund,yes,high,well_known,Emerging markets alt manager
+TARA-02189,General Electric (GE) Ventures,Spine,Strategic Corporate / Captive Finance,yes,high,well_known,Corporate venture arm
+TARA-02191,Generate Capital,Spine,Asset Manager / Fund,yes,high,gaia_text,Infrastructure investor
+TARA-02194,Genworth Financial,Spine,Insurance Company,yes,high,well_known,Insurer
+TARA-02196,Getti,Spine,UNKNOWN,review,low,web,Web search found nothing for Getti; unresolved
+TARA-02197,GFH Bahrain,Spine,Non-Bank Financial Institution (NBFI),yes,medium,well_known,GFH Financial Group investment bank
+TARA-02198,Ghost Tree,Spine,Asset Manager / Fund,yes,medium,gaia_text,Credit provider
+TARA-02201,Global Energy Efficiency and Renewable Energy Fund (GEEREF),Spine,Asset Manager / Fund,yes,high,well_known,EIB-advised fund of funds
+TARA-02203,Global Infrastructure Partners (GIP),Spine,Asset Manager / Fund,yes,high,well_known,Infrastructure manager (BlackRock)
+TARA-02211,Good Energies/Porticus,Spine,Foundation / Philanthropy,yes,high,well_known,Philanthropic
+TARA-02212,Google,Spine,Strategic Corporate / Captive Finance,yes,low,well_known,"Corporate investor (GV, offtake)"
+TARA-02218,Grassmeadow / Ocean Kind,Spine,Foundation / Philanthropy,yes,low,gaia_text,Probably philanthropic; unverified
+TARA-02219,Gravity Climate Fund,Spine,Asset Manager / Fund,yes,high,gaia_text,Climate VC
+TARA-02228,GUS,Spine,UNKNOWN,review,low,web,Web search found no climate investor named GUS; unresolved
+TARA-02230,Hannon Armstrong,Spine,Non-Bank Financial Institution (NBFI),yes,high,well_known,Duplicate of TARA-02231 HASI
+TARA-02231,Hannon Armstrong / HASI,Spine,Non-Bank Financial Institution (NBFI),yes,high,gaia_text,Climate infrastructure investor
+TARA-02233,Hellios,Spine,Asset Manager / Fund,yes,low,web,"Probable misspelling of Helios Investment Partners (London pan-African PE, runs CLEAR climate fund); https://impactalpha.com/helios-inks-200-million-for-africa-climate-fund/"
+TARA-02234,Hercules Capital,Spine,Non-Bank Financial Institution (NBFI),yes,high,gaia_text,Venture debt BDC
+TARA-02235,Hermes,Spine,Asset Manager / Fund,yes,low,well_known,Likely Federated Hermes
+TARA-02237,High Tide,Spine,Foundation / Philanthropy,yes,medium,web,Probably High Tide Foundation: California climate-focused foundation/impact investor; https://climatecommunication.gmu.edu/all/team_member/high-tide-foundation/
+TARA-02239,Homecoming Capital,Spine,Asset Manager / Fund,yes,medium,gaia_text,Decarbonization investor
+TARA-02242,Hum Capital,Spine,Non-Bank Financial Institution (NBFI),yes,medium,gaia_text,Credit platform
+TARA-02243,Humble Growth,Spine,Asset Manager / Fund,yes,medium,gaia_text,Consumer growth investor
+TARA-02244,Huntington,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US bank
+TARA-02246,I&M,Spine,Commercial Bank (Private Domestic),yes,medium,well_known,I&M Bank/Group Kenya
+TARA-02255,IGM Financial (Investors Group & Investment Planning council),Spine,Asset Manager / Fund,yes,high,well_known,Canadian asset manager
+TARA-02256,IKEA,Spine,Strategic Corporate / Captive Finance,yes,medium,well_known,Corporate (Ingka/IKEA Foundation) investor
+TARA-02257,IKI Invest,Spine,Bilateral Development Finance Institution,yes,low,well_known,German IKI-related investment vehicle
+TARA-02261,Industrial Development Corporation (IDC),Spine,State-Owned / Policy Bank,yes,high,well_known,SA state DFI
+TARA-02262,InfraCo,Spine,Asset Manager / Fund,yes,medium,well_known,Likely InfraCo Africa (PIDG)
+TARA-02265,Ingka Investment - Renewables,Spine,Strategic Corporate / Captive Finance,yes,high,gaia_text,Corporate investor
+TARA-02267,Innov'up,Spine,Asset Manager / Fund,yes,low,gaia_text,Regional grant programme
+TARA-02268,Inspired Evolution,Spine,Asset Manager / Fund,yes,high,well_known,Africa clean-energy fund manager
+TARA-02273,Investec,Spine,Commercial Bank (International),yes,high,well_known,Bank
+TARA-02278,Israeli Innovation Authority,Spine,State-Owned / Policy Bank,yes,low,gaia_text,Government innovation funder
+TARA-02280,Jefferies,Spine,Non-Bank Financial Institution (NBFI),yes,high,gaia_text,Investment bank
+TARA-02283,K2 Capital / Popular Bank,Spine,Commercial Bank (Private Domestic),yes,low,gaia_text,Structured finance; bank link
+TARA-02284,KCB Bank Kenya,Spine,Commercial Bank (Private Domestic),yes,high,well_known,Kenyan bank
+TARA-02285,Keiki Capital,Spine,Asset Manager / Fund,yes,medium,gaia_text,Climate VC
+TARA-02286,Keyframe,Spine,Asset Manager / Fund,yes,medium,gaia_text,Infrastructure investor
+TARA-02290,KIRKBI A/S,Spine,Family Office,yes,high,gaia_text,LEGO family investment company
+TARA-02293,KlirMark,Spine,UNKNOWN,review,low,web,Web search found nothing for KlirMark; unresolved
+TARA-02299,Kuwait Investment Authority,Spine,Sovereign Wealth Fund,yes,high,well_known,SWF
+TARA-02300,Lattice Capital,Spine,Asset Manager / Fund,yes,medium,gaia_text,Environmental justice credit
+TARA-02307,Lendable,Spine,Non-Bank Financial Institution (NBFI),yes,high,gaia_text,EM debt provider
+TARA-02308,Lendahand,Spine,Non-Bank Financial Institution (NBFI),yes,high,well_known,Crowdlending platform
+TARA-02311,Lightrock,Spine,Asset Manager / Fund,yes,high,gaia_text,Impact growth investor
+TARA-02313,Lionhead,Spine,UNKNOWN,review,low,web,Ambiguous: possibly Lion's Head Global Partners (London) but not confirmed; unresolved
+TARA-02314,Lunate,Spine,Asset Manager / Fund,yes,high,well_known,Abu Dhabi alt manager
+TARA-02316,M&G Investment Management Limited,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-02319,M&T,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US bank
+TARA-02321,Macquarie,Spine,Non-Bank Financial Institution (NBFI),yes,high,gaia_text,Global financial group and infrastructure investor
+TARA-02323,Maji Safi Ventures,Spine,Asset Manager / Fund,yes,medium,gaia_text,Water investor
+TARA-02327,Mariner Investment Group,Spine,Asset Manager / Fund,yes,high,well_known,Alt manager
+TARA-02328,Mark1 Capital,Spine,Non-Bank Financial Institution (NBFI),yes,medium,gaia_text,Project finance specialist
+TARA-02330,Mass Ventures,Spine,Asset Manager / Fund,yes,medium,gaia_text,VC
+TARA-02334,Mercury,Spine,UNKNOWN,review,low,web,Ambiguous: Mercury fintech (climate events) vs other Mercury funds; unresolved
+TARA-02335,Meridiam,Spine,Asset Manager / Fund,yes,high,gaia_text,Infrastructure investor
+TARA-02336,Metier,Spine,Asset Manager / Fund,yes,medium,well_known,Metier Capital Growth (SA PE)
+TARA-02338,Metropolitan Partners Group,Spine,Non-Bank Financial Institution (NBFI),yes,high,gaia_text,Debt provider
+TARA-02340,Michele Tarawneh,Spine,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Individual
+TARA-02341,Mike Shabes,Spine,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Individual
+TARA-02344,Modern Energy,Spine,Asset Manager / Fund,yes,medium,gaia_text,Energy infrastructure investor
+TARA-02353,National Development and Social Fund (Malta),Spine,State-Owned / Policy Bank,yes,medium,gaia_text,State fund
+TARA-02355,National Research Council Canada (NRC),Spine,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Research organisation
+TARA-02357,Natixis Investment Managers,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-02360,Neuberger Berman,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-02362,New York City Retirement Systems (includes teachers),Spine,Pension Fund,yes,high,well_known,Pension funds
+TARA-02365,NextEra Energy,Spine,Strategic Corporate / Captive Finance,yes,low,well_known,Utility; duplicate-ish of TARA-02733
+TARA-02366,Ninety One,Spine,Asset Manager / Fund,yes,high,gaia_text,Asset manager
+TARA-02368,Nithio,Spine,Non-Bank Financial Institution (NBFI),yes,low,well_known,Clean energy finance platform
+TARA-02370,Nordic Environment Finance Corporation (NEFCO),Spine,Multilateral Development Bank (MDB),yes,high,well_known,Nordic IFI
+TARA-02371,Nordic Investment Bank (NIB),Spine,Multilateral Development Bank (MDB),yes,high,gaia_text,IFI
+TARA-02372,Norfand,Spine,Bilateral Development Finance Institution,yes,medium,well_known,Likely misspelling of Norfund (Norwegian DFI)
+TARA-02377,NuGen Capital Management,Spine,Asset Manager / Fund,yes,high,gaia_text,Infra/renewables manager
+TARA-02380,NYC EDC,Spine,State-Owned / Policy Bank,yes,low,gaia_text,Public investment entity
+TARA-02381,Nysno,Spine,State-Owned / Policy Bank,yes,medium,web,"Nysno (Nysnø) Climate Investments: Norwegian state-owned climate investor, Stavanger; https://newprivatemarkets.com/how-norways-state-backed-climate-investor-is-fuelling-the-countrys-transition"
+TARA-02384,Oaktree,Spine,Asset Manager / Fund,yes,high,well_known,Alt manager
+TARA-02385,OBVIAM,Spine,Asset Manager / Fund,yes,high,well_known,Swiss impact investor
+TARA-02397,Open Road Alliance,Spine,Foundation / Philanthropy,yes,medium,well_known,Philanthropic
+TARA-02400,Openhimer generation,Spine,Family Office,yes,medium,well_known,Oppenheimer Generations family office
+TARA-02402,Optimum Green UAE,Spine,UNKNOWN,review,low,web,Web search found nothing for Optimum Green UAE; unresolved
+TARA-02403,Orion Infrastructure Capital,Spine,Asset Manager / Fund,yes,high,gaia_text,Credit fund manager
+TARA-02405,OurCrowd,Spine,Asset Manager / Fund,yes,high,well_known,Venture platform
+TARA-02406,Overlap Holdings,Spine,Asset Manager / Fund,yes,medium,web,Overlap Holdings: US venture firm for frontier-tech startups plus capital-solutions/debt advisory arm; https://www.cbinsights.com/company/overlap-holdings/
+TARA-02408,Pacific Life,Spine,Insurance Company,yes,high,well_known,Insurer
+TARA-02411,Parteach,Spine,UNKNOWN,review,low,web,"Web search found nothing for Parteach (possibly Partech, unconfirmed); unresolved"
+TARA-02412,Partners Group,Spine,Asset Manager / Fund,yes,high,gaia_text,Private markets manager
+TARA-02414,Paul Byrn,Spine,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Individual
+TARA-02415,Pegasus,Spine,Asset Manager / Fund,yes,medium,web,Probably Pegasus Capital Advisors: US PE manager of climate blended-finance funds (Subnational Climate Fund); https://altss.com/profile/pegasus-capital-advisors
+TARA-02417,Perl Street,Spine,NOT_A_CAPITAL_PROVIDER,no,medium,web,"Perl Street: New York fintech software platform for distributed-energy project finance, not a funder; https://www.cbinsights.com/company/perl-street"
+TARA-02418,Persistent,Spine,Asset Manager / Fund,yes,medium,web,"Probably Persistent Energy Capital (ex E+Co), Nairobi-based manager of the Persistent Africa Climate Venture Builder Fund; https://fsdafrica.org/?p=20167"
+TARA-02421,Phoenix Group,Spine,Insurance Company,yes,high,gaia_text,UK life insurer
+TARA-02422,PIC - South Afria,Spine,Pension Fund,yes,high,well_known,Public Investment Corporation (manages GEPF)
+TARA-02426,Pipe,Spine,Non-Bank Financial Institution (NBFI),yes,medium,gaia_text,Recurring-revenue financing platform
+TARA-02427,Plural Finance,Spine,Non-Bank Financial Institution (NBFI),yes,medium,gaia_text,Tokenised renewable investment platform
+TARA-02429,PNC,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US bank
+TARA-02431,Pretium,Spine,Asset Manager / Fund,yes,high,well_known,Alt manager
+TARA-02433,Principal Financial Group,Spine,Insurance Company,yes,high,well_known,Insurer/asset manager
+TARA-02435,Progressive (Market Cap),Spine,Insurance Company,yes,high,well_known,Insurer
+TARA-02440,PT1,Spine,Asset Manager / Fund,yes,medium,gaia_text,Climate VC
+TARA-02441,Qatar Investment Authority,Spine,Sovereign Wealth Fund,yes,high,well_known,SWF
+TARA-02443,Quadrature,Spine,Asset Manager / Fund,yes,medium,well_known,Quant manager
+TARA-02445,Quantum Energy Partners,Spine,Asset Manager / Fund,yes,high,gaia_text,Energy PE
+TARA-02448,Rainier (Ballmer),Spine,Family Office,yes,medium,well_known,Ballmer family office
+TARA-02453,RectorSeal,Spine,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Manufacturer
+TARA-02454,Regents of the University of California,Spine,Foundation / Philanthropy,yes,low,well_known,University endowment/pension investor
+TARA-02455,Reinsurance Group of America,Spine,Insurance Company,yes,high,well_known,Reinsurer
+TARA-02456,Relidano,Spine,UNKNOWN,review,low,web,Web search found nothing for Relidano; unresolved
+TARA-02459,Rising Tide,Spine,UNKNOWN,review,low,web,Ambiguous: Rising Tide Energy (PE) vs Rising Tide Fund (VC); unresolved
+TARA-02461,Rithm,Spine,Asset Manager / Fund,yes,high,well_known,Rithm Capital
+TARA-02470,S2G Special Opportunities Fund,Spine,Asset Manager / Fund,yes,high,gaia_text,Fund
+TARA-02471,S2G Ventures,Spine,Asset Manager / Fund,yes,high,gaia_text,Food/climate investor
+TARA-02472,Sagard,Spine,Asset Manager / Fund,yes,high,well_known,Alt manager
+TARA-02476,SBFO,Spine,Asset Manager / Fund,yes,low,gaia_text,Multi-strategy investor; unverified
+TARA-02479,Schmidt Marine Technology Partners,Spine,Asset Manager / Fund,yes,high,gaia_text,Ocean tech fund
+TARA-02485,Secured Carbon,Spine,Asset Manager / Fund,yes,low,gaia_text,Carbon finance specialist
+TARA-02486,Seekloh Capital,Spine,Asset Manager / Fund,yes,medium,gaia_text,Climate tech investor
+TARA-02491,Siemens Energy,Spine,Strategic Corporate / Captive Finance,yes,medium,gaia_text,Corporate strategic investor
+TARA-02494,SIMA,Spine,Asset Manager / Fund,yes,medium,web,"Probably SIMA (Social Investment Managers & Advisors), US impact fund manager of off-grid solar debt funds; https://shellfoundation.org/portfolio/sima-funds/"
+TARA-02496,Sixth Street,Spine,Asset Manager / Fund,yes,high,well_known,Alt manager
+TARA-02507,SPRIND - Federal Agency for Breakthrough Agency,Spine,Asset Manager / Fund,yes,low,gaia_text,German innovation funding agency
+TARA-02509,Standard Bank of Mauritius,Spine,Commercial Bank (Private Domestic),yes,high,well_known,Standard Bank subsidiary
+TARA-02510,Standard Bank of South Africa,Spine,Commercial Bank (Private Domestic),yes,high,well_known,Bank
+TARA-02511,State Administration of Foreign Exchange (SAFE) Investment Company,Spine,Sovereign Wealth Fund,yes,high,well_known,SAFE IC
+TARA-02517,StepStone Group,Spine,Asset Manager / Fund,yes,high,gaia_text,Private markets allocator
+TARA-02518,Stifel Bank,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US bank
+TARA-02519,Stitching DOB,Spine,Asset Manager / Fund,yes,low,well_known,DOB Equity (Dutch)
+TARA-02520,STOA Infra & Energy,Spine,Asset Manager / Fund,yes,high,well_known,Infra fund (CDC/AFD)
+TARA-02523,Stride Ventures,Spine,Asset Manager / Fund,yes,high,gaia_text,Venture debt firm
+TARA-02525,Sun Life Financial,Spine,Insurance Company,yes,high,well_known,Insurer
+TARA-02527,Sunfunder,Spine,Non-Bank Financial Institution (NBFI),yes,high,well_known,Solar lender
+TARA-02528,Sunrise Project,Spine,NOT_A_CAPITAL_PROVIDER,no,low,well_known,Climate campaign NGO
+TARA-02531,Sustainable Energy Fund for Africa,Spine,Asset Manager / Fund,yes,high,well_known,SEFA (AfDB-hosted)
+TARA-02532,SVB,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Venture bank; now First Citizens (TARA-02167)
+TARA-02537,Synchrony,Spine,Non-Bank Financial Institution (NBFI),yes,medium,well_known,Consumer finance
+TARA-02541,Tara,Spine,Foundation / Philanthropy,yes,high,owner_confirmed,"Tara Climate Foundation (Singapore). Confirmed by the owner on 2026-11-11: a major Hyfin partner; must be kept. Add alias ""Tara Climate Foundation""."
+TARA-02542,Taranis Carbon Ventures,Spine,Asset Manager / Fund,yes,high,gaia_text,Evergreen fund
+TARA-02545,Technology Fund,Spine,Credit Guarantor (non-DFI),yes,medium,gaia_text,Swiss loan guarantee fund
+TARA-02547,Tempest/Sea Change,Spine,Foundation / Philanthropy,yes,medium,well_known,Sea Change Foundation related
+TARA-02549,The Capital Group,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-02551,The Crown Estate (Duke of Westminster family),Spine,Asset Manager / Fund,yes,low,gaia_text,UK property investor; description confused
+TARA-02555,The ImPact,Spine,Family Office,yes,medium,well_known,Family office impact network
+TARA-02556,The Nature Conservancy (via TNC programs),Spine,Foundation / Philanthropy,yes,medium,gaia_text,Conservation NGO with finance programmes
+TARA-02557,The Pan African Bank (Ecobank),Spine,Commercial Bank (International),yes,high,well_known,Ecobank
+TARA-02560,The Rohatyn Group (TRG),Spine,Asset Manager / Fund,yes,high,well_known,EM manager
+TARA-02561,Three Cairns Group,Spine,Asset Manager / Fund,yes,high,well_known,Duplicate of TARA-02562
+TARA-02562,Three Cairns Group / ACP,Spine,Asset Manager / Fund,yes,high,well_known,Duplicate of TARA-02561
+TARA-02563,TIAA,Spine,Insurance Company,yes,high,gaia_text,Retirement provider (Nuveen)
+TARA-02567,Tom Steyer / TomKat,Spine,Family Office,yes,medium,well_known,Family philanthropy/investing
+TARA-02573,Trane Technologies (Parent Company of Trane),Spine,Strategic Corporate / Captive Finance,yes,low,well_known,Corporate; possible investor
+TARA-02575,Travelers Companies,Spine,Insurance Company,yes,high,well_known,Insurer
+TARA-02577,Trellis,Spine,Asset Manager / Fund,yes,medium,gaia_text,Catalytic capital provider
+TARA-02579,Trine,Spine,Non-Bank Financial Institution (NBFI),yes,high,well_known,Solar crowdlending
+TARA-02580,Trinity Capital,Spine,Non-Bank Financial Institution (NBFI),yes,high,gaia_text,Venture debt BDC
+TARA-02582,Triple Jump,Spine,Asset Manager / Fund,yes,high,well_known,Impact fund manager
+TARA-02584,Turtle Hill Capital (part of the Montauk Climate family),Spine,Asset Manager / Fund,yes,medium,gaia_text,Climate fund
+TARA-02586,UK Export Finance - UKEF,Spine,State-Owned / Policy Bank,yes,high,gaia_text,ECA
+TARA-02587,Ultra Capital,Spine,Non-Bank Financial Institution (NBFI),yes,medium,gaia_text,Energy transition lender
+TARA-02588,United Bank for Africa,Spine,Commercial Bank (Private Domestic),yes,high,well_known,Pan-African bank
+TARA-02589,United Services Automobile Association (USAA),Spine,Insurance Company,yes,high,well_known,Insurer
+TARA-02591,US Bank,Spine,Commercial Bank (Private Domestic),yes,high,well_known,US bank
+TARA-02592,U.S. Department of Energy's Loan Programs Office (LPO),Spine,State-Owned / Policy Bank,yes,high,gaia_text,Federal loan programme
+TARA-02597,Vitol,Spine,Strategic Corporate / Captive Finance,yes,medium,gaia_text,Energy strategic investor
+TARA-02598,Volvo,Spine,Strategic Corporate / Captive Finance,yes,low,well_known,Corporate with financial services arm
+TARA-02600,Wafra,Spine,Asset Manager / Fund,yes,high,well_known,Kuwaiti asset manager
+TARA-02605,Wavelength,Spine,Asset Manager / Fund,yes,medium,gaia_text,Climate VC
+TARA-02606,Waverly/Emerson,Spine,Foundation / Philanthropy,yes,low,gaia_text,Possibly Emerson Collective related
+TARA-02609,Wellington,Spine,Asset Manager / Fund,yes,high,well_known,Asset manager
+TARA-02616,Wollemi Capital,Spine,Asset Manager / Fund,yes,high,gaia_text,Climate/food investor
+TARA-02617,WRI,Spine,NOT_A_CAPITAL_PROVIDER,no,high,well_known,Research institute
+TARA-02632,AIMCo (Canada),Spine,Pension Fund,yes,high,gaia_text,Duplicate of TARA-01901
+TARA-02633,BCI (Canada),Spine,Pension Fund,yes,high,gaia_text,BC pensions manager
+TARA-02640,Florida SBA (USA),Spine,Pension Fund,yes,high,gaia_text,Retirement assets
+TARA-02643,Illinois TRS (USA),Spine,Pension Fund,yes,high,gaia_text,Teachers pension
+TARA-02651,New Zealand Super Fund (NZ Super),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02652,Microsoft Climate Innovation Fund,Spine,Strategic Corporate / Captive Finance,yes,high,gaia_text,Corporate fund
+TARA-02661,NY Green Bank,Spine,State-Owned / Policy Bank,yes,medium,gaia_text,State green bank
+TARA-02662,Connecticut Green Bank,Spine,State-Owned / Policy Bank,yes,medium,gaia_text,State green bank
+TARA-02663,CEFC (Clean Energy Finance Corporation),Spine,State-Owned / Policy Bank,yes,high,gaia_text,National green bank
+TARA-02664,New Zealand Green Investment Finance (NZGIF),Spine,State-Owned / Policy Bank,yes,medium,gaia_text,National green bank
+TARA-02666,Wisconsin SWIB (USA),Spine,Pension Fund,yes,high,gaia_text,Retirement assets
+TARA-02667,Minnesota SBI (USA),Spine,Pension Fund,yes,high,gaia_text,State board
+TARA-02668,Colorado PERA (USA),Spine,Pension Fund,yes,high,gaia_text,Pension
+TARA-02671,North Carolina Retirement Systems (USA),Spine,Pension Fund,yes,high,gaia_text,Pension
+TARA-02673,Pennsylvania PSERS (USA),Spine,Pension Fund,yes,high,gaia_text,Pension
+TARA-02674,Ohio OPERS (USA),Spine,Pension Fund,yes,high,gaia_text,Pension
+TARA-02680,Alaska Retirement Management Board (USA),Spine,Pension Fund,yes,high,gaia_text,Pension
+TARA-02681,Michigan ORS – State of Michigan Retirement Systems (USA),Spine,Pension Fund,yes,high,gaia_text,Pension
+TARA-02692,Oman Investment Authority (OIA),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02693,Bahrain Mumtalakat,Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02695,Emirates Investment Authority (EIA),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02696,HKMA Exchange Fund,Spine,Sovereign Wealth Fund,yes,medium,gaia_text,Sovereign reserves
+TARA-02697,Korea Investment Corporation (KIC),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02699,Permodalan Nasional Berhad (PNB) (Malaysia),Spine,Asset Manager / Fund,yes,medium,well_known,State-owned fund manager
+TARA-02700,Brunei Investment Agency (BIA),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02707,Samruk‑Kazyna (Kazakhstan),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02708,SOFAZ (Azerbaijan),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02709,Turkey Wealth Fund (TWF),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02711,Nigeria Sovereign Investment Authority (NSIA),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02712,Fonds Gabonais d’Investissements Stratégiques (FGIS),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02715,Botswana Pula Fund,Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02716,FSDEA (Angola),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02717,Libya Investment Authority (LIA),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02718,Alaska Permanent Fund Corporation (APFC),Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02725,Timor‑Leste Petroleum Fund,Spine,Sovereign Wealth Fund,yes,high,gaia_text,SWF
+TARA-02729,Apple,Spine,Strategic Corporate / Captive Finance,yes,medium,gaia_text,Supplier clean energy programme and venture
+TARA-02733,NextEra Energy Resources,Spine,Strategic Corporate / Captive Finance,yes,low,gaia_text,Utility developer; duplicate-ish of TARA-02365
+TARA-02738,Siemens Gamesa (SGRE) – innovation,Spine,Strategic Corporate / Captive Finance,yes,medium,gaia_text,OEM innovation
+TARA-02750,Hyundai CRADLE,Spine,Strategic Corporate / Captive Finance,yes,high,gaia_text,Corporate venture
+TARA-02754,Nestlé – Sustainability Investing,Spine,Strategic Corporate / Captive Finance,yes,medium,gaia_text,Corporate investing
+TARA-02755,Procter & Gamble – Sustainability Ventures,Spine,Strategic Corporate / Captive Finance,yes,medium,gaia_text,Corporate ventures
+TARA-02759,Petronas Ventures,Spine,Strategic Corporate / Captive Finance,yes,high,gaia_text,NOC venture arm
+TARA-02762,Lloyds Banking Group,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,UK bank
+TARA-02763,Commerzbank,Spine,Commercial Bank (International),yes,high,gaia_text,German bank
+TARA-02764,Société Générale,Spine,Commercial Bank (International),yes,high,gaia_text,French bank
+TARA-02765,Crédit Agricole CIB,Spine,Commercial Bank (International),yes,high,gaia_text,French CIB
+TARA-02766,Natixis CIB,Spine,Commercial Bank (International),yes,high,gaia_text,French CIB
+TARA-02767,BBVA,Spine,Commercial Bank (International),yes,high,gaia_text,Spanish bank
+TARA-02768,CaixaBank,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Spanish bank
+TARA-02769,ABN AMRO,Spine,Commercial Bank (International),yes,high,gaia_text,Dutch bank
+TARA-02772,UniCredit,Spine,Commercial Bank (International),yes,high,gaia_text,Italian bank
+TARA-02773,Intesa Sanpaolo,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Italian bank
+TARA-02776,Swedbank,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Swedish bank
+TARA-02777,DNB,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Norwegian bank
+TARA-02783,China Construction Bank,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Chinese bank
+TARA-02784,Agricultural Bank of China,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Chinese bank
+TARA-02788,Nedbank,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,SA bank
+TARA-02789,FirstRand (RMB),Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,SA bank
+TARA-02790,ABSA Group,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,SA bank; duplicate of TARA-01917
+TARA-02791,DC Green Bank,Spine,State-Owned / Policy Bank,yes,medium,gaia_text,Green bank
+TARA-02792,Montgomery County Green Bank (MD),Spine,State-Owned / Policy Bank,yes,medium,gaia_text,Green bank
+TARA-02793,Rhode Island Infrastructure Bank,Spine,State-Owned / Policy Bank,yes,medium,gaia_text,State infrastructure bank
+TARA-02796,NYCEEC (NYC Energy Efficiency Corporation),Spine,Non-Bank Financial Institution (NBFI),yes,medium,gaia_text,Nonprofit EE lender
+TARA-02797,Inclusive Prosperity Capital (IPC),Spine,Non-Bank Financial Institution (NBFI),yes,medium,gaia_text,Clean energy capital deployer
+TARA-02799,Green Investment Group (GIG),Spine,Asset Manager / Fund,yes,high,gaia_text,Macquarie green investor
+TARA-02800,Canada Infrastructure Bank (CIB) – green streams,Spine,State-Owned / Policy Bank,yes,high,gaia_text,Public bank
+TARA-02801,Invest‑NL (Netherlands),Spine,State-Owned / Policy Bank,yes,medium,gaia_text,Dutch promotional institution
+TARA-02802,Bpifrance – Green windows,Spine,State-Owned / Policy Bank,yes,high,gaia_text,Public bank
+TARA-02804,ICO (Instituto de Crédito Oficial) – Green lines,Spine,State-Owned / Policy Bank,yes,high,gaia_text,Public bank
+TARA-02806,BNDES – Climate Fund windows,Spine,State-Owned / Policy Bank,yes,high,gaia_text,Public bank
+TARA-02807,IREDA (India),Spine,State-Owned / Policy Bank,yes,high,gaia_text,State green lender
+TARA-02810,Malaysia GTFS (MGTC),Spine,Apex / Wholesale Fund,yes,low,gaia_text,Green tech financing scheme (guarantee/subsidy via banks)
+TARA-02817,Development Bank Ghana – green lines,Spine,State-Owned / Policy Bank,yes,medium,gaia_text,National DFI
+TARA-02820,Morocco – Tamwilcom green guarantees,Spine,Credit Guarantor (non-DFI),yes,medium,gaia_text,Guarantee agency
+TARA-02821,Egypt – Green on‑lending via local banks,Spine,Apex / Wholesale Fund,yes,low,gaia_text,On-lending programme
+TARA-02823,UK – Salix Finance,Spine,State-Owned / Policy Bank,yes,medium,gaia_text,Public lender
+TARA-02824,Sweden – Klimatklivet (Climate Leap),Spine,Asset Manager / Fund,yes,low,gaia_text,Government grant programme
+TARA-02825,Finland – Finnvera green guarantees,Spine,State-Owned / Policy Bank,yes,high,gaia_text,ECA
+TARA-02826,Denmark – EKF Green Guarantees,Spine,State-Owned / Policy Bank,yes,high,gaia_text,ECA
+TARA-02828,Iceland – Landsbankinn Green Financing,Spine,Commercial Bank (Private Domestic),yes,high,gaia_text,Bank
+TARA-02831,Austria – AWS/OeKB green lines,Spine,State-Owned / Policy Bank,yes,high,gaia_text,State banks / ECA
+TARA-02832,Switzerland – SFOE programs,Spine,Asset Manager / Fund,yes,low,gaia_text,Federal energy office grant programmes
+TARA-02833,SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital,Spine,Asset Manager / Fund,yes,high,gaia_text,Blended finance facility
+TARA-02834,Coefficient Giving (formerly Open Philanthropy),Spine,Foundation / Philanthropy,yes,high,gaia_text,Philanthropy
+TARA-02835,AKO Foundation,Spine,Foundation / Philanthropy,yes,high,gaia_text,Philanthropy
+TARA-02836,Sergey Brin Family Foundation,Spine,Foundation / Philanthropy,yes,high,gaia_text,Family philanthropy
+TARA-02894,PT Cavron Global,Indonesia,NOT_A_CAPITAL_PROVIDER,no,high,web,"PT Cavron Global: Indonesian coconut-shell charcoal/briquette manufacturer (borrower), Jakarta; https://village.ai/company/pt-cavron-global"
+TARA-02908,ERM India Private Limited,Bangladesh,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Consultancy; DFI client
+TARA-02996,Company Name Pending,Bangladesh,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Placeholder row
+TARA-06227,Government of Indonesia,Indonesia,NOT_A_CAPITAL_PROVIDER,no,medium,web,"Government of Indonesia: sovereign state, not a specific institution; individual agencies/SOE lenders are separate rows; no web source needed"
+TARA-06286,Millennium Challenge Corporation (MCC),Global,Bilateral Development Finance Institution,yes,high,gaia_text,US development agency
+TARA-06306,USAID Green Invest Asia,Global,Bilateral Development Finance Institution,yes,medium,gaia_text,USAID programme
+TARA-06368,United Nations Capital Development Fund (UNCDF),Global,Multilateral Development Bank (MDB),yes,medium,gaia_text,UN financial inclusion fund
+TARA-06442,ASEAN-Japan Centre,Indonesia,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Intergovernmental promotion body
+TARA-06444,Bach Khang Viet Nam Company Limited,Vietnam,UNKNOWN,review,low,web,"AVPN member (https://avpn.asia/organisation/bach-khang-viet-nam-company-limited/); possibly a Vietnamese pharma company, role as funder unclear; unresolved"
+TARA-06448,Bloomberg,Bangladesh,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Media/data company
+TARA-06449,Boston Consulting Group,Bangladesh,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Consultancy
+TARA-06458,Chevron International Exploration and Production,Bangladesh,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Operating company
+TARA-06476,EssilorLuxottica,Bangladesh,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Operating company
+TARA-06481,Global Green Growth Institute (GGGI),Indonesia,NOT_A_CAPITAL_PROVIDER,no,medium,web,"GGGI: Seoul-based intergovernmental org doing advisory, project preparation and investment mobilisation, not a lender/investor; https://report.gggi.org/executive-summary-2/"
+TARA-06485,Golden Agri International Pte Ltd (GAR),Indonesia,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Operating company
+TARA-06511,Ministry of National Development Planning (BAPPENAS),Indonesia,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Planning ministry
+TARA-06526,PT. Amman Mineral Nusa Tenggara,Indonesia,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Mining company
+TARA-06535,Southeast Asian Ministers of Education Organization (SEAMEO) Secretariat,Indonesia,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Education body
+TARA-06540,TapEffect Water,Indonesia,NOT_A_CAPITAL_PROVIDER,no,medium,gaia_text,Operating company
+TARA-06553,The Ministry of Tourism and Creative Economy,Indonesia,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Ministry
+TARA-06563,Triputra Agro Persada,Indonesia,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Agri operating company
+TARA-06567,"UNHCR, the UN Refugee Agency",Thailand,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Humanitarian agency
+TARA-06570,VFS Global,Bangladesh,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Visa services company
+TARA-06572,Vital Strategies India Services Pvt Ltd,Bangladesh,NOT_A_CAPITAL_PROVIDER,no,high,gaia_text,Public health NGO
+TARA-06580,Zarea Limited,Pakistan,NOT_A_CAPITAL_PROVIDER,no,medium,web,"Zarea Limited: Lahore B2B commodity marketplace listed on PSX, operating company; AVPN profile lists equity/grant but no financing arm found; https://www.dawn.com/news/1892123/zareas-ipo-a-game-changer-for-pakistans-digital-commodity-market"
+TARA-KE-COOPERATIVEALLIANCEKENYACAK,Cooperative Alliance of Kenya (CAK),Kenya,NOT_A_CAPITAL_PROVIDER,no,medium,web,"CAK: Nairobi apex advocacy/representative body of Kenya cooperatives (members include Co-op Bank, CIC), does not lend itself; https://www.fo-mapp.com/?p=2271"
+TARA-KE-LINZIFINCOTRUSTLINZI003INFRASTRU,Linzi FinCo Trust (Linzi 003 Infrastructure Asset-Backed Security issuer),Kenya,NOT_A_CAPITAL_PROVIDER,no,low,gaia_text,ABS issuer SPV (borrower side)
+TARA-KE-NATIONALINFRASTRUCTUREFUNDNIF,National Infrastructure Fund (NIF),Kenya,Asset Manager / Fund,yes,medium,gaia_text,State infrastructure investment institution

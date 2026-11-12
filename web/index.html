@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital-stack compiler</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1b1f1d; --muted: #66706b; --line: #dedbd2;
+    --accent: #0f6b4f; --accent-ink: #ffffff; --ok: #0f6b4f; --ok-bg: #e2f1ea; --warn: #8a5a00; --warn-bg: #fbefd2;
+    --bad: #9b2c2c; --bad-bg: #f8e1e1; --chip: #eeece5; --quote: #f3f1ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141716; --panel: #1c201f; --ink: #e8ebe9; --muted: #9aa5a0; --line: #2e3432;
+      --accent: #4fc09a; --accent-ink: #0c1512; --ok: #6fd4b0; --ok-bg: #173229; --warn: #e7bd62; --warn-bg: #3a2f14;
+      --bad: #f09a9a; --bad-bg: #3c1d1d; --chip: #272c2a; --quote: #222725; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", Inter, Roboto, sans-serif; }
+  header { padding: 20px 24px 8px; max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  main { max-width: 1180px; margin: 0 auto; padding: 12px 24px 60px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 14px; }
+  textarea { width: 100%; min-height: 170px; resize: vertical; padding: 12px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: inherit; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    padding: 8px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .55; cursor: default; }
+  label.check { color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .status { color: var(--muted); margin-left: auto; font-size: 13px; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+  .chip b { font-weight: 600; }
+  .chip.unres { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+  .note { color: var(--warn); font-size: 13px; margin-top: 8px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+  .tab { border-radius: 8px 8px 0 0; border-bottom: none; }
+  .tab.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+    padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr.r { cursor: pointer; }
+  tr.r:hover td { background: var(--quote); }
+  .name { font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .badge { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+  .eligible { color: var(--ok); background: var(--ok-bg); }
+  .inconclusive { color: var(--warn); background: var(--warn-bg); }
+  .ineligible { color: var(--bad); background: var(--bad-bg); }
+  .dots { display: flex; gap: 4px; }
+  .dot { width: 22px; height: 22px; border-radius: 5px; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .supported { background: var(--ok-bg); color: var(--ok); }
+  .imputed { background: var(--warn-bg); color: var(--warn); }
+  .missing { background: var(--chip); color: var(--muted); }
+  .deal_unresolved { border: 1px dashed var(--line); color: var(--muted); }
+  .detail td { background: var(--quote); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .card h4 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  blockquote { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid var(--line); color: var(--muted); font-size: 13px; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  ul { margin: 6px 0 0; padding-left: 18px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 10px 0 2px; align-items: center; }
+  .legend span { display: inline-flex; gap: 5px; align-items: center; }
+  a { color: var(--accent); }
+  .err { color: var(--bad); margin-top: 10px; }
+  .small { font-size: 12px; padding: 3px 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Capital-stack compiler</h1>
+  <p>Paste a climate-asset deal brief. For each slot of the capital stack you get a ranked list of capital providers, with the evidence behind each fit and what is still assumed.</p>
+</header>
+<main>
+  <div class="panel">
+    <textarea id="brief" placeholder="Paste the deal brief here: country, assets, and what is being raised (instrument, amount, tenor, currency)."></textarea>
+    <div class="row">
+      <button class="primary" id="run">Find providers</button>
+      <button id="example">Load an example brief</button>
+      <label class="check"><input type="checkbox" id="llm" checked> Write explanations for the top results</label>
+      <span class="status" id="status"></span>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+  <div id="out"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const FIELD = {geography:"Geography", sector:"Sector", instrument:"Instrument", currency:"Currency", ticket_usd:"Ticket size", tenor_years:"Tenor"};
+const LETTER = {geography:"G", sector:"S", instrument:"I", currency:"C", ticket_usd:"$", tenor_years:"T"};
+const SOURCE = {stated_mandate:"stated mandate", regulatory_rule:"regulator's rule", observed_deal:"past deals", interview:"interview",
+  pitchbook:"marketing material", desk_research:"desk research", gaia_field:"GAIA field", model_tag:"GAIA model tag", category_prior:"category default"};
+const STATUS = {supported:"supported by evidence", imputed:"assumed from the category default", missing:"no evidence either way", deal_unresolved:"not stated in the brief"};
+let data = null, active = 0;
+
+fetch("/api/health").then(r => r.json()).then(h => {
+  $("#status").textContent = `${h.providers.toLocaleString()} providers, ${h.clauses.toLocaleString()} mandate clauses` + (h.llm ? "" : " (no API key: the brief cannot be read)");
+}).catch(() => { $("#status").textContent = "Database not reachable"; });
+
+$("#example").onclick = () => { $("#brief").value =
+`XanhMoto AssetCo (illustrative brief)
+
+XanhMoto is setting up an asset company in Vietnam to own a fleet of electric two-wheelers and the battery-swapping stations that serve them, leased to delivery riders in Ho Chi Minh City and Hanoi.
+
+The AssetCo is raising a USD 20 million senior debt facility with a 5-year tenor, preferably in Vietnamese dong, to fund the first 25,000 scooters. Alongside it we are looking for a USD 5 million mezzanine tranche and a partial credit guarantee of about USD 10 million covering the senior lenders.
+
+The sponsor will contribute equity; the amount is not yet fixed.`; };
+
+$("#run").onclick = async () => {
+  $("#err").textContent = ""; $("#run").disabled = true; $("#run").textContent = "Working…";
+  try {
+    const r = await fetch("/api/match", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({brief: $("#brief").value, llm_explain: $("#llm").checked})});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "Request failed");
+    data = j; active = 0; render();
+  } catch (e) { $("#err").textContent = e.message; }
+  $("#run").disabled = false; $("#run").textContent = "Find providers";
+};
+
+function factChip(f) {
+  if (f.field === "instrument") return "";
+  let v = f.label || "";
+  if (f.field === "ticket_usd") v = money(f.value_min, f.value_max);
+  if (f.field === "tenor_years") v = f.value_min === f.value_max ? `${+f.value_min} years` : `${+f.value_min}–${+f.value_max} years`;
+  return `<span class="chip" title="${esc(f.evidence_quote || "")}"><b>${FIELD[f.field]}:</b> ${esc(v)}</span>`;
+}
+function money(lo, hi) {
+  const f = x => { x = +x; return x >= 1e9 ? `$${+(x/1e9).toFixed(1)}bn` : x >= 1e6 ? `$${+(x/1e6).toFixed(1)}M` : `$${Math.round(x/1e3)}k`; };
+  return lo == null ? `up to ${f(hi)}` : hi == null || +lo === +hi ? f(lo) : `${f(lo)}–${f(hi)}`;
+}
+
+function render() {
+  const d = data, s = d.slots[active];
+  const whole = d.facts.filter(f => !f.slot).map(factChip).join("");
+  const slotFacts = d.facts.filter(f => f.slot === s.slot);
+  const have = new Set(slotFacts.map(f => f.field));
+  const unres = ["ticket_usd", "tenor_years", "currency"].filter(f => !have.has(f)).map(f => `<span class="chip unres">${FIELD[f]} not stated</span>`).join("");
+  let h = `<div class="panel"><h2>${esc(d.name)}</h2>
+    <div class="chips">${whole || '<span class="chip unres">Country and sector not stated</span>'}</div>
+    ${d.notes.concat(d.dropped_facts.map(x => "Dropped from the brief: " + x)).map(n => `<div class="note">${esc(n)}</div>`).join("")}
+    <div class="sub" style="margin-top:8px">Read in ${d.seconds}s. Hover a chip to see the words in the brief it came from.</div></div>`;
+  h += `<div class="tabs">${d.slots.map((x, i) => `<button class="tab ${i === active ? "on" : ""}" data-i="${i}">${esc(x.label)}</button>`).join("")}</div>`;
+  h += `<div class="panel" style="margin-top:0;border-top-left-radius:0">
+    <div class="chips">${slotFacts.map(factChip).join("")}${unres}</div>
+    <div class="sub" style="margin-top:8px">${s.shortlisted.toLocaleString()} providers were not ruled out; the ${s.judged} strongest were checked by the solver:
+      ${Object.entries(s.counts).map(([k, v]) => `${v} ${k}`).join(", ")}. Showing the top ${s.results.length}.</div>
+    <div class="legend"><span><i class="dot supported">G</i> supported by evidence</span><span><i class="dot imputed">G</i> category default</span>
+      <span><i class="dot missing">G</i> no evidence</span><span><i class="dot deal_unresolved">G</i> not in the brief</span>
+      <span>G geography · S sector · I instrument · C currency · $ ticket · T tenor</span></div>
+    <table><thead><tr><th>#</th><th>Provider</th><th>Verdict</th><th>Fit by field</th><th>Assumptions</th></tr></thead><tbody>`;
+  s.results.forEach((r, i) => {
+    const p = r.provider || {};
+    const dots = Object.keys(FIELD).map(f => { const st = (r.fields[f] || {}).status || "deal_unresolved";
+      return `<i class="dot ${st}" title="${FIELD[f]}: ${STATUS[st]}">${LETTER[f]}</i>`; }).join("");
+    h += `<tr class="r" data-r="${i}"><td>${r.rank}</td>
+      <td><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.category)} · ${esc(p.home_market || "global")}</div></td>
+      <td><span class="badge ${r.verdict}">${r.verdict}</span></td><td><div class="dots">${dots}</div></td>
+      <td>${r.n_assumptions}</td></tr><tr class="detail" id="d${i}" hidden><td></td><td colspan="4">${detail(r)}</td></tr>`;
+  });
+  h += `</tbody></table></div>`;
+  $("#out").innerHTML = h;
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { active = +b.dataset.i; render(); });
+  document.querySelectorAll("tr.r").forEach(t => t.onclick = () => { const e = $("#d" + t.dataset.r); e.hidden = !e.hidden; });
+  document.querySelectorAll("button.val").forEach(b => b.onclick = async ev => {
+    ev.stopPropagation();
+    const who = prompt("Your initials, to record who validated this restriction:");
+    if (!who) return;
+    const r = await fetch("/api/validate", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({clause_id: +b.dataset.c, validated_by: who})});
+    b.textContent = r.ok ? "Validated. Run again to apply." : "Could not save"; b.disabled = true;
+  });
+}
+
+function ev(e) {
+  if (!e) return "";
+  const bits = [SOURCE[e.source_kind] || e.source_kind, e.confidence + " confidence", e.as_of ? "as of " + e.as_of : "date unknown",
+    e.validated ? "validated" : "not validated"];
+  return `<div><b>${esc(e.value)}</b></div>${e.quote ? `<blockquote>${esc(e.quote)}</blockquote>` : ""}
+    <div class="meta">${bits.join(" · ")}${e.url ? ` · <a href="${esc(e.url)}" target="_blank" rel="noopener">source</a>` : ""}</div>`;
+}
+function detail(r) {
+  const p = r.provider || {};
+  let h = `<div>${esc(r.rationale)}</div>`;
+  if (r.pivotal.length) h += `<div class="card" style="margin-top:10px"><h4>What would change the verdict</h4><ul>${r.pivotal.map(x => `<li>${esc(x.text)}</li>`).join("")}</ul></div>`;
+  h += `<div class="grid">`;
+  for (const f of Object.keys(FIELD)) {
+    const x = r.fields[f] || {status: "deal_unresolved"};
+    h += `<div class="card"><h4>${FIELD[f]} — ${STATUS[x.status]}</h4>${ev(x.evidence)}</div>`;
+  }
+  h += `</div>`;
+  if (r.restrictions.length) h += `<div class="card" style="margin-top:10px"><h4>Recorded restrictions</h4><ul>${r.restrictions.map(x =>
+    `<li><b>${esc(x.polarity)}</b> ${FIELD[x.field] || x.field}: ${esc(x.value)} <span class="meta">(${SOURCE[x.source_kind] || x.source_kind}, ${x.validated ? "validated" : "not validated"})</span>
+     ${x.validated ? "" : `<button class="small val" data-c="${x.clause_id}">Mark as validated</button>`}${x.quote ? `<blockquote>${esc(x.quote)}</blockquote>` : ""}</li>`).join("")}</ul></div>`;
+  const other = r.assumptions.filter(a => !["missing", "imputed"].includes(a.kind));
+  const main = r.assumptions.filter(a => ["missing", "imputed"].includes(a.kind));
+  if (main.length || other.length) h += `<div class="card" style="margin-top:10px"><h4>Assumptions and things to check</h4><ul>${main.concat(other).map(a => `<li>${esc(a.text)}</li>`).join("")}</ul></div>`;
+  h += `<div class="meta" style="margin-top:8px">${esc(p.canonical_id)}${p.website ? ` · <a href="${/^https?:/.test(p.website) ? esc(p.website) : "https://" + esc(p.website)}" target="_blank" rel="noopener">${esc(p.website)}</a>` : ""}
+    ${p.in_focus_cohort ? " · researched institution" : " · name and category only; little research on file"}</div>`;
+  return h;
+}
+</script>
+</body>
+</html>

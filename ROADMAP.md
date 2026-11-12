@@ -1,0 +1,39 @@
+# Roadmap: beyond the CS224V scope
+
+These are known gaps left out on purpose. Each is Hyfin work on a scale of months.
+
+## Data coverage
+
+- **Global DFI and catalytic layer.** About 1,100 global rows were out of scope for the TARA work that built GAIA: no sector scores, almost no text, and 452 still uncategorised (`REVIEW`). The rows are imported so the names are not lost, but apart from those with existing evidence, the 12 DFIs in the deal file and the interviewed institutions, they carry only category defaults until enriched.
+- **East Africa.** Kenya, Tanzania, Uganda and Rwanda have no dossiers, no transactions and no interviews; only text-based scores and 87 web-researched institutions. Benchmarks use Asian deals for this reason.
+- **Long tail.** About 7,380 rural banks, co-ops, SACCOs, MFIs, money lenders and digital lenders with no evidence and no signal are not imported. They remain in the `GAIA_TARA` repository and in the Supabase backup.
+- **Even enrichment.** An enrichment pass to bring all imported institutions to a similar depth is planned by the owner before final evaluation.
+- **Mandate terms beyond the focus cohort.** Ticket size, tenor, currency and exclusions are effectively empty in GAIA. The method on branch `claude/charming-pasteur-yr9qor` of `GAIA_TARA` (fact schema, quality gates, vendor prompts) is the starting point; its own report says the vendor run failed its fill gate, so it needs rework before scaling.
+- **Interviewed institutions missing from GAIA.** Monetary Authority of Singapore / FAST-P has no row (Green Guarantee Company was added as a new provider). Standard Chartered has only local subsidiary rows; FMO, GCF and PIDG exist only as country-tagged rows with no global parent.
+- **Remaining interviews.** About 25 targets in the tracker were never interviewed.
+- **Broader DFI deal files.** `data/broader_gaia` on `GAIA_TARA` main reportedly holds about 1,678 more DFI deals outside the seven markets and 1,982 Convergence investors (counts not verified).
+- **Central-bank balance sheets** as a source for assets under management.
+
+- **Names GAIA may lack.** The rest of the unlinked `cefr_role_tags` pool (about 5,200 rows, mostly low-signal originators) is not imported; 6 names in `source_records` may be institutions GAIA lost (`data/curation/orphan_resolution.csv`); 22 `REVIEW` rows could not be identified even with a web check.
+
+## Data quality
+
+- **Per-field dates and confidence in GAIA itself.** Only sector tags and their evidence quotes carry them. Core institution fields have neither.
+- **Dossier transactions.** Amounts, currencies and instruments are free text; many cells say "not verified".
+- **Low-confidence duplicate groups** left unmerged (see `data/curation/README.md`).
+- **Sync back.** Validated mandates, merges and aliases live only in the local database. Writing them back to Supabase needs an audited path.
+
+## Matching quality
+
+- **No evaluation yet.** Ranking weights, the 300-provider solver cut-off and the missing-data policy are untested against expert shortlists.
+- **No validated restrictions.** Until someone validates the 19 solver-checkable restrictions, the solver can only return eligible or inconclusive.
+- **Free-text exclusions** (29) are shown to the analyst but not checked by the solver. Turning the common ones (coal, fossil fuels, minimum rating) into vocabulary terms would let the solver use them.
+- **Ticket size is the weakest field**: 19 providers have a deal-derived range, about 110 a GAIA check size, a handful an interview figure. Most verdicts assume the ticket fits.
+- **Partial participation.** A provider whose maximum ticket is below the slot size is treated as not fitting; in practice it could take part of a syndicated slot.
+- **Slots.** The brief's slots map to one instrument each; two tranches of the same instrument in one deal are not distinguished.
+
+## Product
+
+- Sector vocabulary beyond the current climate-asset labels, if Hyfin's focus widens.
+- Enabling roles (arranger, rating agency, FX hedge provider, trustee) are thin in GAIA and not modelled.
+- Warm-intro data is deliberately excluded from this project.

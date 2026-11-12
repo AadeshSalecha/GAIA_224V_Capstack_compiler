@@ -1,0 +1,13 @@
+#!/bin/sh
+# Rebuild the local database from the latest CSV snapshot. Safe to re-run: every step truncates and reloads.
+# Does not touch Supabase. To take a new snapshot first: .venv/bin/python scripts/export_snapshot.py
+set -e
+cd "$(dirname "$0")/.."
+PY=.venv/bin/python
+$PY scripts/load_gaia.py "$@"
+$PY scripts/load_deals.py "$@"
+[ -f scripts/build_clauses.py ] && $PY scripts/build_clauses.py
+[ -f scripts/load_interviews.py ] && $PY scripts/load_interviews.py
+# restore LLM-extracted clauses saved by `scripts/llm_clauses_io.py export` (no API calls)
+$PY scripts/llm_clauses_io.py import
+exit 0

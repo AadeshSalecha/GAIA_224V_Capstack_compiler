@@ -1,0 +1,88 @@
+pool_ids,pool_name,cefr_role,scale_expected,verdict,canonical_id,relation,new_id,confidence,note
+G-63c9e5d,57 Stars Direct Impact Fund,enabler_dfi,0.56,new,,,G224-00026,low,
+G-ff9658e,"Acumen Resilient Agriculture Fund II, LP",enabler_dfi,0.53,related_existing,TARA-01874,fund of Acumen,,high,Fund vehicle of existing investor (also TARA-06432)
+G-f8e271a,Africa Water Infrastructure Development Limited (AWID),enabler_dfi,0.56,new,,,G224-00028,low,
+G-a49da5b,African Guarantee Fund RSF,enabler_guarantor,0.6,existing,TARA-RW-AFRICANGUARANTEEFUNDAGF,risk-sharing facility of AGF,,medium,Facility of African Guarantee Fund; also DHAMANA-UG-AFRICANGUARANTEEFUNDFORSMALLANDM
+G-bd22077,African Infrastructure Investment Fund III,enabler_dfi,0.56,related_existing,TARA-01895,fund managed by AIIM,,high,Fund vehicle of existing manager
+G-4e354a6,African Reinsurance Corporation (Africa Re),enabler_guarantor,0.96,new,,,G224-00001,high,
+G-bcf1d55,African Rivers Fund III L.P.,enabler_dfi,0.55,new,,,G224-00027,medium,
+G-41a0e8d,AfricInvest FIVE,enabler_dfi,0.81,related_existing,TARA-01896,fund managed by AfricInvest,,high,Fund vehicle of existing manager
+G-c93f059,AfricInvest Fund IV,enabler_dfi,0.5,related_existing,TARA-01896,fund managed by AfricInvest,,high,Fund vehicle of existing manager
+G-21b3842,Agri-Vie,enabler_dfi,0.79,new,,,G224-00016,medium,
+G-bb82c9c,Agrica,enabler_dfi,0.51,not_a_capital_provider,,,,low,Appears to be an agribusiness operating company; not verified
+G-95251bc,Allianz Global Corporate & Specialty SE,enabler_guarantor,0.99,related_existing,TARA-06413,subsidiary of Allianz SE (also TARA-01908 Allianz),,high,Subsidiary; parent in GAIA; no new row
+G-2485753,Allianz Risk Transfer AG,enabler_guarantor,0.93,related_existing,TARA-06413,subsidiary of Allianz SE (also TARA-01908),,high,Subsidiary; parent in GAIA; no new row
+G-66a14e8,Alternative fuels for public transportation in Tanzania,enabler_dfi,0.61,junk,,,,high,Project title
+G-7a1d8b2,American International Group UK Limited,enabler_guarantor,0.99,related_existing,TARA-01900,UK subsidiary of AIG,,high,Parent AIG in GAIA; no new row
+G-8b77d8a,Arise B.V.,enabler_dfi,0.67,new,,,G224-00015,medium,
+G-ba05ac9,Bakhresa Group,enabler_conglomerate_fo,0.96,new,,,G224-00034,low,
+G-0d4b454,Business Development Fund (BDF) Rwanda,enabler_guarantor,0.55,new,,,G224-00007,medium,
+G-9b42913,Co-operative Holdings Co-operative Society Limited,enabler_conglomerate_fo,0.78,new,,parent holding of TARA-KE-OPERATIVEKENYA (Co-operative Bank of Kenya),G224-00009,medium,GAIA has only the bank; pool row is the majority shareholder
+G-ac58a59,Convergence Partners Digital Infrastructure Fund (CPDIF),enabler_dfi,0.59,new,,,G224-00021,medium,
+G-07b963e,COVID-19 Emerging and Frontier Market MSME Support Fund,enabler_dfi,0.64,new,,,G224-00029,medium,
+G-c86bfb8,COVID-19 Energy Access Relief Fund (EARF),enabler_dfi,0.79,new,,,G224-00030,medium,
+G-4f71cf7,Credit Guarantee Corporations (51 prefectural / municipal),enabler_guarantor,0.81,junk,,aggregate of 51 CGCs,,high,Aggregate header; the national federation is a separate new row (G224-00006)
+G-8a919e9,"Credit Guarantee Department, Bangladesh Bank (CGD / CGS)",enabler_guarantor,0.87,existing,TARA-00484,scheme run by CGD,,medium,GAIA row 'Bangladesh Bank Credit Guarantee Scheme (CGS)'
+G-aeb8c4f,Deutsche Bank AG MRPA,enabler_guarantor,0.95,existing,TARA-05972,,,medium,MRPA appears to be a risk-participation label; entity is Deutsche Bank AG
+G-574919b,DI Frontier Fund 2,enabler_dfi,0.61,unresolved,,possibly Frontier Fund II (TARA-02928),,low,Search found only DI Frontier Market Energy & Carbon Fund (Danish manager); identity not confirmed
+G-9e919fb,Eastern and Southern African Trade & Development Bank,enabler_dfi,0.89,existing,TARA-02108,,,high,"Same as Trade and Development Bank (TDB, ex-PTA Bank)"
+G-e8bd18c,ECP Africa Fund IV,enabler_dfi,0.68,related_existing,TARA-02112,fund managed by ECP,,high,Fund vehicle of existing manager
+G-2a95c71,Essential Capital Consortium (Deutsche Asset Management),asset_owner,0.88,not_a_capital_provider,,,,low,"Consortium/initiative, not a standing institution; not verified"
+G-fc1933b,European Financing Partners (EFP),enabler_dfi,0.57,new,,,G224-00017,medium,
+G-b5ed640,Expanding solar and wind energy capacity in Tanzania,enabler_dfi,0.66,junk,,,,high,Project title
+G-59bc6e8,Facility for Energy Inclusion (FEI),enabler_dfi,0.94,new,,,G224-00018,low,
+G-a90d825,Factory Mutual Insurance Company (FM Global),enabler_guarantor,0.9,new,,,G224-00002,medium,
+G-370f27a;G-62f367f;G-957c361,Fanisi Capital,enabler_dfi,0.58,new,,,G224-00025,medium,
+G-d34e9d0,FMO-NOVASTAR CO-INVESTMENT FACILITY,enabler_dfi,0.67,related_existing,TARA-01188,co-investment facility of FMO (with Novastar TARA-06297),,medium,Facility; both sponsors in GAIA; merged FMO rows resolve to TARA-01188
+G-c41f5d8,Green Guarantee Company (GGC),enabler_dfi,0.86,new,,,G224-00005,medium,
+G-2098a73,GroFin Africa Fund,enabler_dfi,0.7,new,,,G224-00023,medium,
+G-a804d87,GroFin SGB Fund Limited Partnership,enabler_dfi,0.66,new,,,G224-00024,medium,
+G-793e347,"Helios Investors V, L.P. (Helios Fund V)",enabler_dfi,0.81,new,,,G224-00020,medium,
+G-c998c48,IHS Kenya Green Housing Fund,enabler_dfi,0.52,new,,,G224-00033,medium,Fund is 'IHS Kenya Green Housing Fund'
+G-71934d9,IHS RWANDA LTD,enabler_dfi,0.53,not_a_capital_provider,,,,medium,Telecom tower operating company (not searched)
+G-11cb5d6,International Fund for Agricultural Development (IFAD),enabler_dfi,1.0,new,,,G224-00003,medium,
+G-36f533c,IPP Group,enabler_conglomerate_fo,0.71,new,,,G224-00035,low,
+G-be8f9ea,Ireme Invest (FONERWA / BRD green investment facility),enabler_dfi,0.6,related_existing,TARA-02815,facility of Rwanda Green Fund (FONERWA)/BRD,,medium,Facility; sponsor in GAIA
+G-2726d4a,Japan Federation of Credit Guarantee Corporations (JFG),enabler_guarantor,0.95,new,,,G224-00006,high,
+G-5fd3f83,Japan Finance Corporation - SME Unit (credit insurance),enabler_guarantor,0.92,related_existing,TARA-00395,business unit of Japan Finance Corporation,,high,"Unit, not a separate entity"
+G-4c3e062,Kenya Refugee and Host Communities RSF,enabler_dfi,0.65,not_a_capital_provider,,,,low,"Programme/facility name, not verified as an institution"
+G-a2df20b,Kenya Union of Savings and Credit Co-operatives (KUSCCO),enabler_dfi,0.79,new,,,G224-00008,medium,
+G-6664dd8,Kilimo Kwanza Fund (KKCF),enabler_dfi,0.59,unresolved,,,,low,Searches did not confirm the entity
+G-56e071b;G-b14096d,Klinchenberg / Klinchenberg B.V.,enabler_dfi,0.83,unresolved,,,,low,Dutch registry entry only; activity not confirmed (both pool rows treated as one entity)
+G-2b6acf1,Kuramo Capital Management,enabler_conglomerate_fo,0.55,existing,TARA-02298,,,medium,GAIA row 'Kuramo Capital'
+G-a30f709,Liberty Kenya Holdings Limited,asset_owner,0.6,new,,parent holding of GAIA's TARA-KE-LIBERTYLIFEASSURANCEKENYA,G224-00011,low,GAIA has only the operating subsidiary; pool row is the holding
+G-9748eee,Local Authorities Provident Fund (LAPFUND),asset_owner,0.55,new,,,G224-00010,medium,
+G-d8c3eb4,MAPFRE S.A.,enabler_guarantor,1.0,existing,TARA-02326,,,high,
+G-b63d4de,Mara Group,enabler_conglomerate_fo,0.8,new,,,G224-00036,low,
+G-8d337f1,Mehta Group,enabler_conglomerate_fo,0.71,new,,,G224-00037,low,
+G-612c40d,Mohammed Enterprises Tanzania Limited (MeTL Group),enabler_conglomerate_fo,0.67,new,,,G224-00038,low,
+G-1588ea4,Molinas - National Electric Motorcycle Program (Danantara / PT Len Industri),enabler_dfi,0.75,not_a_capital_provider,,,,medium,Government programme
+G-13d76c8,Mukwano Group of Companies,enabler_conglomerate_fo,0.76,new,,,G224-00039,low,
+G-52d63fb,Mwalimu Julius Nyerere Memorial Trust Fund (credit guarantee),enabler_guarantor,0.63,unresolved,,,,low,Only scholarship fund/foundation found; no credit guarantee confirmed
+G-32b3e45,National Entrepreneurship Development Fund (NEDF),enabler_dfi,0.62,new,,,G224-00013,medium,
+G-edd16b0,NorFinance,enabler_dfi,0.64,unresolved,,possibly related to Norfund (TARA-01062),,low,Only a passing mention in a Norfund report
+G-fba0ebd,Norfininvest,enabler_dfi,0.5,not_a_capital_provider,,SPV of Norfund (TARA-01062),,medium,Norfund page lists it as an Africa-based special-purpose vehicle
+G-fbebcb3,Pakistan Credit Guarantee Company Limited (PCGC),enabler_guarantor,0.69,related_existing,TARA-00701,related/successor: National Credit Guarantee Company Ltd (NCGCL),,low,Web sources describe PCGC (2019) and later NCGCL; current status of PCGC as a separate entity not confirmed; no new row
+G-892a529,PT Asuransi Kredit Indonesia (Askrindo),enabler_guarantor,0.77,new,,,G224-00004,high,
+G-7d97378,Regional guarantee companies (Jamkrida) + Asippindo,enabler_guarantor,0.55,junk,,aggregate,,high,Aggregate of regional guarantee companies plus their association
+G-ae6731e,Renewable Energy Performance Platform 2 (REPP 2.0),enabler_dfi,0.61,new,,,G224-00031,medium,
+G-33a5098,Republic of Kenya,enabler_dfi,0.86,not_a_capital_provider,,,,high,"Sovereign, not an institution row"
+G-5e8f531,responsAbility ACPF,enabler_dfi,0.68,related_existing,TARA-06403,fund managed by responsAbility,,high,Followed merged TARA-02457/TARA-06530 to TARA-06403
+G-890484f;G-79462be,SanlamAllianz Re Ltd,enabler_guarantor,0.83,new,,,G224-00014,medium,
+G-055183c,Sarrai Group,enabler_conglomerate_fo,0.71,new,,,G224-00040,low,
+G-22dc3ff,Scatec ASYV,enabler_dfi,0.55,not_a_capital_provider,,project SPV of Scatec (TARA-01141),,medium,Solar project company
+G-a900c7a,SCOR SE,enabler_guarantor,1.0,existing,TARA-02482,,,high,
+G-70084ce,SDG Outcomes Fund,enabler_dfi,0.84,new,,,G224-00019,medium,
+G-6789969,Selecta one,enabler_dfi,0.58,unresolved,,,,low,No entity found
+G-589df16,Serengeti Energy,enabler_dfi,0.71,not_a_capital_provider,,,,low,"Appears to be a power developer/IPP, not a capital provider; not verified"
+G-5d1f322,SIDO SME Credit Guarantee Scheme (SIDO SME-CGS),enabler_guarantor,0.59,unresolved,,related: BoT SME-CGS (DHAMANA-TZ-CREDITGUARANTEESCHEMESADMINISTER),,low,No standalone scheme confirmed; secondary source ties SIDO guarantee to a CRDB partnership
+G-b4586b2,Smallholders' Credit Guarantee Scheme (SCGS),enabler_guarantor,0.54,related_existing,DHAMANA-TZ-CREDITGUARANTEESCHEMESADMINISTER,scheme administered by Bank of Tanzania,,low,GAIA row covers BoT-administered credit guarantee schemes
+G-e054788,Soluti Finance East Africa Limited,enabler_dfi,0.56,new,,,G224-00032,medium,
+G-40fca8b,State Bank of Pakistan - Credit Guarantee Scheme (SBP CGS),enabler_guarantor,0.88,related_existing,TARA-06219,scheme of State Bank of Pakistan,,medium,Programme of central bank; no new row
+G-25fd87a,SWISS Reinsurance Company Ltd,enabler_guarantor,1.0,existing,TARA-02536,,,medium,GAIA row is 'Swiss Re' (group); Swiss Re Ltd is its main reinsurance entity; treated as same
+G-265af1f,Taifa Group,enabler_conglomerate_fo,0.61,new,,,G224-00041,low,
+G-73636d4,The Africa Power Platform PCC,enabler_dfi,0.66,new,,,G224-00022,low,
+G-cad317f,TPS Rwanda,enabler_dfi,0.53,not_a_capital_provider,,,,low,Appears to be an operating company; not verified
+G-74197d3,Treasury Registrar (Msajili wa Hazina),enabler_guarantor,0.77,not_a_capital_provider,,,,low,Government registry office; not verified as guarantor
+G-dcc203e,Women Enterprise Fund (WEF),enabler_dfi,0.67,new,,,G224-00012,medium,
+G-fdad364,Zurich Insurance Company Ltd,enabler_guarantor,1.0,related_existing,TARA-02622,principal operating subsidiary of Zurich Insurance Group,,medium,GAIA has Group (TARA-02622) and Zurich Life Japan (TARA-06173) only; legal entity differs from group holding; no new row
