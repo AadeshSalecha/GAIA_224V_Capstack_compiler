@@ -2,12 +2,13 @@
 
 Matches climate-asset deals to capital providers from Hyfin's GAIA database, using constraint solving over each provider's mandate. CS224V final project (Stanford, Fall 2026).
 
-Status (2026-11-12): the database, the mandate layer, the matching pipeline and a local web page are built and run end to end. Nothing has been evaluated against expert shortlists yet. Start at [PLAN.md](PLAN.md); run instructions are in [docs/08_as_built.md](docs/08_as_built.md).
+Status (2026-11-13): the database, the mandate layer, web enrichment of 162 priority institutions, the matching pipeline and a local web page are built and run end to end, and two automated evaluation runs are done ([docs/09_evaluation.md](docs/09_evaluation.md)). Nothing has been checked against expert shortlists or by a person yet. The project report is [docs/REPORT.md](docs/REPORT.md). Start at [PLAN.md](PLAN.md); run instructions are in [docs/08_as_built.md](docs/08_as_built.md).
 
 ## Quick start
 
 ```bash
 docker compose up -d
+python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ./scripts/build_all.sh
 .venv/bin/python -m uvicorn capstack.app:app --port 8000
@@ -23,8 +24,9 @@ Then open <http://localhost:8000>, load the example brief and press "Find provid
 | [db/schema.sql](db/schema.sql) | The local Postgres schema. |
 | `scripts/` | Export from Supabase, load, build mandate clauses. |
 | `capstack/`, `web/` | The matching pipeline (intake, SQL shortlist, Z3 verdict, explanation) and the web page. |
-| `examples/`, `tests/` | Example deals and solver tests. |
-| [docs/](docs/) | One reference doc per phase. |
+| `examples/`, `tests/` | Example deals and the 13 solver tests. |
+| `eval/` | Evaluation scripts, results of both runs, and `charts.py`. |
+| [docs/](docs/) | One reference doc per phase, the evaluation and the project report ([docs/REPORT.md](docs/REPORT.md)). |
 | [ROADMAP.md](ROADMAP.md) | What is deliberately out of scope. |
 | `data/curation/` | Duplicate merge map, name-to-id lookups, review categories, new providers. |
 | `data/snapshot/`, `data/private/` | Exported GAIA data and interview material. Git-ignored. |
@@ -40,6 +42,7 @@ These change what the data says, so they are stated here as well as in the docs.
 - **Dates and confidence.** Every mandate fact carries the date it was true (`as_of`), the date it was collected (`captured_at`), a confidence level and a source kind. GAIA records fact dates only for sector tags and their evidence, so `as_of` is empty for most imported fields; it is never back-filled from an import timestamp.
 - **Restrictions need a human.** A clause that restricts a provider ("ASEAN+3 only", "no equity") can rule it out only after a person has validated it. Until then it makes the verdict inconclusive, not ineligible.
 - **Mandates read by a model.** For about 940 researched institutions, a language model turned GAIA's text into typed clauses. Each clause keeps a verbatim quote, and clauses whose quote was not found in the source text were discarded.
+- **Mandates found on the web.** For 162 priority institutions (DFIs, development banks, guarantors first), a model with web search found published eligibility rules. Every quote was checked against the page text, and each clause keeps its URL. A page on the provider's own site is stored as a stated mandate (high confidence), anything else as desk research (medium).
 - **No personal data.** Contact columns, decision-maker names and the warm-intro tables are not imported.
 
 ## Sources
