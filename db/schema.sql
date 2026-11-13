@@ -346,3 +346,7 @@ create table run.match_result (
   latency_ms   int,
   primary key (match_run_id, deal_id, slot, canonical_id)
 );
+
+-- Added after the first evaluation runs: without these, deleting clauses and writing verdicts scan whole tables.
+create index if not exists mandate_clause_superseded_by_idx on kb.mandate_clause (superseded_by);
+create index if not exists match_result_run_idx on run.match_result (match_run_id, slot, canonical_id);

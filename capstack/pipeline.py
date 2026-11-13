@@ -228,11 +228,11 @@ def run(brief=None, deal=None, system="satir_verdict", config=None, top_k=300, e
             for i, res in enumerate(results, 1):
                 res["rank"] = i
                 res["provider"] = info.get(res["canonical_id"], {})
-                cur.execute("""update run.match_result set stage = 'verdict', verdict = %s, rank = %s, score = %s,
+            cur.executemany("""update run.match_result set stage = 'verdict', verdict = %s, rank = %s, score = %s,
                                assumptions = %s, pivotal = %s, rationale = %s, latency_ms = %s
                                where match_run_id = %s and deal_id = %s and slot = %s and canonical_id = %s""",
-                            (res["verdict"], i, res["score"], Jsonb(res["assumptions"]), Jsonb(res["pivotal"]),
-                             res["rationale"], ms, run_id, deal_id, slot, res["canonical_id"]))
+                            [(res["verdict"], res["rank"], res["score"], Jsonb(res["assumptions"]), Jsonb(res["pivotal"]),
+                              res["rationale"], ms, run_id, deal_id, slot, res["canonical_id"]) for res in results])
             counts = {}
             for res in results:
                 counts[res["verdict"] or "ranked"] = counts.get(res["verdict"] or "ranked", 0) + 1

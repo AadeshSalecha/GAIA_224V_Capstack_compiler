@@ -6,7 +6,7 @@ This file is the index. Open a linked doc only when you reach its phase.
 
 ## Status (2026-11-12)
 
-Phases 1 to 4 are built and run end to end. Nothing has been evaluated yet, and no curation output has had human review. **Start with [docs/08_as_built.md](docs/08_as_built.md)**: how to run it, what is in the database, where the build differs from the plan, and what is not verified.
+Phases 1 to 4 are built and run end to end, and a first evaluation is in [docs/09_evaluation.md](docs/09_evaluation.md). No curation output has had human review. **Start with [docs/08_as_built.md](docs/08_as_built.md)**: how to run it, what is in the database, where the build differs from the plan, and what is not verified.
 
 ## Decisions already made
 
@@ -27,7 +27,8 @@ Phases 1 to 4 are built and run end to end. Nothing has been evaluated yet, and 
 | 2 | Import GAIA snapshot, merge duplicates, load deal history | Done 2026-11-12; post-load checks pass | [docs/01_import.md](docs/01_import.md), [docs/02_merge_and_aliases.md](docs/02_merge_and_aliases.md), [docs/03_deal_history.md](docs/03_deal_history.md) |
 | 3 | Mandate layer: vocabulary, priors, clauses from deals, GAIA fields, interviews, LLM extraction | Done 2026-11-12; 4 focus-cohort providers have no observed clause; no clause is human-validated | [docs/04_mandate_layer.md](docs/04_mandate_layer.md), [docs/05_interviews.md](docs/05_interviews.md) |
 | 4 | Online pipeline and front end | Done 2026-11-12; a pasted brief returns a ranked, explained list per slot | [docs/06_pipeline.md](docs/06_pipeline.md) |
-| next | Evaluation against expert shortlists (another agent) | Not started | [docs/08_as_built.md](docs/08_as_built.md), "For the evaluator" |
+| 5 | Evaluation, first pass: held-out deals, restriction stress test, consistency, data-room case studies, rationale grounding | Done 2026-11-12, no human judgement yet | [docs/09_evaluation.md](docs/09_evaluation.md) |
+| next | Human blinded preference test; validate the 19 checkable restrictions; use deal count in the ranking and re-test on a fresh split | Not started | [docs/09_evaluation.md](docs/09_evaluation.md) |
 | later | Write results back to Supabase, only on the owner's go-ahead | Not started | [docs/07_sync_back.md](docs/07_sync_back.md) |
 
 ## Inputs prepared in advance

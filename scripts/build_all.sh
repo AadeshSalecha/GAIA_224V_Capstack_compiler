@@ -10,4 +10,6 @@ $PY scripts/load_deals.py "$@"
 [ -f scripts/load_interviews.py ] && $PY scripts/load_interviews.py
 # restore LLM-extracted clauses saved by `scripts/llm_clauses_io.py export` (no API calls)
 $PY scripts/llm_clauses_io.py import
+# re-apply human validations kept in data/curation/validations.csv
+$PY scripts/validations.py apply
 exit 0

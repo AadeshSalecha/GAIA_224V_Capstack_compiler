@@ -9,6 +9,13 @@ from . import pipeline, verdict
 app = FastAPI(title="Capital-stack compiler")
 
 
+def _save_validations(conn):
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import validations
+    validations.save(conn)
+
+
 class MatchRequest(BaseModel):
     brief: str
     llm_explain: bool = True
@@ -90,6 +97,7 @@ def validate(req: ValidateRequest):
         else:
             n = c.execute("update kb.mandate_clause set validated_by = null, validated_at = null where clause_id = %s",
                           (req.clause_id,)).rowcount
-    if not n:
-        raise HTTPException(404, "No such clause.")
+        if not n:
+            raise HTTPException(404, "No such clause.")
+        _save_validations(c)      # also kept in data/curation/validations.csv, so a rebuild does not lose it
     return {"ok": True}

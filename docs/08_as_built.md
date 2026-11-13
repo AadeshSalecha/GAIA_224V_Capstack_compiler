@@ -53,6 +53,7 @@ Command line, without the web page:
 | `capstack/explain.py` | Template rationale for every result; LLM rationale for the top 8 per slot. |
 | `capstack/pipeline.py` | Orchestration, baselines, ablations, CLI. Writes `run.*`. |
 | `capstack/app.py`, `web/index.html` | Local web app. |
+| `eval/` | Evaluation scripts and results; see [09_evaluation.md](09_evaluation.md). Runs against a separate copy of the database (`gaia224v_eval`). |
 
 ## What is in the database
 
@@ -103,13 +104,13 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 - **Review duplicates.** Six duplicate pairs flagged in `review_categories.csv` were appended to `merge_map.csv` at medium confidence (groups prefixed `RV-`, plus `Norfand` into the Norfund group).
 - **Upstream merges.** Ids that GAIA itself had merged away are also written to `gaia.provider_id_map` (`merge_cause = 'gaia_upstream'`), so old ids in the warm-intro tables will resolve.
 - **Orphan names.** Of the six institutions GAIA's de-duplication may have lost, the owner kept one as a thin provider (MBK Guarantee, `G224-00042`, unverified) and three as aliases on the same bank's other Vietnam branch; two ambiguous Japanese names were left out.
-- **Rebuilds wipe validations.** `build_all.sh` reloads every clause, so a restriction marked as validated in the web page is lost on rebuild. None exist yet; fix before anyone validates in earnest.
+- **Validations survive rebuilds.** Marking a restriction as validated also writes `data/curation/validations.csv`; `build_all.sh` re-applies it at the end (`scripts/validations.py`).
 - **`kb.extraction_log`** was added to `db/schema.sql`.
 - **A country beats global** on merge, as planned, so some international DFIs carry a `home_market` (BII is filed under Vietnam). This only affects the low-confidence "GAIA files this institution under X" clause.
 
 ## Not verified
 
-- Nothing has been checked against expert shortlists; ranking quality is unmeasured.
+- Nothing has been checked against expert shortlists or by a person. A first automated evaluation is in [09_evaluation.md](09_evaluation.md); it finds the ranking of the top 5 to 10 is the weak part.
 - Interview and LLM-extracted quotes were checked mechanically (the LLM quotes must appear in the source text; interview quotes were only length-checked). No human has read them.
 - The merge map, the review categories, the new providers and the orphan-name matches are subagent output without human review.
 - The Supabase connection string in `.env` logs in as `postgres`, which can write. The scripts open read-only sessions and run only `SELECT`, but a dedicated read-only role would be safer.

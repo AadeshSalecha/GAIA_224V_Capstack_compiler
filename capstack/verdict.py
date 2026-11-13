@@ -8,7 +8,10 @@ Two tiers of restriction:
   unvalidated -> can only make it `inconclusive` (unless config trust_unvalidated is set)
 Missing, imputed or unresolved information never makes a provider ineligible; it is listed as an assumption.
 """
+import threading
 import z3
+
+_Z3_LOCK = threading.Lock()      # Z3's default context is not thread-safe; concurrent solves crash the process
 
 SET_FIELDS = ("geography", "sector", "instrument", "currency")
 RANGE_FIELDS = ("ticket_usd", "tenor_years")
@@ -68,6 +71,11 @@ def _solve(restrictions, facts, vocab):
     """MaxSMT over deal facts under the given restrictions. Returns (violated fact indexes, contradictory)."""
     if not restrictions:
         return [], False
+    with _Z3_LOCK:
+        return _solve_locked(restrictions, facts, vocab)
+
+
+def _solve_locked(restrictions, facts, vocab):
     opt = z3.Optimize()
     idx = {}
     def term_ix(t):

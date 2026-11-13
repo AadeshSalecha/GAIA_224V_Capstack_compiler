@@ -1,0 +1,17 @@
+{
+ "paraphrase": {
+  "calls": 6,
+  "in": 4478,
+  "out": 4328
+ },
+ "intake": {
+  "calls": 9,
+  "in": 29903,
+  "out": 9619
+ },
+ "llm_judge_baseline": {
+  "calls": 400,
+  "in": 1643913,
+  "out": 108782
+ }
+}
