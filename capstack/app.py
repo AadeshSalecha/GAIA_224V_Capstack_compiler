@@ -34,6 +34,16 @@ def index():
     return FileResponse(os.path.join(ROOT, "web", "index.html"))
 
 
+@app.get("/api/demo")
+def demo():
+    """A saved /api/match response, for screenshots: open /?demo=1 (add &open=0 to expand the first row, &weights=1
+    to open the weights panel). Create it with scripts/make_screenshots.sh."""
+    path = os.path.join(ROOT, "data", "private", "demo_run.json")
+    if not os.path.exists(path):
+        raise HTTPException(404, "No saved demo run.")
+    return FileResponse(path, media_type="application/json")
+
+
 @app.get("/api/health")
 def health():
     with connect() as c:
@@ -41,7 +51,7 @@ def health():
                          "(select count(*) from kb.mandate_clause_current)").fetchone()
         snap = c.execute("select taken_at from gaia.snapshot order by snapshot_id desc limit 1").fetchone()
     return {"providers": n, "clauses": k, "snapshot": str(snap[0]) if snap else None,
-            "llm": bool(os.environ.get("ANTHROPIC_API_KEY")), "weights": verdict.ASSUME_W}
+            "llm": bool(os.environ.get("ANTHROPIC_API_KEY")), "weights": verdict.field_weights()}
 
 
 @app.post("/api/match")

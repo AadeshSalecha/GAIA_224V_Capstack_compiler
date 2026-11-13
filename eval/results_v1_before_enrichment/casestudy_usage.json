@@ -1,0 +1,22 @@
+{
+ "intake": {
+  "calls": 7,
+  "in": 23123,
+  "out": 7425
+ },
+ "llm_judge_baseline": {
+  "calls": 220,
+  "in": 968044,
+  "out": 59783
+ },
+ "grader_relevance": {
+  "calls": 171,
+  "in": 701405,
+  "out": 24721
+ },
+ "grader_grounding": {
+  "calls": 176,
+  "in": 474838,
+  "out": 80451
+ }
+}

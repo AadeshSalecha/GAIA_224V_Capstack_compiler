@@ -19,7 +19,15 @@ SYSTEMS = {   # name -> (system, config, top_k)
     "abl_no_shortlist": ("satir_verdict", {"no_shortlist": True}, 300),
     "abl_trust_unvalidated": ("satir_verdict", {"trust_unvalidated": True}, 300),
 }
+for lam in (0.05, 0.1, 0.2, 0.4, 0.8, 1.6, 3.2):      # ranking variants: deal-count bonus (tuned on the dev half only)
+    SYSTEMS[f"full_dealcount_{lam}"] = ("satir_verdict", {"weights": {"deal_count": lam}}, 300)
 OUT = os.path.join(RESULTS, "heldout_ranks.csv")
+
+
+def split_of(d):
+    """Fixed dev/test halves, by a hash of the row id."""
+    import hashlib
+    return "dev" if int(hashlib.md5(d["deal_history_id"].encode()).hexdigest(), 16) % 2 == 0 else "test"
 COLS = ["deal_history_id", "system", "rank", "n_ranked", "target_verdict", "seconds"]
 
 
@@ -83,10 +91,15 @@ if __name__ == "__main__":
     ap.add_argument("--llm-judge", type=int, default=0, help="run the LLM-judge baseline on this many deals")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--systems", help="comma-separated system names (default: the five non-LLM systems)")
+    ap.add_argument("--split", choices=["dev", "test"], help="only this half of the deals")
     a = ap.parse_args()
     ds = deals()
     if a.limit:
         ds = ds[:a.limit]
+    if a.split:
+        ds = [d for d in ds if split_of(d) == a.split]
+    names = a.systems.split(",") if a.systems else [s for s in SYSTEMS if not s.startswith("full_dealcount")]
     if a.llm_judge:
         usage = {"in": 0, "out": 0, "calls": 0}
         lock = threading.Lock()
@@ -109,7 +122,7 @@ if __name__ == "__main__":
             done = {(r["deal_history_id"], r["system"]) for r in csv.DictReader(open(OUT))}
         else:
             append(baselines(ds))
-        jobs = [(d, s) for s in SYSTEMS for d in ds if (d["deal_history_id"], s) not in done]
+        jobs = [(d, s) for s in names for d in ds if (d["deal_history_id"], s) not in done]
         t0 = time.time()
         with ProcessPoolExecutor(a.workers) as ex:
             buf = []

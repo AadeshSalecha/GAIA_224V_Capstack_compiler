@@ -167,6 +167,10 @@ def decide(clauses, facts, slot, vocab, config=None):
         ff = [f for f in facts if f["field"] == field]
         cf = [c for c in cls if c["field"] == field]
         restr = [c for c in cf if c["polarity"] in ("only", "excludes") and c["state"] == "observed"]
+        if field in RANGE_FIELDS and len({(c["value_min"], c["value_max"]) for c in restr if c["polarity"] == "only"}) > 1:
+            assumptions.append({"field": field, "kind": "several_limits",
+                                "text": f"Several different {FIELD_LABEL[field]} limits are recorded for this provider; they are read as alternatives "
+                                        f"(for example different products), so the deal only has to fit one of them."})
         if not ff:
             st = {"status": "deal_unresolved"}
             if restr:
@@ -266,11 +270,17 @@ VERDICT_ORDER = {"eligible": 0, "inconclusive": 1, "ineligible": 2}
 ASSUME_W = {"geography": 2.0, "instrument": 2.0, "sector": 1.5, "ticket_usd": 1.0, "tenor_years": 0.5, "currency": 0.5}
 
 
+# Bonus for evidence volume: each doubling of the provider's recorded deals in the deal's country with a compatible
+# instrument takes this much off its unproven-fit score. Set from the held-out test (docs/09_evaluation.md).
+DEAL_COUNT_W = 1.6
+
+
 def field_weights(config=None):
-    """The ranking weights in use: the defaults, overridden by config["weights"] (field -> number >= 0)."""
-    w = dict(ASSUME_W)
+    """The ranking weights in use: the defaults, overridden by config["weights"] (name -> number >= 0).
+    Names are the six deal fields plus "deal_count"."""
+    w = dict(ASSUME_W, deal_count=DEAL_COUNT_W)
     for f, v in ((config or {}).get("weights") or {}).items():
-        if f not in ASSUME_W:
+        if f not in w:
             raise ValueError(f"unknown ranking weight field {f!r}")
         if float(v) < 0:
             raise ValueError("ranking weights cannot be negative")
@@ -280,4 +290,10 @@ def field_weights(config=None):
 
 def rank_key(r):
     """Eligible first; then fewest (weighted) assumptions; then evidence strength."""
-    return (VERDICT_ORDER[r["verdict"]], r["assumption_weight"], -r["score"], r["canonical_id"])
+    return (VERDICT_ORDER[r["verdict"]], r.get("rank_burden", r["assumption_weight"]), -r["score"], r["canonical_id"])
+
+
+def rank_burden(assumption_weight, n_deals, weights):
+    """Unproven fit less the deal-count bonus. This is what the ranking sorts on within a verdict."""
+    import math
+    return round(assumption_weight - weights.get("deal_count", 0.0) * math.log2(1 + (n_deals or 0)), 4)

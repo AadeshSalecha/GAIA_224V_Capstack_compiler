@@ -113,3 +113,9 @@ def test_ranking_weights_can_be_overridden():
     import pytest
     with pytest.raises(ValueError):
         verdict.field_weights({"weights": {"tenor": 1}})
+
+
+def test_deal_count_bonus_breaks_ties():
+    w = verdict.field_weights({"weights": {"deal_count": 0.2}})
+    assert verdict.rank_burden(1.0, 7, w) < verdict.rank_burden(1.0, 1, w) < verdict.rank_burden(1.0, 0, w) == 1.0
+    assert abs(verdict.rank_burden(1.0, 7, verdict.field_weights()) - (1.0 - verdict.DEAL_COUNT_W * 3)) < 1e-6

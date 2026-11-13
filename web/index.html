@@ -99,6 +99,7 @@
         Each field of the deal adds its weight times how unproven the fit is: 1 when nothing is known, 0.85 for a category default,
         0.65, 0.4 or 0.2 for low, medium or high confidence evidence, 0 once a person has validated it.
         Raise a weight to make evidence on that field matter more; set it to 0 to ignore the field.
+        "Past deals" works the other way: each doubling of a provider's recorded deals in the deal's country takes that much off its score.
         Changes re-rank the current results at once, without running the search again.</div>
       <div class="wgrid" id="wgrid"></div>
     </details>
@@ -125,7 +126,7 @@ function loadWeights(defaults) {
 }
 function drawWeights() {
   $("#wgrid").innerHTML = Object.keys(DEFAULT_W).map(f =>
-    `<label>${FIELD[f]}<input type="number" min="0" step="0.5" data-f="${f}" value="${W[f]}" class="${W[f] !== DEFAULT_W[f] ? "changed" : ""}"></label>`).join("")
+    `<label>${FIELD[f] || "Past deals (bonus)"}<input type="number" min="0" step="0.5" data-f="${f}" value="${W[f]}" class="${W[f] !== DEFAULT_W[f] ? "changed" : ""}"></label>`).join("")
     + `<button id="wreset" class="small">Reset to defaults</button>`;
   const changed = Object.keys(DEFAULT_W).filter(f => W[f] !== DEFAULT_W[f]).length;
   $("#wstate").textContent = changed ? `· ${changed} changed from the default` : "· defaults";
@@ -145,6 +146,7 @@ function rerank() {
     for (const r of s.results) {
       r.burden = 0;
       for (const f in W) { const x = r.fields[f]; if (x && x.weight != null) r.burden += W[f] * (1 - x.weight); }
+      r.burden -= (W.deal_count || 0) * Math.log2(1 + (r.n_deals || 0));
       r.burden = Math.round(r.burden * 1e4) / 1e4;
     }
     s.results.sort((a, b) => (VORDER[a.verdict] - VORDER[b.verdict]) || (a.burden - b.burden) || (b.score - a.score)
@@ -156,6 +158,13 @@ function rerank() {
 fetch("/api/health").then(r => r.json()).then(h => {
   $("#status").textContent = `${h.providers.toLocaleString()} providers, ${h.clauses.toLocaleString()} mandate clauses` + (h.llm ? "" : " (no API key: the brief cannot be read)");
   loadWeights(h.weights);
+  const q = new URLSearchParams(location.search);
+  if (q.get("demo")) fetch("/api/demo").then(r => r.json()).then(j => {      // saved run, for screenshots
+    $("#brief").value = j.brief || ""; data = j; active = +(q.get("slot") || 0); rerank(); render();
+    if (q.get("weights")) document.querySelector("details.weights").open = true;
+    if (q.get("open") != null) { const e = $("#d" + q.get("open")); if (e) e.hidden = false; }
+    if (q.get("results") || q.get("open") != null) document.querySelector("main > .panel").style.display = "none";
+  });
 }).catch(() => { $("#status").textContent = "Database not reachable"; });
 
 $("#example").onclick = () => { $("#brief").value =
@@ -209,7 +218,7 @@ function render() {
     <div class="legend"><span><i class="dot supported">G</i> supported by evidence</span><span><i class="dot imputed">G</i> category default</span>
       <span><i class="dot missing">G</i> no evidence</span><span><i class="dot deal_unresolved">G</i> not in the brief</span>
       <span>G geography · S sector · I instrument · C currency · $ ticket · T tenor</span></div>
-    <table><thead><tr><th>#</th><th>Provider</th><th>Verdict</th><th>Fit by field</th><th>Assumptions</th><th title="Sum over the deal's fields of weight × how unproven the fit is. Lower ranks first.">Unproven fit</th></tr></thead><tbody>`;
+    <table><thead><tr><th>#</th><th>Provider</th><th>Verdict</th><th>Fit by field</th><th>Assumptions</th><th title="Sum over the deal's fields of weight × how unproven the fit is, less the bonus for past deals in this country. Lower ranks first.">Rank score</th></tr></thead><tbody>`;
   s.results.slice(0, SHOW).forEach((r, i) => {
     const p = r.provider || {};
     const dots = Object.keys(FIELD).map(f => { const st = (r.fields[f] || {}).status || "deal_unresolved";

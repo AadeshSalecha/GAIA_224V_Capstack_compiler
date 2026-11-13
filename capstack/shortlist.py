@@ -38,12 +38,17 @@ conflict as (
           and (exists (select 1 from kb.vocab_ancestor a where a.term_id = f.value_term and a.ancestor_id = o.value_term)
             or exists (select 1 from kb.vocab_ancestor a where a.term_id = o.value_term and a.ancestor_id = f.value_term)))
   union all
-  -- only on a range field: the deal value falls outside the range
+  -- only on a range field: the deal value falls outside every `only` range of that field. Several recorded ranges
+  -- are read as alternatives (different products), the same way the solver reads them.
   select r.canonical_id, r.clause_id, r.validated_at is not null
     from restrict r join facts f on f.field = r.field
    where r.polarity = 'only' and r.value_term is null and r.field in ('ticket_usd', 'tenor_years')
-     and ((r.value_min is not null and coalesce(f.value_min, f.value_max) < r.value_min)
-       or (r.value_max is not null and coalesce(f.value_max, f.value_min) > r.value_max))
+     and not exists (
+       select 1 from restrict o
+        where o.canonical_id = r.canonical_id and o.field = r.field and o.polarity = 'only' and o.value_term is null
+          and (o.validated_at is not null) = (r.validated_at is not null)
+          and (o.value_min is null or coalesce(f.value_min, f.value_max) >= o.value_min)
+          and (o.value_max is null or coalesce(f.value_max, f.value_min) <= o.value_max))
   union all
   -- excludes on a range field: the deal value falls inside the range
   select r.canonical_id, r.clause_id, r.validated_at is not null

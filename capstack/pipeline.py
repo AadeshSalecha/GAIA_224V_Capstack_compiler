@@ -191,6 +191,7 @@ def run(brief=None, deal=None, system="satir_verdict", config=None, top_k=300, e
                     res["canonical_id"] = cid
                     res["shortlist_rank"] = short[cid]["rank"]
                     res["n_deals"] = short[cid]["n_deals"]
+                    res["rank_burden"] = verdict_mod.rank_burden(res["assumption_weight"], res["n_deals"], weights)
                     results.append(res)
                 results.sort(key=verdict_mod.rank_key)
                 for res in results:

@@ -20,6 +20,7 @@ REPEATS = 3
 COUNTRIES = ["geo:vietnam", "geo:pakistan", "geo:kenya", "geo:indonesia", "geo:india", "geo:bangladesh"]
 SLOTS = ["instr:senior_debt", "instr:guarantee", "instr:equity", "instr:fund_equity", "instr:grant_ta"]
 SECTORS = ["sector:power_ci_solar", "sector:mob_e2w", "sector:cap_ice_moto_finance"]
+SKIPPED = []
 
 
 def leaf(vocab, term, pool):
@@ -41,7 +42,9 @@ def build_cases(cur, vocab):
         excl_i = [r["value_term"] for r in get("instrument", "excludes")]
         allowed_i = [r[0] for r in cur.execute("select value_term from kb.mandate_clause_current where canonical_id = %s and field = 'instrument' "
                                                "and polarity = 'allows' and state = 'observed'", (cid,)).fetchall()]
-        ok_slot = lambda s: not any(vocab.covers(x, s) is not None for x in excl_i)
+        only_i = [r["value_term"] for r in get("instrument", "only")]
+        ok_slot = lambda s: not any(vocab.covers(x, s) is not None for x in excl_i) and \
+                            (not only_i or any(vocab.related(x, s) for x in only_i))
         slot = next((s for s in SLOTS if ok_slot(s) and any(vocab.related(a, s) for a in allowed_i)), None) or next(s for s in SLOTS if ok_slot(s))
         only_geo = [r["value_term"] for r in get("geography", "only")]
         excl_geo = [r["value_term"] for r in get("geography", "excludes")]
@@ -69,6 +72,11 @@ def build_cases(cur, vocab):
             if key in seen:
                 continue
             seen.add(key)
+            # several different `only` limits on one field are alternatives, so no single one of them can be "violated"
+            # in isolation; those providers are left out of the test and counted
+            if r["polarity"] == "only" and len({(x["value_term"], x["value_min"], x["value_max"]) for x in get(r["field"], "only")}) > 1:
+                SKIPPED.append((cid, r["field"]))
+                continue
             variants = []
             base = json.loads(json.dumps(control))
             if r["slot"]:                      # a restriction scoped to one slot is tested in that slot
@@ -80,7 +88,11 @@ def build_cases(cur, vocab):
                 for c in bad[:2]:
                     variant(country=c)
             elif r["field"] == "instrument":
-                variant(slot={"instrument": leaf(vocab, r["value_term"], SLOTS)})
+                if r["polarity"] == "excludes":
+                    variant(slot={"instrument": leaf(vocab, r["value_term"], SLOTS)})
+                else:
+                    for s2 in [x for x in SLOTS if not vocab.related(r["value_term"], x)][:2]:
+                        variant(slot={"instrument": s2})
             elif r["field"] == "sector":
                 for s in [s for s in SECTORS if not vocab.related(r["value_term"], s)][:2]:
                     variant(sectors=[s])
@@ -149,6 +161,7 @@ def main():
         w = csv.DictWriter(f, list(out[0].keys())); w.writeheader(); w.writerows(out)
     json.dump(usage, open(os.path.join(RESULTS, "restriction_usage.json"), "w"))
     viol = [r for r in out if r["kind"] == "violating"]; ctrl = [r for r in out if r["kind"] == "control"]
+    print("left out (several alternative limits on one field):", len(SKIPPED), "restrictions at", len({c for c, _ in SKIPPED}), "providers")
     print(len(cases), "restrictions,", len(ctrl), "control deals,", len(viol), "violating deals;", usage)
     print("solver: rejects violating", sum(r["solver_verdict_strict"] == "ineligible" for r in viol), "/", len(viol),
           "| accepts control", sum(r["solver_verdict_strict"] == "eligible" for r in ctrl), "/", len(ctrl),
