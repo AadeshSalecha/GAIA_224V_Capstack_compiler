@@ -5,6 +5,7 @@ Systems (run.match_run.system), for the evaluator:
   rules_only     the SQL shortlist ranking only; no solver, no LLM
   llm_judge      an LLM judges each of the top shortlisted providers
 Ablations are config flags on satir_verdict: no_missing_policy, no_shortlist, trust_unvalidated.
+Ranking weights can be overridden with config["weights"], e.g. {"weights": {"tenor_years": 2}}.
 
 CLI:
   python -m capstack.pipeline --brief-file brief.txt [--system satir_verdict] [--top-k 300] [--no-llm-explain]
@@ -126,6 +127,7 @@ def run(brief=None, deal=None, system="satir_verdict", config=None, top_k=300, e
     """Run one deal. Give `brief` (text; uses the LLM intake) or `deal` (dict; see deal_from_json).
     Returns a JSON-serialisable dict and writes run.deal, run.deal_fact, run.match_run and run.match_result."""
     config = dict(config or {})
+    weights = verdict_mod.field_weights(config)      # raises on a bad weight before any work is done
     own = conn is None
     conn = conn or connect()
     t0 = time.time()
@@ -240,7 +242,7 @@ def run(brief=None, deal=None, system="satir_verdict", config=None, top_k=300, e
         return {"deal_id": deal_id, "match_run_id": run_id, "system": system, "name": name,
                 "summary": describe_deal(all_facts, vocab),
                 "facts": [{**f, "label": vocab.name(f["value_term"]) if f.get("value_term") else None} for f in all_facts],
-                "dropped_facts": dropped, "notes": notes, "slots": out_slots, "seconds": round(time.time() - t0, 1)}
+                "dropped_facts": dropped, "notes": notes, "weights": weights, "slots": out_slots, "seconds": round(time.time() - t0, 1)}
     finally:
         if own:
             conn.close()

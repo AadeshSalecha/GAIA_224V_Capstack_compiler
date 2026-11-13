@@ -98,3 +98,18 @@ def test_imputed_counts_as_assumption_and_ranks_below_observed():
 def test_no_missing_policy_ablation():
     r = verdict.decide([], facts(), "instr:guarantee", v, {"no_missing_policy": True})
     assert r["verdict"] == "ineligible"
+
+
+def test_ranking_weights_can_be_overridden():
+    # A knows the geography but not the ticket; B knows the ticket but not the geography.
+    f = facts()
+    a = verdict.decide([clause("geography", term="geo:vietnam"), clause("instrument", term="instr:guarantee")], f, "instr:guarantee", V())
+    b = verdict.decide([clause("ticket_usd", lo=1e6, hi=50e6), clause("instrument", term="instr:guarantee")], f, "instr:guarantee", V())
+    assert a["assumption_weight"] < b["assumption_weight"]          # default: geography matters more than ticket
+    cfg = {"weights": {"geography": 0.5, "ticket_usd": 3}}
+    a2 = verdict.decide([clause("geography", term="geo:vietnam"), clause("instrument", term="instr:guarantee")], f, "instr:guarantee", V(), cfg)
+    b2 = verdict.decide([clause("ticket_usd", lo=1e6, hi=50e6), clause("instrument", term="instr:guarantee")], f, "instr:guarantee", V(), cfg)
+    assert b2["assumption_weight"] < a2["assumption_weight"]
+    import pytest
+    with pytest.raises(ValueError):
+        verdict.field_weights({"weights": {"tenor": 1}})

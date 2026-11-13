@@ -70,6 +70,13 @@
   a { color: var(--accent); }
   .err { color: var(--bad); margin-top: 10px; }
   .small { font-size: 12px; padding: 3px 8px; }
+  details.weights { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  details.weights summary { cursor: pointer; font-weight: 600; }
+  .wgrid { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; align-items: end; }
+  .wgrid label { display: grid; gap: 3px; font-size: 13px; color: var(--muted); }
+  .wgrid input { width: 84px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg);
+    color: var(--ink); font: inherit; }
+  .wgrid input.changed { border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -86,6 +93,15 @@
       <label class="check"><input type="checkbox" id="llm" checked> Write explanations for the top results</label>
       <span class="status" id="status"></span>
     </div>
+    <details class="weights">
+      <summary>Ranking weights <span class="sub" id="wstate"></span></summary>
+      <div class="sub" style="margin-top:6px">Among providers with the same verdict, the one with the least unproven fit ranks first.
+        Each field of the deal adds its weight times how unproven the fit is: 1 when nothing is known, 0.85 for a category default,
+        0.65, 0.4 or 0.2 for low, medium or high confidence evidence, 0 once a person has validated it.
+        Raise a weight to make evidence on that field matter more; set it to 0 to ignore the field.
+        Changes re-rank the current results at once, without running the search again.</div>
+      <div class="wgrid" id="wgrid"></div>
+    </details>
     <div class="err" id="err"></div>
   </div>
   <div id="out"></div>
@@ -98,10 +114,48 @@ const LETTER = {geography:"G", sector:"S", instrument:"I", currency:"C", ticket_
 const SOURCE = {stated_mandate:"stated mandate", regulatory_rule:"regulator's rule", observed_deal:"past deals", interview:"interview",
   pitchbook:"marketing material", desk_research:"desk research", gaia_field:"GAIA field", model_tag:"GAIA model tag", category_prior:"category default"};
 const STATUS = {supported:"supported by evidence", imputed:"assumed from the category default", missing:"no evidence either way", deal_unresolved:"not stated in the brief"};
-let data = null, active = 0;
+const SHOW = 40, VORDER = {eligible: 0, inconclusive: 1, ineligible: 2};
+let data = null, active = 0, DEFAULT_W = null, W = null;
+
+function loadWeights(defaults) {
+  DEFAULT_W = defaults; W = {...defaults};
+  try { const saved = JSON.parse(localStorage.getItem("rankWeights") || "{}");
+    for (const f in defaults) if (typeof saved[f] === "number" && saved[f] >= 0) W[f] = saved[f]; } catch (e) {}
+  drawWeights();
+}
+function drawWeights() {
+  $("#wgrid").innerHTML = Object.keys(DEFAULT_W).map(f =>
+    `<label>${FIELD[f]}<input type="number" min="0" step="0.5" data-f="${f}" value="${W[f]}" class="${W[f] !== DEFAULT_W[f] ? "changed" : ""}"></label>`).join("")
+    + `<button id="wreset" class="small">Reset to defaults</button>`;
+  const changed = Object.keys(DEFAULT_W).filter(f => W[f] !== DEFAULT_W[f]).length;
+  $("#wstate").textContent = changed ? `· ${changed} changed from the default` : "· defaults";
+  document.querySelectorAll("#wgrid input").forEach(i => i.onchange = () => {
+    const v = parseFloat(i.value); W[i.dataset.f] = Number.isFinite(v) && v >= 0 ? v : DEFAULT_W[i.dataset.f];
+    saveWeights(); });
+  $("#wreset").onclick = () => { W = {...DEFAULT_W}; saveWeights(); };
+}
+function saveWeights() {
+  try { localStorage.setItem("rankWeights", JSON.stringify(W)); } catch (e) {}
+  drawWeights();
+  if (data) { rerank(); render(); }
+}
+// Same ordering as capstack/verdict.py rank_key: verdict, then weighted unproven fit, then evidence strength.
+function rerank() {
+  for (const s of data.slots) {
+    for (const r of s.results) {
+      r.burden = 0;
+      for (const f in W) { const x = r.fields[f]; if (x && x.weight != null) r.burden += W[f] * (1 - x.weight); }
+      r.burden = Math.round(r.burden * 1e4) / 1e4;
+    }
+    s.results.sort((a, b) => (VORDER[a.verdict] - VORDER[b.verdict]) || (a.burden - b.burden) || (b.score - a.score)
+      || (a.canonical_id < b.canonical_id ? -1 : 1));
+    s.results.slice(0, SHOW).forEach((r, i) => { r.rank = i + 1; });
+  }
+}
 
 fetch("/api/health").then(r => r.json()).then(h => {
   $("#status").textContent = `${h.providers.toLocaleString()} providers, ${h.clauses.toLocaleString()} mandate clauses` + (h.llm ? "" : " (no API key: the brief cannot be read)");
+  loadWeights(h.weights);
 }).catch(() => { $("#status").textContent = "Database not reachable"; });
 
 $("#example").onclick = () => { $("#brief").value =
@@ -117,10 +171,10 @@ $("#run").onclick = async () => {
   $("#err").textContent = ""; $("#run").disabled = true; $("#run").textContent = "Working…";
   try {
     const r = await fetch("/api/match", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({brief: $("#brief").value, llm_explain: $("#llm").checked})});
+      body: JSON.stringify({brief: $("#brief").value, llm_explain: $("#llm").checked, weights: W})});
     const j = await r.json();
     if (!r.ok) throw new Error(j.detail || "Request failed");
-    data = j; active = 0; render();
+    data = j; active = 0; rerank(); render();
   } catch (e) { $("#err").textContent = e.message; }
   $("#run").disabled = false; $("#run").textContent = "Find providers";
 };
@@ -151,19 +205,19 @@ function render() {
   h += `<div class="panel" style="margin-top:0;border-top-left-radius:0">
     <div class="chips">${slotFacts.map(factChip).join("")}${unres}</div>
     <div class="sub" style="margin-top:8px">${s.shortlisted.toLocaleString()} providers were not ruled out; the ${s.judged} strongest were checked by the solver:
-      ${Object.entries(s.counts).map(([k, v]) => `${v} ${k}`).join(", ")}. Showing the top ${s.results.length}.</div>
+      ${Object.entries(s.counts).map(([k, v]) => `${v} ${k}`).join(", ")}. Showing the top ${Math.min(SHOW, s.results.length)}.</div>
     <div class="legend"><span><i class="dot supported">G</i> supported by evidence</span><span><i class="dot imputed">G</i> category default</span>
       <span><i class="dot missing">G</i> no evidence</span><span><i class="dot deal_unresolved">G</i> not in the brief</span>
       <span>G geography · S sector · I instrument · C currency · $ ticket · T tenor</span></div>
-    <table><thead><tr><th>#</th><th>Provider</th><th>Verdict</th><th>Fit by field</th><th>Assumptions</th></tr></thead><tbody>`;
-  s.results.forEach((r, i) => {
+    <table><thead><tr><th>#</th><th>Provider</th><th>Verdict</th><th>Fit by field</th><th>Assumptions</th><th title="Sum over the deal's fields of weight × how unproven the fit is. Lower ranks first.">Unproven fit</th></tr></thead><tbody>`;
+  s.results.slice(0, SHOW).forEach((r, i) => {
     const p = r.provider || {};
     const dots = Object.keys(FIELD).map(f => { const st = (r.fields[f] || {}).status || "deal_unresolved";
       return `<i class="dot ${st}" title="${FIELD[f]}: ${STATUS[st]}">${LETTER[f]}</i>`; }).join("");
     h += `<tr class="r" data-r="${i}"><td>${r.rank}</td>
       <td><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.category)} · ${esc(p.home_market || "global")}</div></td>
       <td><span class="badge ${r.verdict}">${r.verdict}</span></td><td><div class="dots">${dots}</div></td>
-      <td>${r.n_assumptions}</td></tr><tr class="detail" id="d${i}" hidden><td></td><td colspan="4">${detail(r)}</td></tr>`;
+      <td>${r.n_assumptions}</td><td>${r.burden.toFixed(2)}</td></tr><tr class="detail" id="d${i}" hidden><td></td><td colspan="5">${detail(r)}</td></tr>`;
   });
   h += `</tbody></table></div>`;
   $("#out").innerHTML = h;

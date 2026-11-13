@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from .db import connect, ROOT, Vocab
-from . import pipeline
+from . import pipeline, verdict
 
 app = FastAPI(title="Capital-stack compiler")
 
@@ -12,7 +12,8 @@ app = FastAPI(title="Capital-stack compiler")
 class MatchRequest(BaseModel):
     brief: str
     llm_explain: bool = True
-    show: int = 40
+    show: int = 300         # the page re-ranks in the browser when weights change, so it needs every judged provider
+    weights: dict[str, float] | None = None
 
 
 class ValidateRequest(BaseModel):
@@ -33,7 +34,7 @@ def health():
                          "(select count(*) from kb.mandate_clause_current)").fetchone()
         snap = c.execute("select taken_at from gaia.snapshot order by snapshot_id desc limit 1").fetchone()
     return {"providers": n, "clauses": k, "snapshot": str(snap[0]) if snap else None,
-            "llm": bool(os.environ.get("ANTHROPIC_API_KEY"))}
+            "llm": bool(os.environ.get("ANTHROPIC_API_KEY")), "weights": verdict.ASSUME_W}
 
 
 @app.post("/api/match")
@@ -41,7 +42,10 @@ def match(req: MatchRequest):
     if not req.brief.strip():
         raise HTTPException(400, "Paste a deal brief first.")
     try:
-        res = pipeline.run(brief=req.brief, llm_explain=req.llm_explain)
+        res = pipeline.run(brief=req.brief, llm_explain=req.llm_explain,
+                           config={"weights": req.weights} if req.weights else None)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     except Exception as e:
         raise HTTPException(500, f"{type(e).__name__}: {e}")
     for s in res["slots"]:

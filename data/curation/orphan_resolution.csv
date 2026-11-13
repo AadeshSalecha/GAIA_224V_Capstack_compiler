@@ -91,11 +91,11 @@ TARA-01676,KASIKORNBANK Public Company Limited (KBank),Thailand,variant,TARA-016
 TARA-01692,BCPG Public Company Limited (parent of Lomligor),Thailand,variant,TARA-01708,high,BCPG
 TARA-01694,The Siam Commercial Bank Public Company Limited,Thailand,variant,TARA-01710,high,SCB
 TARA-01712,True Money (True Corporation fintech),Thailand,variant,TARA-00983,high,TrueMoney/Ascend Money
-TARA-01713,MBK Guarantee Co. Ltd.,Thailand,possible_miss,,low,MBK credit guarantee co; not in DB
+TARA-01713,MBK Guarantee Co. Ltd.,Thailand,restored,G224-00042,medium,kept as a thin provider at the owner's request
 TARA-01775,Citibank N.A. – HCMC Branch,Vietnam,variant,TARA-01021,medium,Citibank Vietnam HCMC
-TARA-01783,BNP Paribas – HCMC Branch,Vietnam,possible_miss,,low,BNP HCMC branch; only Hanoi branch row
-TARA-01793,KEB Hana Bank – HCMC Branch,Vietnam,possible_miss,,low,KEB Hana HCMC branch; only Hanoi row
-TARA-01804,Taipei Fubon Bank – Binh Duong Branch,Vietnam,possible_miss,,low,Fubon Binh Duong branch; only Hanoi row
+TARA-01783,BNP Paribas – HCMC Branch,Vietnam,variant,TARA-01766,medium,second Vietnam branch; alias on the Hanoi branch row
+TARA-01793,KEB Hana Bank – HCMC Branch,Vietnam,variant,TARA-01770,medium,second Vietnam branch; alias on the Hanoi branch row
+TARA-01804,Taipei Fubon Bank – Binh Duong Branch,Vietnam,variant,TARA-01774,medium,second Vietnam branch; alias on the Hanoi branch row
 TARA-01641,Government Housing Bank,Thailand,variant,TARA-01685,high,GHB
 TARA-02367,Nippon Life,Japan,variant,TARA-00331,high,Nippon Life
 TARA-02870,"BANK CIMB Niaga, PT TBK",Indonesia,variant,TARA-00224,high,CIMB Niaga

@@ -5,13 +5,22 @@ What exists after the first implementation pass, how to run it, where it differs
 ## How to run
 
 ```bash
-docker compose up -d                                   # Postgres 16 on 127.0.0.1:5433
+docker compose up -d
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env                                   # fill in SUPABASE_DB_URL and ANTHROPIC_API_KEY
-.venv/bin/python scripts/export_snapshot.py            # read-only export from Supabase -> data/snapshot/<date>/
-./scripts/build_all.sh                                 # rebuild the local database from the latest snapshot
-.venv/bin/python -m uvicorn capstack.app:app --port 8000   # then open http://localhost:8000
+cp -n .env.example .env
+.venv/bin/python scripts/export_snapshot.py
+./scripts/build_all.sh
+.venv/bin/python -m uvicorn capstack.app:app --port 8000
 ```
+
+What each line does (kept out of the block so it can be pasted into zsh, which does not treat `#` as a comment):
+
+1. Starts Postgres 16 on `127.0.0.1:5433`.
+2. Creates the Python environment.
+3. Creates `.env` from the template only if there is none (`-n` never overwrites). Fill in `SUPABASE_DB_URL` and `ANTHROPIC_API_KEY`.
+4. Read-only export from Supabase into `data/snapshot/<date>/`. Only needed for a new snapshot.
+5. Rebuilds the local database from the latest snapshot. Only needed after a new snapshot or a curation change.
+6. Starts the web app; open http://localhost:8000. If the data is already loaded, lines 1 and 6 are all you need.
 
 A fresh database needs `db/schema.sql` applied once (`docker exec -i gaia224v-db psql -U gaia -d gaia224v < db/schema.sql`). `build_all.sh` truncates and reloads everything, so it is safe to re-run. It makes no API calls: LLM-extracted clauses are restored from `data/snapshot/<date>/llm_clauses.csv`.
 
@@ -36,6 +45,7 @@ Command line, without the web page:
 | `scripts/load_interviews.py` | Interview clauses from `data/private/interviews/*.csv` (git-ignored). |
 | `scripts/extract_mandates.py` | LLM extraction for the focus cohort. Costs API money; run by hand. |
 | `scripts/llm_clauses_io.py` | Save and restore LLM clauses so a rebuild does not pay again. |
+| `scripts/list_restrictions.py` | Lists every restriction with its evidence for a person to validate; writes `data/private/restrictions_to_validate.csv`. |
 | `scripts/orphan_candidates.py` | Builds the orphan-name list for the check in [01_import.md](01_import.md). |
 | `capstack/intake.py` | Brief → deal facts (LLM, structured output, every fact needs a span of the brief). |
 | `capstack/shortlist.py` | The SQL pass: eliminate only on validated restrictions, rank the rest. |
@@ -48,7 +58,7 @@ Command line, without the web page:
 
 | Item | Count |
 |---|---|
-| Providers (`gaia.provider`) | 4,667 (4,740 in scope − 101 merged away + 28 new); 4,666 are capital providers |
+| Providers (`gaia.provider`) | 4,668 (4,740 in scope − 101 merged away + 29 new); 4,667 are capital providers |
 | Focus cohort | 942 |
 | Merged duplicate groups | 93; 82 more ids that GAIA had merged upstream also resolve through `gaia.provider_id_map` |
 | Aliases | 1,152 |
@@ -80,6 +90,7 @@ Observed clauses by source: GAIA fields 7,160; GAIA model tags 6,420; desk resea
 | `{"no_missing_policy": true}` | Ablation: a field with no observed support makes the provider ineligible. |
 | `{"no_shortlist": true}` | Ablation: the solver runs on every provider, not the top 300. |
 | `{"trust_unvalidated": true}` | Unvalidated restrictions eliminate too. |
+| `{"weights": {"tenor_years": 2}}` | Override ranking weights (fields: `geography`, `instrument`, `sector`, `ticket_usd`, `tenor_years`, `currency`). The web page has a "Ranking weights" panel that does the same and re-ranks in the browser. |
 
 Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a deal without the LLM intake. Every run writes all shortlist survivors to `run.match_result` (`stage = 'shortlist'`) and upgrades the judged ones to `stage = 'verdict'`. The `llm_judge` baseline was only smoke-tested on two providers.
 
@@ -91,6 +102,8 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 - **Interviews.** All 29 files were read by subagents: 138 clauses for 22 institutions. Alterra's 8 clauses are loaded as `quarantined` because its GAIA row is name-only and unconfirmed. Standard Chartered's clauses sit on its Indonesia subsidiary. MAS / FAST-P and Ecofy have documents but no provider. Several files turned out to be tracker rows or decks, not interviews, and are typed `desk_research` or `pitchbook`.
 - **Review duplicates.** Six duplicate pairs flagged in `review_categories.csv` were appended to `merge_map.csv` at medium confidence (groups prefixed `RV-`, plus `Norfand` into the Norfund group).
 - **Upstream merges.** Ids that GAIA itself had merged away are also written to `gaia.provider_id_map` (`merge_cause = 'gaia_upstream'`), so old ids in the warm-intro tables will resolve.
+- **Orphan names.** Of the six institutions GAIA's de-duplication may have lost, the owner kept one as a thin provider (MBK Guarantee, `G224-00042`, unverified) and three as aliases on the same bank's other Vietnam branch; two ambiguous Japanese names were left out.
+- **Rebuilds wipe validations.** `build_all.sh` reloads every clause, so a restriction marked as validated in the web page is lost on rebuild. None exist yet; fix before anyone validates in earnest.
 - **`kb.extraction_log`** was added to `db/schema.sql`.
 - **A country beats global** on merge, as planned, so some international DFIs carry a `home_market` (BII is filed under Vietnam). This only affects the low-confidence "GAIA files this institution under X" clause.
 

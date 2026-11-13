@@ -243,7 +243,8 @@ def decide(clauses, facts, slot, vocab, config=None):
     # Assumption burden: each stated deal field costs its weight times how unproven the fit is
     # (1 = nothing known, 0.85 = category default, 0.65 / 0.4 / 0.2 = low / medium / high confidence evidence,
     # 0 = validated by a human). Fewer and lighter assumptions rank first.
-    assume_w = round(sum(ASSUME_W[f] * (1 - v["weight"]) for f, v in fields.items() if "weight" in v), 4)
+    fw = field_weights(config)
+    assume_w = round(sum(fw[f] * (1 - v["weight"]) for f, v in fields.items() if "weight" in v), 4)
     score = round(sum(score_parts) / len(score_parts), 4) if score_parts else 0.0
     restrictions = [evidence(c, vocab) for c in restr_all]
     return {"verdict": verdict, "score": score, "n_assumptions": n_assume, "assumption_weight": assume_w,
@@ -255,6 +256,18 @@ VERDICT_ORDER = {"eligible": 0, "inconclusive": 1, "ineligible": 2}
 # How much an unknown costs in the ranking. Not knowing whether a provider works in the country or uses the
 # instrument matters more than not knowing its tenor.
 ASSUME_W = {"geography": 2.0, "instrument": 2.0, "sector": 1.5, "ticket_usd": 1.0, "tenor_years": 0.5, "currency": 0.5}
+
+
+def field_weights(config=None):
+    """The ranking weights in use: the defaults, overridden by config["weights"] (field -> number >= 0)."""
+    w = dict(ASSUME_W)
+    for f, v in ((config or {}).get("weights") or {}).items():
+        if f not in ASSUME_W:
+            raise ValueError(f"unknown ranking weight field {f!r}")
+        if float(v) < 0:
+            raise ValueError("ranking weights cannot be negative")
+        w[f] = float(v)
+    return w
 
 
 def rank_key(r):
