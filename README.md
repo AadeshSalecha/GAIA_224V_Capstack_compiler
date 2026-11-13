@@ -7,14 +7,12 @@ Status (2026-11-13): the database, the mandate layer, web enrichment of 162 prio
 ## Quick start
 
 ```bash
-docker compose up -d
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-./scripts/build_all.sh
-.venv/bin/python -m uvicorn capstack.app:app --port 8000
+./scripts/run.sh
 ```
 
-Then open <http://localhost:8000>, load the example brief and press "Find providers". This needs a `.env` (see `.env.example`) and a snapshot under `data/snapshot/`; [docs/08_as_built.md](docs/08_as_built.md) explains both.
+This starts Docker Desktop and the database if they are not running, then the web app at <http://localhost:8000>. Load the example brief and press "Find providers". The database keeps its data between runs, so nothing is rebuilt.
+
+First-time setup, or after a new snapshot or a curation change, is in [docs/08_as_built.md](docs/08_as_built.md) ("How to run"). `./scripts/build_all.sh` reloads the whole database and needs Docker running first.
 
 ## Layout
 

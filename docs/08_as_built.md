@@ -4,6 +4,8 @@ What exists after the implementation pass, the web enrichment and two evaluation
 
 ## How to run
 
+Day to day: `./scripts/run.sh` (starts Docker and the database if needed, then the web app; rebuilds nothing). The block below is first-time setup.
+
 ```bash
 docker compose up -d
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
