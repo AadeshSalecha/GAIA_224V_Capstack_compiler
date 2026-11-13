@@ -12,4 +12,5 @@ $PY scripts/load_deals.py "$@"
 $PY scripts/llm_clauses_io.py import
 # re-apply human validations kept in data/curation/validations.csv
 $PY scripts/validations.py apply
+$PY scripts/review_restrictions.py reapply
 exit 0
