@@ -1,0 +1,20 @@
+{"task_id": "gr-00729", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00736", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["a $3M deal is small for direct ADB lending"]}
+{"task_id": "gr-00674", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Direct equity in South Asian battery-swapping (USD 3.0M and USD 5.96M tickets)", "Bangladesh is a core market"]}
+{"task_id": "gr-00777", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00696", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["PAYG asset finance", "fits short receivables-backed tenor"]}
+{"task_id": "gr-00771", "n_claims": 3, "n_supported": 2, "n_contradicted": 1, "unsupported_examples": ["ticket 5-20M slightly large"]}
+{"task_id": "gr-00665", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["no tenor or exclusion rule blocks a 2-year loan"]}
+{"task_id": "gr-00699", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00395", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["an LP in the SEACEF II clean-energy fund per deal history"]}
+{"task_id": "gr-00741", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["No tenor constraint is recorded, so an 8-year loan is plausible"]}
+{"task_id": "gr-00714", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["web search shows it signed an agreement to finance smart lithium batteries for electric three-wheelers in Bangladesh"]}
+{"task_id": "gr-00509", "n_claims": 7, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["22 recorded deals in Bangladesh/Nepal", "Usually invests in USD/GBP, so currency is a weaker match."]}
+{"task_id": "gr-00543", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Has made convertible debt investments in Kenyan distributed energy companies (small tickets)."]}
+{"task_id": "gr-00663", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["which fits the C&I solar component"]}
+{"task_id": "gr-00733", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00504", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["40 recorded deals in Bangladesh/Nepal"]}
+{"task_id": "gr-00493", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00746", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["An $8M equity slot in Vietnamese C&I solar and storage falls within its mandate"]}
+{"task_id": "gr-00747", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00532", "n_claims": 6, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["Mini-grids sit at the core of energy-access finance", "the record has nothing against a $5M USD loan"]}

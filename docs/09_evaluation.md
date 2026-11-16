@@ -2,11 +2,9 @@
 
 Five tests, none of which needs an expert-curated shortlist. Every number here is recomputed from the files in `eval/results/`; `eval/charts.py` draws the figures from the same files. Read "What these results do and do not show" before quoting any of it.
 
-**State of the database.** 4,667 capital providers; 3,918 recorded deals from 68 investors (319 dossier deals with corrected direction, and 3,599 DFI disclosures in the Hyfin markets and the rest of South, South-East and East Asia); 31,735 current clauses, of which 1,804 come from web research (677 institutions researched, clauses kept for 448). No clause is validated by a person; 21 restrictions are quarantined after an audit (Test 2).
+**State of the database evaluated.** 4,667 capital providers, 1,252 recorded deals from 68 investors (dossier deal direction corrected), 31,402 current clauses, of which 1,582 come from web research (677 institutions researched, clauses kept for 382). No clause is validated by a person. After the evaluation, an independent audit of the checkable restrictions was applied and 21 of them were quarantined (Test 2); re-running the held-out test on the audited database moved the true investor by one rank in 9 of 161 deals and changed nothing else. This database is the dump committed at `1f0c669`; the GAIA database has since been extended (more DFI deals and web research, [08_as_built.md](08_as_built.md)), which is not part of this evaluation.
 
-**Which tests ran on it.** Test 1 for every system that needs no model was re-run on this database. The LLM baselines in Test 1 and Tests 2 to 5 ran on the database before the East African and other Asian DFI deals, the restriction audit and the last web-research pass (1,252 deals, 31,402 clauses). Re-running them costs model calls; the Test 1 rows show how much the pipeline itself moved.
-
-**Two results are still open.** The blind grading of the case studies (Test 4), of the written rationales (Test 5) and of the held-out top-10 lists is done by a GPT model so that Claude does not grade Claude. The tasks are exported (`data/private/grading/`, 1,635 tasks) but not yet graded; see `docs/CODEX_GRADING.md`. Those sections say what was run and leave the grades out.
+**Grading.** Every system under test uses Claude, so the blind grading of the case studies (Test 4), the written rationales (Test 5) and the held-out top-10 lists (Test 1d) was done by a GPT model, GPT-6 Luna at medium reasoning effort, run through Codex ([CODEX_GRADING.md](CODEX_GRADING.md)). There was no OpenAI API key, so it used the guide's fallback: batches of at most 20 tasks, each graded by a fresh agent with no web access and no view of which system proposed what. All 1,635 tasks were graded (`data/private/grading/README.txt`).
 
 ## Systems compared
 
@@ -37,55 +35,55 @@ The API key had no credit, so every LLM call of the evaluation was run through a
 
 **Question.** Given only a past deal's country, instrument and amount, does the system rank the investor that actually did the deal?
 
-**Method.** 161 disclosed deals from 64 investors were removed from a copy of the database (`gaia224v_eval`), at most 5 per investor so one prolific DFI cannot dominate; 111 come from GAIA dossiers and 50 from DFI disclosures. The test set is frozen in `eval/results/heldout_deals.csv`, so adding deals to the database does not change it. Every clause derived from deal history was rebuilt without the held-out deals (deal-history clauses: 439 in the main database, 309 in the copy), and 49 clauses whose quote names a held-out counterparty were removed. 44 of the 64 investors have no deal left in the copy. Each deal was run as a structured deal with one slot; sector was left unstated because the deal records carry no usable sector.
+**Method.** 161 disclosed deals from 64 investors were removed from a copy of the database (`gaia224v_eval`), at most 5 per investor so one prolific DFI cannot dominate; 111 come from GAIA dossiers and 50 from DFI disclosures. Every clause derived from deal history was rebuilt without them (deal-history clauses: 292 in the main database, 151 in the copy), and 49 clauses whose quote names a held-out counterparty were removed. 40 of the 64 investors have no deal left in the copy. Each deal was run as a structured deal with one slot; sector was left unstated because the deal records carry no usable sector.
 
 **Results, all 161 deals** (share of deals whose true investor is in the top k):
 
 | System | top 5 | top 10 | top 20 | top 50 | top 100 | MRR |
 |---|---|---|---|---|---|---|
-| `popularity_overall` | 15.5% | 31.1% | 54.0% | 55.9% | 55.9% | 0.108 |
-| `popularity_country` | **26.7%** | 36.0% | 40.4% | 40.4% | 40.4% | **0.153** |
-| `rules_only` | 23.0% | 32.9% | 50.3% | 65.8% | 74.5% | 0.136 |
-| `full`, bonus 0.05 | 23.0% | 38.5% | 56.5% | **70.2%** | 84.5% | 0.147 |
-| `full` (bonus 1.6) | **26.7%** | **39.8%** | **58.4%** | **70.2%** | 84.5% | 0.151 |
-| `abl_no_missing_policy` | **26.7%** | 36.0% | 50.3% | 68.3% | **85.1%** | 0.144 |
-| `abl_no_shortlist` | **26.7%** | **39.8%** | **58.4%** | **70.2%** | **85.1%** | 0.151 |
-| `abl_trust_unvalidated` | **26.7%** | **39.8%** | **58.4%** | **70.2%** | 84.5% | 0.151 |
+| `popularity_overall` | 15.5% | 31.1% | 50.9% | 55.9% | 55.9% | 0.108 |
+| `popularity_country` | 26.7% | 36.0% | 40.4% | 40.4% | 40.4% | **0.153** |
+| `rules_only` | 20.5% | 28.6% | 45.3% | 65.2% | 74.5% | 0.126 |
+| `full`, bonus 0.05 | 23.0% | 37.3% | 55.3% | **70.2%** | **85.1%** | 0.145 |
+| `full` (bonus 1.6) | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** | 0.152 |
+| `abl_no_missing_policy` | 23.6% | 33.5% | 44.7% | 68.3% | **85.1%** | 0.137 |
+| `abl_no_shortlist` | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** | 0.152 |
+| `abl_trust_unvalidated` | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** | 0.152 |
 
 ![Recall at k on held-out deals](img/chart_recall_heldout.png)
 
-**The LLM baselines, on the 15 deals all of them answered** (9 DFI disclosures, 6 dossier deals, 10 investors; an easy subset, as the lookup row shows). The LLM rows ran on the earlier database; the others on the current one:
+**The LLM baselines, on the 15 deals all of them answered** (9 DFI disclosures, 6 dossier deals, 10 investors; an easy subset, as the lookup row shows):
 
 | System | top 5 | top 10 | top 20 | top 50 | Notes |
 |---|---|---|---|---|---|
 | `popularity_country` | 73.3% | 73.3% | 73.3% | 73.3% | |
-| `rules_only` | 46.7% | 60.0% | 80.0% | 86.7% | |
-| `full` | 60.0% | **73.3%** | **86.7%** | **93.3%** | |
+| `rules_only` | 46.7% | 60.0% | 86.7% | 86.7% | |
+| `full` | **73.3%** | **73.3%** | **86.7%** | **93.3%** | |
 | `llm_judge` | 53.3% | 66.7% | **86.7%** | 86.7% | re-orders the SQL top 20, so it cannot exceed `rules_only` at 20 |
 | `agent` | 53.3% | **73.3%** | 73.3% | 73.3% | 11 of 15 found; in 9 of those the text the agent saw named the true investor together with the deal's counterparty or amount (leak flag) |
 | `llm_web` | 13.3% | 26.7% | 33.3% | 33.3% | 52 of the institutions it named have no provider record |
 | `rag` | 6.7% | 6.7% | 6.7% | 6.7% | |
 
-On their own larger samples: `llm_judge` on 20 deals 55.0% / 65.0% / 80.0% at top 5 / 10 / 20 (`full` on the same 20: 55.0% / 70.0% / 80.0%); `rag` on 30 deals 6.7% at every cut-off up to 50 (`full`: 53.3% / 70.0% / 80.0% / 86.7%).
+On their own larger samples: `llm_judge` on 20 deals 55.0% / 65.0% / 80.0% at top 5 / 10 / 20 (`full` on the same 20: 70.0% / 70.0% / 80.0%); `rag` on 30 deals 6.7% at every cut-off up to 50 (`full`: 63.3% / 70.0% / 80.0% / 86.7%).
 
 **By how often the investor appears in the deal data** (top 10 / top 50):
 
 | Investor group | Deals | `popularity_country` | `rules_only` | `full` |
 |---|---|---|---|---|
-| Frequent (10 or more deals) | 65 | 81.5% / 87.7% | 56.9% / 98.5% | 76.9% / 95.4% |
-| Occasional (4 to 9) | 37 | 8.1% / 16.2% | 27.0% / 54.1% | 29.7% / 62.2% |
-| Rare (1 to 3) | 59 | 3.4% / 3.4% | 10.2% / 37.3% | 5.1% / 47.5% |
+| Frequent (10 or more deals) | 65 | 81.5% / 87.7% | 52.3% / 96.9% | 75.4% / 95.4% |
+| Occasional (4 to 9) | 37 | 8.1% / 16.2% | 13.5% / 54.1% | 29.7% / 62.2% |
+| Rare (1 to 3) | 59 | 3.4% / 3.4% | 11.9% / 37.3% | 10.2% / 47.5% |
 
-The groups use each investor's deal count when the test set was drawn. By source, `full` finds 76.0% of the DFI-disclosure deals in the top 10 and 23.4% of the dossier deals (`popularity_country`: 70.0% and 20.7%).
+By source, `full` finds 72.0% of the DFI-disclosure deals in the top 10 and 27.0% of the dossier deals (`popularity_country`: 70.0% and 20.7%).
 
 **What it shows.**
 
-- **Recall of the SQL pass.** The true investor was never eliminated (161 of 161 kept); its median rank in the 4,667-provider shortlist was 19, and 150 of 161 were inside the top 300 the solver judges.
-- **The solver stage helps at every depth.** `full` beats `rules_only` by 4 to 10 points at every cut-off from 5 to 100.
-- **`full` ties the country lookup at the very top and passes it below.** 26.7% each in the top 5, 39.8% against 36.0% in the top 10, and the lookup stops at 40%: it cannot find an investor with no other deal in that country. For the 96 deals of occasional and rare investors, `full` finds 53% in the top 50 against 8% for the lookup.
-- **The deal-count bonus is a small effect.** It adds 4 points at top 5, 1 at top 10 and 2 at top 20, and nothing from top 50 down (Test 1b).
-- **The missing-data policy matters.** With it switched off, 36 of the 150 true investors the solver judged came out `ineligible`. With it on, none did (Test 1c).
-- **The top-300 cut costs almost nothing:** `abl_no_shortlist` is identical up to top 50 and 0.6 points better at top 100.
+- **Recall of the SQL pass.** The true investor was never eliminated (161 of 161 kept); its median rank in the 4,667-provider shortlist was 27, and 151 of 161 were inside the top 300 the solver judges.
+- **The solver stage helps at every depth.** `full` beats `rules_only` by 5 to 12 points at every cut-off from 5 to 100.
+- **`full` matches the country lookup at the very top and passes it below.** 28.0% against 26.7% in the top 5, 41.0% against 36.0% in the top 10, and the lookup stops at 40%: it cannot find an investor with no other deal in that country. For the 96 deals of occasional and rare investors, `full` finds 53% in the top 50 against 8% for the lookup.
+- **The deal-count bonus is a small effect now.** It adds 5 points at top 5 and 4 at top 10 and nothing from top 50 down (Test 1b).
+- **The missing-data policy matters.** With it switched off, 52 of the 151 true investors the solver judged came out `ineligible`. With it on, none did (Test 1c).
+- **The top-300 cut costs nothing here:** `abl_no_shortlist` is identical up to top 100.
 - **`abl_trust_unvalidated` is identical to `full`**: the checkable restrictions never touch these deals. Test 2 covers that case directly.
 - **Of the LLM baselines, only the judge and the agent are competitive, and neither beats `full` on these deals.** The judge is bounded by the shortlist it is given. The agent's hits mostly coincide with the leak flag, so its number is an upper bound. Web search alone finds the well-known DFIs and little else; plain RAG over descriptions fails, because a deal description of three facts is not close in embedding space to the right provider's description.
 
@@ -95,14 +93,14 @@ Rank score = unproven-fit burden − w × log2(1 + the provider's recorded deals
 
 | Weight | 0.05 | 0.1 | 0.2 | 0.4 | 0.8 | 1.6 | 3.2 |
 |---|---|---|---|---|---|---|---|
-| top 5 | 23.0% | 23.0% | 23.6% | 23.6% | 23.6% | 26.7% | 26.1% |
-| top 10 | 38.5% | 38.5% | 41.0% | 41.6% | 40.4% | 39.8% | 39.8% |
-| top 20 | 56.5% | 56.5% | 56.5% | 58.4% | 58.4% | 58.4% | 58.4% |
+| top 5 | 23.0% | 23.0% | 23.0% | 23.0% | 22.4% | 28.0% | 28.0% |
+| top 10 | 37.3% | 37.3% | 41.0% | 41.6% | 41.6% | 41.0% | 41.6% |
+| top 20 | 55.3% | 55.3% | 55.3% | 56.5% | 56.5% | 56.5% | 56.5% |
 | top 50 | 70.2% | 70.2% | 70.2% | 70.2% | 70.2% | 70.2% | 70.2% |
 
 ![Deal-count bonus](img/chart_dealcount.png)
 
-The bonus re-orders the top 10 and does not change who is in the top 50. On the fixed test half of the deals (96 deals, by a hash of the row id) `full` at 1.6 has 22.9% / 35.4% / 56.2% at top 5 / 10 / 20 against 20.8% / 35.4% / 53.1% at 0.05 and 24.0% / 35.4% / 39.6% for the country lookup.
+The bonus re-orders the top 10 and does not change who is in the top 50. On the fixed test half of the deals (96 deals, by a hash of the row id) `full` at 1.6 has 26.0% / 38.5% / 54.2% at top 5 / 10 / 20 against 20.8% / 34.4% / 52.1% at 0.05 and 24.0% / 35.4% / 39.6% for the country lookup.
 
 **Caveat.** The bonus is a prior toward incumbents: it ranks providers that have already done deals in the country above ones that might but have not. That is what a held-out test rewards, since its labels are past deals, but it works against finding new money. An analyst can set "Past deals (bonus)" to 0 in the web page's ranking-weights panel, which re-ranks without re-running the search.
 
@@ -110,7 +108,20 @@ The bonus re-orders the top 10 and does not change who is in the top 50. On the 
 
 ![Missing-data ablation](img/chart_missing_policy.png)
 
-Among true investors that reached the solver (the top 300), the share judged `ineligible`: `full` 0 of 150; `abl_no_missing_policy` 36 of 150 (24%). Treating "no evidence" as "does not fit" would have thrown out a quarter of the investors who actually did these deals. The share fell from a third when the extra DFI deals gave the DFIs observed evidence on more fields; it is the less documented investors that the policy protects.
+Among true investors that reached the solver (the top 300), the share judged `ineligible`: `full` 0 of 151; `abl_no_missing_policy` 52 of 151 (34%). Treating "no evidence" as "does not fit" would have thrown out a third of the investors who actually did these deals.
+
+### Test 1d — the held-out top 10, graded
+
+A held-out deal has one known investor, but other providers in a top 10 may be just as good. The GPT grader graded every provider in each system's top 10 (835 pairs) for plausibility, 0 to 3, the same rubric as Test 4, given only the deal's country, instrument and amount. As a check, the true historical investor got grade 2 or 3 in 23 of the 24 cases where it appeared.
+
+| Deals | `agent` | `llm_judge` | `llm_web` | `full` | `rules_only` | `popularity_country` | `rag` |
+|---|---|---|---|---|---|---|---|
+| The 15 all systems answered: nDCG@10 | **0.76** | 0.72 | 0.70 | 0.66 | 0.64 | 0.59 | 0.59 |
+| Same 15: share graded 2 or 3 | **0.90** | 0.83 | 0.89 | 0.80 | 0.74 | 0.72 | 0.76 |
+| The 20 the judge answered: nDCG@10 | | **0.73** | | 0.68 | 0.66 | 0.63 | 0.62 |
+| The 30 of the sample: nDCG@10 | | | | **0.71** | 0.69 | 0.68 | 0.65 |
+
+Graded this way, the LLM systems put more plausible providers in their top 10 than the pipeline does, although the pipeline finds the true investor as often or more often (Test 1). Among the systems that ran on all 30 deals, `full` is ahead of the SQL pass, the lookup and RAG. The differences between systems are small (0.03 to 0.10 nDCG) on 15 to 30 deals.
 
 ## Test 2 — restriction stress test
 
@@ -165,7 +176,20 @@ Everything after the intake is deterministic, so the pipeline's rerun figures ar
 
 **Method.** Seven data rooms condensed into briefs (AETP, BasiGo, C&I Solar Fund, Gridless, Oyika, SolShare, XSolar; 11 slots in total). The intake read each brief once and all nine systems got the same parsed deal. Every system's top 10 per slot is pooled into 360 provider-slot pairs, to be graded 0 to 3 by a GPT model that does not know which system proposed which provider.
 
-**Grades: pending** (`eval/gpt_grading.py score` writes `eval/results/gpt_casestudy_metrics.csv` and prints the table; `eval/charts.py` then draws `chart_casestudy.png`).
+| System | Mean grade (0 to 3) | Share graded 2 or 3 | Graded 3 per slot | nDCG@10 |
+|---|---|---|---|---|
+| `agent` | **2.15** | **0.81** | **3.5** | **0.68** |
+| `llm_judge` | 2.06 | 0.77 | 3.0 | 0.67 |
+| `full` | 1.90 | 0.67 | 2.7 | 0.60 |
+| `llm_web` | 1.95 | 0.75 | 2.2 | 0.59 |
+| `rules_only` | 1.83 | 0.63 | 2.5 | 0.55 |
+| `rag` | 1.60 | 0.52 | 1.5 | 0.47 |
+
+Means over the 11 slots. The three ablations have the same top 10 as `full` here (`abl_no_missing_policy` 0.60 nDCG), because no checkable restriction and no missing-field rejection touches these slots.
+
+![Case-study grades](img/chart_casestudy.png)
+
+**What it shows.** The agent and the LLM judge produce the most plausible top 10s; the pipeline is a step behind them and ahead of the SQL pass and RAG. The judge re-orders the same 20 providers the SQL pass found, so its lead over `full` is ordering, not reach: an LLM weighs soft signals (a provider's known appetite, its size against the deal) that the hand-weighted ranking does not. The agent's lead is partly reach: it can pick providers the shortlist ranks low. Coverage does not explain the gap (see [10_data_coverage.md](10_data_coverage.md)): the agent's picks are less documented than the pipeline's (3.6 against 4.6 fields with direct evidence) and still graded higher.
 
 **Funders named in the data rooms** (no grader needed). 57 names were collected from the data rooms and the AssetCo workbook; 14 distinct provider-and-data-room pairs resolve to a provider in the database (most of the rest are venture investors and foreign funders outside GAIA's scope). How many of the 14 each system ranked, best rank over the data room's slots:
 
@@ -186,35 +210,47 @@ The web baseline does best here for a reason that is not ranking skill: a compan
 
 **Method.** The top 8 rationales per slot from Test 4 for each system that writes one (440 rationales). A GPT model splits each into claims and checks each against the evidence the writer had: the solver trace for `full`, the provider's mandate record for `llm_judge`, the retrieved documents for `rag`, the reported search excerpts for `llm_web`, and the logged SQL rows and excerpts for `agent`.
 
-**Grades: pending** (`eval/results/gpt_grounding.csv`, `chart_grounding.png`).
+| System | Claims | Supported | Contradicted | Rationales fully supported (of 88) |
+|---|---|---|---|---|
+| `full` | 624 | **586 (93.9%)** | **0** | **57** |
+| `llm_judge` | 494 | 401 (81.2%) | 9 | 30 |
+| `rag` | 265 | 213 (80.4%) | 3 | 52 |
+| `agent` | 371 | 254 (68.5%) | 5 | 25 |
+| `llm_web` | 226 | 118 (52.2%) | 3 | 28 |
+
+![Grounding](img/chart_grounding.png)
+
+**What it shows.** The pipeline's rationales are the best grounded by a clear margin, with the most claims and none contradicted: they are written from the solver trace, so every claim has a row behind it. The judge's rationales draw on the same mandate record but add claims from the model's own knowledge, nine of them contradicted by the record. The web and agent baselines report short excerpts, so much of what they say is not in the evidence they kept; for them "unsupported" often means "not in the excerpt", not "false".
 
 ## What these results do and do not show
 
 **Supported by the evidence here:**
 
 - The SQL pass keeps recall: no true investor was eliminated in 161 held-out deals.
-- Treating missing information as an assumption is necessary: without it 24% of the true investors the solver judged are rejected.
-- The pipeline ranks better than the SQL pass alone at every depth, level with a country deal-count lookup at the top 5 and better from the top 10 down, and far better for investors with few recorded deals.
+- Treating missing information as an assumption is necessary: without it 34% of the true investors the solver judged are rejected.
+- The pipeline ranks better than the SQL pass alone at every depth, better than a country deal-count lookup from the top 5 down, and far better for investors with few recorded deals.
 - The solver is exact and stable on restrictions (97 of 97 rejected, 58 of 58 controls accepted), and its pivotal conditions are faithful (97 of 97).
 - The pipeline is deterministic after the intake; an LLM judge changes its verdict on about one provider in ten between identical runs.
-- On held-out deals none of four LLM baselines beat the pipeline; plain RAG and web search alone were far behind.
+- On held-out deals none of four LLM baselines found the true investor more often than the pipeline; plain RAG and web search alone were far behind.
+- The pipeline's written rationales are the best grounded (93.9% of claims supported, none contradicted, against 81.2% and 9 contradicted for the LLM judge).
 
 **Not supported, or against the pipeline:**
 
 - The restrictions themselves are poor: an audit found 21 of 60 wrong and 19 only partly right. The solver applied all of them exactly. Exactness is only worth having on validated clauses, and no clause is validated by a person yet, so no real deal has produced an `ineligible` verdict.
-- The top of the ranking still leans on deal history: for investors with one to three recorded deals, `full` finds 5% in the top 10. Adding DFI deal history moved the DFIs further up and these investors further down (10% before).
-- The LLM comparisons are small (15 to 30 deals), on an easy subset, run by subagents rather than a pinned model, and on the earlier database.
-- Whether the pipeline's top 10 is more plausible than an LLM's, and whether its rationales are better grounded, is not known until the GPT grading is done. The earlier Claude-graded runs, on a database with wrong deal directions, had the LLM judge ahead on plausibility.
+- The top of the ranking still leans on deal history: for investors with one to three recorded deals, `full` finds 10% in the top 10.
+- The LLM comparisons are small (15 to 30 deals), on an easy subset, and run by subagents rather than a pinned model.
+- Graded for plausibility, the LLM judge and the agent produce better top 10s than the pipeline, on the case studies (nDCG 0.67 and 0.68 against 0.60) and on held-out deals (0.72 and 0.76 against 0.66 on the same 15 deals). The ranking is the weak part.
 
-**A fair reading.** The formal parts earn their place on guarantees (recall, exact and explainable verdicts, missing data, repeatability, speed), and with corrected deal data the ranking is also competitive. What limits the system is the quality and evenness of the clauses, not the machinery.
+**A fair reading.** The formal parts earn their place on guarantees: recall, exact and explainable verdicts, missing data, repeatability, grounded rationales and speed. On ordering the top of the list, an LLM that reads the mandate records is more plausible to a blind grader, while the pipeline finds the historical investor as often. The parts are complementary: the solver should decide who is in and why, and an LLM given the solver's trace can order the eligible top.
 
 ## Limits of this evaluation
 
-- **Held-out deals are silver labels.** One known investor per deal; other good candidates count as misses. The graded held-out test (pending) is meant to soften this.
+- **Held-out deals are silver labels.** One known investor per deal; other good candidates count as misses. The graded held-out test (Test 1d) softens this.
 - **Possible leakage.** Clauses the LLM extracted from dossier and research text, and the web clauses, were not rebuilt. 49 clauses that name a held-out counterparty were removed, but a cruder check still finds 22 of 161 deals where a remaining quote of the true investor contains a word of the counterparty's name; recall@50 is no higher on those (63.6% against 71.2%). Web search and the agent can find the deal itself; the leak flag catches the visible cases.
 - **Concentrated labels.** All recorded deals come from 68 investors, and 64 of them are in the held-out set, so this tests ranking among documented investors. Providers with no direct evidence (82% of the database) are almost absent from the labels.
 - **Offline LLM runs.** See "How the LLM baselines were run": subagent model, batched answers, small samples, no cost figures, and an uninformative paraphrase test for the intake.
 - **Restrictions assumed correct** in Test 2, which the audit shows is false for a third of them. The audit itself was done by an agent, not a person.
+- **Model grader.** Tests 1d, 4 and 5 rest on one GPT model's judgement, run as batched agents rather than an API call per task, with no human check. It shares no model family with the systems, but its grades of the same items have not been compared with a person's.
 - **No human preference test** has been run.
 
 ## Reproducing
@@ -240,7 +276,7 @@ The first three and `report_heldout.py`, `charts.py` need no model. The fourth l
 | `heldout_deals.csv`, `heldout_ranks.csv`, `heldout_summary.csv` | Test 1: the deals, the rank of the true investor per system, the summary table |
 | `restriction_results.csv` | Test 2: every control and violating deal with each system's answer and the judge's rationale |
 | `consistency.csv` | Test 3 |
-| `gpt_casestudy_grades.csv`, `gpt_casestudy_metrics.csv`, `gpt_grounding.csv`, `gpt_heldout_graded.csv` | Tests 4 and 5 and the graded held-out test, once graded |
+| `gpt_casestudy_grades.csv`, `gpt_casestudy_metrics.csv`, `gpt_grounding.csv`, `gpt_heldout_graded.csv` | Tests 1d, 4 and 5, from the GPT grader's answers in `data/private/grading/` |
 | `*_usage.json` | How each LLM stage was run |
 
 `eval/results_archive/` holds two earlier runs. They are not comparable with this one: they used a database in which many dossier deals had investor and investee the wrong way round.
