@@ -38,6 +38,7 @@ Run everything from the repository root with `.venv/bin/python`.
 - Documentation describes one current state. Do not add "first run / second run" history; update the affected doc in the same change.
 - LLM steps run through the API when `ANTHROPIC_API_KEY` is set, or through the offline harness otherwise. The harness rules are in `data/private/llm_tasks/WORKER.md`; see [docs/09_evaluation.md](docs/09_evaluation.md#reproducing).
 - Human-curated inputs live in `data/curation/`. Anything produced by a run lives in `data/private/` or `eval/results/`.
+- Before researching a provider (web or text), check `kb.extraction_log`: it records every earlier attempt, including those that found nothing. `scripts/enrich_web.py --retry` re-researches on purpose.
 
 ## Where things are
 

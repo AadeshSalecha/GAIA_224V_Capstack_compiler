@@ -266,16 +266,23 @@ create index on kb.mandate_clause (canonical_id, field);
 create index on kb.mandate_clause (field, value_term);
 
 -- One row per provider the LLM extractor has processed, so a re-run skips them.
+-- One row per attempt to read mandate facts for a provider: LLM extraction over GAIA text, or web research.
+-- An attempt that kept nothing is a record that we looked and found nothing usable, so a later pass can skip or
+-- retry it on purpose. Fields searched but not found = the six solver fields minus fields_found.
 create table kb.extraction_log (
-  canonical_id  text primary key,
-  extractor     text,
-  n_kept        int,
-  n_rejected    int,                 -- clauses dropped: quote not found in the source text, or a bad term
+  attempt_id    bigint generated always as identity primary key,
+  canonical_id  text not null,
+  extractor     text,                -- llm:<model> (GAIA text), llm:<model>:web (web, API), llm:<model>:web-subagent
+  n_findings    int,                 -- web research: findings returned (quote plus URL); null for GAIA text
+  n_kept        int,                 -- clauses kept
+  n_rejected    int,                 -- web: findings whose quote was not found on the page; text: clauses dropped
+  fields_found  text[],              -- fields with at least one kept clause from this attempt
   input_tokens  int,
   output_tokens int,
-  note          text,
+  note          text,                -- e.g. 'nothing found', 'findings, none usable'
   ran_at        timestamptz default now()
 );
+create index on kb.extraction_log (canonical_id);
 
 -- Current clauses only.
 create view kb.mandate_clause_current as

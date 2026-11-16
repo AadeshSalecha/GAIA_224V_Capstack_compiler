@@ -1,6 +1,9 @@
 """Load gaia.deal_history from GAIA dossier transactions and the public DFI deal file.
 
 Follows docs/03_deal_history.md. Run after load_gaia.py.
+DFI deals: first the seven-market file (extra/dfi_transactions_tara.csv), then, from the full dashboard download
+(extra/dfi_unified_dataset_2026-07-12.csv), single-country deals in EXTRA_COUNTRIES. The extra rows are appended last so
+the ids of the earlier deals do not change (the held-out evaluation refers to them by id).
 """
 import os, re, sys, json
 import pandas as pd
@@ -9,6 +12,12 @@ from common import ROOT, local, snapshot_dir, norm, clean
 SNAP = snapshot_dir(sys.argv[1] if len(sys.argv) > 1 else None)
 CUR = os.path.join(ROOT, "data", "curation")
 FLOOR_YEAR, CAP_USD = 2000, 1_000_000_000
+FULL_DFI = "dfi_unified_dataset_2026-07-12.csv"
+# Hyfin's East African markets, and the rest of South, South-East and East Asia (not in the seven-market file).
+EXTRA_COUNTRIES = ["Kenya", "Tanzania", "Uganda", "Rwanda",
+                   "India", "Sri Lanka", "Nepal", "Bhutan", "Maldives", "Afghanistan",
+                   "Cambodia", "Myanmar", "Malaysia", "Singapore", "Laos", "Timor-Leste",
+                   "China", "Mongolia", "South Korea", "Hong Kong"]
 NOT_VERIFIED = {"not verified", "not disclosed", "undisclosed", "n/a", ""}
 
 def nv(v):
@@ -133,6 +142,14 @@ def main():
             d = pd.to_datetime(s, errors="coerce", dayfirst=False)
             return (None, None) if pd.isna(d) else (d.date(), d.year)
         d = pd.read_csv(os.path.join(SNAP, "extra", "dfi_transactions_tara.csv"), dtype=str, keep_default_na=False)
+        full = os.path.join(SNAP, "extra", FULL_DFI)
+        if os.path.exists(full):
+            x = pd.read_csv(full, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+            x = x[x.country_standardized.isin(EXTRA_COUNTRIES) & (x.is_multi_country != "True")]
+            stats["c_extra_countries"] = len(x)
+            stats["c_other_dfi_skipped"] = int((~x.dfi_source.isin(KEY)).sum())     # e.g. FinDev Canada: no provider row
+            x = x[x.dfi_source.isin(KEY)]
+            d = pd.concat([d, x[d.columns]], ignore_index=True)
         for r in d.itertuples():
             stats["b_total"] += 1
             date, year = parse_date(r.signing_date)

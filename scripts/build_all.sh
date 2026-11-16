@@ -5,9 +5,10 @@ set -e
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
 $PY scripts/load_gaia.py "$@"
+# interviews before deals: they add provider aliases (e.g. "AIIB") that deal-name resolution needs
+[ -f scripts/load_interviews.py ] && $PY scripts/load_interviews.py
 $PY scripts/load_deals.py "$@"
 [ -f scripts/build_clauses.py ] && $PY scripts/build_clauses.py
-[ -f scripts/load_interviews.py ] && $PY scripts/load_interviews.py
 # restore LLM-extracted clauses saved by `scripts/llm_clauses_io.py export` (no API calls)
 $PY scripts/llm_clauses_io.py import
 # re-apply human validations kept in data/curation/validations.csv

@@ -12,7 +12,7 @@ the provider's own website, else 'desk_research' (medium). Nothing is validated,
 Only the institution's name, category and country are sent out. Every provider's raw findings go to
 data/snapshot/<date>/web_enrichment.jsonl, which also makes the run resumable.
 
-Usage: .venv/bin/python scripts/enrich_web.py [--limit N] [--budget USD] [--workers 6] [--ids id1,id2]
+Usage: .venv/bin/python scripts/enrich_web.py [--limit N] [--budget USD] [--workers 6] [--ids id1,id2 | --ids-file F] [--retry]
 After a run: .venv/bin/python scripts/llm_clauses_io.py export   (so a rebuild restores these clauses for free)
 """
 import argparse, io, json, os, re, sys, threading, time
@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 import anthropic, httpx2 as httpx
 from common import local, snapshot_dir
 import extract_mandates as em
+import llm_clauses_io
 
 MODEL = os.environ.get("ENRICH_MODEL", "claude-sonnet-5-5")
 EXTRACTOR = f"llm:{MODEL}:web"
@@ -173,6 +174,8 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--ids")
     ap.add_argument("--ids-file", help="a file with one canonical_id per line")
+    ap.add_argument("--retry", action="store_true", help="research the given ids again even if the log already has them "
+                    "(a new log line is appended; earlier clauses are kept)")
     a = ap.parse_args()
     if a.ids_file:
         a.ids = ",".join(l.strip() for l in open(a.ids_file) if l.strip())
@@ -181,6 +184,10 @@ def main():
     done = set()
     if os.path.exists(log_path):
         done = {json.loads(l)["canonical_id"] for l in open(log_path) if l.strip()}
+    if a.retry:
+        if not a.ids:
+            sys.exit("--retry needs --ids or --ids-file")
+        done -= set(a.ids.split(","))
     with local() as c:
         cur = c.cursor()
         terms = cur.execute("select term_id, kind from kb.vocab_term").fetchall()
@@ -215,7 +222,7 @@ def main():
                     print(f"  failed {r['cid']} {r['name'][:40]}: {type(e).__name__}: {str(e)[:150]}", flush=True)
                     continue
                 kept = 0
-                seen = set()
+                seen, found = set(), set()
                 for cl, src in clauses:
                     vt, slot = cl.value_term, cl.slot if cl.slot in instr else None
                     vmin = vmax = vtext = None
@@ -242,10 +249,15 @@ def main():
                                 (r["cid"], cl.field, cl.polarity, vt, vmin, vmax, vtext, slot,
                                  f"{yr}-01-01" if yr and 1990 <= yr <= 2026 else None,
                                  "high" if own else "medium", kind, cl.quote, src["url"], EXTRACTOR))
-                    kept += 1
+                    kept += 1; found.add(cl.field)
+                rec = {"canonical_id": r["cid"], "findings": checked, "clauses_kept": kept}
+                row = llm_clauses_io.web_attempt_row(dict(rec, by=None, ran_at=None))
+                cur.execute("insert into kb.extraction_log (canonical_id, extractor, n_findings, n_kept, n_rejected, fields_found, note) "
+                            "values (%s,%s,%s,%s,%s,%s,%s)", row[:5] + (sorted(found), row[5]))
                 c.commit()
                 n_clauses += kept; n_prov += 1
                 log.write(json.dumps({"canonical_id": r["cid"], "name": r["name"], "findings": checked, "clauses_kept": kept,
+                                      "by": "api-retry" if a.retry else "api",
                                       "ran_at": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n"); log.flush()
                 if n_prov % 10 == 0:
                     print(f"  {n_prov} providers, {n_clauses} clauses, ${spent['usd']:.2f} ({spent['searches']} searches)", flush=True)
