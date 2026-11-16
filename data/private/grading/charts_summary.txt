@@ -1,0 +1,7 @@
+/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_recall_heldout.png
+/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_dealcount.png
+/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_missing_policy.png
+/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_restrictions.png
+/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_consistency.png
+/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_casestudy.png
+/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_grounding.png

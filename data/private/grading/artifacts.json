@@ -1,0 +1,490 @@
+[
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/coverage/enrichment_targets.csv",
+    "bytes": 486486
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/coverage/provider_coverage.csv",
+    "bytes": 1242730
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/README.txt",
+    "bytes": 2104
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/WORKER.md",
+    "bytes": 2827
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/_key.json",
+    "bytes": 439893
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/charts_summary.txt",
+    "bytes": 491
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/coverage_summary.txt",
+    "bytes": 11470
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/database_restore.log",
+    "bytes": 352
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/grading_runner.py",
+    "bytes": 3821
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/grounding_answers.jsonl",
+    "bytes": 65410
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/grounding_tasks.jsonl",
+    "bytes": 4752446
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/heldout_003_input.jsonl",
+    "bytes": 162767
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/heldout_answers.jsonl",
+    "bytes": 181663
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/heldout_tasks.jsonl",
+    "bytes": 6736374
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/relevance_answers.jsonl",
+    "bytes": 88582
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/relevance_tasks.jsonl",
+    "bytes": 3469258
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/run_manifest.json",
+    "bytes": 1206
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/score_summary.txt",
+    "bytes": 1716
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_casestudy.png",
+    "bytes": 68197
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_consistency.png",
+    "bytes": 61532
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_dealcount.png",
+    "bytes": 51204
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_grounding.png",
+    "bytes": 53182
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_missing_policy.png",
+    "bytes": 38222
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_recall_heldout.png",
+    "bytes": 159325
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/chart_restrictions.png",
+    "bytes": 67257
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_casestudy.png",
+    "bytes": 105954
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_category_market.png",
+    "bytes": 307050
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_concentration.png",
+    "bytes": 101959
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_distribution.png",
+    "bytes": 95208
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_enrichment_effect.png",
+    "bytes": 65998
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_fields.png",
+    "bytes": 79528
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_heldout_recall.png",
+    "bytes": 125709
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_sources.png",
+    "bytes": 168190
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/docs/img/coverage_tiers_by_category.png",
+    "bytes": 109493
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/eval/results/gpt_casestudy_grades.csv",
+    "bytes": 106008
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/eval/results/gpt_casestudy_metrics.csv",
+    "bytes": 6745
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/eval/results/gpt_grounding.csv",
+    "bytes": 147184
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/eval/results/gpt_heldout_graded.csv",
+    "bytes": 9293
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_001.jsonl",
+    "bytes": 2871
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_002.jsonl",
+    "bytes": 4418
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_003.jsonl",
+    "bytes": 3293
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_060.jsonl",
+    "bytes": 2316
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_080.jsonl",
+    "bytes": 3738
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_100.jsonl",
+    "bytes": 2713
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_120.jsonl",
+    "bytes": 3016
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_140.jsonl",
+    "bytes": 2796
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_160.jsonl",
+    "bytes": 2675
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_180.jsonl",
+    "bytes": 2400
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_200.jsonl",
+    "bytes": 2696
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_220.jsonl",
+    "bytes": 2801
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_240.jsonl",
+    "bytes": 2792
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_260.jsonl",
+    "bytes": 3109
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_280.jsonl",
+    "bytes": 2675
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_300.jsonl",
+    "bytes": 2220
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_320.jsonl",
+    "bytes": 2373
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_340.jsonl",
+    "bytes": 2656
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_360.jsonl",
+    "bytes": 3108
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_380.jsonl",
+    "bytes": 2320
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_400.jsonl",
+    "bytes": 2804
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/grounding_420.jsonl",
+    "bytes": 2499
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_001.jsonl",
+    "bytes": 3881
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_002.jsonl",
+    "bytes": 4585
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_003.jsonl",
+    "bytes": 3920
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_060.jsonl",
+    "bytes": 4362
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_100.jsonl",
+    "bytes": 3979
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_120.jsonl",
+    "bytes": 3879
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_140.jsonl",
+    "bytes": 3971
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_160.jsonl",
+    "bytes": 3854
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_180.jsonl",
+    "bytes": 4390
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_200.jsonl",
+    "bytes": 4471
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_220.jsonl",
+    "bytes": 4078
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_240.jsonl",
+    "bytes": 3862
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_260.jsonl",
+    "bytes": 4276
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_280.jsonl",
+    "bytes": 4342
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_300.jsonl",
+    "bytes": 4007
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_320.jsonl",
+    "bytes": 4517
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_340.jsonl",
+    "bytes": 4498
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_360.jsonl",
+    "bytes": 4093
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_380.jsonl",
+    "bytes": 4575
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_400.jsonl",
+    "bytes": 4489
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_420.jsonl",
+    "bytes": 4521
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_440.jsonl",
+    "bytes": 3970
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_460.jsonl",
+    "bytes": 4593
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_480.jsonl",
+    "bytes": 3979
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_500.jsonl",
+    "bytes": 4626
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_520.jsonl",
+    "bytes": 4525
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_540.jsonl",
+    "bytes": 4393
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_560.jsonl",
+    "bytes": 4002
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_580.jsonl",
+    "bytes": 4199
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_600.jsonl",
+    "bytes": 4348
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_620.jsonl",
+    "bytes": 4409
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_640.jsonl",
+    "bytes": 4058
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_660.jsonl",
+    "bytes": 4639
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_680.jsonl",
+    "bytes": 4485
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_700.jsonl",
+    "bytes": 4507
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_720.jsonl",
+    "bytes": 4126
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_740.jsonl",
+    "bytes": 4305
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_760.jsonl",
+    "bytes": 4428
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_780.jsonl",
+    "bytes": 4040
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_80.jsonl",
+    "bytes": 4196
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_800.jsonl",
+    "bytes": 4288
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/heldout_820.jsonl",
+    "bytes": 3309
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_001.jsonl",
+    "bytes": 4916
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_002.jsonl",
+    "bytes": 5052
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_003.jsonl",
+    "bytes": 4952
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_060.jsonl",
+    "bytes": 4505
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_100.jsonl",
+    "bytes": 5201
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_120.jsonl",
+    "bytes": 4407
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_140.jsonl",
+    "bytes": 4930
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_160.jsonl",
+    "bytes": 4928
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_180.jsonl",
+    "bytes": 3112
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_180_partial.jsonl",
+    "bytes": 1710
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_200.jsonl",
+    "bytes": 4184
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_200_partial.jsonl",
+    "bytes": 544
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_220.jsonl",
+    "bytes": 4871
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_240.jsonl",
+    "bytes": 5089
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_260.jsonl",
+    "bytes": 4756
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_280.jsonl",
+    "bytes": 4806
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_300.jsonl",
+    "bytes": 4567
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_320.jsonl",
+    "bytes": 4965
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_340.jsonl",
+    "bytes": 4689
+  },
+  {
+    "path": "/workspace/GAIA_224V_Capstack_compiler/data/private/grading/batches/relevance_80.jsonl",
+    "bytes": 4798
+  }
+]

@@ -1,8 +1,67 @@
 canonical_id,priority,name,category,home_market,in_eval,in_focus_cohort,n_deals,n_fields_direct,evidence_score,missing_fields,has_website
+TARA-01891,1,Africa50,Asset Manager / Fund,Global / none,True,False,0,0,0.375,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-01894,1,African Frontier Capital,Asset Manager / Fund,Global / none,True,False,0,0,0.375,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02029,1,Camco Clean Energy,Asset Manager / Fund,Global / none,True,False,0,0,0.375,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02104,1,E3 Capital,Asset Manager / Fund,Global / none,True,False,0,0,0.375,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02527,1,Sunfunder,Non-Bank Financial Institution (NBFI),Global / none,True,False,0,0,0.375,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02604,1,Washakie Capital,Non-Bank Financial Institution (NBFI),Global / none,True,False,0,0,0.725,"geography,instrument,sector,ticket,tenor,currency",False
+G224-00031,1,Renewable Energy Performance Platform 2 (REPP 2.0),Apex / Wholesale Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-00222,1,Kejora Capital,Asset Manager / Fund,Indonesia,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-00509,1,AC Ventures,Asset Manager / Fund,Indonesia,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-01095,1,Touchstone Partners,Asset Manager / Fund,Vietnam,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-02062,1,Climate Fund Managers,Asset Manager / Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02115,1,EDFI Management Company,Asset Manager / Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02546,1,Temasek Holdings,Sovereign Wealth Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-03510,1,Living Lab Ventures,Asset Manager / Fund,Indonesia,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06296,1,IndusAge Partners,Asset Manager / Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06297,1,Novastar Ventures,Asset Manager / Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06318,1,Blume Ventures,Asset Manager / Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06335,1,Global Climate Partnership Fund (GCPF),Apex / Wholesale Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06345,1,BASF Venture Capital,Strategic Corporate / Captive Finance,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06389,1,Eco-business II Sub-Fund,Asset Manager / Fund,Global / none,True,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-02085,1,Decathlon Capital Partners,Non-Bank Financial Institution (NBFI),Global / none,True,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02191,1,Generate Capital,Asset Manager / Fund,Global / none,True,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02219,1,Gravity Climate Fund,Asset Manager / Fund,Global / none,True,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02286,1,Keyframe,Asset Manager / Fund,Global / none,True,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02210,1,Good Energies Foundation,Foundation / Philanthropy,Global / none,True,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-02581,1,Triodos Investment Management,Asset Manager / Fund,Global / none,True,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06290,1,Global Innovation Fund (GIF),Asset Manager / Fund,Global / none,True,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06432,1,Acumen Fund Inc.,Asset Manager / Fund,Pakistan,True,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-06568,1,UOB Venture Management Private Limited,Asset Manager / Fund,Indonesia,True,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-KE-SPEARHEADAFRICAINFRASTRUCTUREFUN,1,Spearhead Africa Infrastructure Fund (SAIF),Asset Manager / Fund,Kenya,True,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-KE-TRANSCENTURY,1,TransCentury PLC,Strategic Corporate / Captive Finance,Kenya,True,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-02043,1,Celsius Industries,Asset Manager / Fund,Global / none,True,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02118,1,EDP Ventures,Strategic Corporate / Captive Finance,Global / none,True,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02125,1,Elemental Impact,Asset Manager / Fund,Global / none,True,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02176,1,Fortescue Energy Ventures,Strategic Corporate / Captive Finance,Global / none,True,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02245,1,I Squared Capital,Asset Manager / Fund,Global / none,True,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02529,1,SunSeed,Asset Manager / Fund,Global / none,True,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02542,1,Taranis Carbon Ventures,Asset Manager / Fund,Global / none,True,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02605,1,Wavelength,Asset Manager / Fund,Global / none,True,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
+TARA-02303,1,LeapFrog Investments,Asset Manager / Fund,Global / none,True,True,0,3,2.0,"ticket,tenor,currency",False
+TARA-02701,1,Indonesia Investment Authority (INA),Sovereign Wealth Fund,Indonesia,True,False,0,0,2.0,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-00048,1,Community Bank Bangladesh PLC,Commercial Bank (Private Domestic),Bangladesh,True,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-00302,1,Bank BRI (PT Bank Rakyat Indonesia Tbk),Commercial Bank (Private Domestic),Indonesia,True,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-00496,1,PT. Bank DBS Indonesia,Commercial Bank (Private Domestic),Indonesia,True,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",True
+TARA-00998,1,Banpu NEXT (Banpu PCL),Strategic Corporate / Captive Finance,Thailand,True,True,0,2,2.475,"instrument,ticket,tenor,currency",True
+TARA-01088,1,VinaCapital Group,Strategic Corporate / Captive Finance,Vietnam,True,True,0,2,2.475,"sector,ticket,tenor,currency",False
+TARA-06403,1,responsAbility Investments AG,Asset Manager / Fund,Global / none,True,True,0,2,2.475,"sector,ticket,tenor,currency",True
+TARA-06502,1,Lendable Asset Management LLC,Asset Manager / Fund,Bangladesh,True,True,0,2,2.875,"instrument,ticket,tenor,currency",False
+TARA-KE-KENYACLIMATEVENTURESKCV,1,Kenya Climate Ventures Limited (KCV),Asset Manager / Fund,Kenya,True,True,0,2,2.975,"geography,ticket,tenor,currency",True
+TARA-02490,1,Shell Foundation,Foundation / Philanthropy,Global / none,True,True,0,3,3.375,"ticket,tenor,currency",True
+TARA-06520,1,Pentagreen Capital Fund Management Pte. Ltd,Asset Manager / Fund,Bangladesh,True,True,0,3,3.375,"ticket,tenor,currency",False
+TARA-06532,1,Sarona Asset Management Inc.,Asset Manager / Fund,Bangladesh,True,True,0,3,3.375,"ticket,tenor,currency",False
+TARA-KE-AFRICAENTERPRISECHALLENGEFUNDAEC,1,Africa Enterprise Challenge Fund (AECF),Non-Bank Financial Institution (NBFI),Kenya,True,True,0,3,3.375,"ticket,tenor,currency",True
+TARA-02785,1,DBS Bank,Commercial Bank (International),Global / none,True,True,0,3,3.475,"instrument,tenor,currency",True
+TARA-06517,1,Nexus for Development,Asset Manager / Fund,Bangladesh,True,True,0,3,3.475,"instrument,tenor,currency",True
+TARA-00243,1,Bank Tabungan Negara (BTN),Commercial Bank (Private Domestic),Indonesia,True,True,0,3,3.675,"ticket,tenor,currency",True
+TARA-01019,1,Asia Commercial Bank (ACB),Commercial Bank (Private Domestic),Vietnam,True,True,0,3,3.675,"ticket,tenor,currency",True
+TARA-03159,1,Mitsubishi HC Capital,Asset Manager / Fund,Japan,True,True,0,3,3.675,"ticket,tenor,currency",True
+TARA-06434,1,ADB Frontier,Asset Manager / Fund,Thailand,True,True,0,3,3.675,"ticket,tenor,currency",False
+TARA-01744,1,TPBank (TienPhong Commercial JSB),Commercial Bank (Private Domestic),Vietnam,True,True,0,4,4.075,"ticket,currency",True
 TARA-01177,3,Pakistan Poverty Alleviation Fund (PPAF),Apex / Wholesale Fund,Pakistan,False,True,1,3,3.375,"ticket,tenor,currency",True
 TARA-06546,3,Bill &#038; Melinda Gates Foundation,Foundation / Philanthropy,Bangladesh,False,True,1,3,3.375,"ticket,tenor,currency",True
 TARA-06264,3,The Currency Exchange Fund (TCX),Apex / Wholesale Fund,Global / none,False,True,0,2,1.8,"instrument,sector,ticket,tenor",True
-TARA-02303,3,LeapFrog Investments,Asset Manager / Fund,Global / none,False,True,0,3,2.0,"ticket,tenor,currency",False
 TARA-00278,3,Sinar Mas Group,Strategic Corporate / Captive Finance,Indonesia,False,True,0,2,2.275,"geography,instrument,ticket,currency",True
 TARA-00271,3,PT PLN (Perusahaan Listrik Negara),Strategic Corporate / Captive Finance,Indonesia,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
 TARA-00287,3,PT TotalEnergies Indonesia,Strategic Corporate / Captive Finance,Indonesia,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
@@ -14,12 +73,10 @@ TARA-00871,3,Pilipinas Shell / Shell Recharge,Strategic Corporate / Captive Fina
 TARA-00993,3,Metropolitan Electricity Authority (MEA),Strategic Corporate / Captive Finance,Thailand,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
 TARA-00994,3,Provincial Electricity Authority (PEA),Strategic Corporate / Captive Finance,Thailand,False,True,0,2,2.475,"instrument,ticket,tenor,currency",False
 TARA-00997,3,Gulf Energy Development PCL,Strategic Corporate / Captive Finance,Thailand,False,True,0,2,2.475,"instrument,ticket,tenor,currency",False
-TARA-00998,3,Banpu NEXT (Banpu PCL),Strategic Corporate / Captive Finance,Thailand,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
 TARA-01000,3,Sharge Management Co.,Strategic Corporate / Captive Finance,Thailand,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
 TARA-01001,3,EVLOMO,Strategic Corporate / Captive Finance,Thailand,False,True,0,2,2.475,"instrument,ticket,tenor,currency",False
 TARA-01002,3,Swap & Go (PTT),Strategic Corporate / Captive Finance,Thailand,False,True,0,2,2.475,"instrument,ticket,tenor,currency",False
 TARA-01003,3,Oyika (Thailand),Strategic Corporate / Captive Finance,Thailand,False,True,0,2,2.475,"instrument,ticket,tenor,currency",False
-TARA-01088,3,VinaCapital Group,Strategic Corporate / Captive Finance,Vietnam,False,True,0,2,2.475,"sector,ticket,tenor,currency",False
 TARA-01197,3,Fauji Foundation,Strategic Corporate / Captive Finance,Pakistan,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
 TARA-02307,3,Lendable,Non-Bank Financial Institution (NBFI),Global / none,False,True,0,2,2.475,"sector,ticket,tenor,currency",False
 TARA-02888,3,"Cagayan Electric Power & Light Company, INC.",Strategic Corporate / Captive Finance,Philippines,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
@@ -28,7 +85,6 @@ TARA-03035,3,Scatec Solar Bangladesh B.V.,Strategic Corporate / Captive Finance,
 TARA-03099,3,Xurya,Strategic Corporate / Captive Finance,Indonesia,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
 TARA-06218,3,Burj Capital,Asset Manager / Fund,Pakistan,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
 TARA-06309,3,ENGIE Rassembleurs d'Energies,Strategic Corporate / Captive Finance,Global / none,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
-TARA-06403,3,responsAbility Investments AG,Asset Manager / Fund,Global / none,False,True,0,2,2.475,"sector,ticket,tenor,currency",True
 TARA-06463,3,Community Investment Management,Asset Manager / Fund,Indonesia,False,True,0,2,2.475,"sector,ticket,tenor,currency",True
 TARA-KE-STARSIGHTPREMIERENERGYFINANCE,3,Starsight Premier Energy Finance Limited,Non-Bank Financial Institution (NBFI),Kenya,False,True,0,2,2.475,"instrument,ticket,tenor,currency",False
 TARA-RW-BASIGORWANDA,3,BasiGo Rwanda Limited,Strategic Corporate / Captive Finance,Rwanda,False,True,0,2,2.475,"instrument,ticket,tenor,currency",True
@@ -93,7 +149,6 @@ TARA-02747,3,Toyota Ventures,Asset Manager / Fund,Global / none,False,True,0,2,2
 TARA-03462,3,Saratoga Investama Sedaya,Asset Manager / Fund,Indonesia,False,True,0,2,2.875,"geography,ticket,tenor,currency",True
 TARA-06226,3,Shikoku Electric Power Company,Strategic Corporate / Captive Finance,Japan,False,True,0,2,2.875,"geography,ticket,tenor,currency",False
 TARA-06483,3,Global Social Impact Investments,Asset Manager / Fund,Philippines,False,True,0,2,2.875,"instrument,ticket,tenor,currency",True
-TARA-06502,3,Lendable Asset Management LLC,Asset Manager / Fund,Bangladesh,False,True,0,2,2.875,"instrument,ticket,tenor,currency",False
 TARA-KE-ECLOFKENYA,3,ECLOF Kenya,Microfinance Institution (MFI),Kenya,False,True,0,2,2.875,"instrument,ticket,tenor,currency",True
 TARA-RW-JALIFINANCE,3,JALI FINANCE LTD.,Non-Bank Financial Institution (NBFI),Rwanda,False,True,0,2,2.875,"instrument,ticket,tenor,currency",False
 TARA-00217,3,Clipan Finance (PT Clipan Finance Indonesia Tbk),Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,2,2.9,"geography,instrument,ticket,tenor",True
@@ -105,7 +160,6 @@ DHAMANA-UG-STANBICUGANDA,3,Stanbic Bank Uganda Limited,Commercial Bank (Private 
 TARA-00008,3,IPDC Finance PLC,Strategic Corporate / Captive Finance,Bangladesh,False,True,0,2,2.975,"geography,ticket,tenor,currency",True
 TARA-00289,3,Grab Financial Group Indonesia,Strategic Corporate / Captive Finance,Indonesia,False,True,0,2,2.975,"geography,ticket,tenor,currency",True
 TARA-00915,3,Ngern Tid Lor PCL (TIDLOR),Non-Bank Financial Institution (NBFI),Thailand,False,True,0,2,2.975,"instrument,ticket,tenor,currency",True
-TARA-KE-KENYACLIMATEVENTURESKCV,3,Kenya Climate Ventures Limited (KCV),Asset Manager / Fund,Kenya,False,True,0,2,2.975,"geography,ticket,tenor,currency",True
 TARA-KE-MOGOAUTO,3,Mogo Auto Limited,Non-Bank Financial Institution (NBFI),Kenya,False,True,0,2,2.975,"instrument,ticket,tenor,currency",False
 TARA-RW-AFRICANLOCALCURRENCYBONDFUNDALCB,3,African Local Currency Bond Fund (ALCB Fund) - managed by Cygnum Capital,Asset Manager / Fund,Rwanda,False,True,0,2,2.975,"geography,ticket,tenor,currency",False
 TARA-00218,3,Maybank Finance Indonesia,Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,3,3.0,"instrument,ticket,tenor",True
@@ -192,7 +246,6 @@ TARA-01202,3,Aga Khan Foundation Pakistan,Foundation / Philanthropy,Pakistan,Fal
 TARA-01205,3,FINCA Microfinance Bank Pakistan (now ABHI Microfinance Bank),Microfinance Institution (MFI),Pakistan,False,True,0,3,3.375,"ticket,tenor,currency",True
 TARA-01208,3,Acumen Climate Action Pakistan Cooperatief U.A.,Asset Manager / Fund,Pakistan,False,True,0,3,3.375,"ticket,tenor,currency",False
 TARA-02342,3,Mitsubishi UFJ Financial Group (MUFG),Commercial Bank (International),Japan,False,True,0,3,3.375,"ticket,tenor,currency",False
-TARA-02490,3,Shell Foundation,Foundation / Philanthropy,Global / none,False,True,0,3,3.375,"ticket,tenor,currency",True
 TARA-02787,3,UOB,Commercial Bank (International),Global / none,False,True,0,3,3.375,"ticket,tenor,currency",True
 TARA-02814,3,Indonesia – LPDP Green lines,Foundation / Philanthropy,Indonesia,False,True,0,3,3.375,"ticket,tenor,currency",True
 TARA-03107,3,Japan Investment Corporation (JIC),Sovereign Wealth Fund,Japan,False,True,0,3,3.375,"ticket,tenor,currency",True
@@ -206,9 +259,6 @@ TARA-04374,3,Fukuoka Chuo Bank,Commercial Bank (Private Domestic),Japan,False,Tr
 TARA-04376,3,Higashi-Nippon Bank,Commercial Bank (Private Domestic),Japan,False,True,0,2,3.375,"sector,ticket,tenor,currency",False
 TARA-04387,3,Okinawa Kaiho Bank,Commercial Bank (Private Domestic),Japan,False,True,0,2,3.375,"sector,ticket,tenor,currency",False
 TARA-06443,3,Audacy,Asset Manager / Fund,Indonesia,False,True,0,3,3.375,"ticket,tenor,currency",False
-TARA-06520,3,Pentagreen Capital Fund Management Pte. Ltd,Asset Manager / Fund,Bangladesh,False,True,0,3,3.375,"ticket,tenor,currency",False
-TARA-06532,3,Sarona Asset Management Inc.,Asset Manager / Fund,Bangladesh,False,True,0,3,3.375,"ticket,tenor,currency",False
-TARA-KE-AFRICAENTERPRISECHALLENGEFUNDAEC,3,Africa Enterprise Challenge Fund (AECF),Non-Bank Financial Institution (NBFI),Kenya,False,True,0,3,3.375,"ticket,tenor,currency",True
 TARA-KE-EQUITYKENYA,3,Equity Bank Kenya Limited,Commercial Bank (Private Domestic),Kenya,False,True,0,3,3.375,"ticket,tenor,currency",True
 TARA-KE-HFCB,3,HFCB Limited,Non-Bank Financial Institution (NBFI),Kenya,False,True,0,3,3.375,"ticket,tenor,currency",True
 TARA-KE-MICROENTERPRISESSUPPORTPROGRAMME,3,Micro Enterprises Support Programme Trust (MESPT),Non-Bank Financial Institution (NBFI),Kenya,False,True,0,3,3.375,"ticket,tenor,currency",True
@@ -223,9 +273,7 @@ TARA-00249,3,Bank Jago,Commercial Bank (Private Domestic),Indonesia,False,True,0
 TARA-00290,3,Amartha Mikro Fintek,Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,2,3.4,"instrument,sector,ticket,tenor",True
 TARA-05978,3,PT Caturnusa Sejahtera Finance,Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,3,3.4,"geography,ticket,tenor",True
 DHAMANA-TZ-TANZANIAAGRICULTURALDEVELOPMENT,3,TANZANIA AGRICULTURAL DEVELOPMENT BANK LIMITED,State-Owned / Policy Bank,Tanzania,False,True,0,2,3.475,"instrument,ticket,tenor,currency",True
-TARA-02785,3,DBS Bank,Commercial Bank (International),Global / none,False,True,0,3,3.475,"instrument,tenor,currency",True
 TARA-06244,3,SBI Holdings,Asset Manager / Fund,Japan,False,True,0,3,3.475,"instrument,ticket,currency",True
-TARA-06517,3,Nexus for Development,Asset Manager / Fund,Bangladesh,False,True,0,3,3.475,"instrument,tenor,currency",True
 TARA-KE-KCBKENYA,3,KCB Bank Kenya Limited,Commercial Bank (Private Domestic),Kenya,False,True,0,3,3.475,"ticket,tenor,currency",True
 TARA-00914,3,Toyota Leasing (Thailand) Co.,Strategic Corporate / Captive Finance,Thailand,False,True,0,3,3.55,"ticket,tenor,currency",True
 TARA-01011,3,Krungsri First Choice / Ayudhya Capital,Non-Bank Financial Institution (NBFI),Thailand,False,True,0,3,3.55,"ticket,tenor,currency",False
@@ -237,11 +285,9 @@ TARA-00038,3,Bangladesh Krishi Bank,State-Owned / Policy Bank,Bangladesh,False,T
 TARA-00078,3,Islami Bank Bangladesh PLC,Commercial Bank (Private Domestic),Bangladesh,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-00080,3,Social Islami Bank PLC,Commercial Bank (Private Domestic),Bangladesh,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-00216,3,Mandiri Tunas Finance,Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,3,3.675,"ticket,tenor,currency",True
-TARA-00243,3,Bank Tabungan Negara (BTN),Commercial Bank (Private Domestic),Indonesia,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-00246,3,Bank Permata,Commercial Bank (Private Domestic),Indonesia,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-00419,3,IDLC Finance PLC,Non-Bank Financial Institution (NBFI),Bangladesh,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-00780,3,HSBC Philippines,Commercial Bank (International),Philippines,False,True,0,3,3.675,"ticket,tenor,currency",True
-TARA-01019,3,Asia Commercial Bank (ACB),Commercial Bank (Private Domestic),Vietnam,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-01125,3,F88,Non-Bank Financial Institution (NBFI),Vietnam,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-01152,3,Industrial & Commercial Bank of China (ICBC) Pakistan,Commercial Bank (Private Domestic),Pakistan,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-01219,3,Bangkok Bank Public Co. Ltd.,Commercial Bank (Private Domestic),Philippines,False,True,0,3,3.675,"ticket,tenor,currency",True
@@ -254,7 +300,6 @@ TARA-01696,3,TISCO Bank Public Company Limited,Commercial Bank (Private Domestic
 TARA-01736,3,OCB (Orient Commercial JSB),Commercial Bank (Private Domestic),Vietnam,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-01842,3,Post and Telecommunication Finance Company (PTF),Non-Bank Financial Institution (NBFI),Vietnam,False,True,0,2,3.675,"sector,ticket,tenor,currency",True
 TARA-01846,3,Kexim Vietnam Leasing Company,Non-Bank Financial Institution (NBFI),Vietnam,False,True,0,2,3.675,"sector,ticket,tenor,currency",False
-TARA-03159,3,Mitsubishi HC Capital,Asset Manager / Fund,Japan,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-05909,3,PT BANK MNC INTERNASIONAL Tbk,Commercial Bank (Private Domestic),Indonesia,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-05916,3,PT BANK MIZUHO INDONESIA,Commercial Bank (Private Domestic),Indonesia,False,True,0,2,3.675,"instrument,ticket,tenor,currency",True
 TARA-05967,3,"CITIBANK, N.A.",Commercial Bank (International),Indonesia,False,True,0,3,3.675,"ticket,tenor,currency",True
@@ -284,7 +329,6 @@ TARA-06082,3,PT FAZZ CAPITAL FINANCE,Non-Bank Financial Institution (NBFI),Indon
 TARA-06085,3,Anadana Global Multifinance,Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,2,3.675,"sector,ticket,tenor,currency",True
 TARA-06093,3,PT LIUGONG FINANCE INDONESIA,Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,3,3.675,"ticket,tenor,currency",True
 TARA-06238,3,SoftBank Corp,Asset Manager / Fund,Japan,False,True,0,2,3.675,"sector,ticket,tenor,currency",True
-TARA-06434,3,ADB Frontier,Asset Manager / Fund,Thailand,False,True,0,3,3.675,"ticket,tenor,currency",False
 TARA-06068,3,PT Modalku Finansial Indonesia,Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,3,3.7,"geography,sector,ticket",False
 TARA-01217,3,Australia and New Zealand Banking Group Limited,Commercial Bank (Private Domestic),Philippines,False,True,0,3,3.9,"sector,ticket,tenor",False
 TARA-06019,3,PT Usaha Pembiayaan Reliance Indonesia,Non-Bank Financial Institution (NBFI),Indonesia,False,True,0,3,3.9,"sector,ticket,tenor",False
@@ -302,7 +346,6 @@ TARA-06444,4,Bach Khang Viet Nam Company Limited,REVIEW,Vietnam,False,False,0,0,
 TARA-01952,4,Atel Capital,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,0.725,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02028,4,Camber Road Partners,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,0.725,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02068,4,Columbia Lake Partners,Asset Manager / Fund,Global / none,False,False,0,0,0.725,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02604,4,Washakie Capital,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,0.725,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-01866,4,8090,Asset Manager / Fund,Global / none,False,False,0,0,0.775,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-01871,4,Accrete,Asset Manager / Fund,Global / none,False,False,0,0,0.775,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-01972,4,Banco de Desenvolvimento de Minas Gerais (BDMG),State-Owned / Policy Bank,Global / none,False,False,0,0,0.775,"geography,instrument,sector,ticket,tenor,currency",True
@@ -712,7 +755,6 @@ G224-00025,4,Fanisi Capital,Asset Manager / Fund,Kenya,False,False,0,0,1.075,"ge
 G224-00027,4,African Rivers Fund III L.P.,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
 G224-00029,4,COVID-19 Emerging and Frontier Market MSME Support Fund,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
 G224-00030,4,COVID-19 Energy Access Relief Fund (EARF),Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
-G224-00031,4,Renewable Energy Performance Platform 2 (REPP 2.0),Apex / Wholesale Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
 G224-00032,4,Soluti Finance East Africa Limited,Non-Bank Financial Institution (NBFI),Kenya,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
 G224-00033,4,IHS Kenya Green Housing Fund,Asset Manager / Fund,Kenya,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-00104,4,Nabolok,Microfinance Institution (MFI),Bangladesh,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
@@ -757,7 +799,6 @@ TARA-00200,4,GDP Venture,Asset Manager / Fund,Indonesia,False,False,0,0,1.075,"g
 TARA-00207,4,PT SMF (Sarana Multigriya Finansial),Apex / Wholesale Fund,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00209,4,PT Permodalan BMT Ventura,Apex / Wholesale Fund,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00221,4,Merah Putih Fund,Asset Manager / Fund,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-00222,4,Kejora Capital,Asset Manager / Fund,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00279,4,CT Corp (Para Group / Chairul Tanjung),Strategic Corporate / Captive Finance,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00280,4,Bakrie Group,Strategic Corporate / Captive Finance,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00282,4,Mayapada Group,Strategic Corporate / Captive Finance,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
@@ -811,7 +852,6 @@ TARA-02427,4,Plural Finance,Non-Bank Financial Institution (NBFI),Global / none,
 TARA-02464,4,Rockefeller,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02491,4,Siemens Energy,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02543,4,TD Bank,Commercial Bank (International),Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-02546,4,Temasek Holdings,Sovereign Wealth Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02611,4,Wells Fargo,Commercial Bank (International),Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02624,4,Ørsted Ventures,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02842,4,AC Ventures V L.P.,Asset Manager / Fund,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
@@ -975,7 +1015,6 @@ TARA-03494,4,Kinesys Group,Asset Manager / Fund,Indonesia,False,False,0,0,1.075,
 TARA-03502,4,TPL eVentures,Asset Manager / Fund,Pakistan,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-03503,4,Fatima Ventures,Asset Manager / Fund,Pakistan,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-03508,4,917 Ventures,Asset Manager / Fund,Philippines,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-03510,4,Living Lab Ventures,Asset Manager / Fund,Indonesia,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-03516,4,r-ventures,Asset Manager / Fund,Bangladesh,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-03518,4,Endurance Capital,Asset Manager / Fund,Vietnam,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-03530,4,JG Digital Equity Ventures,Asset Manager / Fund,Philippines,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1144,8 +1183,6 @@ TARA-06288,4,Bouygues Group,Strategic Corporate / Captive Finance,Global / none,
 TARA-06291,4,Sofina SA,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06293,4,Jacobs Douwe Egberts,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06295,4,Women Entrepreneurs Finance Initiative (We-FI),Apex / Wholesale Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-06296,4,IndusAge Partners,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-06297,4,Novastar Ventures,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06298,4,Elevar Equity,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06299,4,Actis Capital LLP,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06301,4,PepsiCo Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1158,7 +1195,6 @@ TARA-06311,4,The Rockefeller Foundation,Foundation / Philanthropy,Global / none,
 TARA-06312,4,Cordaid Investment Management BV,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06315,4,Chan Zuckerberg Initiative (CZI),Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06317,4,Small Enterprise Assistance Funds (SEAF),Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-06318,4,Blume Ventures,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06319,4,Abler Nordic,Apex / Wholesale Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06320,4,Mercy Corps,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06321,4,Eight Roads,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1171,7 +1207,6 @@ TARA-06327,4,Sorenson Impact Foundation,Foundation / Philanthropy,Global / none,
 TARA-06328,4,Argidius Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06331,4,Bank of America Corporation (BofA),Commercial Bank (International),Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06333,4,Prudential Insurance Company of America,Insurance Company,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-06335,4,Global Climate Partnership Fund (GCPF),Apex / Wholesale Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06338,4,Ashoka,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06339,4,Ant Financial,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06340,4,Temasek Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1179,7 +1214,6 @@ TARA-06341,4,Engie Electrabel,Strategic Corporate / Captive Finance,Global / non
 TARA-06342,4,Save the Children Global Ventures,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06343,4,Lazard Asset Management,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06344,4,Media Development Investment Fund (MDIF),Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-06345,4,BASF Venture Capital,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06346,4,PG Impact Investments,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-06347,4,Philips,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06349,4,Bank of New York Mellon Corporation (BNY Mellon),Commercial Bank (International),Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1206,7 +1240,6 @@ TARA-06381,4,Hivos,Foundation / Philanthropy,Global / none,False,False,0,0,1.075
 TARA-06386,4,Allianz Global Investors (AGI),Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06387,4,Gray Matters Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06388,4,Oxfam-Solidarité,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-06389,4,Eco-business II Sub-Fund,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06393,4,The Fred Hollows Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06394,4,Gawa Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06395,4,Global Fund for Coral Reefs,Foundation / Philanthropy,Global / none,False,False,0,0,1.075,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1632,20 +1665,16 @@ TARA-02002,4,Blue Earth Capital - Private Equity,Asset Manager / Fund,Global / n
 TARA-02033,4,Capchase,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02056,4,CircularIT Ventures,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02060,4,Clean Energy Finance Corporation,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02085,4,Decathlon Capital Partners,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02114,4,EDF Pulse Ventures,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02121,4,EIC Accelerator,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02130,4,Enduring Planet,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02140,4,EQT Active Core Infrastructure,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02151,4,EXIST,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02158,4,Farnam Street,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02191,4,Generate Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02219,4,Gravity Climate Fund,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02231,4,Hannon Armstrong / HASI,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02239,4,Homecoming Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02243,4,Humble Growth,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02267,4,Innov'up,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02286,4,Keyframe,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02288,4,Kiilto Ventures,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02309,4,Lendistry,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02318,4,M&G Investments/Infracapital,Asset Manager / Fund,Global / none,False,False,0,0,1.125,"geography,instrument,sector,ticket,tenor,currency",False
@@ -1722,7 +1751,6 @@ TARA-02128,4,Emerson Collective,Foundation / Philanthropy,Global / none,False,Fa
 TARA-02136,4,"Engie New Ventures (corporate VC, family-like governance)",Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02185,4,Galvanize Climate Solutions,Asset Manager / Fund,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02193,4,Generation Investment Management,Asset Manager / Fund,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-02210,4,Good Energies Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02213,4,Gordon and Betty Moore Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02214,4,Gore Street,Asset Manager / Fund,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02217,4,Grantham Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1793,7 +1821,6 @@ TARA-02559,4,The Rausing family (Tetra Laval) – Impetus/Arcadia links,Foundati
 TARA-02563,4,TIAA,Insurance Company,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02570,4,TPG,Asset Manager / Fund,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02576,4,Treehouse Investments,Asset Manager / Fund,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02581,4,Triodos Investment Management,Asset Manager / Fund,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02599,4,Vulcan Capital,Family Office,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02602,4,Walton Family Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02608,4,Wellcome Trust,Foundation / Philanthropy,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1845,7 +1872,6 @@ TARA-02831,4,Austria – AWS/OeKB green lines,State-Owned / Policy Bank,Global /
 TARA-02834,4,Coefficient Giving (formerly Open Philanthropy),Foundation / Philanthropy,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02835,4,AKO Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02836,4,Sergey Brin Family Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-06290,4,Global Innovation Fund (GIF),Asset Manager / Fund,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06369,4,ABN AMRO Bank N.V.,Commercial Bank (International),Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06400,4,Assicurazioni Generali S.p.A.,Insurance Company,Global / none,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06550,4,The David and Lucile Packard Foundation,Foundation / Philanthropy,Bangladesh,False,False,0,0,1.475,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1912,7 +1938,6 @@ TARA-03256,4,Cordoba Logistics & Ventures,Asset Manager / Fund,Pakistan,False,Fa
 TARA-03304,4,Satria Daulat Global,Asset Manager / Fund,Indonesia,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06241,4,FE Indorama Agro LLC,Strategic Corporate / Captive Finance,Thailand,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06431,4,100x Impact,Asset Manager / Fund,Indonesia,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-06432,4,Acumen Fund Inc.,Asset Manager / Fund,Pakistan,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06435,4,Affirma Capital,Asset Manager / Fund,Indonesia,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06440,4,ARUN Seed,Asset Manager / Fund,Bangladesh,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-06441,4,ASEAN Foundation,Foundation / Philanthropy,Indonesia,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1939,7 +1964,6 @@ TARA-06544,4,Temasek International Pte Ltd,Sovereign Wealth Fund,Vietnam,False,F
 TARA-06545,4,The Big Heart Foundation,Foundation / Philanthropy,Bangladesh,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06559,4,Thousand Currents,Asset Manager / Fund,Bangladesh,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-06560,4,Toraja Cultural &#038; Sustainability Center,Family Office,Indonesia,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-06568,4,UOB Venture Management Private Limited,Asset Manager / Fund,Indonesia,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-KE-ACCESSKENYA,4,Access Bank (Kenya) PLC,Commercial Bank (Private Domestic),Kenya,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-KE-AFRICAKENYA,4,Bank of Africa Kenya Limited,Commercial Bank (Private Domestic),Kenya,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-KE-CENTUMINVESTMENT,4,Centum Investment Company PLC,Strategic Corporate / Captive Finance,Kenya,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1948,8 +1972,6 @@ TARA-KE-JUBILEEINSURANCEKENYA,4,Jubilee Insurance Kenya,Insurance Company,Kenya,
 TARA-KE-KENYAINDUSTRIALESTATESKIE,4,Kenya Industrial Estates Limited (KIE),State-Owned / Policy Bank,Kenya,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-KE-KENYAREINSURANCE,4,Kenya Reinsurance Corporation Limited,Insurance Company,Kenya,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-KE-OLDMUTUALKENYA,4,Old Mutual Kenya,Insurance Company,Kenya,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-KE-SPEARHEADAFRICAINFRASTRUCTUREFUN,4,Spearhead Africa Infrastructure Fund (SAIF),Asset Manager / Fund,Kenya,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-KE-TRANSCENTURY,4,TransCentury PLC,Strategic Corporate / Captive Finance,Kenya,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-RW-AFIGBKPARTNERSRWANDARISEFUNDGP,4,AFIG BK Partners (Rwanda Rise Fund GP),Asset Manager / Fund,Rwanda,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-RW-AFRICARWANDA,4,Bank of Africa Rwanda Plc,Commercial Bank (Private Domestic),Rwanda,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-RW-AGACIRODEVELOPMENTFUND,4,Agaciro Development Fund,Sovereign Wealth Fund,Rwanda,False,False,0,0,1.6,"geography,instrument,sector,ticket,tenor,currency",True
@@ -1966,29 +1988,24 @@ TARA-01956,4,Aurum Impact,Family Office,Global / none,False,False,0,0,1.825,"geo
 TARA-01961,4,Aviva,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-01964,4,AXA Investment Managers - Real Assets,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02037,4,CarbonFix,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02043,4,Celsius Industries,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02057,4,Circulate Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02072,4,Copenhagen Infrastructure Partners (CIP),Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02082,4,Curve Point Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02089,4,Deliberate Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02113,4,EDF,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02118,4,EDP Ventures,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02119,4,EHI Cleantech Ventures,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02125,4,Elemental Impact,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02139,4,EQT Foundation,Foundation / Philanthropy,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02141,4,EQT Future,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02142,4,EQT Private Equity,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02143,4,EQT Value-Add Infrastructure,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02144,4,Equinor,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02175,4,Foresight Group,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02176,4,Fortescue Energy Ventures,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02186,4,Galway Sustainable Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02199,4,GIC,Sovereign Wealth Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02206,4,Golding Capital Partners,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02229,4,H&M Group Ventures,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02234,4,Hercules Capital,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02238,4,Hitachi Ventures,Strategic Corporate / Captive Finance,Japan,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-02245,4,I Squared Capital,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02266,4,Ingka Investment - Venture Investment,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02278,4,Israeli Innovation Authority,State-Owned / Policy Bank,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02289,4,Kineo Finance,Non-Bank Financial Institution (NBFI),Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
@@ -1998,11 +2015,8 @@ TARA-02391,4,OMERS,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geo
 TARA-02412,4,Partners Group,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-02445,4,Quantum Energy Partners,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02478,4,Schmidt Futures,Foundation / Philanthropy,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02529,4,SunSeed,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02542,4,Taranis Carbon Ventures,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02572,4,Trafigura,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-02597,4,Vitol,Strategic Corporate / Captive Finance,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
-TARA-02605,4,Wavelength,Asset Manager / Fund,Global / none,False,False,0,0,1.825,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-00313,4,PINBUK,Microfinance Institution (MFI),Indonesia,False,False,0,0,1.975,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00322,4,Yayasan Mitra Mandiri,Microfinance Institution (MFI),Indonesia,False,False,0,0,1.975,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00964,4,Maybank Securities (Thailand),Non-Bank Financial Institution (NBFI),Thailand,False,False,0,0,1.975,"geography,instrument,sector,ticket,tenor,currency",True
@@ -2230,7 +2244,6 @@ TARA-00292,4,Akseleran,Non-Bank Financial Institution (NBFI),Indonesia,False,Fal
 TARA-00293,4,KoinWorks,Non-Bank Financial Institution (NBFI),Indonesia,False,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00294,4,Komunal,Non-Bank Financial Institution (NBFI),Indonesia,False,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00297,4,MAIPARK (PT Reasuransi MAIPARK Indonesia),Non-Bank Financial Institution (NBFI),Indonesia,False,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",True
-TARA-00302,4,Bank BRI (PT Bank Rakyat Indonesia Tbk),Commercial Bank (Private Domestic),Indonesia,False,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",True
 TARA-00304,4,Bank BNI (PT Bank Negara Indonesia Tbk),Commercial Bank (Private Domestic),Indonesia,False,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-00312,4,Kospin Jasa,Rural / Community Bank,Indonesia,False,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",False
 TARA-00318,4,KSP Nasari,Rural / Community Bank,Indonesia,False,False,0,0,2.275,"geography,instrument,sector,ticket,tenor,currency",True
