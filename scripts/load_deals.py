@@ -69,13 +69,38 @@ def main():
             same = {h[0] for h in hits if h[1] == country}
             return next(iter(same)) if len(same) == 1 else None
 
+        glob = {r[0] for r in cur.execute("select canonical_id from gaia.provider where is_global").fetchall()}
+        def resolve_global(name):          # several rows share the name: take the one in the global layer, if exactly one
+            ids = {h[0] for h in by_norm.get(norm(name), set())} & glob
+            return next(iter(ids)) if len(ids) == 1 else None
+
         rows, stats = [], {"a_total": 0, "a_dropped_pre2000": 0, "b_total": 0, "b_dropped_pre2000": 0,
                            "b_undated": 0, "suspect": 0, "b_client_resolved": 0, "a_amount_parsed": 0}
 
         # Source A
+        # The dossier file names the dossier's subject as the investor even when it was the borrower.
+        # data/curation/deal_direction.csv (scripts/classify_deal_direction.py) says who provided the capital.
+        dpath = os.path.join(CUR, "deal_direction.csv")
+        direction = dict(pd.read_csv(dpath, dtype=str)[["txn_key", "provider"]].values) if os.path.exists(dpath) else {}
+        stats.update(a_swapped=0, a_not_a_financing=0, a_swapped_unresolved=0)
         t = pd.read_csv(os.path.join(SNAP, "transactions.csv"), dtype=str, keep_default_na=False)
         for r in t.itertuples():
             stats["a_total"] += 1
+            how = direction.get(r.txn_key, "subject")
+            if how == "none":
+                stats["a_not_a_financing"] += 1
+                continue
+            inv_id, inv_name = idmap.get(r.investor_canonical_id), r.investor_name
+            cp_id, cp_name = idmap.get(r.counterparty_canonical_id), nv(r.counterparty_name)
+            if how == "counterparty":
+                stats["a_swapped"] += 1
+                if not cp_id and cp_name:      # "GuarantCo (PIDG)", "Mirova / Mirova SunFunder": try the whole name, then its first part
+                    for cand in (cp_name, re.split(r"\s*[(/]", cp_name)[0]):
+                        cp_id = resolve_name(cand, nv(r.country)) or resolve_global(cand)
+                        if cp_id:
+                            break
+                stats["a_swapped_unresolved"] += not cp_id
+                inv_id, inv_name, cp_id, cp_name = cp_id, cp_name or "unknown", inv_id, inv_name
             y = nv(r.deal_year)
             year = int(y) if y and re.fullmatch(r"(19|20)\d{2}", y) else None
             if year and year < FLOOR_YEAR:
@@ -85,8 +110,7 @@ def main():
             if usd == 0: usd = None
             if usd: stats["a_amount_parsed"] += 1
             suspect = bool(usd and usd > CAP_USD)
-            rows.append(("gaia_dossier", r.txn_key, idmap.get(r.investor_canonical_id), r.investor_name,
-                         idmap.get(r.counterparty_canonical_id), nv(r.counterparty_name), nv(r.country), None,
+            rows.append(("gaia_dossier", r.txn_key, inv_id, inv_name, cp_id, cp_name, nv(r.country), None,
                          nv(r.role), nv(r.instrument), instrument_from_text(nv(r.instrument), nv(r.role)),
                          usd, nv(r.amount), nv(r.currency), None, year, None, nv(r.source_url), suspect, "medium", taken_at))
 

@@ -21,3 +21,4 @@ shot ui_results.png "?demo=1&results=1" 1280,1100
 shot ui_evidence.png "?demo=1&open=0" 1280,1700
 shot ui_weights.png "?demo=1&weights=1" 1280,900
 shot ui_guarantee_slot.png "?demo=1&slot=2&open=0" 1280,1700
+shot ui_chip_hover.png "?demo=1&results=1&tip=5" 1280,560

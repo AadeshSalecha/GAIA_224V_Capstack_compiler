@@ -12,6 +12,8 @@ CLI:
   python -m capstack.pipeline --deal-json deal.json      # skip the LLM intake; see deal_from_json()
 """
 import argparse, json, os, sys, time
+from typing import Literal
+from pydantic import BaseModel
 from psycopg.types.json import Jsonb
 from .db import connect, Vocab
 from . import intake as intake_mod, shortlist as shortlist_mod, verdict as verdict_mod, explain as explain_mod
@@ -106,26 +108,44 @@ def describe_slot(facts, slot, vocab):
     return ", ".join(bits)
 
 
+class Judgement(BaseModel):
+    verdict: Literal["eligible", "ineligible", "inconclusive"]
+    score: float
+    rationale: str
+
+
+JUDGE_SYSTEM = ("You judge whether a capital provider could fill one slot of a deal, from the provider's recorded mandate only. "
+                "Return a verdict, a fit score from 0 to 1, and a two-sentence rationale. Missing information is not a reason to reject.")
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "claude-opus-5-5")
+
+
+def judge_user(deal_text, slot_label, provider, mandate):
+    """The user message of one LLM-judge call (also used by eval/offline.py, which hands the call to another model)."""
+    return f"Deal: {deal_text}\nSlot: {slot_label}\nProvider: {json.dumps(provider, default=str)}\nMandate: {json.dumps(mandate, default=str)}"
+
+
 def llm_judge(deal_text, slot_label, provider, mandate, client):
     """Baseline: an LLM decides from the provider's mandate JSON, with no solver."""
-    from pydantic import BaseModel
-    from typing import Literal
-    class Judgement(BaseModel):
-        verdict: Literal["eligible", "ineligible", "inconclusive"]
-        score: float
-        rationale: str
     resp = client.messages.parse(
-        model=os.environ.get("JUDGE_MODEL", "claude-opus-5-5"), max_tokens=4000,
-        system="You judge whether a capital provider could fill one slot of a deal, from the provider's recorded mandate only. "
-               "Return a verdict, a fit score from 0 to 1, and a two-sentence rationale. Missing information is not a reason to reject.",
-        messages=[{"role": "user", "content": f"Deal: {deal_text}\nSlot: {slot_label}\nProvider: {json.dumps(provider, default=str)}\nMandate: {json.dumps(mandate, default=str)}"}],
+        model=JUDGE_MODEL, max_tokens=4000, system=JUDGE_SYSTEM,
+        messages=[{"role": "user", "content": judge_user(deal_text, slot_label, provider, mandate)}],
         output_format=Judgement)
     return resp.parsed_output, resp.usage
 
 
-def run(brief=None, deal=None, system="satir_verdict", config=None, top_k=300, explain_top=8, llm_explain=True, conn=None):
+def explain_traces(top, info):
+    """What the LLM explanation of one slot is given: the solver trace of each of the top results."""
+    return [{"canonical_id": r["canonical_id"], "name": info[r["canonical_id"]]["name"],
+             "category": info[r["canonical_id"]]["category"], "verdict": r["verdict"],
+             "fields": explain_mod.readable(r["fields"]), "assumptions": r["assumptions"],
+             "pivotal": r["pivotal"], "restrictions": explain_mod.readable_list(r["restrictions"])} for r in top]
+
+
+def run(brief=None, deal=None, system="satir_verdict", config=None, top_k=300, explain_top=8, llm_explain=True, conn=None,
+        commit=True):
     """Run one deal. Give `brief` (text; uses the LLM intake) or `deal` (dict; see deal_from_json).
-    Returns a JSON-serialisable dict and writes run.deal, run.deal_fact, run.match_run and run.match_result."""
+    Returns a JSON-serialisable dict and writes run.deal, run.deal_fact, run.match_run and run.match_result
+    (commit=False rolls those rows back: nothing is written to the database)."""
     config = dict(config or {})
     weights = verdict_mod.field_weights(config)      # raises on a bad weight before any work is done
     own = conn is None
@@ -198,10 +218,7 @@ def run(brief=None, deal=None, system="satir_verdict", config=None, top_k=300, e
                     res["rationale"] = explain_mod.template(res)
                 if llm_explain and explain_top and results:
                     top = results[:explain_top]
-                    traces = [{"canonical_id": r["canonical_id"], "name": info[r["canonical_id"]]["name"],
-                               "category": info[r["canonical_id"]]["category"], "verdict": r["verdict"],
-                               "fields": explain_mod.readable(r["fields"]), "assumptions": r["assumptions"],
-                               "pivotal": r["pivotal"], "restrictions": explain_mod.readable_list(r["restrictions"])} for r in top]
+                    traces = explain_traces(top, info)
                     to_explain.append((slot, top, traces))
             ms = int((time.time() - ts) * 1000)
             pending.append((slot, sl, results, ms))
@@ -239,7 +256,7 @@ def run(brief=None, deal=None, system="satir_verdict", config=None, top_k=300, e
                 counts[res["verdict"] or "ranked"] = counts.get(res["verdict"] or "ranked", 0) + 1
             out_slots.append({"slot": slot, "label": describe_slot(all_facts, slot, vocab), "shortlisted": len(sl),
                               "judged": len(results), "counts": counts, "results": results})
-        conn.commit()
+        conn.commit() if commit else conn.rollback()
         return {"deal_id": deal_id, "match_run_id": run_id, "system": system, "name": name,
                 "summary": describe_deal(all_facts, vocab),
                 "facts": [{**f, "label": vocab.name(f["value_term"]) if f.get("value_term") else None} for f in all_facts],

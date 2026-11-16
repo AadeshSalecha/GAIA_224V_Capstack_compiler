@@ -1,0 +1,524 @@
+txn_key,provider,reason
+3075d4a82f1e14a571e334d4102c4206,counterparty,"IDCOL, a development lender, provides debt to ME SOLshare for SOLgrid deployment."
+9c1d844b7702bdc4ef799fd24bfbd4a6,none,"Series A+ investors are unnamed, so the counterparty is generic."
+7868727e02f46ebaf30c19bc108c0324,none,Advisory reference only; direct investment relationship not confirmed.
+77602f0aca8cd671583559a264a99548,none,"Battery-supply technology partnership, not a financing."
+300688f6f44914ca794c7ede979cd7cd,counterparty,IFC made a direct equity investment in bKash.
+31cab2fb61ae596ad05e3cf1a9826860,counterparty,IFC follow-on equity investment in bKash.
+7a743f9c3a2e28fdc7a5265381199723,none,"Parent company relationship, ownership rather than a financing transaction between the two."
+fea2d2452b111e0defdcca1fcae5a70d,counterparty,IDCOL lends to BRAC through an on-lending solar facility.
+6469024ed77ad4c8bf28c089a3378542,counterparty,IDCOL provides grant and soft loan to Nari Maitree as SHS partner.
+60f50ac014e642c492362b50ad59e624,counterparty,IDCOL provides grant and soft loan refinancing to SSD Tech.
+38e1a26227d111e1389996f4cb68c560,counterparty,IDCOL provides grant and soft loan refinancing to TM Energy.
+3c4d3a6c38a3c17be8ea9e846c91f89f,counterparty,IDCOL provides grant and soft loan refinancing to Srizony.
+94131ffb9cd84ab2004a0f44a07ad55f,counterparty,IDCOL provides grant and soft loan refinancing to CODEC.
+b625d6ebd2325802feff1ed0bf4be5af,counterparty,"PKSF, a wholesale funder, funds partner organization CODEC's microfinance program."
+971cb4d4ad0239a0267e00096270d3ef,none,Only a potential investee reference; no confirmed financing.
+82b3e9418554c36850ff086b9c574999,none,"PPA clients are commercial offtakers buying power, not capital providers."
+316a70867a5dffb49f28599a3e007d86,none,"Former parent company; ownership link, not a financing between them."
+3cbaa57368258207f8cbef031a36bc5b,none,"Emissions reductions trading arrangement, not a financing by either party."
+057d47bb6ad04558dcefd1d133206944,counterparty,"Sponsoring banks, insurers and ICB were founding shareholders investing equity in IIDFC."
+029ccfe64697bcc3124a3fe9bba2357f,subject,GCF provided guarantee and grant to JS Bank.
+f10b82858e18905d80aea0fa9ae2ce18,none,Counterparty is generic unnamed co-financing lenders; no direct financing relationship identified.
+ff824b1ec2a3eca89db3f9f03073be30,none,MUFG arranger role on a sustainability-linked loan; no clear JICA-MUFG funding direction.
+f05256bbaeb080b9410c3c139f0740a6,counterparty,GCF provides funding to IDCOL for energy efficiency finance; IDCOL is recipient.
+7710f3df3179e8906121a22be37f51a6,counterparty,"IFC provides the risk sharing guarantee facility to IDCOL, the guaranteed party."
+4a2704cc3c8090adeb82da373ae711be,counterparty,Government of Finland funds the blended finance program that IFC implements.
+7c2ea6357641e325448aceb2865b9381,counterparty,ADB is sponsor/capital provider of the LEAP co-financing fund.
+dd2d8415cd4bbe5c1eb39b3ff03714e6,counterparty,JICA is a capital contributor to the LEAP co-financing fund.
+a56b46f191ee2be199a7cdf253011ff6,subject,Norfund invests equity alongside Scatec in renewables company; Scatec is the sponsor.
+0d8664bad95aa837327c9908f0e4e2cf,subject,Norfund lent to and took equity in Mutual Trust Bank.
+c296e010c37006e417ef64219526e433,subject,"FMO provides non-recourse project finance to Scatec/Nizam Energy, the borrower."
+fe821210dac7e4af6bc7ada42e404a5f,none,Local banks co-financing alongside FMO; neither funds the other.
+efa1699b8fbfa4b87f73b92899e51c6a,none,"ACTIAM-FMO fund is a joint arrangement; direction of capital unclear, arranger role."
+fa11552edd14cf18814a5af5bdfa1d7d,none,"Counterparty is generic World Bank Group operations, effectively its own affiliates."
+e10ff10ea6171b1292cbd0ba7ac95c0e,none,Joint vehicle co-sponsored by Norfund; not financing between the two as lender/borrower.
+2e25c49ee9dc8de88bc38e5b9b3c79da,counterparty,KLP pension fund provides equity capital to the joint investment vehicle.
+c896853f0eae229d187387a234e0c41f,subject,"KfW provides concessional loan and grant to IDCOL, which on-lends."
+26d9a126186dab79e0aaa2c560c57ef1,none,ADB and FMO are co-DFI lenders; neither funds the other.
+82486dd7dfa57fc2c51767af97f51d5f,counterparty,EU/Government funds the INSPIRED grant scheme administered by SME Foundation.
+1c261cb9dc6b5ce2a3f6fad34aac12b2,none,"Founding/sponsoring relationship, not a financing; direction unclear."
+c0d5029e36c53fdaa8062f48de9de6e1,none,"Parent and its own venture unit; prospective, unconfirmed facility."
+a2d3dc9740679d9e34c247e94abde770,counterparty,IDCOL provides subsidy and concessional loan to Rahimafrooz's renewable unit.
+d39cae70fafc20f9db224bac1ab1d018,none,"Program partnership with government agencies, no capital flow indicated."
+4612898c64d45df3b75a5a110fb3745b,counterparty,BII lent project debt to Excelerate Bangladesh.
+1f6b5371b5c98d5930e0453096872464,counterparty,FMO lent project debt to Excelerate Bangladesh.
+5e8f171f6694e5557a23bfcddd9f90f0,counterparty,IFC lent project debt to Excelerate Bangladesh.
+53ef8b3144b1d4313657e1f1ed5a3c8d,none,"Battery-supply commercial partnership, not a financing between them."
+7d725d2026e42ed30e4fb92d117fcec2,subject,Openspace co-invested seed equity in MAKA Motors.
+7b4f52d055e4c265eb32ea8bdeb40d89,subject,Openspace invested equity in Pathao across multiple rounds.
+4758ba44aaa2bc3f1d2a9aa299479f40,none,"Parent and its own unit; infrastructure, not a clear financing."
+d6eb42887c01c6fe5e023a64d17f2829,none,"Co-managed fund; FMO is partner/manager, direction unclear."
+14397e8f09631c467f69c552f37be67f,none,Sukuk arranging via exchanges; no funding between these parties.
+ff9b7c8df7dd08139e95d2a84d7f42af,counterparty,IFC provided project financing to Summit Power.
+0b264343b955b1d0b7e542ada39134fa,subject,Startup Bangladesh granted funds to Palki Motors.
+e4a39662de42b8ecd63ae81b7847ffa4,subject,Startup Bangladesh made equity investment in iFarmer.
+ec41ad4009a61424727fe83c44161900,counterparty,GCF provided grant/direct-access funding to PKSF.
+dac7c11db6a794f4bfeeb1102aebd2a1,counterparty,ADB lent microenterprise finance line to PKSF.
+fdbaac891138f4f2d031cc338b391375,counterparty,Government allocated on-lending funds to PKSF.
+9247bf75b0d713fd2e06923826ac766c,none,"Commercial distribution agreement, not financing."
+08227dc5bc5d42cacfbb6ed53f7ef6d6,none,"Technical and manufacturing partnership, not financing."
+d6c59d9fbd6c5cdca7c0de1f2728a7d5,subject,Norinchukin manages funds and on-lends to JA cooperatives.
+1dcb662be1a533107a374f5942c49d2e,none,Co-lender in syndicated line to Vietcombank; counterparty is a mixed group of co-lenders and borrower.
+3aa2321a1c4263bf6582db408960a72d,subject,MUFG lead arranger and co-financier lending to Vietcombank under the JBIC-backed green line.
+17fdf0aae76b341b0242a1e090267298,none,"Co-lending alongside ADB/JBIC on projects; project not the named counterparty, neither funds the other."
+df039d0a2fbc47931f6e7509fac9faf1,subject,Mizuho co-financed the credit line to Vietcombank as lender.
+61a917351ffa00e8017098d6ff040775,subject,Sumitomo Corporation invested equity in Sunseap's Series E.
+c278cdaa8ab873a7d73d1107f2c05f70,subject,Mitsubishi Corporation made a venture equity investment in Ample.
+d7a1639e5389a85d98d27d829437c471,subject,Mitsubishi Corporation acquired a stake in KIS Group.
+22e69b70982dfce06dd18dbc05d44940,subject,Mitsubishi Corporation invested equity in Mitsubishi Motors Philippines' battery plant.
+3035b76f82facb31eed2f94ee3278b1b,subject,Mitsui subscribed shares in Xurya's Series A extension.
+999e5c31ebd85474356bbac04e0b602f,subject,Mitsui took equity stake in Buskowitz via its infrastructure fund.
+2ac61ee83b3a2f6db659aa4746a994e2,none,Itochu is investor in a fund with Gore Street; no clear recipient counterparty.
+1c1c2f8581eb8364d7f484ddab9b3b7e,none,"Panasonic is a module supplier; commercial supply, not financing."
+a5b5c69ef32b7c3cc71fa05b5903ffae,none,Joint IPP development MoU with state utility; not a funding of EGCB.
+045bb172a3bc695c55201d00754837e9,none,"MoU and feasibility study partnership; commercial, no capital provided."
+081692d305438ae5e8978e89ffbd8b9c,subject,Suzuki Global Ventures co-invested equity in Movus Series B.
+9b37b1a27f070f661fc1f35e331192aa,subject,Diamond Edge Ventures made venture equity investments in portfolio companies.
+c079551a8d9e068bfc9472d85a216379,none,Named commercial partner; equity stake not confirmed.
+12735019db504c3de6ae5a7785794807,none,Parent acquiring its own subsidiary; not a financing between separate parties.
+2005b354409bf1e6e8269a1dd3c46ac7,subject,ENEOS Innovation Partners co-invested in Ample's Series C.
+ab11d3dbf5a57458c617e03a1a033cb4,subject,Honda Xcelerator Ventures invested equity in listed portfolio companies.
+e9bcfa4306914289f3c3037b09c3e5aa,none,50/50 joint venture between commercial partners; not a financing between the two.
+4909cbef35692d46360786858ef7f2fd,none,"Distribution/financing partnership for solar product; commercial partnership, no capital direction."
+ae3fb94c093e0250ebb403ed95ef2d53,subject,Credit Saison holds 49% equity stake in HD Saison with HD Bank.
+a606e9e7aadac285e1ae6b1225d6c438,subject,Credit Saison provided debt and equity to JULO.
+bba890a8acb9f20477d2bd10b1083960,counterparty,"Mizuho Bank lent to AEON Credit Thailand, an AEON group borrower."
+4a1ee01a5e46d23fb00f2ca016ab8fe0,none,Joint business entry into Thai auto loans; no clear funding direction.
+80956628a4c003c37f56e67c43c1cc56,none,Solar-loan partnership between card company and credit firm; no clear capital direction.
+74b2f3f5f4eedc5d9332bba03ccf5822,counterparty,"BII, a DFI, lent climate finance to Pubali Bank."
+389ab9ea3987a49aa4e4b32814e54670,counterparty,"Honda subscribed to new Gachaco shares, raising its stake to 47%."
+cf1ee134f6d1fde7c0403bef9d55bdb9,counterparty,Founding JV partners provided equity to Gachaco.
+b5d24413f90bdf2e832b8f1d24151fdc,counterparty,Corporate investors provided minority equity to Looop.
+ee2388323d974fbe2a2fdf127a1335c7,counterparty,Tohoku Electric is equity investor in Next Energy under capital alliance.
+2c2cbdd4417102026d0310cdab1eebda,counterparty,Mizuho firmly committed to underwrite Shizen's green bond.
+4a1ecde3070e7bae2c504d644283fee6,counterparty,Societe Generale lent non-recourse project finance to Shizen.
+681dada151b86e0afdfce4e22da2a10c,counterparty,Daishi Hokuetsu Bank lent project finance to Shizen's solar plants.
+dd5902744c1323c32aa42ca809828251,none,On-site PPA commercial arrangement; direction of capital unclear.
+9d64586ecd7ba664c668aa2cd94bc6f0,subject,JBIC lent credit line to BIDV.
+661eb6a99e6938f0815cf12a108e71d4,subject,JBIC lent project finance to the Muara Laboh project.
+9294dfa16a67e216a10e2dacf70c12f9,none,Counterparty is generic unnamed DFI client.
+49c71f7954f73a3f7ec521c68bec3b5f,counterparty,JICA co-sponsors LEAP 2 and provides capital to the fund.
+8e0ad431222fbe4759535c6dbcc6ee89,none,"Apex coordination and reinsurance system; direction and funding unclear, amount not verified."
+0c2a1fb4d8647ca9ec27d6bd0cdcf403,counterparty,JFC credit insurance reinsures and backstops the guarantee corporations (the subject).
+cc192e4bb0e91878b781540abc3341df,subject,JFC acts as reinsurer/guarantor for the credit guarantee corporations.
+88c8177eb19a0b237424e111b1cac502,subject,"NEXI insures loans and investments for the named projects, providing guarantee-like cover."
+9b1f6eb93462bd69768a652a779f8815,counterparty,Contributors capitalized CGIF through the ADB trust fund.
+701abda15beb3951ccc3756b34d9ade3,counterparty,ADB Ventures invested seed equity in Tiger New Energy.
+eac22680561a751e37f1129113c9049f,none,"Advisory reference only; no capital provided, project not confirmed."
+abc69e64ef0f8755bba013ab3073f439,subject,JICA lent USD 90m PSIF loan to BRAC Bank.
+9c1a95dd087d798fc4b4ffb15ead05c7,subject,JICA lent PSIF loan to BIDV.
+a4904b28f1cfdc7b7691bd01c5c69843,none,JICA and ADB co-sponsor LEAP co-financing; neither funds the other.
+8edb02d99b2d96eb43e537a751b827b7,none,Co-lenders in the same project tranche; neither funds the other.
+4f9cb64303dfaac8dc64d1254a955a5e,none,Co-lenders in same tranche; neither funds the other.
+bf78bd16d84978fe961e6bffb0b3ac56,none,Co-lenders in same tranche; neither funds the other.
+f87453f0ab82a66356a5d6a5acc69c82,subject,GCF provided guarantee and grant to JS Bank for the solar project.
+593968b9b339d624836f00d99ed8bd00,counterparty,DFC guarantees PMIC's loan portfolio; PMIC is the guaranteed party.
+39f98988d5a0efdaacd72760d157925e,counterparty,"PPAF is a PMIC founder, so it likely provided founding capital."
+e9e399dc5fd87b2139f045eb96ed33e4,counterparty,Karandaaz as founder likely provided PMIC's founding capital.
+da02f2c9895911d1559d9094df8bb552,counterparty,DFID provided founding support to PMIC via Karandaaz.
+35f261557e9daf3620c114e6b3261561,counterparty,KfW provided founding support to PMIC via Karandaaz.
+903252e73c5e3cceb4644beb31792e5b,none,FMO and Faysal are co-lenders in the same tranche; neither funds the other.
+10e041f8099f8386702299e0173833f5,none,Co-lenders in same project tranche; neither funds the other.
+16a2a91c0a61eda90c226739b5d11287,none,Co-lenders in same Sukkur project tranche; no direct funding between them.
+a6c03dd8823eae4fc104d76cfa843367,counterparty,FCDO named as Karandaaz funder; UK donor funds the subject.
+e3b881fa90059165b7c84d214a320a99,counterparty,Gates Foundation named as Karandaaz funder; philanthropy funds the subject.
+21ad0423d81602c3fcef1faabfc6730d,subject,"Karandaaz is shareholder in PMIC, so it provided equity."
+efd249e0d9300936cb3b14d67a325509,subject,Karandaaz holds equity in InfraZamin as shareholder.
+b9cd8aab675b7058f9dd4c834086c713,none,Co-lenders in same project; neither funds the other.
+c80b6b5982049d67031cf37711344089,none,Co-lenders in same local tranche; no direct funding between them.
+6ff142c8ee4bb4f81898e34a94992051,none,Co-lenders in same local tranche; no direct funding between them.
+54d05a6026996c208262084d59303bbf,counterparty,PIDG named as backer of InfraZamin; backer provides capital to subject.
+a2e8a578e41a2b28821ffa5860616353,counterparty,InfraCo Asia is a DFI backer of InfraZamin.
+c9e5912955d6fb7687a3288c3cc9ab03,counterparty,GuarantCo is named as a backer of InfraZamin.
+0c622ebd411b97858bad35373afac86a,counterparty,Karandaaz is a backer and shareholder of InfraZamin.
+06122f9f598545fd5219b8c847cc4b73,counterparty,"GCF provides guarantee and grant to JS Bank, the beneficiary."
+5bc972fef660a69bc94632828ab4c06b,none,"SME solar loan partnership with a solar company; commercial arrangement, not financing between them."
+bf911d9d6871eb60dcfd38e61c3f66ee,none,Arranger role with unclear direction; Nizam Energy is not clearly a recipient.
+4fb4293faa7dd357850d91c8a27659c0,none,Self-referential row with no verified instrument.
+63ffdc7716a39990884cc45c4e4754e2,none,Arranger mandate; funding direction unclear.
+34c3ffa28207035f003e5b76a4973e5f,none,Co-lenders/arrangers in same deal; neither funds the other.
+ea9af07a9d9dda99844ecff99bcd12f7,none,Co-participants in same deal; no direct funding between them.
+d87e232d42381c79ea2df608e66a2bf8,counterparty,"IFC, a development bank, lent $50m to HBL, the borrower."
+c406351dcc64e4ba8ac000b7450bebcd,counterparty,"BII, a DFI, is the likely lender to HBL, though details are unverified."
+ed8dbbd4a4dfe31a2182e5d308b962a1,counterparty,AKFED invested equity in HBL (the 2004 privatization buyer).
+874e1e1938197d6bbd1ff668ded80364,counterparty,IFC equity investment into Bank Alfalah.
+9bb535db0a259ae1b5f190938ea9c547,counterparty,"IFC facility of $40m to HabibMetro, which is the borrower."
+635c46d34e8cb3057cd4c48b900132b1,counterparty,"IFC, a development bank, is the provider facing a commercial bank."
+b9d453fcae1b9e71d5aa37053313d358,counterparty,"BII, a DFI, funds the bank's risk-sharing facility."
+414351d8805312f5bfe60e0a2f213aa9,counterparty,"IFC, a development bank, is the provider facing a commercial bank."
+42ef6fd7e1b0834822e69448c4d3811a,counterparty,Shorooq Partners invested pre-Series A equity in startup Zyp.
+7c769076708c6a60e815868f934f79cc,counterparty,"Indus Valley Capital, a VC, invested seed equity in Zyp."
+b8779f766aec276624986b70df7f5aba,none,Arranger role with no verified funding between them.
+6de930e650cc8eaf0bdd65d75b851895,counterparty,IFC provided a $40m facility to the microfinance bank.
+75aa2f8611dcb25a478d5bb1e6cb3a39,counterparty,"FMO, a DFI, provides capital to Nizam Energy, the investee."
+298e2ab2adfadac1c39d81fc50756e18,none,Faysal Bank was an arranger; no funding is evident.
+b4a8ce6393051f0b0cdd906efea21aeb,none,"Scatec is a commercial partner and arranger, not a clear funder."
+a1447770ef28cfd2b3e6be900c5d224d,none,Arranger mandate without confirmed funding.
+12e57323d794dd80712af236ae819e85,none,Arranger role only; funding direction unclear.
+6b1b5d0e36d85680d98e0b0670169171,none,"Arranger mandate, unverified funding."
+d46a975ab06256d332fb531a18c077ee,none,"Arranger mandate, unverified funding."
+b9c0a7240eb31222597b30db8a2294ca,none,"Arranger mandate, unverified funding."
+01ac6de0d3e3ca5606fd765dcbf79103,counterparty,"FMO, a DFI, lent $5m to the fund vehicle."
+420313487805acea5b438508ac59cd57,none,Arranger role with nothing verified; no funding shown.
+e318b09247a24cfba01f41f5b316da73,counterparty,ADB lent to the microfinance bank.
+ccddec911a1aeaf171c6ca901b5d34e8,counterparty,US DFC guaranteed the microfinance bank's borrowing.
+fab754c9375c85a1e4a22c2bf36132dd,counterparty,DFC acted as guarantor for the microfinance bank.
+164224140cc270a1736c6a1292972c05,counterparty,"IFC, an MDB, gave a guarantee to the microfinance bank."
+29cde4ebe7f14f17fa34f8cd6c75c8ed,counterparty,"Proparco, a DFI, guaranteed for the microfinance bank."
+422b68699b201279be47b14b7045c412,counterparty,IFC lent to the leasing company.
+6fba360f44d7e0ac5047adc9724d70d1,counterparty,"BII, a DFI, lent $15m to the MFI."
+a1e0fa6ddb6726b5ea8953ede298b376,counterparty,"Proparco, a DFI, lent to the MFI."
+a09db8552c2592c13af6fa3638d6eac1,counterparty,MNT-Halan invested equity in the microfinance bank.
+8ebdca59afc83ec447157bdd5e68390d,counterparty,"LOLC Asia, the parent, invested equity in the bank."
+50756bee2c1195ad134c69b5a4d051cd,none,GCF accreditation as a direct access entity is not a financing between them.
+c5790de5c8e0ff6ceb0f603a5dbc5e9d,counterparty,Bond investors funded LandBank via its bond issuance.
+998b838090a665506b397eb5d47a9971,counterparty,US DFC guaranteed BPI's SME lending.
+4295e62da86e651549b5b0fc47b929c2,counterparty,ADB provided the partial credit guarantee; BPI is the guaranteed party.
+b083abcc09a2bde73759d0021ef316ae,counterparty,Bond investors provided funds to BPI as issuer.
+ef91f2d054b0ba305a7b0a1f04674e39,counterparty,Bond investors funded BDO through its bond issues.
+515123fefe1c8818a311bce109104883,counterparty,IFC invested as anchor investor in RCBC's bonds.
+1515b75bd2e3ad9baee3bfa422f2f082,counterparty,Bond investors funded RCBC through its bond issuance.
+75b8c0f9a61605653e310c4ae6547524,counterparty,Metrobank issued bonds; PDEx bond investors provided the capital.
+a82941b7b656acacd212b2167d20dec9,counterparty,"IFC, a development finance institution, backs and funds CARD SME Bank."
+2f0cc2a9155808162124e32aee8ef46f,counterparty,"FMO, a DFI, lent to 1st Valley Bank."
+cb69a7847a8e96b5889879d48102fc9a,counterparty,IFC made an equity investment in Voyager Innovations.
+66dacfeb08d55e14f42864fec68c6882,none,Arranger role with unnamed counterparty; no funding direction.
+71bef42492c00ffa57d63e6743f4777a,subject,Mitsubishi Corporation funds its corporate venture arm Diamond Edge Ventures.
+0ae922929cf7418b788a995c3f00010c,none,Parent funding its own in-house CVC arm.
+b00db67ee5c557df1296e7ef28660e3f,none,Parent funding its own subsidiary.
+37ebed9dcd459ba9eec583322317e6f5,none,"Commercial supply partnership between Panasonic and Tesla, not financing."
+2b170cdb0b368102541db4a57d6e02ba,none,Parent funding its own wholly owned VC unit.
+b19172e089cdb80977f448511cd4431f,none,Parent funding its own corporate VC unit.
+6e5666e7f3d61dcfa51a58d94ac5bdad,none,Parent funding its own in-house CVC arms.
+ba530104b02851fe4b0b8715056d03fc,none,Parent funding its own corporate VC arm.
+d40b0d9d0d1138c7219a1189dc891418,none,Counterparty unnamed or not verified.
+0ad0dc36274c13305e832ed200e827f3,none,Counterparty unnamed or not verified.
+81d36c9278d0f9deab2d6a40d767fa13,none,Parent sponsor funding its own climate fund.
+0b5ffa4e61fd85cba50f84131ffcefd2,none,Counterparty unnamed; arranger role with no funding.
+06189d2070b44801afbe2b68e90de420,none,Parent funding its own subsidiary/JV.
+a58581467294f1585de0875bafbaacd4,counterparty,IFC provided debt facility to SN Aboitiz Power-res.
+3fb815c89f7fdc4ce05db2de83aa6e10,counterparty,IFC provided debt facility to SN Aboitiz Power-benguet.
+6a79e23f1a55be9e47f661c1c9ff49f8,counterparty,"IFC, a DFI, lent to Masinloc Power, the subject borrower."
+11a1e48c149d6e3b00e12948ec47e17f,none,MUFG arranger role in co-financed loan with JICA; no direct funding between them.
+d8ca48172bb77dcf8aea0d64e56065a4,subject,"BII, a DFI, provides funding via SEACEF II to UGEP."
+c19f3067e630056345c95715c5fbbbf0,subject,GCF provided a guarantee and grant supporting JS Bank's solar loans.
+3742278b37eb0db8c74866121a57049d,subject,SEACEF fund invested early-stage equity in Mober.
+c9fe66d5083874ef8b260032d56a6d32,subject,SEACEF fund invested early-stage equity in Nami Distributed Energy.
+10b662fbb3ca3f06ed9183690a3ca2c9,subject,"JICA, a bilateral DFI, lends to MUFG in sustainability-linked loan."
+c073dff6342c3e499558c7f356195ab1,subject,"EXIM Thailand, a policy bank, lent project loan to GreenYellow Solar."
+72e92b52658d8c90f500f7eca06cdc06,subject,"EXIM Thailand lent to Energy Absolute projects, co-financed with ADB."
+fe0fbdce561d27352b1d8cff56c8cc59,counterparty,"GCF accredited DBP as a direct access entity, enabling GCF funds to flow to it."
+a73668fc5bc0e4b1aaf4e17457350757,none,"ADB arranger/co-financing relationship with LEAP; direction unclear, not a clear funding."
+62d5635fb42f7e1f832d676ea24df9e3,none,Co-financing fund with JICA; direction unclear.
+5e1ec1b75709dceaafb6f629c610f8fd,subject,"Norfund, a DFI, invested equity in Scatec."
+0eb02236a554171b09562c0f910d1912,subject,"FMO, a DFI, lent lead non-recourse project debt to Sukkur Solar."
+6b11b2ac159ebb0f319190bdadcd421c,none,Local banks are co-lenders in the same deal; neither funds the other.
+842eaf0c9c9893d21b194e9928b1c285,none,ADB and FMO co-finance a DFI client transaction; no direct funding between them.
+f03e76324da27842b411a7f0aa3b44e7,none,Joint investment vehicle between KLP and Norfund; direction of funding unclear.
+9939a848896b8ec8991a76692899c490,subject,DBJ invested equity in startup Heirloom Carbon Technologies.
+051c804b83ce878d4d615e96c8775250,counterparty,Investor syndicate provided seed equity to Tiger New Energy.
+9f10ec97a0ff207ed3d1a0ff82285b18,none,Parent group and its own banking subsidiary; not a financing between them.
+06d371b6c29c62b57e2cd12b013ab5ed,none,Counterparty not verified; cannot determine direction.
+6fa22d302a475e75962f3eed367f9fda,none,"Parent-unit relationship, no verified financing; parent funding own unit."
+544fc28ab0b7278b2a870c046afab2f2,counterparty,ORIX Corporation is JV parent investing equity in the subject.
+d0d265de742181b8a4c5299c7b7df99c,counterparty,FMO is DFI sponsor/investor in the fund; fund is the recipient.
+9a4bcc27c6c0df9b12b92f4f5b3b00d6,none,Counterparty not verified.
+786d39dfb4e717d07fe0a685a7317ca3,none,"Merger of predecessor entities, not a financing."
+7ba263a1a9ff0fc50955473415c0e751,subject,SB Corp provides wholesale credit lines to accredited MFIs.
+a5f6183f7be0dde871bf363d89ca5c7a,subject,NEXI insures/guarantees Japanese exporters and investors' loans.
+22d4a8d3225d4d10433b60fc1c6302a3,counterparty,ADB and member states contributed capital to CGIF.
+d9482eb8a0ef9bf803fe4bf685c60502,none,"Counterparty is the parent World Bank Group; internal facility, not financing between them."
+8813f73d46219d3264af8e834ce6efd5,counterparty,IFC invested equity in the insurer MAA.
+52d38b20a3a31d38e617c99958f8a95c,counterparty,"BIO, a development investor, took equity in the insurer."
+f6f015492e75931a7153ccc32dc177ae,counterparty,IFC invested equity in the insurer MAA.
+e3c18f45c88307c82f1378bf4d5d8055,counterparty,"DEG, a DFI, invested equity in the insurer."
+6947154afe7507ecf33c9c01313aa53c,counterparty,"DEG, a DFI, invested equity in the insurer."
+d48fdc20d16be912c3f449d4e5f77e86,none,"Counterparty is parent World Bank Group; internal facility, not financing between them."
+8b8e5b8c8f111c4f38d0d6f56af21ae9,none,Counterparty not verified.
+3cbd38e98250c397443e3dade9457d5f,none,"MIGA is a World Bank Group member; parent relationship, not financing."
+9124c0d5975733507c3306f9c08187d8,none,Counterparty and role not verified.
+acbc3564c8657588f66cde60a6247710,none,Counterparty not verified.
+442aa4f377bf0261b3c85d10d7203ad6,none,Counterparty is not verified; no named party.
+edb07de8354b8970887b5fea7284eebc,none,Counterparty unnamed; cannot determine financing relationship.
+af407c9fde65cbfa1f451e0644f8bb92,counterparty,GuarantCo is the parent that provides equity/guarantee capital to Infrazamin.
+a3f8d5986bfb09257984f5d0f8d94b85,none,Counterparty not verified.
+14fc222d33f4b67975158bc9fa33f0ee,none,AVPN is a generic network; guarantee relationship unclear and unsupported.
+0127a02c1935b02ce36b8ef4b3f3c64d,none,No counterparty or details.
+91c94b9bd381a9b34180a94d15aacc7b,none,No counterparty or details.
+f642d9381398bf98a48878ebbdcc8dec,none,No counterparty or details.
+368394a49093e840b45fb3275cf0eaae,none,No counterparty or details.
+8eb1acee7e30d09cbb58bd752e54ac48,none,No counterparty or details.
+8d58cb363f21a9e11341ddf2661cc515,none,No counterparty or details.
+a935443a27b8901138d0769b1cb06bcf,none,Negotiation unresolved; direction of funding unclear between fund manager and Hyfin.
+47c586ee5955e0ad6f87f945bbbd67a4,none,"Advisory/co-GP arrangement proposed, not funding."
+21e211903c94afb0e09690cdf55a4dca,counterparty,Allotrope/LUPA lends project financing to the cooperative AURELCO.
+76ae2fdc2825099369223d390ca93f9a,counterparty,Allotrope/LUPA lends project financing to the cooperative GUIMELCO.
+55b9656fb38b56ec37315152e2dc255b,counterparty,Vingroup/founder provided equity capital to GSM.
+12ce9133d45e151ba98edc851e219428,none,"Be Group strategic investment direction ambiguous; likely commercial partnership, unclear."
+9109739d6ae9116f9448437a37211e91,none,"IFC is a fund-level LP in SEACEF II, not a direct UGEP financing."
+d72c85e734b7443be2a72dbf8db9be2d,none,"BII is a fund-level LP in SEACEF II, not direct UGEP financing."
+619c2b9dfbe9a4853efe0067acbdcf2e,none,"FMO is a fund-level LP in SEACEF II, not direct UGEP financing."
+fed3b3eec27b2f064fe25e662e125a0b,counterparty,SEACEF II fund invests directly into UGEP; UGEP is the investee.
+76d1641d3a7167b1fe02310666a4deb5,none,Goparity arranges retail platform funding; no direct capital between these two verified.
+4be5c097ebef5d23d5c18b9aea8b88d2,counterparty,"IDCOL, a development finance institution, gives grant and soft loan to partner organization RDF."
+3c1ffd9de3a8bb486c17efd44e68f1b7,counterparty,ADB lends to BIFFL; the multilateral bank is the provider.
+ec80a416dc0b5385a35beef42ae30ea7,subject,"AQUILA originates asset-backed loan to the EV manufacturer, which is the borrower."
+dd184852b49ed26719b99996002ce829,subject,"AQUILA originates asset-backed loan to the Thai EV manufacturer, the borrower."
+b445ab1f778a0e35a0b45dc90cc5c7bf,counterparty,"IFC, an MDB, is the lender to CARD Bank."
+f841e0b992b306d10fa1ac22a0712016,counterparty,IFC provides on-lending facility to the microfinance institution.
+5697c2ec1e8e75e1fb8b5b53eebeaf0a,counterparty,"FMO, a DFI, provides on-lending facility to the microfinance subject."
+ee611b97ef1da476493fa579a443190c,counterparty,"DFC, a DFI, backs the MFI as lender."
+b15480bd2c94ce963009971fb2134deb,counterparty,"FMO, a DFI, lends to CreditAccess Philippines."
+9a9c2e0d2836e59db772269746af58af,counterparty,"IFC, an MDB, lends to CreditAccess Philippines."
+84b494d286fe24a053406076208c5713,counterparty,"IFC invests in the bank's green bond, providing the capital."
+dfbac01582f1c8c4833e9b07569a4be6,counterparty,"IFC invests in the bank's EV green bond, providing capital."
+16e3b59479432f69504e03d3ce3f7923,counterparty,"IFC invests in the bank's blue bond, providing capital."
+a03c417c70ee6fb9e251e7d3e2f3f77c,counterparty,IFC invests in Krungsri's Women Entrepreneurs Bond as investor.
+5cd25d2b7ad7149c794d56cc42aade84,counterparty,DEG co-invests in Krungsri's bond; DFI is the provider.
+1352b3bdd6c51307d3cde419fb07de09,counterparty,IFC invests in Krungsri's green and blue bond.
+abafca17bfc529746ab52c09d7df119f,counterparty,"IFC invests in KBank's green bond, providing capital."
+4d05eb13e29132ad6c00ab13340ff9b1,counterparty,IFC provided aggregate commitments including a guarantee to the bank.
+40a74a4542c3a6a07e9f7b020b7c717b,counterparty,"DEG, a DFI, lends to the commercial bank (the subject)."
+42a116178bb1479507be22c6e1108b83,counterparty,Bangchak funds Winnonie/Smart EV Bike with equity or corporate funding.
+7622d201bd1254ba9e654493f531141f,counterparty,BTS Group contributes JV capital to the Smart EV Bike venture.
+e45d716bb92981215d396f6e003d91a6,counterparty,"BCVI is majority shareholder, providing equity to Winnonie."
+4c4faa3d7b336a92e85b574e370da424,counterparty,"IFC, an MDB, lent to BRAC Bank."
+af95d19c89390ff6fd89791eb9a6667e,none,Arranger/partnership row; funding direction unclear and no clear capital provider.
+b73418233f1f4e36f2f38ed5ed78eb4c,none,Parent funding its own unit via balance sheet.
+b11c060826ad34968d757daeba284495,none,"Joint venture partnership, not a financing between the two."
+c8447bfcddf22cea6e95366fac8ea4b4,none,"Charging-network commercial partnership, no financing."
+0f4f61ebbd2704212c285f7e9751209c,counterparty,Goparity's retail platform funds structured loans to AQUILA.
+c8252ead4f2f358af27e4efa7fddc342,counterparty,Venture investors provide equity into AQUILA.
+f724cf77eb340439cfa96f8215d4cdf9,none,"Supply partnership with frame supplier, not financing."
+43198f13ef3c41650726ade1ee245146,counterparty,NIA provides grant/incubation support to MuvMi.
+6613ba2e03b1f39244614c7ccd412b45,none,"Local assembly partnership is commercial, not financing."
+b08b7487d271bf1b75392bea0c483f1b,counterparty,KYMCO Capital led Series A equity into SLEEK EV.
+8a79ec5296a070097d90f3df9264770d,counterparty,Earlier-round investors provided equity to SLEEK EV.
+9f01c6ee661bb23a2faf8471a8d745c8,none,"Krungsri Auto finances riders, not SLEEK itself; no direct financing."
+8c241272b03ef2bf4a57474d17d7f75d,none,Counterparty is unnamed third-party financiers.
+086f3772b07a3f3b2fbf5aa9acda978c,counterparty,Bangkok Bank founding sponsor invested equity in the leasing company.
+be53f0ca4d3032fb35f8f688ba8107b5,none,"Parent/subsidiary structure, not a financing between the two."
+89042f866bd0d38e5dd9d4aa3885001a,none,Parent/subsidiary relationship with no verified amount; not a clear financing between the two.
+169b5c3aacde7f978d638498c6f59612,counterparty,IFC is a DFI investing in or lending to Muangthai via its social bond.
+4fe71081d341935a2bc508031a7d2f7a,counterparty,"IFC, a DFI, provided the facility to Siam Industrial Credit."
+4f4fb7f418692400cb24a80aea3d8d8e,subject,GCF provided a guarantee and grant to JS Bank.
+8d9555bf4b5300e8c66b31b60cdf1264,none,Technical assistance and co-financing arrangement; direction of capital is unclear.
+b0af99a234c4f650444d949315b71980,subject,EXIM Thailand lent to Energy Absolute for the e-ferry and e-bus projects.
+c2a09ca6fa962555621ae809d89e4866,subject,EXIM Thailand provided a solar project loan to GreenYellow Solar.
+df74414c7f00aec7e07bc83d66bc9860,subject,"JICA, a bilateral DFI, lent to MUFG Bank via a sustainability-linked loan."
+d2829ab5f5a125a770db265e257d2e0b,subject,ENCON Fund provides zero-interest credit lines to the participating banks.
+6748f47a505deba537da4644b23f3b7b,none,Arranger partnership on an innovation loan; funding direction between the two is unclear.
+87a17e71ea61912f357959137b8c0309,counterparty,"LEAP is a co-financing fund backed by ADB and JICA, which provide the capital."
+ccb018a209b0eb450486d2c1f56d7c31,subject,"Norfund, a DFI, made an equity investment in Scatec's renewables platform."
+4c504f7dbb529bdc2628af20dfe8385e,none,"Co-financing alongside local lenders; they are co-lenders, not funding each other."
+a3a22f9f2de50135e99a3ebc34f52a1c,subject,"FMO, a DFI, invested equity in the Scatec/Nizam Energy project."
+f2f58e3884b2df1167b1dff2e682c155,subject,DBJ made an equity investment in the startup Heirloom.
+c0a09eade79c01cbf5a61630ed5ee249,none,DFI co-financing between two DFIs; neither funds the other.
+f15424d626fb25975206db0bff6e2764,counterparty,"The government capitalized and owns TCG, so it provided the equity."
+efb591d956bafdec83cacfcbc13f16a2,subject,"TCG guarantees portfolios of banks and nano-finance providers, so the guarantor is the provider."
+5d6de4b7d784c9a882e79fcfd085ed75,none,"Counterparty is a generic, unnamed group of exporters and investors."
+5dbac040c74b982d57512d9b0df7bc62,counterparty,ADB and the member states contributed capital to the CGIF trust fund.
+843212a098254953c38af734207aa2f4,subject,CGIF guarantees bonds issued by Thai corporates; guarantor provides credit support.
+8597ef12be56d9a797c7e0d6d4494b8e,none,Counterparty not identified; direction unclear.
+cf98e651485368ea6e929399135e0f5e,none,"Counterparty is the parent World Bank Group/MIGA; trust fund within own group, not financing."
+e818c18ff7ebc8075ab4cc1036e6028c,none,Counterparty not identified.
+8e0532ae3ff04af398f8705dda2e2c52,counterparty,"Government contributions and fees fund NaCGA; generic counterparties, but government funds the subject."
+06377f61c55247d0b86e747857888abf,none,Facility within World Bank Group; parent funding its own unit.
+fe1927650be442386c5317837f65f74b,none,"MIGA is a World Bank Group member; intra-group, no distinct financing."
+a4d584db7b0776f872e1f46692298faa,none,Counterparty not identified.
+eec989484f8a4c7f8838a593a2db9e16,none,Counterparty not identified.
+6878d617ce10bca418eeed83717b0bb6,none,Counterparty not identified.
+713f7b4af8d9b609ab356fe4b6ff6e0e,none,Counterparty not identified.
+2205a41cbdb38610a8b0bc64e2476e56,counterparty,"GuarantCo (PIDG) is founding parent of Infrazamin, providing the guarantee facility."
+8b43f0ff656310f303d165b16561d459,none,"Counterparty unnamed, generic JVs."
+9cb1e432dd4359b0c826878dfef90293,none,Parent funding its own CVC subsidiary.
+79b39b328069c3c08a9e040398066a34,none,Counterparty not disclosed.
+e70e7faa4ab2c581927d6a9b972a7eb7,none,Parent funding its own subsidiary.
+cde0dc35c8a046657e39a69562202946,none,Subsidiary funded by its parent; intra-group.
+909c079c264bdd6f03327d9345072625,none,Intra-group: corporate VC arm and its parent.
+6dd7d4e7e6e28490d200e266eb0fb16b,none,Intra-group: corporate VC arm and its parent.
+c025dfc2ab46e321bac00cabac761f34,none,Intra-group: parent utility and its own unit.
+da0ca5e750f150ed88a4f4c74a066e4c,none,Parent funding its own CVC arms; not a financing between separate parties.
+181c0e12e1c4437c9e034e1152e7a2bd,counterparty,Parent Mitsubishi Corporation capitalizes its CVC arm Diamond Edge Ventures.
+8c0089056caf2215f7671b5aaf459963,counterparty,Amazon parent capitalizes its Climate Pledge Fund.
+5b1fbfd026fe26bcb077e752891ded6b,subject,"Toyota Tsusho, as parent, provides equity to Eurus Energy; subsidiary funding is ambiguous but equity flows to it."
+6531fc8c3a1d17939bc45a157c50d4cd,counterparty,Parent PTG Energy funds its corporate VC arm MAX Ventures.
+c03b72ca0fa22a78f8b32989539417d1,counterparty,"LPs (IFC, ADB, FMO etc.) provide equity capital to the SEACEF fund."
+3c0a4c36e92a596a8635331fdd3688af,subject,TPC provides cornerstone equity to Equator Renewables Asia alongside KPN.
+7a0c7e12833042c5eeb0cb730df1a6fc,none,Co-investment partnership through a fund; no clear direction of capital.
+a244d9bebad6d3bd06632acd0f48d35c,subject,ORZON Ventures led pre-Series A equity investment in SLEEK EV.
+0fe9ae619025fde5c0b9aee352ac939f,none,Co-investors in the same round; neither funds the other.
+55c7c567be045df0929b5746d0ddfdf4,counterparty,IFC lent to BRAC Bank under SME program.
+fb1c9e75403a308e2df5a89f97a7dea8,counterparty,ADB invested in Energy Absolute's green bond.
+2c99857c71f967207d8de5ed9d01b1bb,counterparty,FMO invested equity and top-up in Validus.
+285c1ee5a761298be735153632d4cd84,counterparty,FMO and SBI Holdings provide LP capital to the co-managed fund.
+3a6d7cddaa743128a6324411a60f25ad,counterparty,"BAAC on-lends to the cooperative federation, which is the borrower."
+29b4c6a5722258fdd7a342d19331f19d,subject,Goparity's crowdlending funds channeled to AQUILA's loan portfolio.
+f43cc6d3039e0675a71da9fb627494a3,subject,KYMCO Capital led Series A equity investment in SLEEK EV.
+8ef2ed08876b7cf46d0446cc19d65469,subject,KYMCO Capital invested in Grab to deploy battery-swap technology.
+03f79ed6cd904b12ce7b73e3b78ed6b6,subject,KYMCO Capital made strategic equity investment in LiveWire.
+0e066bd338eb32a949bc4ffaa065584c,counterparty,ADB financed the GreenYellow rooftop solar project.
+eeabd5c87c2aeef16f2a45e25cc00839,none,"Commercial PPA between companies, not a financing; amount not verified."
+107e588ca59359d2aa51b3f1a8454e18,subject,"PTG Energy holds a 33.33% equity stake in Paisan Capital, so it invested equity."
+e5822219339346a705b7112bc1253d96,none,"Manufacturing partnership, commercial rather than financing."
+7fb6674dc0d1b5a0908d26bc3c98c2c3,subject,"NIA, a public agency, gives incubation support to MuvMi; grant-like support."
+49aeff426a8f772e124b8fd844537242,counterparty,"FMO, a DFI, invested in the HDBank green bond."
+6ad44b9ca7efde95275d50b764e926de,counterparty,"BII, a DFI, invested in the HDBank green bond."
+aa362aed9dac7b0095744564e945a034,counterparty,ADB provides a credit line to Agribank.
+58259a7f19f660e466bd4d000f2140a3,counterparty,World Bank funds a rural finance credit line to Agribank.
+8e082abcf557a0623110b82c7c417ad2,counterparty,"AFD, a development bank, provides the climate credit line to Agribank."
+b9b6f95a1f1b0d278fa26c3f0ee7410a,counterparty,"IFC, an MDB, lends to VPBank."
+99339b443f533f9579d16640b3b6c3ff,counterparty,"FMO, a DFI, lends to VPBank."
+3e9083034f990f620a1ace5337a10b0a,counterparty,"JBIC, a Japanese public bank, lends to VPBank."
+7dc31d314d9658acb9f835a7de49bf86,counterparty,"AIIB, an MDB, lends to VPBank."
+151775ea367c76376548d88991644f59,counterparty,"ADB, an MDB, is lender in the syndicated loan to VPBank."
+6a514d5f340d61f0ea65908978118e10,counterparty,IFC privately placed investment in VPBank's sustainability bond.
+b0ac5ca1c6b8323b5ab7a2b1b8ea3834,counterparty,"Proparco, a DFI, invested in VPBank's sustainability bond."
+6c7378109b3bb51cfee5c04f8bdddcac,counterparty,"Prudential subscribed to BIDV's green bond, funding the bank."
+925d09429b6dc49c6a7e081827684c13,counterparty,"Eastspring, an asset manager, subscribed to BIDV's green bond."
+3b89e6bcfbc218c5fc85b939b4ffd196,none,"Technical assistance for a framework, not capital financing."
+7d73da1ea1efd0a6cf99e9602f4fc2c3,none,"Technical assistance advisory, no capital provided."
+cdb964f7f232e0d1a04614de43549966,none,"JBIC guaranteed co-financing tranche; amount not verified, direction unclear, co-financing context."
+25a1f59b84f94f55966ef656f4abf441,none,"MUFG is lead arranger of a facility; arranger mandate, not funding between the two."
+e6fcb642ccbb9cb90e508286c52084be,subject,Vietcombank is the on-lending vehicle; the subject lent via the credit line to it.
+b72caf7f3d80cdf539bc7299bd9d1593,counterparty,"IFC, an MDB, lent to VietinBank."
+b4e138deddf35c8703d216adde0d475c,none,JBIC guaranteed tranche alongside Shiga Bank co-financing; neither clearly funds the other.
+99f2f45f3b60135e328510878c6e5df1,subject,Vietcombank is the on-lending vehicle; the subject lent via the credit line to it.
+343deb5a337bf8277d0ffa54c19fdd4c,counterparty,"BII, a DFI, provided credit facility to VP Bank."
+8783500f577cefbaa438a3615bb41ac6,counterparty,"DEG, a DFI, provided credit facility to VP Bank."
+567740eb423d8a8abc325f298a6bbd23,counterparty,"FMO, a DFI, provided credit facility to VP Bank."
+2f65131cd9c0344dc7df03b3cc7f80bf,counterparty,"IFC, an MDB, provided credit facility to VP Bank."
+2fc33c0a57b631c173799f3e8df55b27,counterparty,"Norfund, a DFI, provided credit facility to VP Bank."
+3d0cde97a23914874dcf40ef655fb128,counterparty,"Proparco, a DFI, provided credit facility to VP Bank."
+c144ad7e965f2b90658e0a558206464d,counterparty,IFC provided credit line to SeABank for women-owned SME lending.
+d7ed382931b8fd86cb03c32fdc9de3cd,counterparty,IFC provided SME loan facility to Techcombank.
+2e691c7cae8d2ae0b3f46c62f8a2bb94,counterparty,"BII, a DFI, provided green loan facility to HDBank."
+9551e5fd69d1d77780736584d2507538,counterparty,"DEG, a DFI, provided green loan facility to HDBank."
+0f73f2d623f9ac7bcee6975085f33381,counterparty,"IFC, an MDB, provided green loan facility to HDBank."
+5528340ce6796548a2ca2d544219b61f,counterparty,ADB Ventures invested via convertible note in Selex Motors.
+5bf3332f6fe3709c3528f9dd78f141bf,counterparty,Schneider Electric Energy Access Asia invested convertible note in Selex Motors.
+78294dc99f358868d51a5ba655b02d64,counterparty,Touchstone invested convertible note in Selex Motors.
+ce46bccad9c7083966219d3582c84a4b,counterparty,Sopoong invested via convertible note in Selex Motors.
+2361c108c458fb16c7d41fe39c235b1b,counterparty,"ElectriFI, a DFI, provided equity to Selex Motors."
+ac037f21b9ef7099c5d4e05208e15014,none,"Co-development swapping JV partnership, not financing between them."
+53bbb5e235b54c36e8b750443b400543,counterparty,"CEP, an MFI, offers micro-loans to drivers; it is lender channel."
+b222a54937c2c52fd8bc2aefa384d63d,counterparty,Founder provided capital to GSM.
+d1684689589fd76271d254049c17302d,counterparty,Be Group made strategic investment in GSM.
+0eee244dcb3e34f5e757e96f61190beb,counterparty,Vingroup and shareholders funded GSM capital increases.
+14382935dacb97bcddcb7d605fddd793,counterparty,Goparity retail platform funded Aquila's project via loans.
+efee9d1b26b224ec87f3546bd77ec01b,none,Counterparty is unnamed; direction unclear.
+41a8471d81d4194b7756528188ebdfd8,counterparty,Venture investors invested in AQUILA.
+875a3eba6f7c234805e3d5fdeec21903,none,"Rental channel partnership, not financing."
+e03cf67d51d8b2c34b1b1a3b164b3867,none,"Fleet leasing channel partnership, no capital flow stated."
+046ceb3e9c4442a6ac5c71eae9c725be,subject,Be Group invested strategically in GSM.
+d511d75418327a0970e549acb61bffd6,none,"VPBank lends to drivers via app; Be Group is channel, not borrower."
+71dc0689c9a7f94f91253e36806ba9c6,none,"Conversion program partnership, no financing between them."
+f08cc87f9341459c6fdba47dffc38795,counterparty,"BII, a DFI, lent to BRAC Bank for MSME lending."
+c2d783c0b3381aa25ab92fdf49dabf74,none,Supply and integration commercial partnership.
+56246e4e9c5a52a24da7b89d8635703f,none,"OEM discount and program partnership, not financing."
+69ad64dfa6098bde0347c64d2706ac70,none,"Program co-sponsorship with union, not financing."
+48c1cd13810ea4a1dc99ff86552103d8,none,Cooperation agreement; direction of funding unclear.
+874de329572cc7a3d3737eb97abb9842,counterparty,GuarantCo guaranteed EVNFinance's green bond; subject is the guaranteed party.
+5054fb2df8c3aa933bb9dfa18928f357,counterparty,"FMO, a DFI, lent to EVNFinance."
+166ea0b0bc0f41894765eddf2135a547,counterparty,"BIO, a DFI, lent to EVNFinance."
+8b1048c717a1da0a23b7f1b32e13b3f0,counterparty,Manulife/AIA invested in EVNFinance's green bond as investors.
+50e9a0d99f488362767751fadde2d6d9,counterparty,"Proparco, a DFI, financed EVNFinance."
+1dbdea82161c8a61eb0059aa5dbf3d95,counterparty,GuarantCo/PIDG guaranteed Verdant's green bond.
+b0540fc40567a2bb52566dca3907c5be,counterparty,A.P. Moller Capital backs Verdant via parent-level equity.
+67a10259dcce924edd737c67c3abbfc6,none,"Counterparty is generic, unnamed local insurance investors."
+606fb614571f935b4df2c1081c6f31cc,counterparty,VBSP entrusts lending funds to the Women's Union credit program.
+bf5768954149df37d93584dade0521ec,subject,GCF provided guarantee and grant supporting JS Bank's co-financing loans.
+395a6af029d0c7f40e0d430fb49f8806,subject,GCF made anchor equity investment into Mekong Capital's fund.
+5fd66c20e3eae4782f78599a13c61083,subject,GCF provided climate investment/grant to the IFAD-led RECAF project.
+7c5089ff0ac25c6d2d3c2bdcf23d14ac,subject,SEACEF invested equity in Nami Distributed Energy.
+cce970dc2ddbd1ae5e9507abfbc4a1de,subject,JICA lent to BIM Wind Power for the wind project.
+b6ca3dfbcfab2fa7b2ba33b2cdc9d5d7,counterparty,Zayed Sustainability Prize awarded prize money to Palki Motors.
+71236fc495f24b24238db819926b23ed,none,MUFG as arranger of Brazil SLL; no clear funding between the two.
+1bf97c99cbf759e24bdbfa770663709b,none,LEAP and JICA are co-financing partners; neither clearly funds the other.
+7eaa5582aa28931e36bad701dc2f8d52,subject,"Norfund, a DFI, invested equity in Scatec's renewables platform."
+91974798bb4ac785bba567c82857a0ac,subject,"FMO, a DFI, provided project debt to Scatec/Nizam Energy."
+f583a5b0056eb2f271a144b9a29c37b9,none,Local banks are co-lenders alongside FMO; neither funds the other.
+e58478cc47ae2e86c29c4225542c3ac6,counterparty,"World Bank lends wholesale credit line to VBSP, the borrower."
+eae808885f576fb816c29109a5539c93,counterparty,ADB provides wholesale facility to VBSP; subject is borrower.
+76f356e61c54fd0ec75c97f9b679e48b,none,"Direction unclear between ADB and FMO; likely co-lending, amount unspecified instrument."
+8d2130eb8a243fb9a928dc3d870733e4,counterparty,Provincial People's Committees fund the state-backed guarantee funds as owners.
+b7dcbc1800baad864a203ab0d4a15bc5,counterparty,ADB and member states contributed capital to CGIF trust fund.
+4f9b421a8064994e2b6865016548357d,subject,CGIF guaranteed SCommerce's bond; guarantor is the subject.
+f01bffdd57db787fce916549dbc3476a,subject,CGIF guaranteed CMC's debut bond.
+01ea366736ebac01dc98d7e29cd86d3d,counterparty,"PIDG is GuarantCo's parent/owner, funding its own unit; affiliated vehicle."
+46b058e4b8a9e7611365398acf2a416a,subject,GuarantCo provides payment default guarantee over Verdant's green bonds.
+5e46e362dae14a5773a8017664a25c4b,subject,GuarantCo guaranteed Nam Long's bond.
+5a3c6adad4a0462b72763c8080c5c371,counterparty,City People's Committee provided charter capital to the guarantee fund.
+52a000df17a06ff13e16495b095d6c67,counterparty,Hanoi People's Committee owns and capitalizes the state-owned fund.
+d0fb980727c23699b55923122e8565ff,counterparty,Infrazamin is PIDG/GuarantCo-backed; they provided equity to it.
+fdd9c799f8e51ab685d3ea356b86e5cc,counterparty,IFC provides trade finance facility to Eastern Bank.
+ab24e24bacdc9716f1c302c80f537619,counterparty,"Startup Bangladesh granted equity-free grant to Palki Motors, the grantee."
+f01944a25d5d7efb7f9b9a3a051a43c4,subject,Sumitomo acquired 49% equity stake in the hydropower project.
+4895fa47683ae00ece015772bf84412a,none,"MoU partnership, no direct financing between the two."
+d6ebed2922fd36ba938ddb99c54d945c,none,Parent funding its own subsidiary VinFast.
+512c31b7922b9d49fbddbdd0910b3682,none,Commercial financing partnership MOU; Vingroup does not fund Maybank.
+e0a760a724453a88e87e35648640bf43,counterparty,"Shinhan Finance provides consumer credit to Dat Bike buyers; commercial tie-up, receivables on Shinhan's book."
+59400355cdbb3e078952cfcff15764ec,counterparty,PIDG participated with equity in Dat Bike's Series B.
+53ccff3a41a1f42b4dc5e859eefd467d,none,Prospective arranger of a proposed facility; no funding established.
+763c8b08aa0001240158137197440343,subject,AFD Group (Proparco) provides credit facility to Nam A Bank.
+c8f6bf8511aab66cdc44f228f4868faa,subject,AFD lent to EVN for Bac Ai hydropower plant.
+fa74c2475dcc42b2b0fad571277f4ae7,subject,BII lent $20M to HDBank in green bond tranche.
+31d8affdb1c75716c93346ec53abda7f,none,Program management/arranging between Finland-IFC program and IFC; not clear direct financing.
+1112d59b767825aeca6a7843c60a6cec,subject,Masan holds significant equity shareholding in Techcombank.
+1912a9080c1747c057582cf85b2b666f,none,Parent ownership of its own unit; parent funding its subsidiary.
+73e5629ebfd6e6646850ea336795c95a,counterparty,Clime Capital's SEACEF II invested growth equity in Nami.
+9715bdf1cb8de4fb5ebc9f20a300d4af,none,Joint venture platform partners; neither funds the other.
+9b32fa4d808a56a203da61497b288b33,counterparty,Accelerating Asia invested in Palki Motors via accelerator.
+7adb18a2ac070c044d20fa6cf4f548ed,counterparty,MENA investors provided equity to Palki Motors in raise.
+5cd5f2b8480a90829197a188565f835b,counterparty,IDCOL provided grant and soft loan to Grameen Shakti.
+58e1d8432715bd45e75b518cd20de4c6,none,Parent-subsidiary ownership; parent funding its own unit.
+2ba641b8eb220fbf11f527c08927ef4c,none,"Government is a co-distribution context; direction unclear, likely government funds BIFFL."
+e4f7abc66f52c7255297ec98c898ef2a,none,"Joint-venture partner relationship, not a clear financing direction."
+2269e4bcc27517496ba7447a4d4df1cd,subject,A.P. Moller Capital's EMIF II invested equity in ALS.
+21da51fdbe451b1f47e76443259fcc14,subject,A.P. Moller Capital is sponsor/equity co-founder of Verdant Energy.
+d19d1e653a189b495ffa1f3bc2b60cae,counterparty,OCB lends to XSolar against leases.
+ba423e1eb463ba393072ad294287d7d0,none,ACB only interested and slow; no financing actually provided.
+cef19076bd26018c7e1fcdb5b41dfc75,none,"Structuring question on FX and registration; no funding shown, amount not verified."
+7a5a869800f44eba88b1084df653a08a,none,"Co-investor intro pending; direction unclear, no verified financing between the two."
+1fa59d30c0073bc4a781d8e681faa444,counterparty,"IFC, an MDB, lent to City Bank."
+43d24b9479bcb035462117e9823265b2,counterparty,IFC provided equity and loan to City Bank.
+4508d0a7c39a2b3c5bbade6346c422c3,counterparty,IFC lent to Dutch-Bangla Bank.
+c6442c8d289b7d2ea5b388521250f697,counterparty,Bangladesh Bank refinances the bank's green lending; central bank is the provider.
+2ac9d3be016d9c6799fc4b69ce9a985c,counterparty,IFC lent to Eastern Bank for MSME.
+0f97023e3c1dd76f082bb85014389fd7,counterparty,IFC provided founding equity in BRAC Bank.
+bf7f2028f116dbff13ae8e5c5d575098,none,Co-investment in a bond alongside each other; neither funds the other.
+8a3443255b3789263f05d61874f0778b,none,Mandated lead arranger role for a green bond; no funding indicated.
+ae61a028e79bb432dd2b9ba91f85c9b1,counterparty,"Proparco, a DFI, lends to Bangladeshi banks."
+04b68abb114621c2034b332f98543326,counterparty,"Proparco DFI facility to UCB, a commercial bank."
+be087ddf57d95f5e63e0caec71c31129,counterparty,"Wavemaker Partners, a VC, gave seed equity to Tiger New Energy."
+a04d20e746d98d9f6d3e156839aa3c33,none,"Counterparty is a list of portfolio companies; K4 invested but generic grouping, unclear."
+73992d597e329a5cd26e72c8bb53eef2,counterparty,Mizuho invested US$145M for 15% stake in Credit Saison India.
+9fba224a11f6ac23bf8764c5797ddbe7,none,Co-investors in a joint venture; no one funds the other.
+1f5763d14758fe3262d6a9f9cf8e4025,counterparty,"FMO, a DFI, lends to Faysal Bank."
+0e5940063b7dff65110a306d2281011c,counterparty,IFC lent to the Philippine savings bank.
+e77b757daa111c23f9738de13dabd62a,none,Counterparty not verified; generic subject.
+4555bb922f496e064e5edb00cdef2d76,none,"Counterparty not verified, so no identifiable recipient."
+1a60ca1d65846f77f39bb20425bb3e17,counterparty,"IFC, an MDB, committed funds to the commercial bank Phatra."
+e76c533431b92beac52348b9a3173b48,none,"Counterparty is unidentified, so no financing pair can be established."
+872193a800681937b4fd29b0806bf328,none,Counterparty is unnamed and generic; amount and direction not disclosed.
+f2f2b3d7db44eab5ab33e808f1aaba02,counterparty,IFC bought or lent via green bond tranche to HDBank.
+26ae474da9bf32e7d19b132f19af5481,counterparty,"JBIC provided the green credit line, on-lent through Vietcombank."
+53281d330862924b53ad028fe7121be0,counterparty,IFC gave a senior loan to SHB.
+7d5216f9750a37ddb9630ade941f6873,none,"Captive OEM supply arrangement is commercial, not financing."
+5f4d34b7b84c3f9e9b8e164454176e8d,subject,AQUILA provides an asset-backed facility to the Indonesian EV manufacturer.
+43ad671320987599a7801d746bfba21d,none,"Commercial EV partnership between Ahamove and VinFast, not financing."
+f19aaf126d1144d8ee96ae5ad3b5d44e,counterparty,GCF funds the project; VDB is the recipient.
+203e90e8a51ba776687bea385ffb5e38,subject,GuarantCo guarantees the green bond issued by Binh Thuan Plastic.
+f81497100386d8f919e9c5d8705ef0cf,subject,"BII, a DFI, committed $50M financing to VPBank."
+fbe4267e8ffe349275011890993f7ff1,none,Parent KfW owning its own unit DEG; not a financing between peers.
+838214a3c0d55b37c85f7a5f27218730,none,"Joint venture partnership in consumer finance, no clear capital direction."
+f0c9dc15356017e1f14a20711a0a5be4,none,Parent funding its own subsidiary via ownership.
+39f01e310e220ff8c367f00a45137562,none,GuarantCo is a PIDG-owned subsidiary; parent funding own unit.
+4cf8693592f17ef7bcfd3b74d9ec59a4,subject,Goparity's crowdlending funds are channeled to AQUILA's loan portfolio.
+7a365978ff6001a971d09b34e507f012,none,Partnership for EV market; no clear capital provider.
+dd2e0d5ccc47be31796fccc8d1c745ea,none,Fleet leasing partnership; direction of capital unclear.
+cc795a911d84856e4535655a35fac36a,counterparty,"ALMA, an investor, finances AIZEN's expansion."
+bb3dd8fe4ff0a3e99ae36b793d9eb686,none,"Technical advisory services, not capital provision; amount not verified."
+7450ff0e9deb6e31697ddc1983d467fc,none,Hyfin is arranger structuring proposal; no funding between the parties.
+ee69bb3a943339102147bc50c1a457f9,counterparty,Mirova SunFunder indicated as senior debt lender into XSolar's AssetCo.

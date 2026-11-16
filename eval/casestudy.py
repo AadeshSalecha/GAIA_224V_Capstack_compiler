@@ -7,6 +7,9 @@ For each brief: read it once with the intake model, then give the same parsed de
   grounding       for the top 8 per slot, is every claim in the written rationale supported by the evidence the
                   system was given? (full pipeline: the solver trace; LLM judge: the provider's mandate record)
 Run: EVAL_USE_MAIN=1 .venv/bin/python eval/casestudy.py     (costs API money: about 450 judge calls, 900 grader calls)
+     .venv/bin/python eval/casestudy.py --add-systems llm_web,rag,agent [--briefs xsolar] [--slots 1]
+         runs only the named LLM baselines (eval/baselines.py) on every cached brief and adds them to its
+         casestudy_run_<slug>.json; systems already in the cache are kept and not re-run. Then re-grade.
 """
 import csv, glob, json, math, os, sys, time
 os.environ["EVAL_USE_MAIN"] = "1"
@@ -66,15 +69,75 @@ def run_brief(path):
     for sname, (system, config, top_k) in SYSTEMS.items():
         res = retry(pipeline.run, deal=deal, system=system, config=config, top_k=top_k, llm_explain=(sname == "full"))
         out["summary"] = res["summary"]
-        out["systems"][sname] = [{"slot": s["slot"], "label": s["label"], "counts": s["counts"],
-                                  "order": [r["canonical_id"] for r in s["results"]],
-                                  "top": [{k: r.get(k) for k in ("canonical_id", "rank", "verdict", "rationale", "rationale_by", "fields",
-                                                                 "assumptions", "pivotal", "restrictions", "n_assumptions")}
-                                          | {"name": r["provider"].get("name"), "category": r["provider"].get("category"),
-                                             "home_market": r["provider"].get("home_market")} for r in s["results"][:10]]}
-                                 for s in res["slots"]]
+        out["systems"][sname] = system_slots(res)
     json.dump(out, open(cache, "w"), default=str)
     return json.load(open(cache)), brief
+
+
+def hide_terms(o):
+    """Names of the data room's own company, withheld from the agent's SQL rows."""
+    return [h for h in {o["slug"].replace("_", " "), (o["name"] or "").lower().split(" assetco")[0].strip()} if len(h) >= 4]
+
+
+def baseline_slot(o, s, name, r):
+    """One slot of an LLM baseline (eval/baselines.py result r) in the cache shape; s is the same slot of `full`."""
+    # The full database holds this company's own past deals (its current lenders). A system that reads them
+    # finds "the answer" by looking the company up; flag it so the known-names result can be read with care.
+    seen = " ".join([r.get("evidence") or ""] + [it.get("evidence") or "" for it in r["items"][:50]])
+    company_seen = bool(common.norm(o["name"])) and f" {common.norm(o['name'])} " in f" {common.norm(seen)} "
+    return {"slot": s["slot"], "label": s["label"], "counts": None, "order": r["order"], "company_seen": company_seen,
+            "unresolved": r["unresolved"], "searches": r["searches"], "usd": r["usd"], "seconds": r["seconds"],
+            "top": [{"canonical_id": it["canonical_id"], "rank": i + 1, "verdict": None, "rationale": it.get("reason"),
+                     "rationale_by": name, "name": it["name"], "given_name": it.get("given_name"),
+                     "evidence": (it.get("evidence") or r.get("evidence") or "")[:20000]}
+                    for i, it in enumerate(r["items"][:10])]}
+
+
+def system_slots(res):
+    """The slots of one pipeline result (pipeline.run) in the cache shape: the full order and the top 10."""
+    return [{"slot": s["slot"], "label": s["label"], "counts": s["counts"],
+             "order": [r["canonical_id"] for r in s["results"]],
+             "top": [{k: r.get(k) for k in ("canonical_id", "rank", "verdict", "rationale", "rationale_by", "fields",
+                                            "assumptions", "pivotal", "restrictions", "n_assumptions")}
+                     | {"name": r["provider"].get("name"), "category": r["provider"].get("category"),
+                        "home_market": r["provider"].get("home_market")} for r in s["results"][:10]]}
+            for s in res["slots"]]
+
+
+def add_systems(names, briefs=None, max_slots=None):
+    """Run the LLM baselines on the cached data-room runs and store their top 10 in the same shape as the others."""
+    import baselines
+    paths = sorted(glob.glob(os.path.join(PRIV, "casestudy_run_*.json")))
+    for path in paths:
+        o = json.load(open(path))
+        if briefs and o["slug"] not in briefs:
+            continue
+        brief = open(os.path.join(PRIV, f"{o['slug']}_brief.txt")).read()
+        deal = o["deal"]
+        changed = False
+        # the agent must not find the deal's own company (and so its current lenders) in the database
+        baselines.HIDE = hide_terms(o)
+        for name in names:
+            if name in o["systems"]:
+                continue
+            slots = []
+            for s in o["systems"]["full"][:max_slots or None]:
+                slot = next((x for x in deal["slots"] if x["instrument"] == s["slot"]), {"instrument": s["slot"]})
+                r = baselines.run(name, deal, slot, brief=brief)
+                # The full database holds this company's own past deals (its current lenders). A system that reads them
+                # finds "the answer" by looking the company up; flag it so the known-names result can be read with care.
+                slots.append(baseline_slot(o, s, name, r))
+                print(o["slug"], s["label"], name, f"{r['seconds']}s", f"${r['usd']:.3f}", "top3:", [t["name"] for t in slots[-1]["top"][:3]],
+                      "unresolved:", r["unresolved"][:5], "company seen:", slots[-1]["company_seen"], flush=True)
+            o["systems"][name] = slots
+            changed = True
+        if changed and max_slots:      # a partial (smoke) run is never written into the cache
+            json.dump({n: o["systems"][n] for n in names}, open(os.path.join(PRIV, f"smoke_{o['slug']}.json"), "w"), default=str, indent=1)
+        elif changed:
+            json.dump(o, open(path, "w"), default=str)
+    runs = [json.load(open(p)) for p in paths]
+    json.dump(runs, open(os.path.join(PRIV, "casestudy_runs.json"), "w"), default=str, indent=1)
+    print("cost", json.dumps(baselines.cost))
 
 
 def provider_context(cur, cid):
@@ -88,7 +151,7 @@ def grounding(runs, cur, ctx):
     """Is every claim in a written rationale supported by the evidence its writer was given (in full)?"""
     jobs = []
     for o in runs:
-        for sname in ("full", "llm_judge"):
+        for sname in [x for x in ("full", "llm_judge", "llm_web", "rag", "agent") if x in o["systems"]]:
             for s in o["systems"][sname]:
                 for r in s["top"][:8]:
                     if sname == "full":
@@ -96,9 +159,13 @@ def grounding(runs, cur, ctx):
                             continue
                         ev = {"verdict": r["verdict"], "fields": explain.readable(r["fields"]), "assumptions": r["assumptions"],
                               "pivotal": r["pivotal"], "restrictions": explain.readable_list(r["restrictions"])}
-                    else:
+                    elif sname == "llm_judge":
                         info, mand = ctx.get(r["canonical_id"]) or provider_context(cur, r["canonical_id"])
                         ev = {"provider": info, "mandate": mand}
+                    else:                 # LLM baselines: the search results, SQL rows or retrieved record they saw
+                        if not r.get("rationale"):
+                            continue
+                        ev = {"evidence": r.get("evidence") or ""}
                     jobs.append((o["slug"], s["slot"], sname, r, o["summary"] + "; slot: " + s["label"], ev))
     def check(job):
         slug, slot, sname, r, deal, ev = job
@@ -109,13 +176,44 @@ def grounding(runs, cur, ctx):
     with open(os.path.join(RESULTS, "grounding.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["dataroom", "slot", "system", "canonical_id", "provider", "n_claims", "n_supported", "n_contradicted", "unsupported_examples", "rationale"])
         w.writerows(rows)
-    for sname in ("full", "llm_judge"):
+    for sname in sorted({r[2] for r in rows}):
         rs = [r for r in rows if r[2] == sname]
         print(f"grounding {sname:<10} rationales {len(rs)}  claims {sum(r[5] for r in rs)}  supported {sum(r[6] for r in rs)}  contradicted {sum(r[7] for r in rs)}  fully supported {sum(r[5] == r[6] for r in rs)}")
     return rows
 
 
+def known_names(runs, cur, out_dir=PRIV):
+    """Where do the funders named in the data rooms rank, per system? Writes casestudy_known.csv."""
+    alias = {}
+    for cid, a in cur.execute("select canonical_id, alias_norm from gaia.provider_alias").fetchall():
+        alias.setdefault(a, cid)
+    for cid, n in cur.execute("select canonical_id, name from gaia.provider").fetchall():
+        alias.setdefault(common.norm(n), cid)
+    canon = {"xsolar": "xsolar", "solshare bangladesh": "solshare", "solshare": "solshare"}
+    known = []
+    for r in csv.DictReader(open(os.path.join(PRIV, "known_providers.csv"))):
+        slug = canon.get(r["dataroom"].strip().lower(), r["dataroom"].strip().lower())
+        o = next((x for x in runs if x["slug"] == slug), None)
+        if not o:
+            continue
+        cid = alias.get(common.norm(r["provider_name"]))
+        rec = {"dataroom": slug, "provider_name": r["provider_name"], "relation": r["relation"], "canonical_id": cid or ""}
+        for sname in [x for x in ("full", "rules_only", "llm_judge", "llm_web", "rag", "agent") if x in o["systems"]]:
+            ranks = [s["order"].index(cid) + 1 for s in o["systems"][sname] if cid and cid in s["order"]]
+            rec[f"best_rank_{sname}"] = min(ranks) if ranks else ""
+        known.append(rec)
+    cols = list(dict.fromkeys(k for rec in known for k in rec))      # every system that any data room has
+    with open(os.path.join(out_dir, "casestudy_known.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, cols, restval=""); w.writeheader(); w.writerows(known)
+    return known
+
+
 def main():
+    if "--add-systems" in sys.argv:
+        arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
+        add_systems(arg("--add-systems").split(","), briefs=arg("--briefs") and arg("--briefs").split(","),
+                    max_slots=arg("--slots") and int(arg("--slots")))
+        return
     if sys.argv[1:] == ["--grounding-only"]:      # re-grade from the saved runs; no system is re-run
         runs = json.load(open(os.path.join(PRIV, "casestudy_runs.json")))
         with connect() as conn:
@@ -170,26 +268,7 @@ def main():
         w = csv.DictWriter(f, list(metrics[0].keys())); w.writeheader(); w.writerows(metrics)
 
     # ---- known names from the data rooms
-    alias = {}
-    for cid, a in cur.execute("select canonical_id, alias_norm from gaia.provider_alias").fetchall():
-        alias.setdefault(a, cid)
-    for cid, n in cur.execute("select canonical_id, name from gaia.provider").fetchall():
-        alias.setdefault(common.norm(n), cid)
-    canon = {"xsolar": "xsolar", "solshare bangladesh": "solshare", "solshare": "solshare"}
-    known = []
-    for r in csv.DictReader(open(os.path.join(PRIV, "known_providers.csv"))):
-        slug = canon.get(r["dataroom"].strip().lower(), r["dataroom"].strip().lower())
-        o = next((x for x in runs if x["slug"] == slug), None)
-        if not o:
-            continue
-        cid = alias.get(common.norm(r["provider_name"]))
-        rec = {"dataroom": slug, "provider_name": r["provider_name"], "relation": r["relation"], "canonical_id": cid or ""}
-        for sname in ("full", "rules_only", "llm_judge"):
-            ranks = [s["order"].index(cid) + 1 for s in o["systems"][sname] if cid and cid in s["order"]]
-            rec[f"best_rank_{sname}"] = min(ranks) if ranks else ""
-        known.append(rec)
-    with open(os.path.join(PRIV, "casestudy_known.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, list(known[0].keys())); w.writeheader(); w.writerows(known)
+    known = known_names(runs, cur)
 
     # ---- grounding of written rationales
     rows = grounding(runs, cur, ctx)

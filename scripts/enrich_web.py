@@ -172,7 +172,10 @@ def main():
     ap.add_argument("--budget", type=float, default=45.0, help="stop starting new providers once this many USD are spent (list prices)")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--ids")
+    ap.add_argument("--ids-file", help="a file with one canonical_id per line")
     a = ap.parse_args()
+    if a.ids_file:
+        a.ids = ",".join(l.strip() for l in open(a.ids_file) if l.strip())
     client = anthropic.Anthropic(max_retries=4, timeout=300)
     log_path = os.path.join(snapshot_dir(), "web_enrichment.jsonl")
     done = set()
@@ -184,6 +187,9 @@ def main():
         kind_of, instr = dict(terms), {t for t, k in terms if k == "instrument"}
         system = em.system_prompt(terms)
         todo = [r for r in targets(cur, a.ids.split(",") if a.ids else None) if r["cid"] not in done]
+        if a.ids:                      # keep the caller's priority order
+            pos = {x: i for i, x in enumerate(a.ids.split(","))}
+            todo.sort(key=lambda r: pos.get(r["cid"], 1e9))
         if a.limit:
             todo = todo[:a.limit]
         print(f"{len(todo)} providers to research with {MODEL}; budget ${a.budget}", flush=True)
@@ -249,5 +255,79 @@ def main():
           f"{spent['searches']} searches, about ${spent['usd']:.2f} at list prices")
 
 
+def import_subagent(folder):
+    """Load clauses researched by Claude Code subagents (used when the API key has no credit). Each *.jsonl line is
+    {"canonical_id", "clauses": [{field, polarity, value_term, value_min, value_max, value_text, slot, year, quote, url}]}.
+    A clause is kept only if its quote is found verbatim on the page at its url, which this function fetches itself."""
+    import glob
+    ext = "llm:claude-sonnet-5-5:web-subagent"
+    log_path = os.path.join(snapshot_dir(), "web_enrichment.jsonl")
+    done = {json.loads(l)["canonical_id"] for l in open(log_path) if l.strip()}
+    n_prov = n_kept = n_seen = 0
+    with local() as c, open(log_path, "a") as log:
+        cur = c.cursor()
+        terms = cur.execute("select term_id, kind from kb.vocab_term").fetchall()
+        kind_of, instr = dict(terms), {t for t, k in terms if k == "instrument"}
+        site = dict(cur.execute("select canonical_id, website from gaia.provider").fetchall())
+        name = dict(cur.execute("select canonical_id, name from gaia.provider").fetchall())
+        for path in sorted(glob.glob(os.path.join(folder, "*.jsonl"))):
+            for line in open(path):
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                cid = rec.get("canonical_id")
+                if cid not in name or cid in done:
+                    continue
+                done.add(cid)
+                kept, seen, checked = 0, set(), []
+                for cl in rec.get("clauses") or []:
+                    try:
+                        cl = em.Clause(**{k: cl.get(k) for k in em.Clause.model_fields}), cl.get("url") or ""
+                    except Exception:
+                        continue
+                    cl, url = cl
+                    n_seen += 1
+                    q = em.norm_ws(cl.quote).strip('"\'. ')
+                    ok = len(q) >= 20 and url.startswith("http") and q in page_text(url)
+                    checked.append({"url": url, "quote": cl.quote, "verified": "fetched_page" if ok else None})
+                    if not ok:
+                        continue
+                    vt, slot = cl.value_term, cl.slot if cl.slot in instr else None
+                    vmin = vmax = vtext = None
+                    if cl.field in ("geography", "sector", "instrument", "currency"):
+                        if kind_of.get(vt) != cl.field:
+                            continue
+                    elif cl.field in ("ticket_usd", "tenor_years"):
+                        vt, vmin, vmax = None, cl.value_min, cl.value_max
+                        if (vmin is None and vmax is None) or (vmin is not None and vmax is not None and vmin > vmax):
+                            continue
+                    else:
+                        vt, vtext = None, cl.value_text or cl.quote
+                    key = (cl.field, cl.polarity, vt, vmin, vmax, vtext, slot)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    w = site.get(cid)
+                    own = bool(w) and domain(url) and (domain(url) == domain(w) or domain(url).endswith("." + domain(w)))
+                    cur.execute("""insert into kb.mandate_clause (canonical_id, field, polarity, value_term, value_min, value_max, value_text,
+                                   slot, state, as_of, captured_at, confidence, source_kind, evidence_quote, evidence_url, extractor)
+                                   values (%s,%s,%s,%s,%s,%s,%s,%s,'observed',%s,now(),%s,%s,%s,%s,%s)""",
+                                (cid, cl.field, cl.polarity, vt, vmin, vmax, vtext, slot,
+                                 f"{cl.year}-01-01" if cl.year and 1990 <= cl.year <= 2026 else None,
+                                 "high" if own else "medium", "stated_mandate" if own else "desk_research", cl.quote, url, ext))
+                    kept += 1
+                c.commit()
+                n_prov += 1; n_kept += kept
+                log.write(json.dumps({"canonical_id": cid, "name": name[cid], "findings": checked, "clauses_kept": kept, "by": "subagent",
+                                      "ran_at": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n"); log.flush()
+        import build_clauses
+        build_clauses.apply_priors(cur)
+    print(f"subagent import: {n_prov} providers, {n_seen} clauses offered, {n_kept} kept after the quote check")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--import-subagent":
+        import_subagent(sys.argv[2])
+    else:
+        main()

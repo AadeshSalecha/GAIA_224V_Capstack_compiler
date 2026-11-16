@@ -38,3 +38,9 @@ These are known gaps left out on purpose. Each is Hyfin work on a scale of month
 - Sector vocabulary beyond the current climate-asset labels, if Hyfin's focus widens.
 - Enabling roles (arranger, rating agency, FX hedge provider, trustee) are thin in GAIA and not modelled.
 - Warm-intro data is deliberately excluded from this project.
+
+## Engineering
+
+- Z3 solves are serialised by a lock (`capstack/verdict.py`), because Z3's default context is not thread-safe. Each solve takes milliseconds, so this costs little today. If parallel throughput matters (many users, or a batch of hundreds of deals), give each worker thread its own `z3.Context`, or run solves in a process pool.
+- `kb.mandate_clause.superseded_by` exists for versioning but no code sets it yet: every rebuild regenerates the clauses. When clauses are edited in place (refreshed web research, a corrected value), the new row should point the old one at itself, and the current-clause view should be served by a partial index on `superseded_by is null`.
+- Atom types the clause model lacks (see the report's discussion of the vocabulary): borrower type, project stage, minimum credit rating, percentage limits (stake, single-borrower, share of fund) and co-financing conditions such as needing a DFI anchor.

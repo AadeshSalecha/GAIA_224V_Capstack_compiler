@@ -1,330 +1,162 @@
 deal_history_id,investor_id,investor,category,counterparty_name,country,country_term,instrument_term,amount_usd,amount_suspect,deal_year,source,investor_deals_total,rn
-1,TARA-00110,ME SOLshare,Strategic Corporate / Captive Finance,IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,3,2
-2,TARA-00110,ME SOLshare,Strategic Corporate / Captive Finance,Series A+ investors (unnamed),Bangladesh,geo:bangladesh,instr:equity,2200000,False,,gaia_dossier,3,3
-5,TARA-00136,bKash Limited,Non-Bank Financial Institution (NBFI),IFC,Bangladesh,geo:bangladesh,instr:equity,10000000,False,2013,gaia_dossier,3,3
-6,TARA-00136,bKash Limited,Non-Bank Financial Institution (NBFI),IFC,Bangladesh,geo:bangladesh,instr:equity,,False,2019,gaia_dossier,3,1
-7,TARA-00136,bKash Limited,Non-Bank Financial Institution (NBFI),BRAC Bank,Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,3,2
-8,TARA-MRA-00065,brac,Microfinance Institution (MFI),IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,2026,gaia_dossier,1,1
-9,TARA-00113,Nari Maitree,Strategic Corporate / Captive Finance,IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-10,TARA-00115,SSD Tech Ltd,Strategic Corporate / Captive Finance,IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-11,TARA-00114,TM Energy,Strategic Corporate / Captive Finance,IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-12,TARA-00133,Srizony Bangladesh,Strategic Corporate / Captive Finance,IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-13,TARA-00147,CODEC (Community Development Centre),Microfinance Institution (MFI),IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,2,2
-14,TARA-00147,CODEC (Community Development Centre),Microfinance Institution (MFI),PKSF (Palli Karma-Sahayak Foundation),Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,2,1
-15,TARA-00108,Nagad,Non-Bank Financial Institution (NBFI),IFC,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-16,TARA-01192,Reon Energy,Strategic Corporate / Captive Finance,P&G Pakistan; Kohinoor Textile Mills,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,2,2
-17,TARA-01192,Reon Energy,Strategic Corporate / Captive Finance,Dawood Lawrencepur,Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,2,1
-19,TARA-00006,IIDFC Limited (Industrial & Infrastructure Development Finance Company Limited),Non-Bank Financial Institution (NBFI),10 sponsoring banks; 3 insurance companies; ICB,Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,1,1
-21,TARA-01189,Green Climate Fund (GCF),Multilateral Development Bank (MDB),Co-financing lenders (SAP024),Bangladesh,geo:bangladesh,instr:debt,,False,2022,gaia_dossier,8,3
-23,TARA-00001,IDCOL (Infrastructure Development Company Limited),Non-Bank Financial Institution (NBFI),Green Climate Fund (GCF),Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,2,2
-24,TARA-00001,IDCOL (Infrastructure Development Company Limited),Non-Bank Financial Institution (NBFI),IFC,Bangladesh,geo:bangladesh,instr:guarantee,,False,,gaia_dossier,2,1
-27,TARA-02302,Leading Asia's Private Infrastructure Fund (LEAP),Non-Bank Financial Institution (NBFI),JICA,Bangladesh,geo:bangladesh,instr:fund_equity,,False,,gaia_dossier,7,1
-33,TARA-06255,World Bank Group (WBG),Multilateral Development Bank (MDB),World Bank Group operations in Bangladesh,Bangladesh,geo:bangladesh,instr:guarantee,,False,,gaia_dossier,1,1
-35,TARA-06254,KLP Norfund Investments,Asset Manager / Fund,KLP (Kommunal Landspensjonskasse),Bangladesh,geo:bangladesh,instr:fund_equity,,False,,gaia_dossier,1,1
-36,TARA-02287,KfW Development Bank,Bilateral Development Finance Institution,"IDCOL (Infrastructure Development Company Limited, Bangladesh)",Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-37,TARA-01949,Asian Development Bank,Multilateral Development Bank (MDB),FMO,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,4,3
-38,TARA-00138,Palli Karma-Sahayak Foundation (PKSF),Microfinance Institution (MFI),EU / Government of Bangladesh (INSPIRED Program),Bangladesh,geo:bangladesh,instr:grant_ta,,False,,gaia_dossier,1,1
-39,TARA-01179,InfraZamin Pakistan,Credit Guarantor (non-DFI),GuarantCo (PIDG group),Bangladesh,geo:bangladesh,instr:guarantee,,False,,gaia_dossier,4,3
-40,TARA-00398,Marubeni Ventures,Asset Manager / Fund,Marubeni Corporation (parent) — pipeline contact Hideyuki Gojima,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,4,3
-41,TARA-00130,Rahimafrooz Group,Strategic Corporate / Captive Finance,IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-43,TARA-02913,Excelerate Energy Bangladesh Limited,Strategic Corporate / Captive Finance,British International Investment (BII),Bangladesh,geo:bangladesh,instr:debt,,False,2017,gaia_dossier,3,1
-44,TARA-02913,Excelerate Energy Bangladesh Limited,Strategic Corporate / Captive Finance,FMO,Bangladesh,geo:bangladesh,instr:debt,,False,2017,gaia_dossier,3,3
-45,TARA-02913,Excelerate Energy Bangladesh Limited,Strategic Corporate / Captive Finance,IFC,Bangladesh,geo:bangladesh,instr:debt,,False,2017,gaia_dossier,3,2
-47,TARA-00853,Openspace Ventures,Asset Manager / Fund,MAKA Motors,Bangladesh,geo:bangladesh,instr:equity,,False,2023,gaia_dossier,2,2
-48,TARA-00853,Openspace Ventures,Asset Manager / Fund,Pathao Ltd (Bangladesh),Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,2,1
-49,TARA-00478,Rocket (Dutch-Bangla MFS),Non-Bank Financial Institution (NBFI),Dutch-Bangla Bank PLC (parent),Bangladesh,geo:bangladesh,instr:debt,,False,2011,gaia_dossier,1,1
-50,TARA-01665,SBI-FMO Emerging Asian Financial Sector Fund — Thai portfolio investees,Non-Bank Financial Institution (NBFI),FMO,Bangladesh,geo:bangladesh,instr:fund_equity,,False,,gaia_dossier,2,2
-52,TARA-03060,Summit Power International PTE LTD,Strategic Corporate / Captive Finance,IFC,Bangladesh,geo:bangladesh,instr:debt,65000000,False,2016,gaia_dossier,1,1
-53,TARA-00476,Startup Bangladesh Limited (govt-backed VC),Asset Manager / Fund,Palki Motors,Bangladesh,geo:bangladesh,instr:grant_ta,,False,,gaia_dossier,2,2
-54,TARA-00476,Startup Bangladesh Limited (govt-backed VC),Asset Manager / Fund,iFarmer,Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,2,1
-60,TARA-00341,Norinchukin Bank,Commercial Bank (Private Domestic),Japan Agricultural Cooperatives (JA) system,Japan,geo:japan,instr:fund_equity,,False,,gaia_dossier,1,1
-61,TARA-00359,The Nishi-Nippon City Bank,Rural / Community Bank,Japan Bank for International Cooperation (JBIC) / Vietcombank / MUFG Bank (lead arranger) / Mizuho Bank / The Joyo Bank,Japan,geo:japan,instr:guarantee,200000000,False,2019,gaia_dossier,4,2
-62,TARA-00344,MUFG Bank,Commercial Bank (Private Domestic),Vietcombank,Japan,geo:japan,instr:debt,200000000,False,2019,gaia_dossier,2,1
-63,TARA-00346,Sumitomo Mitsui Banking Corporation (SMBC),Commercial Bank (Private Domestic),ADB / JBIC,Japan,geo:japan,instr:debt,,False,,gaia_dossier,1,1
-64,TARA-00345,Mizuho Bank,Commercial Bank (Private Domestic),Vietcombank,Japan,geo:japan,instr:debt,200000000,False,2019,gaia_dossier,1,1
-66,TARA-00396,Mitsubishi Corporation,Strategic Corporate / Captive Finance,Ample Inc. (US battery-swap platform),Japan,geo:japan,instr:equity,25000000,False,2025,gaia_dossier,5,1
-67,TARA-00396,Mitsubishi Corporation,Strategic Corporate / Captive Finance,KIS Group,Japan,geo:japan,instr:equity,,False,2025,gaia_dossier,5,2
-69,TARA-00397,Mitsui & Co.,Strategic Corporate / Captive Finance,"Xurya (PT Xurya Daya Indonesia, via parent Xurya Pte Ltd)",Japan,geo:japan,instr:equity,,False,2022,gaia_dossier,4,1
-71,TARA-00399,Itochu Corporation,Strategic Corporate / Captive Finance,Gore Street Capital / Tokyo Metropolitan Government,Japan,geo:japan,instr:fund_equity,,False,2024,gaia_dossier,3,3
-72,TARA-00403,Panasonic Holdings Corporation,Strategic Corporate / Captive Finance,Aeon Mall Jakarta Garden City (Indonesia),Japan,geo:japan,instr:debt,,False,,gaia_dossier,1,1
-73,TARA-00398,Marubeni Ventures,Asset Manager / Fund,Electricity Generation Company of Bangladesh Ltd (EGCB) — Feni 100MW solar plant,Japan,geo:japan,instr:equity,,False,2021,gaia_dossier,4,2
-75,TARA-03354,Suzuki Global Ventures,Asset Manager / Fund,"movus technologies (Movus, Indonesia)",Japan,geo:japan,instr:equity,,False,2026,gaia_dossier,1,1
-76,TARA-00400,Diamond Edge Ventures,Asset Manager / Fund,Boston Materials (and 9 other disclosed portfolio companies),Japan,geo:japan,instr:equity,,False,,gaia_dossier,3,3
-77,TARA-06217,Toyota Tsusho Corporation,Strategic Corporate / Captive Finance,SLEEK EV (Thailand),Japan,geo:japan,instr:equity,,False,2026,gaia_dossier,4,2
-78,TARA-06217,Toyota Tsusho Corporation,Strategic Corporate / Captive Finance,Terras Energy,Japan,geo:japan,instr:equity,,False,2023,gaia_dossier,4,3
-79,TARA-03353,ENEOS Innovation Partners,Asset Manager / Fund,Ample Inc. (US battery-swap platform),Japan,geo:japan,instr:equity,,False,2021,gaia_dossier,1,1
-80,TARA-03162,Honda Xcelerator Ventures,Asset Manager / Fund,"Nexeon, Mythic, Enedym, Helm.ai, SiLC Technologies (disclosed portfolio)",Japan,geo:japan,instr:equity,,False,,gaia_dossier,1,1
-84,TARA-06466,"Credit Saison Co., Ltd.",Non-Bank Financial Institution (NBFI),JULO (Indonesia),Japan,geo:japan,instr:equity,80000000,False,,gaia_dossier,4,2
-88,TARA-00066,Pubali Bank Limited,Commercial Bank (Private Domestic),BII (British International Investment),Bangladesh,geo:bangladesh,instr:debt,50000000,False,2022,gaia_dossier,1,1
-97,TARA-00391,Japan Bank for International Cooperation (JBIC),Bilateral Development Finance Institution,Joint Stock Commercial Bank for Investment and Development of Vietnam (BIDV),Japan,geo:japan,instr:debt,120000000,False,,gaia_dossier,2,1
-98,TARA-00391,Japan Bank for International Cooperation (JBIC),Bilateral Development Finance Institution,"Muara Laboh Geothermal Power Expansion Project, Indonesia",Japan,geo:japan,instr:debt,,False,2024,gaia_dossier,2,2
-104,TARA-00393,Nippon Export and Investment Insurance (NEXI),State-Owned / Policy Bank,"243 MW Solar Power Plants (West Pomerania and Pomerania, Poland); Samurai Loan facility (Kenya)",Japan,geo:japan,instr:debt,,False,,gaia_dossier,3,3
-109,TARA-00392,Japan International Cooperation Agency (JICA),Bilateral Development Finance Institution,Bank for Investment and Development of Vietnam (BIDV),Japan,geo:japan,instr:debt,50000000,False,2025,gaia_dossier,8,2
-110,TARA-00392,Japan International Cooperation Agency (JICA),Bilateral Development Finance Institution,ADB (co-sponsor of LEAP/LEAP2),Japan,geo:japan,instr:fund_equity,1500000000,True,,gaia_dossier,8,3
-111,TARA-00514,Bank of Punjab,Commercial Bank (Private Domestic),FMO,Pakistan,geo:pakistan,instr:debt,,False,2021,gaia_dossier,3,1
-112,TARA-00514,Bank of Punjab,Commercial Bank (Private Domestic),Faysal Bank,Pakistan,geo:pakistan,instr:debt,,False,2021,gaia_dossier,3,3
-113,TARA-00514,Bank of Punjab,Commercial Bank (Private Domestic),PAK Kuwait Investment Company,Pakistan,geo:pakistan,instr:debt,,False,2021,gaia_dossier,3,2
-115,TARA-00706,Pakistan Microfinance Investment Company Limited (PMIC),Apex / Wholesale Fund,U.S. International Development Finance Corporation (DFC),Pakistan,geo:pakistan,instr:guarantee,15000000,False,2024,gaia_dossier,1,1
-125,TARA-01178,Karandaaz Pakistan,Bilateral Development Finance Institution,PMIC,Pakistan,geo:pakistan,instr:equity,,False,,gaia_dossier,2,2
-126,TARA-01178,Karandaaz Pakistan,Bilateral Development Finance Institution,InfraZamin Pakistan,Pakistan,geo:pakistan,instr:equity,,False,,gaia_dossier,2,1
-127,TARA-01138,PAK Kuwait Investment Company,Bilateral Development Finance Institution,FMO,Pakistan,geo:pakistan,instr:debt,,False,2021,gaia_dossier,3,3
-128,TARA-01138,PAK Kuwait Investment Company,Bilateral Development Finance Institution,Faysal Bank,Pakistan,geo:pakistan,instr:debt,,False,2021,gaia_dossier,3,1
-129,TARA-01138,PAK Kuwait Investment Company,Bilateral Development Finance Institution,Bank of Punjab,Pakistan,geo:pakistan,instr:debt,,False,2021,gaia_dossier,3,2
-134,TARA-00523,JS Bank,Commercial Bank (Private Domestic),Green Climate Fund,Pakistan,geo:pakistan,instr:guarantee,,False,2022,gaia_dossier,2,1
-135,TARA-00523,JS Bank,Commercial Bank (Private Domestic),Nizam Energy,Pakistan,geo:pakistan,instr:debt,,False,2018,gaia_dossier,2,2
-141,TARA-01187,HBL (Habib Bank Limited),Commercial Bank (Private Domestic),IFC,Pakistan,geo:pakistan,instr:debt,50000000,False,2006,gaia_dossier,3,1
-142,TARA-01187,HBL (Habib Bank Limited),Commercial Bank (Private Domestic),BII,Pakistan,geo:pakistan,instr:debt,,False,2019,gaia_dossier,3,3
-143,TARA-01187,HBL (Habib Bank Limited),Commercial Bank (Private Domestic),Aga Khan Fund for Economic Development,Pakistan,geo:pakistan,instr:equity,,False,2004,gaia_dossier,3,2
-144,TARA-00084,Bank Alfalah Limited,Commercial Bank (Private Domestic),IFC,Pakistan,geo:pakistan,instr:equity,67480000,False,2014,gaia_dossier,1,1
-145,TARA-01181,Habib Metropolitan Bank Limited (HabibMetro),Commercial Bank (Private Domestic),IFC,Pakistan,geo:pakistan,instr:debt,40000000,False,2026,gaia_dossier,1,1
-146,TARA-00090,Standard Chartered Bank Pakistan Limited (SCBPL),Commercial Bank (Private Domestic),IFC,Pakistan,geo:pakistan,instr:debt,,False,,gaia_dossier,1,1
-147,TARA-03036,SCB Pakistan RSF,Commercial Bank (Private Domestic),BII,Pakistan,geo:pakistan,instr:debt,,False,2023,gaia_dossier,1,1
-148,TARA-02899,Crescent Standard Investment BANK Limited,Commercial Bank (Private Domestic),IFC,Pakistan,geo:pakistan,instr:debt,,False,2004,gaia_dossier,1,1
-152,TARA-01180,HBL Microfinance Bank Limited,Microfinance Institution (MFI),IFC,Pakistan,geo:pakistan,instr:debt,40000000,False,2024,gaia_dossier,1,1
-154,TARA-01191,Nizam Energy,Strategic Corporate / Captive Finance,Faysal Bank,Pakistan,geo:pakistan,instr:equity,100000000,False,2021,gaia_dossier,6,3
-156,TARA-01191,Nizam Energy,Strategic Corporate / Captive Finance,Bank of Punjab,Pakistan,geo:pakistan,instr:equity,100000000,False,2021,gaia_dossier,6,2
-158,TARA-01191,Nizam Energy,Strategic Corporate / Captive Finance,JS Bank,Pakistan,geo:pakistan,instr:equity,,False,,gaia_dossier,6,1
-161,TARA-00633,Fatima Gobi Ventures (Pvt) Limited,Asset Manager / Fund,FMO,Pakistan,geo:pakistan,instr:debt,5000000,False,2024,gaia_dossier,1,1
-163,TARA-00550,Khushhali Microfinance Bank Limited (KMBL),Microfinance Institution (MFI),ADB,Pakistan,geo:pakistan,instr:debt,,False,,gaia_dossier,3,1
-164,TARA-00550,Khushhali Microfinance Bank Limited (KMBL),Microfinance Institution (MFI),US DFC,Pakistan,geo:pakistan,instr:guarantee,,False,,gaia_dossier,3,3
-165,TARA-00550,Khushhali Microfinance Bank Limited (KMBL),Microfinance Institution (MFI),DFC,Pakistan,geo:pakistan,instr:guarantee,,False,,gaia_dossier,3,2
-166,TARA-00552,NRSP Microfinance Bank Limited,Microfinance Institution (MFI),IFC,Pakistan,geo:pakistan,instr:guarantee,2000000,False,2009,gaia_dossier,2,2
-167,TARA-00552,NRSP Microfinance Bank Limited,Microfinance Institution (MFI),Proparco,Pakistan,geo:pakistan,instr:guarantee,2000000,False,2009,gaia_dossier,2,1
-168,TARA-00703,ORIX LEASING PAKISTAN LIMITED,Non-Bank Financial Institution (NBFI),IFC,Pakistan,geo:pakistan,instr:debt,,False,2005,gaia_dossier,1,1
-169,TARA-00656,Kashf Foundation,Microfinance Institution (MFI),BII,Pakistan,geo:pakistan,instr:debt,15000000,False,,gaia_dossier,2,2
-170,TARA-00656,Kashf Foundation,Microfinance Institution (MFI),Proparco,Pakistan,geo:pakistan,instr:debt,,False,,gaia_dossier,2,1
-171,TARA-01206,Advans Pakistan Microfinance Bank (now Halan Microfinance Bank),Microfinance Institution (MFI),MNT-Halan,Pakistan,geo:pakistan,instr:equity,10000000,False,2025,gaia_dossier,1,1
-172,TARA-00553,Lolc Microfinance Bank Limited (Pak Oman Microfinance Bank Limited),Microfinance Institution (MFI),LOLC Asia,Pakistan,geo:pakistan,instr:equity,,False,2022,gaia_dossier,1,1
-173,TARA-00773,Land Bank of the Philippines (LandBank),Bilateral Development Finance Institution,Green Climate Fund (GCF),Philippines,geo:philippines,instr:grant_ta,,False,,gaia_dossier,2,2
-174,TARA-00773,Land Bank of the Philippines (LandBank),Bilateral Development Finance Institution,PDEx bond investors,Philippines,geo:philippines,instr:debt,,False,2026,gaia_dossier,2,1
-175,TARA-00760,Bank of the Philippine Islands (BPI),Strategic Corporate / Captive Finance,US DFC,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,3,2
-176,TARA-00760,Bank of the Philippine Islands (BPI),Strategic Corporate / Captive Finance,Asian Development Bank (ADB),Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,3,1
-177,TARA-00760,Bank of the Philippine Islands (BPI),Strategic Corporate / Captive Finance,PDEx bond investors,Philippines,geo:philippines,instr:debt,,False,2025,gaia_dossier,3,3
-178,TARA-00758,BDO Unibank Inc.,Strategic Corporate / Captive Finance,PDEx bond investors,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
-179,TARA-00765,Rizal Commercial Banking Corporation (RCBC),Strategic Corporate / Captive Finance,IFC,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,2,2
-180,TARA-00765,Rizal Commercial Banking Corporation (RCBC),Strategic Corporate / Captive Finance,PDEx bond investors,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,2,1
-181,TARA-00759,Metropolitan Bank & Trust Company (Metrobank),Strategic Corporate / Captive Finance,PDEx bond investors,Philippines,geo:philippines,instr:debt,,False,2026,gaia_dossier,1,1
-182,TARA-01529,"CARD SME Bank, Inc.",State-Owned / Policy Bank,IFC,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
-183,TARA-01467,"1st Valley Bank, Inc. (A Development Bank)",Rural / Community Bank,FMO,Philippines,geo:philippines,instr:debt,15000000,False,,gaia_dossier,1,1
-184,TARA-01530,"Voyager Innovations, Inc. (PayMaya / Maya)",Non-Bank Financial Institution (NBFI),IFC,Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,1,1
-185,TARA-00379,Sumitomo Corporation,Strategic Corporate / Captive Finance,,Philippines,geo:philippines,instr:debt,,False,2025,gaia_dossier,4,3
-186,TARA-00396,Mitsubishi Corporation,Strategic Corporate / Captive Finance,Diamond Edge Ventures,Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,5,3
-187,TARA-00397,Mitsui & Co.,Strategic Corporate / Captive Finance,Mitsui & Co. Ventures (in-house CVC arm),Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,4,3
-188,TARA-00399,Itochu Corporation,Strategic Corporate / Captive Finance,Itochu Enex (subsidiary),Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,3,2
-190,TARA-00398,Marubeni Ventures,Asset Manager / Fund,Marubeni Corporation (parent),Philippines,geo:philippines,instr:equity,,False,2019,gaia_dossier,4,1
-191,TARA-02748,GM Ventures,Asset Manager / Fund,General Motors (parent),Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,2,1
-192,TARA-02212,Google,Strategic Corporate / Captive Finance,GV / CapitalG (in-house CVC arms),Philippines,geo:philippines,instr:grant_ta,,False,,gaia_dossier,2,2
-193,TARA-00400,Diamond Edge Ventures,Asset Manager / Fund,Mitsubishi Corporation (parent),Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,3,2
-194,TARA-02265,Ingka Investment - Renewables,Strategic Corporate / Captive Finance,,Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,2,2
-195,TARA-02265,Ingka Investment - Renewables,Strategic Corporate / Captive Finance,,Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,2,1
-196,TARA-02653,Amazon (Climate Pledge Fund),Asset Manager / Fund,"Amazon (parent, fund sponsor)",Philippines,geo:philippines,instr:fund_equity,2000000000,True,,gaia_dossier,2,1
-197,TARA-02729,Apple,Strategic Corporate / Captive Finance,,Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,2,1
-198,TARA-06217,Toyota Tsusho Corporation,Strategic Corporate / Captive Finance,Eurus Energy (subsidiary/JV),Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,4,1
-199,TARA-03050,"SN Aboitiz Power-res, INC.",Strategic Corporate / Captive Finance,IFC (International Finance Corporation),Philippines,geo:philippines,instr:debt,105000000,False,2007,gaia_dossier,1,1
-200,TARA-03049,"SN Aboitiz Power-benguet, INC.",Strategic Corporate / Captive Finance,IFC (International Finance Corporation),Philippines,geo:philippines,instr:debt,100000000,False,2008,gaia_dossier,1,1
-201,TARA-02981,Masinloc Power Partners CO. LTD.,Strategic Corporate / Captive Finance,IFC (International Finance Corporation),Philippines,geo:philippines,instr:debt,275000000,False,2007,gaia_dossier,1,1
-202,TARA-00344,MUFG Bank,Commercial Bank (Private Domestic),JICA,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,2,2
-204,TARA-01189,Green Climate Fund (GCF),Multilateral Development Bank (MDB),JS Bank (Pakistan),Philippines,geo:philippines,instr:guarantee,,False,2022,gaia_dossier,8,2
-206,TARA-02833,SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital,Asset Manager / Fund,Nami Distributed Energy (Vietnam),Philippines,geo:philippines,instr:equity,10000000,False,2024,gaia_dossier,4,2
-208,TARA-01698,Export-Import Bank of Thailand,State-Owned / Policy Bank,GreenYellow Solar,Philippines,geo:philippines,instr:debt,,False,2024,gaia_dossier,5,1
-210,TARA-00774,Development Bank of the Philippines (DBP),Bilateral Development Finance Institution,Green Climate Fund (GCF),Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,1,1
-212,TARA-02302,Leading Asia's Private Infrastructure Fund (LEAP),Non-Bank Financial Institution (NBFI),JICA,Philippines,geo:philippines,instr:fund_equity,,False,,gaia_dossier,7,3
-216,TARA-01949,Asian Development Bank,Multilateral Development Bank (MDB),FMO,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,4,2
-218,TARA-00394,Development Bank of Japan (DBJ),State-Owned / Policy Bank,Heirloom Carbon Technologies (US),Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,2,2
-220,TARA-01625,Yuchengco Group of Companies (RCBC Inclusive Finance),Strategic Corporate / Captive Finance,Rizal Commercial Banking Corporation (RCBC),Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
-221,TARA-00804,Home Credit Philippines,Non-Bank Financial Institution (NBFI),,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
-222,TARA-00797,BDO Finance / BDO Leasing,Non-Bank Financial Institution (NBFI),BDO Unibank Inc. (parent),Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
-223,TARA-00800,Orix Metro Leasing & Finance Corp.,Non-Bank Financial Institution (NBFI),"ORIX Corporation (Japan, joint-venture parent)",Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,1,1
-224,TARA-06287,ACTIAM-FMO SME Finance Fund I,Apex / Wholesale Fund,FMO (Dutch Entrepreneurial Development Bank),Philippines,geo:philippines,instr:fund_equity,,False,,gaia_dossier,1,1
-225,TARA-06302,responsAbility Micro and SME Finance Fund,Asset Manager / Fund,,Philippines,geo:philippines,instr:fund_equity,,False,,gaia_dossier,1,1
-226,TARA-00867,Philippine Guarantee Corporation (PhilGuarantee),Credit Guarantor (non-DFI),"Home Guaranty Corporation (HGC) and Philippine Export-Import Credit Agency (PhilEXIM), plus Small Business Corporation guarantee functions and Agricultural Guarantee Fund Pool (AGFP) / Industrial Guarantee and Loan Fund (IGLF)",Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,1,1
-227,TARA-01216,Small Business Corporation (SB Corp),Apex / Wholesale Fund,"Accredited MFIs (rural banks, cooperatives, MFIs, NGOs)",Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
-228,TARA-00393,Nippon Export and Investment Insurance (NEXI),State-Owned / Policy Bank,Japanese exporters and investors (via partner lenders),Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,3,2
-230,TARA-06364,MIGA Fund for Advancing Sustainability (FASTF),Multilateral Development Bank (MDB),World Bank Group,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,2,1
-231,TARA-02976,"MAA General Assurance Philippines, INC.",Insurance Company,IFC,Philippines,geo:philippines,instr:equity,10000000,False,2023,gaia_dossier,2,2
-232,TARA-02978,MAA General Assurance Phils Incl,Insurance Company,BIO,Philippines,geo:philippines,instr:equity,10800000,False,,gaia_dossier,3,2
-233,TARA-02978,MAA General Assurance Phils Incl,Insurance Company,IFC,Philippines,geo:philippines,instr:equity,10000000,False,2023,gaia_dossier,3,3
-234,TARA-02978,MAA General Assurance Phils Incl,Insurance Company,DEG,Philippines,geo:philippines,instr:equity,10000000,False,,gaia_dossier,3,1
-235,TARA-02976,"MAA General Assurance Philippines, INC.",Insurance Company,DEG,Philippines,geo:philippines,instr:equity,10000000,False,,gaia_dossier,2,1
-236,TARA-06390,IDA MIGA Guarantee Facility (MGF),Multilateral Development Bank (MDB),"World Bank Group (IDA, MIGA)",Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,2,1
-237,TARA-02825,Finland – Finnvera green guarantees,State-Owned / Policy Bank,,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,2,2
-238,TARA-06404,Multilateral Investment Guarantee Agency (MIGA),Multilateral Development Bank (MDB),World Bank Group,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,2,2
-239,TARA-02566,Tokio Marine,Insurance Company,,Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,2,1
-240,TARA-06280,Atradius Dutch State Business NV (Atradius DSB),Credit Guarantor (non-DFI),,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,2,1
-241,TARA-06336,Islamic Corporation for the Insurance of Investment & Export Credit (ICIEC),Multilateral Development Bank (MDB),,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,2,2
-242,TARA-02826,Denmark – EKF Green Guarantees,State-Owned / Policy Bank,,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,2,2
-243,TARA-01179,InfraZamin Pakistan,Credit Guarantor (non-DFI),GuarantCo (PIDG),Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,4,2
-244,TARA-06248,LGU Guarantee Corporation (LGUGC),Credit Guarantor (non-DFI),,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,1,1
-258,TARA-01525,Upgrade Energy Philippines (UGEP),Strategic Corporate / Captive Finance,IFC,Philippines,geo:philippines,instr:fund_equity,,False,,gaia_dossier,4,1
-260,TARA-01525,Upgrade Energy Philippines (UGEP),Strategic Corporate / Captive Finance,FMO,Philippines,geo:philippines,instr:fund_equity,,False,,gaia_dossier,4,2
-261,TARA-01525,Upgrade Energy Philippines (UGEP),Strategic Corporate / Captive Finance,SEACEF II (Clime Capital Management),Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,4,3
-263,TARA-00131,Resource Development Foundation (RDF),Strategic Corporate / Captive Finance,IDCOL,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-264,TARA-00139,Bangladesh Infrastructure Finance Fund Limited (BIFFL),Non-Bank Financial Institution (NBFI),ADB,Bangladesh,geo:bangladesh,instr:debt,100000000,False,2024,gaia_dossier,2,2
-267,TARA-00806,CARD Bank / CARD MRI,Microfinance Institution (MFI),IFC,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
-268,TARA-01521,"MicroVentures Philippines Financing Company, Inc. (One Puhunan / CreditAccess Philippines Financing Co., Inc.)",Microfinance Institution (MFI),IFC,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,2,2
-269,TARA-01521,"MicroVentures Philippines Financing Company, Inc. (One Puhunan / CreditAccess Philippines Financing Co., Inc.)",Microfinance Institution (MFI),FMO,Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,2,1
-270,TARA-00807,"ASA Philippines Foundation, Inc.",Microfinance Institution (MFI),DFC (U.S. International Development Finance Corporation),Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
-271,TARA-02897,"CreditAccess Philippines Financing Company, Inc.",Non-Bank Financial Institution (NBFI),FMO,Philippines,geo:philippines,instr:debt,,False,2026,gaia_dossier,2,2
-272,TARA-02897,"CreditAccess Philippines Financing Company, Inc.",Non-Bank Financial Institution (NBFI),IFC,Philippines,geo:philippines,instr:debt,,False,2026,gaia_dossier,2,1
-273,TARA-01634,TMBThanachart Bank Public Company Limited,Commercial Bank (Private Domestic),IFC,Thailand,geo:thailand,instr:debt,60000000,False,2018,gaia_dossier,4,1
-275,TARA-01634,TMBThanachart Bank Public Company Limited,Commercial Bank (Private Domestic),IFC,Thailand,geo:thailand,instr:debt,50000000,False,2022,gaia_dossier,4,2
-276,TARA-01681,Bank of Ayudhya Public Company Limited (Krungsri),Commercial Bank (Private Domestic),IFC,Thailand,geo:thailand,instr:debt,150000000,False,2019,gaia_dossier,3,3
-277,TARA-01681,Bank of Ayudhya Public Company Limited (Krungsri),Commercial Bank (Private Domestic),DEG,Thailand,geo:thailand,instr:debt,70000000,False,2019,gaia_dossier,3,2
-278,TARA-01681,Bank of Ayudhya Public Company Limited (Krungsri),Commercial Bank (Private Domestic),IFC,Thailand,geo:thailand,instr:debt,400000000,False,2023,gaia_dossier,3,1
-279,TARA-01693,KASIKORNBANK Public Company Limited,Commercial Bank (Private Domestic),IFC,Thailand,geo:thailand,instr:debt,100000000,False,2026,gaia_dossier,1,1
-280,TARA-01634,TMBThanachart Bank Public Company Limited,Commercial Bank (Private Domestic),IFC,Thailand,geo:thailand,instr:guarantee,470440000,False,,gaia_dossier,4,3
-281,TARA-03070,Thai Credit Retail Bank,Commercial Bank (Private Domestic),DEG,Thailand,geo:thailand,instr:debt,1598400,False,,gaia_dossier,1,1
-285,TARA-00045,BRAC Bank PLC,Strategic Corporate / Captive Finance,IFC,Bangladesh,geo:bangladesh,instr:debt,,False,2023,gaia_dossier,5,2
-298,TARA-01007,Grab Drive-to-Own / EM Motor (fleet EV),Non-Bank Financial Institution (NBFI),Third-party financiers (unnamed),Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,1,1
-299,TARA-01702,Ratchthani Leasing Public Company Limited,Non-Bank Financial Institution (NBFI),Thanachart SPV1 Co. Ltd.,Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,1,1
-300,TARA-00918,Krungthai Card Public Company Limited (KTC),Non-Bank Financial Institution (NBFI),Krungthai Bank,Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,1,1
-301,TARA-01687,Muangthai Capital Public Company Limited,Microfinance Institution (MFI),IFC (International Finance Corporation),Thailand,geo:thailand,instr:debt,50000000,False,,gaia_dossier,1,1
-302,TARA-03043,Siam Industrial Credit Public Co Ltd,Non-Bank Financial Institution (NBFI),IFC (International Finance Corporation),Thailand,geo:thailand,instr:debt,,False,2005,gaia_dossier,1,1
-303,TARA-01189,Green Climate Fund (GCF),Multilateral Development Bank (MDB),JS Bank (Pakistan),Thailand,geo:thailand,instr:guarantee,10000000,False,2022,gaia_dossier,8,1
-304,TARA-01698,Export-Import Bank of Thailand,State-Owned / Policy Bank,ADB / JICA,Thailand,geo:thailand,instr:grant_ta,,False,2022,gaia_dossier,5,2
-305,TARA-01698,Export-Import Bank of Thailand,State-Owned / Policy Bank,Energy Absolute,Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,5,3
-308,TARA-01627,Energy Conservation Promotion Fund (ENCON Fund),Asset Manager / Fund,"Bangkok Bank, SCB, Kasikorn Bank, SME D Bank, EXIM Thailand, Bank of Ayudhya, CIMB Thai, TMB (11 banks total)",Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,1,1
-309,TARA-00909,SME Development Bank (SME D Bank),Non-Bank Financial Institution (NBFI),National Innovation Agency (NIA),Thailand,geo:thailand,instr:debt,,False,2025,gaia_dossier,1,1
-310,TARA-02302,Leading Asia's Private Infrastructure Fund (LEAP),Non-Bank Financial Institution (NBFI),ADB; JICA,Thailand,geo:thailand,instr:fund_equity,,False,,gaia_dossier,7,2
-313,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Bilateral Development Finance Institution,Scatec / Nizam Energy,Thailand,geo:thailand,instr:equity,,False,2021,gaia_dossier,21,2
-314,TARA-00394,Development Bank of Japan (DBJ),State-Owned / Policy Bank,Heirloom Carbon Technologies (US),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,2,1
-316,TARA-00912,Thai Credit Guarantee Corporation (TCG),Credit Guarantor (non-DFI),Participating banks and 70+ nano-finance providers,Thailand,geo:thailand,instr:guarantee,,False,2024,gaia_dossier,1,1
-317,TARA-00393,Nippon Export and Investment Insurance (NEXI),State-Owned / Policy Bank,Japanese exporters / investors (global),Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,3,1
-318,TARA-01629,Credit Guarantee and Investment Facility (CGIF),Credit Guarantor (non-DFI),"ADB, ASEAN member states, China, Japan, Korea",Thailand,geo:thailand,instr:fund_equity,700000000,False,2010,gaia_dossier,7,2
-321,TARA-06364,MIGA Fund for Advancing Sustainability (FASTF),Multilateral Development Bank (MDB),World Bank Group (MIGA),Thailand,geo:thailand,instr:fund_equity,,False,,gaia_dossier,2,2
-323,TARA-01630,National Credit Guarantee Agency (NaCGA),Credit Guarantor (non-DFI),"Government of Thailand (contributions), lenders, applicants",Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,1,1
-324,TARA-06390,IDA MIGA Guarantee Facility (MGF),Multilateral Development Bank (MDB),"World Bank Group (IDA, MIGA)",Thailand,geo:thailand,instr:guarantee,,False,,gaia_dossier,2,2
-325,TARA-06404,Multilateral Investment Guarantee Agency (MIGA),Multilateral Development Bank (MDB),World Bank Group,Thailand,geo:thailand,instr:guarantee,,False,,gaia_dossier,2,1
-326,TARA-06336,Islamic Corporation for the Insurance of Investment & Export Credit (ICIEC),Multilateral Development Bank (MDB),not identified in sourced evidence,Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,2,1
-327,TARA-06280,Atradius Dutch State Business NV (Atradius DSB),Credit Guarantor (non-DFI),not identified in sourced evidence,Thailand,geo:thailand,instr:guarantee,,False,,gaia_dossier,2,2
-328,TARA-02566,Tokio Marine,Insurance Company,not identified in sourced evidence,Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,2,2
-329,TARA-02826,Denmark – EKF Green Guarantees,State-Owned / Policy Bank,not identified in sourced evidence,Thailand,geo:thailand,instr:guarantee,,False,,gaia_dossier,2,1
-331,TARA-00379,Sumitomo Corporation,Strategic Corporate / Captive Finance,unnamed SE Asia power project JVs,Thailand,geo:thailand,instr:equity,,False,2025,gaia_dossier,4,1
-333,TARA-00397,Mitsui & Co.,Strategic Corporate / Captive Finance,,Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,4,2
-334,TARA-00399,Itochu Corporation,Strategic Corporate / Captive Finance,Itochu Enex (subsidiary),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,3,1
-336,TARA-02748,GM Ventures,Asset Manager / Fund,General Motors (parent),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,2,2
-337,TARA-02656,Iberdrola – PERSEO,Strategic Corporate / Captive Finance,Iberdrola (parent utility),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,1,1
-338,TARA-02132,Enel X,Strategic Corporate / Captive Finance,Enel (parent utility),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,1,1
-339,TARA-02212,Google,Strategic Corporate / Captive Finance,GV / CapitalG (own CVC arms),Thailand,geo:thailand,instr:grant_ta,,False,,gaia_dossier,2,1
-340,TARA-00400,Diamond Edge Ventures,Asset Manager / Fund,Mitsubishi Corporation (parent),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,3,1
-341,TARA-02653,Amazon (Climate Pledge Fund),Asset Manager / Fund,Amazon (parent),Thailand,geo:thailand,instr:fund_equity,,False,,gaia_dossier,2,2
-343,TARA-03713,MAX Ventures,Asset Manager / Fund,PTG Energy (parent),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,1,1
-344,TARA-02833,SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital,Asset Manager / Fund,"SEACEF II LPs: IFC, ADB, FMO, BII, Norfund, Swedfund, Proparco, GEAPP (junior first-loss), among others",Thailand,geo:thailand,instr:fund_equity,,False,2025,gaia_dossier,4,3
-347,TARA-03434,ORZON Ventures,Asset Manager / Fund,SLEEK EV (electric two-wheeler manufacturer/retailer),Thailand,geo:thailand,instr:equity,,False,2023,gaia_dossier,2,2
-348,TARA-03434,ORZON Ventures,Asset Manager / Fund,January Capital / A2D Ventures,Thailand,geo:thailand,instr:equity,,False,2023,gaia_dossier,2,1
-349,TARA-00045,BRAC Bank PLC,Strategic Corporate / Captive Finance,IFC,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,5,1
-350,TARA-01680,Energy Absolute Public Company Limited,Strategic Corporate / Captive Finance,ADB (Asian Development Bank),Thailand,geo:thailand,instr:debt,,False,2019,gaia_dossier,1,1
-351,TARA-01663,Validus (Thailand operations),Non-Bank Financial Institution (NBFI),FMO,Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,1,1
-352,TARA-01665,SBI-FMO Emerging Asian Financial Sector Fund — Thai portfolio investees,Non-Bank Financial Institution (NBFI),"FMO, SBI Holdings",Thailand,geo:thailand,instr:fund_equity,,False,,gaia_dossier,2,1
-353,TARA-01707,Agricultural Cooperative Federation of Thailand,Rural / Community Bank,Bank for Agriculture & Agricultural Cooperatives (BAAC),Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,1,1
-363,TARA-01027,Ho Chi Minh City Development Bank (HDBank),Commercial Bank (Private Domestic),FMO,Vietnam,geo:vietnam,instr:debt,30000000,False,,gaia_dossier,6,1
-365,TARA-01015,Agribank (Vietnam Bank for Agriculture and Rural Development),State-Owned / Policy Bank,ADB,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,3,3
-366,TARA-01015,Agribank (Vietnam Bank for Agriculture and Rural Development),State-Owned / Policy Bank,World Bank,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,3,2
-367,TARA-01015,Agribank (Vietnam Bank for Agriculture and Rural Development),State-Owned / Policy Bank,AFD (Agence Francaise de Developpement),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,3,1
-369,TARA-01746,VPBank (Vietnam Prosperity Commercial JSB),Commercial Bank (Private Domestic),FMO,Vietnam,geo:vietnam,instr:debt,35000000,False,2022,gaia_dossier,7,1
-371,TARA-01746,VPBank (Vietnam Prosperity Commercial JSB),Commercial Bank (Private Domestic),AIIB,Vietnam,geo:vietnam,instr:debt,150000000,False,2024,gaia_dossier,7,3
-372,TARA-01746,VPBank (Vietnam Prosperity Commercial JSB),Commercial Bank (Private Domestic),ADB,Vietnam,geo:vietnam,instr:debt,,False,2022,gaia_dossier,7,2
-376,TARA-01016,BIDV (Bank for Investment and Development of Vietnam JSC),Commercial Bank (Private Domestic),Eastspring Vietnam,Vietnam,geo:vietnam,instr:debt,,False,2023,gaia_dossier,4,1
-377,TARA-01016,BIDV (Bank for Investment and Development of Vietnam JSC),Commercial Bank (Private Domestic),World Bank,Vietnam,geo:vietnam,instr:grant_ta,,False,,gaia_dossier,4,3
-378,TARA-01016,BIDV (Bank for Investment and Development of Vietnam JSC),Commercial Bank (Private Domestic),Carbon Trust,Vietnam,geo:vietnam,instr:grant_ta,,False,,gaia_dossier,4,2
-379,TARA-00359,The Nishi-Nippon City Bank,Rural / Community Bank,JBIC,Vietnam,geo:vietnam,instr:guarantee,,False,2019,gaia_dossier,4,3
-381,TARA-00359,The Nishi-Nippon City Bank,Rural / Community Bank,Vietcombank,Vietnam,geo:vietnam,instr:debt,,False,2019,gaia_dossier,4,1
-382,TARA-01018,VietinBank (Vietnam Joint Stock Commercial Bank for Industry and Trade),Commercial Bank (Private Domestic),IFC,Vietnam,geo:vietnam,instr:debt,,False,2010,gaia_dossier,1,1
-383,TARA-00363,Shiga Bank,Rural / Community Bank,JBIC,Vietnam,geo:vietnam,instr:guarantee,,False,2022,gaia_dossier,2,2
-384,TARA-00363,Shiga Bank,Rural / Community Bank,Vietcombank,Vietnam,geo:vietnam,instr:debt,,False,2022,gaia_dossier,2,1
-386,TARA-01045,VP Bank (Vietnam Prosperity Joint Stock Commercial Bank),Commercial Bank (Private Domestic),DEG,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,6,1
-387,TARA-01045,VP Bank (Vietnam Prosperity Joint Stock Commercial Bank),Commercial Bank (Private Domestic),FMO,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,6,2
-390,TARA-01045,VP Bank (Vietnam Prosperity Joint Stock Commercial Bank),Commercial Bank (Private Domestic),Proparco,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,6,3
-391,TARA-01731,SeABank (Southeast Asia Commercial JSB),Commercial Bank (Private Domestic),IFC,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
-392,TARA-03090,Vietnam Technological AND Commercial Joint Stock BANK,Commercial Bank (Private Domestic),IFC,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
-394,TARA-01027,Ho Chi Minh City Development Bank (HDBank),Commercial Bank (Private Domestic),DEG,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,6,3
-395,TARA-01027,Ho Chi Minh City Development Bank (HDBank),Commercial Bank (Private Domestic),IFC,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,6,2
-414,TARA-00045,BRAC Bank PLC,Strategic Corporate / Captive Finance,British International Investment (BII),Bangladesh,geo:bangladesh,instr:debt,,False,2024,gaia_dossier,5,3
-418,TARA-01829,CEP (Capital Aid for Employment of the Poor Microfinance Institution Limited),Microfinance Institution (MFI),Nam A Bank,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
-419,TARA-01820,EVNFinance (EVN Finance Joint Stock Company),Strategic Corporate / Captive Finance,GuarantCo,Vietnam,geo:vietnam,instr:guarantee,,False,2022,gaia_dossier,5,1
-420,TARA-01820,EVNFinance (EVN Finance Joint Stock Company),Strategic Corporate / Captive Finance,FMO,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,5,2
-421,TARA-01820,EVNFinance (EVN Finance Joint Stock Company),Strategic Corporate / Captive Finance,BIO,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,5,3
-424,TARA-01825,Verdant Energy Vietnam Services Company Limited,Non-Bank Financial Institution (NBFI),GuarantCo / PIDG,Vietnam,geo:vietnam,instr:guarantee,,False,2026,gaia_dossier,3,2
-425,TARA-01825,Verdant Energy Vietnam Services Company Limited,Non-Bank Financial Institution (NBFI),A.P. Moller Capital,Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,3,1
-426,TARA-01825,Verdant Energy Vietnam Services Company Limited,Non-Bank Financial Institution (NBFI),local insurance institutional investors,Vietnam,geo:vietnam,instr:debt,,False,2026,gaia_dossier,3,3
-427,TARA-01818,Vietnam Women's Union (VWU) — Credit Program (semi-formal),Microfinance Institution (MFI),VBSP (Vietnam Bank for Social Policies),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
-431,TARA-02833,SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital,Asset Manager / Fund,Nami Distributed Energy (Vietnam),Vietnam,geo:vietnam,instr:equity,10000000,False,,gaia_dossier,4,1
-432,TARA-00392,Japan International Cooperation Agency (JICA),Bilateral Development Finance Institution,BIM Wind Power Joint Stock Company,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,8,1
-438,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Bilateral Development Finance Institution,"Faysal Bank, Bank of Punjab, PAK Kuwait Investment",Vietnam,geo:vietnam,instr:debt,,False,2021,gaia_dossier,21,3
-439,TARA-01052,Vietnam Bank for Social Policies (VBSP),Apex / Wholesale Fund,World Bank,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,2,2
-440,TARA-01052,Vietnam Bank for Social Policies (VBSP),Apex / Wholesale Fund,ADB,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,2,1
-441,TARA-01949,Asian Development Bank,Multilateral Development Bank (MDB),FMO,Vietnam,geo:vietnam,instr:debt,10000000,False,,gaia_dossier,4,1
-442,TARA-01751,ANZ Bank (Vietnam) Limited (ANZVL),Commercial Bank (International),Provincial People's Committees (nationwide),Vietnam,geo:vietnam,instr:guarantee,,False,2018,gaia_dossier,1,1
-443,TARA-01629,Credit Guarantee and Investment Facility (CGIF),Credit Guarantor (non-DFI),"ADB and ASEAN+3 member states (China, Japan, Korea)",Vietnam,geo:vietnam,instr:fund_equity,700000000,False,2010,gaia_dossier,7,1
-444,TARA-01629,Credit Guarantee and Investment Facility (CGIF),Credit Guarantor (non-DFI),SCommerce Investment Corporation (Vietnam),Vietnam,geo:vietnam,instr:guarantee,,False,,gaia_dossier,7,3
-446,TARA-06289,GuarantCo,Credit Guarantor (non-DFI),Private Infrastructure Development Group (PIDG),Vietnam,geo:vietnam,instr:guarantee,,False,,gaia_dossier,6,2
-449,TARA-01853,Ho Chi Minh City Credit Guarantee Fund for SMEs,Credit Guarantor (non-DFI),Ho Chi Minh City People's Committee,Vietnam,geo:vietnam,instr:guarantee,,False,2018,gaia_dossier,1,1
-450,TARA-01854,Hanoi Credit Guarantee Fund for SMEs,Credit Guarantor (non-DFI),Hanoi People's Committee,Vietnam,geo:vietnam,instr:guarantee,,False,2018,gaia_dossier,1,1
-451,TARA-01179,InfraZamin Pakistan,Credit Guarantor (non-DFI),GuarantCo / Private Infrastructure Development Group (PIDG),Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,4,1
-452,TARA-00051,Eastern Bank PLC,Commercial Bank (Private Domestic),IFC,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,2,2
-454,TARA-00379,Sumitomo Corporation,Strategic Corporate / Captive Finance,Mekong Electric Power Engineering and Development JSC (Vietnam),Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,4,2
-456,TARA-01857,Vingroup JSC,Strategic Corporate / Captive Finance,VinFast,Vietnam,geo:vietnam,instr:equity,,False,2026,gaia_dossier,2,1
-457,TARA-01857,Vingroup JSC,Strategic Corporate / Captive Finance,Maybank (VinFast Philippines),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,2,2
-461,TARA-06436,Agence Française de Développement &#8211; AFD (French Development Agency),Bilateral Development Finance Institution,Nam A Commercial Joint Stock Bank,Vietnam,geo:vietnam,instr:debt,30000000,False,,gaia_dossier,2,1
-462,TARA-06436,Agence Française de Développement &#8211; AFD (French Development Agency),Bilateral Development Finance Institution,Vietnam Electricity (EVN),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,2,2
-464,TARA-06391,Finland-IFC Blended Finance for Climate Program,Multilateral Development Bank (MDB),IFC,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
-465,TARA-01858,Masan Group Corporation,Strategic Corporate / Captive Finance,Techcombank,Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,1,1
-466,TARA-01833,HD Saison Finance Company Limited,Non-Bank Financial Institution (NBFI),HDBank,Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,1,1
-471,TARA-00107,Grameen Shakti,Strategic Corporate / Captive Finance,IDCOL (Infrastructure Development Company Limited),Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,2,1
-472,TARA-00107,Grameen Shakti,Strategic Corporate / Captive Finance,Grameen Bank,Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,2,2
-473,TARA-00139,Bangladesh Infrastructure Finance Fund Limited (BIFFL),Non-Bank Financial Institution (NBFI),Government of Bangladesh / Power Division,Bangladesh,geo:bangladesh,instr:debt,123000000,False,2026,gaia_dossier,2,1
-474,TARA-00110,ME SOLshare,Strategic Corporate / Captive Finance,MicroEnergy International GmbH,Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,3,1
-481,TARA-00047,City Bank PLC,Strategic Corporate / Captive Finance,IFC,Bangladesh,geo:bangladesh,instr:debt,,False,2024,gaia_dossier,2,1
-482,TARA-00047,City Bank PLC,Strategic Corporate / Captive Finance,IFC,Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,2,2
-483,TARA-00050,Dutch-Bangla Bank PLC,Commercial Bank (Private Domestic),IFC,Bangladesh,geo:bangladesh,instr:debt,20000000,False,,gaia_dossier,2,1
-484,TARA-00050,Dutch-Bangla Bank PLC,Commercial Bank (Private Domestic),Bangladesh Bank,Bangladesh,geo:bangladesh,instr:debt,,False,2024,gaia_dossier,2,2
-485,TARA-00051,Eastern Bank PLC,Commercial Bank (Private Domestic),IFC,Bangladesh,geo:bangladesh,instr:debt,,False,2025,gaia_dossier,2,1
-488,TARA-03925,Standard Chartered Bangladesh,Commercial Bank (International),PRAN Agro Limited,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-490,TARA-00072,United Commercial Bank PLC,Commercial Bank (Private Domestic),Proparco,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
-492,TARA-03409,K4 Ventures,Asset Manager / Fund,"GridBeyond, Verdox, Amogy, Hysata, Form Energy, Pixie Dust Technologies, Ubie, WeRide, Ohmyhome (disclosed portfolio)",Japan,geo:japan,instr:equity,,False,,gaia_dossier,1,1
-493,TARA-06466,"Credit Saison Co., Ltd.",Non-Bank Financial Institution (NBFI),Mizuho Bank,Japan,geo:japan,instr:equity,145000000,False,,gaia_dossier,4,1
-495,TARA-00521,Faysal Bank,Commercial Bank (Private Domestic),FMO,Pakistan,geo:pakistan,instr:debt,,False,,gaia_dossier,1,1
-496,TARA-03024,Philippine Resources Savings Banking Corporation,Commercial Bank (Private Domestic),IFC,Philippines,geo:philippines,instr:debt,22030000,False,2013,gaia_dossier,1,1
-498,TARA-06289,GuarantCo,Credit Guarantor (non-DFI),,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,6,1
-499,TARA-02825,Finland – Finnvera green guarantees,State-Owned / Policy Bank,not identified in sourced evidence,Thailand,geo:thailand,instr:guarantee,,False,,gaia_dossier,2,1
-500,TARA-02729,Apple,Strategic Corporate / Captive Finance,Apple supply-chain vendors (unnamed),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,2,2
-502,TARA-01017,Vietcombank (Joint Stock Commercial Bank for Foreign Trade of Vietnam),Commercial Bank (Private Domestic),JBIC,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
-503,TARA-03029,Saigon - Hanoi Commercial Joint Stock BANK,Commercial Bank (Private Domestic),IFC,Vietnam,geo:vietnam,instr:senior_debt,120000000,False,2023,gaia_dossier,1,1
-507,TARA-01053,Vietnam Development Bank (VDB),Bilateral Development Finance Institution,Green Climate Fund (GCF),Vietnam,geo:vietnam,instr:debt,30200000,False,,gaia_dossier,1,1
-508,TARA-06289,GuarantCo,Credit Guarantor (non-DFI),Binh Thuan Plastic Group,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,6,3
-510,TARA-02087,DEG,Bilateral Development Finance Institution,KfW Group,Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,26,1
-511,TARA-06466,"Credit Saison Co., Ltd.",Non-Bank Financial Institution (NBFI),HDBank (Ho Chi Minh City Development Joint Stock Commercial Bank),Vietnam,geo:vietnam,instr:equity,,False,2015,gaia_dossier,4,3
-512,TARA-01840,JACCS International Vietnam Finance Company Limited,Non-Bank Financial Institution (NBFI),"JACCS Co., Japan",Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,1,1
-521,TARA-02594,U.S. International Development Finance Corporation (DFC),Bilateral Development Finance Institution,Islamic Republic of Pakistan,Pakistan,geo:pakistan,instr:guarantee,104578342.04,False,2002,dfi_dashboard,60,3
-550,TARA-02594,U.S. International Development Finance Corporation (DFC),Bilateral Development Finance Institution,WLB Asset II D Pte. Ltd.,Indonesia,geo:indonesia,instr:guarantee,15088046,False,2019,dfi_dashboard,60,1
-580,TARA-02594,U.S. International Development Finance Corporation (DFC),Bilateral Development Finance Institution,Beacon Fund TA,Vietnam,geo:vietnam,instr:grant_ta,2511500,False,2024,dfi_dashboard,60,2
-610,TARA-02271,International Finance Corporation (IFC),Multilateral Development Bank (MDB),DEWAN SALMAN FIBRE LTD,Pakistan,geo:pakistan,instr:senior_debt,35000000,False,2002,dfi_dashboard,504,1
-833,TARA-02271,International Finance Corporation (IFC),Multilateral Development Bank (MDB),PT INDONESIA INFRASTRUCTURE FINANCE,Indonesia,geo:indonesia,instr:senior_debt,15000000,False,2016,dfi_dashboard,504,2
-899,TARA-02271,International Finance Corporation (IFC),Multilateral Development Bank (MDB),TIEN PHONG COMMERCIAL JOINT STOCK BANK,Vietnam,geo:vietnam,instr:senior_debt,60000000,False,2018,dfi_dashboard,504,3
-1139,TARA-02087,DEG,Bilateral Development Finance Institution,"LC Healthcare SEA Fund I, L.P.",Indonesia,geo:indonesia,instr:fund_equity,5000000,False,2023,dfi_dashboard,26,2
-1143,TARA-02087,DEG,Bilateral Development Finance Institution,Vietnam Prosperity Joint Stock Commercial Bank,Vietnam,geo:vietnam,instr:senior_debt,35000000,False,2022,dfi_dashboard,26,3
-1158,TARA-01063,Proparco,Bilateral Development Finance Institution,One Bank Limited,Bangladesh,geo:bangladesh,instr:senior_debt,21963719.189808,False,,dfi_dashboard,30,3
-1164,TARA-01063,Proparco,Bilateral Development Finance Institution,K-Electric Limited,Pakistan,geo:pakistan,instr:senior_debt,30714609.24,False,,dfi_dashboard,30,1
-1173,TARA-01063,Proparco,Bilateral Development Finance Institution,United Commercial Bank Limited,Bangladesh,geo:bangladesh,instr:senior_debt,15492200.1084,False,,dfi_dashboard,30,2
-1195,TARA-01062,Norfund,Bilateral Development Finance Institution,BRAC Bank,Bangladesh,geo:bangladesh,instr:senior_debt,,False,2015,dfi_dashboard,45,1
-1202,TARA-01062,Norfund,Bilateral Development Finance Institution,Bina Artha,Indonesia,geo:indonesia,instr:senior_debt,853353.46764,False,2021,dfi_dashboard,45,3
-1206,TARA-01062,Norfund,Bilateral Development Finance Institution,City Bank Limited,Bangladesh,geo:bangladesh,instr:senior_debt,19982823.66,False,2023,dfi_dashboard,45,2
-1229,TARA-02166,Finnfund,Bilateral Development Finance Institution,VinFast Trading and Production Joint Stock Company,Vietnam,geo:vietnam,instr:senior_debt,15000000,False,2022,dfi_dashboard,9,2
-1236,TARA-02166,Finnfund,Bilateral Development Finance Institution,Salo Tech Thailand Ltd.,Thailand,geo:thailand,instr:equity,2976480,False,2020,dfi_dashboard,9,3
-1241,TARA-02166,Finnfund,Bilateral Development Finance Institution,Kashf Foundation,Pakistan,geo:pakistan,instr:senior_debt,10000000,False,2026,dfi_dashboard,9,1
-1245,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Bilateral Development Finance Institution,Navegar II,Philippines,geo:philippines,instr:fund_equity,15000000,False,2019,dfi_dashboard,6,3
-1248,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Bilateral Development Finance Institution,Mutual Trust Bank Limited,Bangladesh,geo:bangladesh,instr:senior_debt,8000000,False,2024,dfi_dashboard,6,2
-1249,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Bilateral Development Finance Institution,Excelsior Capital Vietnam Partners II,Vietnam,geo:vietnam,instr:fund_equity,20000000,False,2025,dfi_dashboard,6,1
-1265,TARA-01056,BII (British International Investment),Bilateral Development Finance Institution,Jinnat Textile Mills Limited,Bangladesh,geo:bangladesh,instr:senior_debt,51800000,False,2022,dfi_dashboard,45,3
-1283,TARA-01056,BII (British International Investment),Bilateral Development Finance Institution,Summit Meghnaghat,Bangladesh,geo:bangladesh,instr:senior_debt,17500000,False,2014,dfi_dashboard,45,1
-1289,TARA-01056,BII (British International Investment),Bilateral Development Finance Institution,Bangladesh Managed Account C.V.,Bangladesh,geo:bangladesh,instr:fund_equity,6792000,False,2021,dfi_dashboard,45,2
-1296,TARA-02533,Swedfund,Bilateral Development Finance Institution,Improving mobile networks and internet connectivity in Indonesia,Indonesia,geo:indonesia,instr:grant_ta,776000,False,2025,dfi_dashboard,17,1
-1297,TARA-02533,Swedfund,Bilateral Development Finance Institution,Amartha,Indonesia,geo:indonesia,instr:senior_debt,25000000,False,2025,dfi_dashboard,17,2
-1309,TARA-02533,Swedfund,Bilateral Development Finance Institution,Supporting Vietnam’s energy system and renewable energy production,Vietnam,geo:vietnam,instr:grant_ta,1455000,False,2020,dfi_dashboard,17,3
-1388,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Bilateral Development Finance Institution,MEKONG ENTERPRISE FUND III-B LIMITE,Vietnam,geo:vietnam,instr:fund_equity,20000000,False,2015,dfi_dashboard,21,1
-1422,TARA-01993,BIO,Asset Manager / Fund,Prime Bank,Bangladesh,geo:bangladesh,instr:senior_debt,21600000,False,2026,dfi_dashboard,16,1
-1426,TARA-01993,BIO,Asset Manager / Fund,Excelsior Capital Vietnam Partners II,Vietnam,geo:vietnam,instr:equity,16200000,False,2025,dfi_dashboard,16,3
-1435,TARA-01993,BIO,Asset Manager / Fund,PT Mitra Bisnis Keluarga Ventura,Indonesia,geo:indonesia,instr:senior_debt,16200000,False,2021,dfi_dashboard,16,2
-1449,TARA-02254,IFU (Denmark),Bilateral Development Finance Institution,Sierra Madre Philippines,Philippines,geo:philippines,instr:equity,,False,2025,dfi_dashboard,12,1
-1452,TARA-02254,IFU (Denmark),Bilateral Development Finance Institution,AKS Pharmacies,Bangladesh,geo:bangladesh,instr:equity,,False,2025,dfi_dashboard,12,3
-1453,TARA-02254,IFU (Denmark),Bilateral Development Finance Institution,KAFCO (Plant),Bangladesh,geo:bangladesh,instr:senior_debt,,False,2025,dfi_dashboard,12,2
+6,TARA-00001,IDCOL (Infrastructure Development Company Limited),Non-Bank Financial Institution (NBFI),SSD Tech Ltd,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,10,1
+9,TARA-00001,IDCOL (Infrastructure Development Company Limited),Non-Bank Financial Institution (NBFI),CODEC (Community Development Centre),Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,10,3
+10,TARA-00138,Palli Karma-Sahayak Foundation (PKSF),Microfinance Institution (MFI),CODEC (Community Development Centre),Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
+17,TARA-00392,Japan International Cooperation Agency (JICA),Bilateral Development Finance Institution,Leading Asia's Private Infrastructure Fund (LEAP),Bangladesh,geo:bangladesh,instr:fund_equity,,False,,gaia_dossier,7,3
+22,TARA-02287,KfW Development Bank,Bilateral Development Finance Institution,"IDCOL (Infrastructure Development Company Limited, Bangladesh)",Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,1,1
+24,TARA-00001,IDCOL (Infrastructure Development Company Limited),Non-Bank Financial Institution (NBFI),Rahimafrooz Group,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,10,2
+28,TARA-00853,Openspace Ventures,Asset Manager / Fund,MAKA Motors,Bangladesh,geo:bangladesh,instr:equity,,False,2023,gaia_dossier,2,1
+29,TARA-00853,Openspace Ventures,Asset Manager / Fund,Pathao Ltd (Bangladesh),Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,2,2
+31,TARA-00476,Startup Bangladesh Limited (govt-backed VC),Asset Manager / Fund,Palki Motors,Bangladesh,geo:bangladesh,instr:grant_ta,,False,,gaia_dossier,2,2
+32,TARA-00476,Startup Bangladesh Limited (govt-backed VC),Asset Manager / Fund,iFarmer,Bangladesh,geo:bangladesh,instr:equity,,False,,gaia_dossier,2,1
+33,TARA-01189,Green Climate Fund (GCF),Multilateral Development Bank (MDB),PKSF (Palli Karma-Sahayak Foundation),Bangladesh,geo:bangladesh,instr:grant_ta,42200000,False,2021,gaia_dossier,12,2
+36,TARA-00341,Norinchukin Bank,Commercial Bank (Private Domestic),Japan Agricultural Cooperatives (JA) system,Japan,geo:japan,instr:fund_equity,,False,,gaia_dossier,1,1
+37,TARA-00344,MUFG Bank,Commercial Bank (Private Domestic),Vietcombank,Japan,geo:japan,instr:debt,200000000,False,2019,gaia_dossier,1,1
+38,TARA-00345,Mizuho Bank,Commercial Bank (Private Domestic),Vietcombank,Japan,geo:japan,instr:debt,200000000,False,2019,gaia_dossier,4,4
+39,TARA-00379,Sumitomo Corporation,Strategic Corporate / Captive Finance,Sunseap Group Pte. Ltd.,Japan,geo:japan,instr:equity,,False,2021,gaia_dossier,2,2
+40,TARA-00396,Mitsubishi Corporation,Strategic Corporate / Captive Finance,Ample Inc. (US battery-swap platform),Japan,geo:japan,instr:equity,25000000,False,2025,gaia_dossier,5,5
+41,TARA-00396,Mitsubishi Corporation,Strategic Corporate / Captive Finance,KIS Group,Japan,geo:japan,instr:equity,,False,2025,gaia_dossier,5,2
+42,TARA-00396,Mitsubishi Corporation,Strategic Corporate / Captive Finance,Mitsubishi Motors Philippines Corporation,Japan,geo:japan,instr:equity,,False,2025,gaia_dossier,5,3
+43,TARA-00397,Mitsui & Co.,Strategic Corporate / Captive Finance,"Xurya (PT Xurya Daya Indonesia, via parent Xurya Pte Ltd)",Japan,geo:japan,instr:equity,,False,2022,gaia_dossier,2,1
+44,TARA-00397,Mitsui & Co.,Strategic Corporate / Captive Finance,Buskowitz Energy Inc. (Philippines),Japan,geo:japan,instr:fund_equity,,False,2023,gaia_dossier,2,2
+45,TARA-03354,Suzuki Global Ventures,Asset Manager / Fund,"movus technologies (Movus, Indonesia)",Japan,geo:japan,instr:equity,,False,2026,gaia_dossier,1,1
+46,TARA-00400,Diamond Edge Ventures,Asset Manager / Fund,Boston Materials (and 9 other disclosed portfolio companies),Japan,geo:japan,instr:equity,,False,,gaia_dossier,1,1
+47,TARA-03353,ENEOS Innovation Partners,Asset Manager / Fund,Ample Inc. (US battery-swap platform),Japan,geo:japan,instr:equity,,False,2021,gaia_dossier,1,1
+48,TARA-03162,Honda Xcelerator Ventures,Asset Manager / Fund,"Nexeon, Mythic, Enedym, Helm.ai, SiLC Technologies (disclosed portfolio)",Japan,geo:japan,instr:equity,,False,,gaia_dossier,1,1
+49,TARA-06466,"Credit Saison Co., Ltd.",Non-Bank Financial Institution (NBFI),HD Bank (Vietnam),Japan,geo:japan,instr:equity,,False,,gaia_dossier,2,2
+50,TARA-06466,"Credit Saison Co., Ltd.",Non-Bank Financial Institution (NBFI),JULO (Indonesia),Japan,geo:japan,instr:equity,80000000,False,,gaia_dossier,2,1
+51,TARA-00345,Mizuho Bank,Commercial Bank (Private Domestic),"AEON Financial Service Co., Ltd.",Japan,geo:japan,instr:debt,,False,,gaia_dossier,4,1
+57,TARA-00345,Mizuho Bank,Commercial Bank (Private Domestic),Shizen Energy Inc.,Japan,geo:japan,instr:debt,,False,2019,gaia_dossier,4,2
+58,TARA-02764,Société Générale,Commercial Bank (International),Shizen Energy Inc.,Japan,geo:japan,instr:debt,,False,2023,gaia_dossier,1,1
+59,TARA-04337,Daishi Hokuetsu Bank,Commercial Bank (Private Domestic),Shizen Energy Inc.,Japan,geo:japan,instr:debt,,False,,gaia_dossier,1,1
+60,TARA-00391,Japan Bank for International Cooperation (JBIC),Bilateral Development Finance Institution,Joint Stock Commercial Bank for Investment and Development of Vietnam (BIDV),Japan,geo:japan,instr:debt,120000000,False,,gaia_dossier,4,1
+61,TARA-00391,Japan Bank for International Cooperation (JBIC),Bilateral Development Finance Institution,"Muara Laboh Geothermal Power Expansion Project, Indonesia",Japan,geo:japan,instr:debt,,False,2024,gaia_dossier,4,2
+62,TARA-00392,Japan International Cooperation Agency (JICA),Bilateral Development Finance Institution,Leading Asia's Private Infrastructure Fund (LEAP),Japan,geo:japan,instr:fund_equity,1500000000,True,,gaia_dossier,7,2
+65,TARA-00393,Nippon Export and Investment Insurance (NEXI),State-Owned / Policy Bank,"243 MW Solar Power Plants (West Pomerania and Pomerania, Poland); Samurai Loan facility (Kenya)",Japan,geo:japan,instr:debt,,False,,gaia_dossier,2,2
+67,TARA-00852,ADB Ventures,Asset Manager / Fund,Tiger New Energy,Bangladesh,geo:bangladesh,instr:equity,1000000,False,2024,gaia_dossier,2,1
+68,TARA-00392,Japan International Cooperation Agency (JICA),Bilateral Development Finance Institution,"BRAC Bank Limited, Bangladesh",Japan,geo:japan,instr:debt,90000000,False,,gaia_dossier,7,4
+69,TARA-00392,Japan International Cooperation Agency (JICA),Bilateral Development Finance Institution,Bank for Investment and Development of Vietnam (BIDV),Japan,geo:japan,instr:debt,50000000,False,2025,gaia_dossier,7,1
+78,TARA-01178,Karandaaz Pakistan,Bilateral Development Finance Institution,PMIC,Pakistan,geo:pakistan,instr:equity,,False,,gaia_dossier,2,1
+79,TARA-01178,Karandaaz Pakistan,Bilateral Development Finance Institution,InfraZamin Pakistan,Pakistan,geo:pakistan,instr:equity,,False,,gaia_dossier,2,2
+84,TARA-01189,Green Climate Fund (GCF),Multilateral Development Bank (MDB),JS Bank,Pakistan,geo:pakistan,instr:guarantee,,False,2022,gaia_dossier,12,4
+96,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Bilateral Development Finance Institution,Nizam Energy,Pakistan,geo:pakistan,instr:equity,100000000,False,2021,gaia_dossier,26,5
+110,TARA-01949,Asian Development Bank,Multilateral Development Bank (MDB),Bank of the Philippine Islands (BPI),Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,10,2
+119,TARA-00396,Mitsubishi Corporation,Strategic Corporate / Captive Finance,Diamond Edge Ventures,Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,5,1
+123,TARA-01056,BII (British International Investment),Bilateral Development Finance Institution,Upgrade Energy Philippines (UGEP),Philippines,geo:philippines,instr:fund_equity,,False,,gaia_dossier,54,4
+125,TARA-02833,SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital,Asset Manager / Fund,Mober (Philippines),Philippines,geo:philippines,instr:equity,6000000,False,2024,gaia_dossier,3,2
+126,TARA-02833,SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital,Asset Manager / Fund,Nami Distributed Energy (Vietnam),Philippines,geo:philippines,instr:equity,10000000,False,2024,gaia_dossier,3,1
+128,TARA-01698,Export-Import Bank of Thailand,State-Owned / Policy Bank,GreenYellow Solar,Philippines,geo:philippines,instr:debt,,False,2024,gaia_dossier,4,2
+129,TARA-01698,Export-Import Bank of Thailand,State-Owned / Policy Bank,Energy Absolute (co-financed with ADB),Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,4,3
+133,TARA-00394,Development Bank of Japan (DBJ),State-Owned / Policy Bank,Heirloom Carbon Technologies (US),Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,2,2
+135,TARA-00378,ORIX Corporation,Strategic Corporate / Captive Finance,Orix Metro Leasing & Finance Corp.,Philippines,geo:philippines,instr:equity,,False,,gaia_dossier,1,1
+137,TARA-01216,Small Business Corporation (SB Corp),Apex / Wholesale Fund,"Accredited MFIs (rural banks, cooperatives, MFIs, NGOs)",Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,1,1
+138,TARA-00393,Nippon Export and Investment Insurance (NEXI),State-Owned / Policy Bank,Japanese exporters and investors (via partner lenders),Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,2,1
+141,TARA-01993,BIO,Asset Manager / Fund,"MAA General Assurance Philippines, Inc.",Philippines,geo:philippines,instr:equity,10800000,False,,gaia_dossier,18,1
+144,TARA-02087,DEG,Bilateral Development Finance Institution,MAA General Assurance Philippines Incorporated,Philippines,geo:philippines,instr:equity,10000000,False,,gaia_dossier,31,3
+145,TARA-06289,GuarantCo,Credit Guarantor (non-DFI),Infrazamin,Philippines,geo:philippines,instr:guarantee,,False,,gaia_dossier,8,3
+150,TARA-00001,IDCOL (Infrastructure Development Company Limited),Non-Bank Financial Institution (NBFI),Resource Development Foundation (RDF),Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,10,5
+156,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Bilateral Development Finance Institution,"MicroVentures Philippines Financing Company, Inc. (One Puhunan / CreditAccess Philippines Financing Co., Inc.)",Philippines,geo:philippines,instr:debt,,False,,gaia_dossier,26,4
+158,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Bilateral Development Finance Institution,"CreditAccess Philippines Financing Company, Inc.",Philippines,geo:philippines,instr:debt,,False,2026,gaia_dossier,26,2
+168,TARA-02087,DEG,Bilateral Development Finance Institution,Thai Credit Retail Bank,Thailand,geo:thailand,instr:debt,1598400,False,,gaia_dossier,31,1
+180,TARA-01189,Green Climate Fund (GCF),Multilateral Development Bank (MDB),JS Bank (Pakistan),Thailand,geo:thailand,instr:guarantee,10000000,False,2022,gaia_dossier,12,1
+181,TARA-01698,Export-Import Bank of Thailand,State-Owned / Policy Bank,Energy Absolute,Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,4,4
+182,TARA-01698,Export-Import Bank of Thailand,State-Owned / Policy Bank,GreenYellow Solar,Thailand,geo:thailand,instr:debt,,False,2024,gaia_dossier,4,1
+183,TARA-00392,Japan International Cooperation Agency (JICA),Bilateral Development Finance Institution,MUFG Bank,Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,7,5
+184,TARA-01627,Energy Conservation Promotion Fund (ENCON Fund),Asset Manager / Fund,"Bangkok Bank, SCB, Kasikorn Bank, SME D Bank, EXIM Thailand, Bank of Ayudhya, CIMB Thai, TMB (11 banks total)",Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,1,1
+188,TARA-00394,Development Bank of Japan (DBJ),State-Owned / Policy Bank,Heirloom Carbon Technologies (US),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,2,1
+189,TARA-00912,Thai Credit Guarantee Corporation (TCG),Credit Guarantor (non-DFI),Participating banks and 70+ nano-finance providers,Thailand,geo:thailand,instr:guarantee,,False,2024,gaia_dossier,1,1
+191,TARA-01629,Credit Guarantee and Investment Facility (CGIF),Credit Guarantor (non-DFI),Thai corporate bond issuers,Thailand,geo:thailand,instr:guarantee,,False,,gaia_dossier,3,1
+193,TARA-06289,GuarantCo,Credit Guarantor (non-DFI),Infrazamin,Thailand,geo:thailand,instr:guarantee,,False,,gaia_dossier,8,5
+194,TARA-00396,Mitsubishi Corporation,Strategic Corporate / Captive Finance,Diamond Edge Ventures,Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,5,4
+196,TARA-06217,Toyota Tsusho Corporation,Strategic Corporate / Captive Finance,Eurus Energy (subsidiary),Thailand,geo:thailand,instr:equity,,False,,gaia_dossier,1,1
+200,TARA-03434,ORZON Ventures,Asset Manager / Fund,SLEEK EV (electric two-wheeler manufacturer/retailer),Thailand,geo:thailand,instr:equity,,False,2023,gaia_dossier,1,1
+202,TARA-01949,Asian Development Bank,Multilateral Development Bank (MDB),Energy Absolute Public Company Limited,Thailand,geo:thailand,instr:debt,,False,2019,gaia_dossier,10,5
+205,TARA-00907,Bank for Agriculture & Agricultural Cooperatives (BAAC),State-Owned / Policy Bank,Agricultural Cooperative Federation of Thailand,Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,1,1
+210,TARA-01949,Asian Development Bank,Multilateral Development Bank (MDB),"GreenYellow (Thailand) Co., Ltd.",Thailand,geo:thailand,instr:debt,,False,,gaia_dossier,10,3
+215,TARA-01949,Asian Development Bank,Multilateral Development Bank (MDB),Agribank (Vietnam Bank for Agriculture and Rural Development),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,10,1
+216,TARA-06255,World Bank Group (WBG),Multilateral Development Bank (MDB),Agribank (Vietnam Bank for Agriculture and Rural Development),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,2,2
+217,TARA-01054,AFD (Agence Française de Développement),Bilateral Development Finance Institution,Agribank (Vietnam Bank for Agriculture and Rural Development),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
+220,TARA-00391,Japan Bank for International Cooperation (JBIC),Bilateral Development Finance Institution,VPBank (Vietnam Prosperity Commercial JSB),Vietnam,geo:vietnam,instr:debt,150000000,False,2024,gaia_dossier,4,4
+221,TARA-00499,AIIB (Asian Infrastructure Investment Bank),Multilateral Development Bank (MDB),VPBank (Vietnam Prosperity Commercial JSB),Vietnam,geo:vietnam,instr:debt,150000000,False,2024,gaia_dossier,1,1
+224,TARA-01063,Proparco,Bilateral Development Finance Institution,VPBank (Vietnam Prosperity Commercial JSB),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,37,2
+225,TARA-01823,Prudential Vietnam Assurance (Prudential Vietnam),Insurance Company,BIDV (Bank for Investment and Development of Vietnam JSC),Vietnam,geo:vietnam,instr:debt,,False,2023,gaia_dossier,1,1
+226,TARA-01824,Eastspring Investments Vietnam (Eastspring Vietnam),Insurance Company,BIDV (Bank for Investment and Development of Vietnam JSC),Vietnam,geo:vietnam,instr:debt,,False,2023,gaia_dossier,1,1
+227,TARA-00359,The Nishi-Nippon City Bank,Rural / Community Bank,Vietcombank,Vietnam,geo:vietnam,instr:debt,,False,2019,gaia_dossier,1,1
+229,TARA-00363,Shiga Bank,Rural / Community Bank,Vietcombank,Vietnam,geo:vietnam,instr:debt,,False,2022,gaia_dossier,1,1
+236,TARA-02271,International Finance Corporation (IFC),Multilateral Development Bank (MDB),SeABank (Southeast Asia Commercial JSB),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,553,3
+241,TARA-00852,ADB Ventures,Asset Manager / Fund,Selex Motors,Vietnam,geo:vietnam,instr:subordinated_debt,,False,2023,gaia_dossier,2,2
+245,TARA-06300,ElectriFI,Bilateral Development Finance Institution,Selex Motors,Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,1,1
+257,TARA-01822,Manulife Vietnam (Manulife Life Insurance Vietnam),Insurance Company,EVNFinance (EVN Finance Joint Stock Company),Vietnam,geo:vietnam,instr:debt,,False,2022,gaia_dossier,1,1
+261,TARA-01052,Vietnam Bank for Social Policies (VBSP),Apex / Wholesale Fund,Vietnam Women's Union (VWU) — Credit Program (semi-formal),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
+262,TARA-01189,Green Climate Fund (GCF),Multilateral Development Bank (MDB),JS Bank (Pakistan),Vietnam,geo:vietnam,instr:guarantee,,False,2022,gaia_dossier,12,3
+265,TARA-02833,SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital,Asset Manager / Fund,Nami Distributed Energy (Vietnam),Vietnam,geo:vietnam,instr:equity,10000000,False,,gaia_dossier,3,3
+269,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Bilateral Development Finance Institution,Scatec / Nizam Energy,Vietnam,geo:vietnam,instr:debt,39000000,False,2021,gaia_dossier,26,1
+270,TARA-06255,World Bank Group (WBG),Multilateral Development Bank (MDB),Vietnam Bank for Social Policies (VBSP),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,2,1
+271,TARA-01949,Asian Development Bank,Multilateral Development Bank (MDB),Vietnam Bank for Social Policies (VBSP),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,10,4
+274,TARA-01629,Credit Guarantee and Investment Facility (CGIF),Credit Guarantor (non-DFI),SCommerce Investment Corporation (Vietnam),Vietnam,geo:vietnam,instr:guarantee,,False,,gaia_dossier,3,3
+275,TARA-01629,Credit Guarantee and Investment Facility (CGIF),Credit Guarantor (non-DFI),CMC Corporation (Vietnam),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,3,2
+276,TARA-06524,Private Infrastructure Development Group (PIDG),Asset Manager / Fund,GuarantCo,Vietnam,geo:vietnam,instr:guarantee,,False,,gaia_dossier,2,2
+277,TARA-06289,GuarantCo,Credit Guarantor (non-DFI),"Verdant Energy (Vietnam C&I solar platform, backed by A.P. Moller Capital)",Vietnam,geo:vietnam,instr:guarantee,,False,,gaia_dossier,8,2
+278,TARA-06289,GuarantCo,Credit Guarantor (non-DFI),Nam Long Investment Corporation,Vietnam,geo:vietnam,instr:guarantee,,False,,gaia_dossier,8,1
+284,TARA-00379,Sumitomo Corporation,Strategic Corporate / Captive Finance,Mekong Electric Power Engineering and Development JSC (Vietnam),Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,2,1
+285,TARA-01077,Shinhan Finance,Non-Bank Financial Institution (NBFI),Dat Bike,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,1,1
+286,TARA-06524,Private Infrastructure Development Group (PIDG),Asset Manager / Fund,Dat Bike,Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,2,1
+287,TARA-06436,Agence Française de Développement &#8211; AFD (French Development Agency),Bilateral Development Finance Institution,Nam A Commercial Joint Stock Bank,Vietnam,geo:vietnam,instr:debt,30000000,False,,gaia_dossier,2,2
+288,TARA-06436,Agence Française de Développement &#8211; AFD (French Development Agency),Bilateral Development Finance Institution,Vietnam Electricity (EVN),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,2,1
+290,TARA-01858,Masan Group Corporation,Strategic Corporate / Captive Finance,Techcombank,Vietnam,geo:vietnam,instr:equity,,False,,gaia_dossier,1,1
+294,TARA-00001,IDCOL (Infrastructure Development Company Limited),Non-Bank Financial Institution (NBFI),Grameen Shakti,Bangladesh,geo:bangladesh,instr:debt,,False,,gaia_dossier,10,4
+307,TARA-00345,Mizuho Bank,Commercial Bank (Private Domestic),"Credit Saison Co., Ltd.",Japan,geo:japan,instr:equity,145000000,False,,gaia_dossier,4,3
+311,TARA-00391,Japan Bank for International Cooperation (JBIC),Bilateral Development Finance Institution,Vietcombank (Joint Stock Commercial Bank for Foreign Trade of Vietnam),Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,4,3
+314,TARA-01189,Green Climate Fund (GCF),Multilateral Development Bank (MDB),Vietnam Development Bank (VDB),Vietnam,geo:vietnam,instr:debt,30200000,False,,gaia_dossier,12,5
+315,TARA-06289,GuarantCo,Credit Guarantor (non-DFI),Binh Thuan Plastic Group,Vietnam,geo:vietnam,instr:debt,,False,,gaia_dossier,8,4
+319,TARA-06384,Mirova,Asset Manager / Fund,XSolar,Vietnam,geo:vietnam,instr:senior_debt,,False,2026,gaia_dossier,1,1
+339,TARA-02594,U.S. International Development Finance Corporation (DFC),Bilateral Development Finance Institution,Bank Alfalah,Pakistan,geo:pakistan,instr:guarantee,2500000,False,2014,dfi_dashboard,65,3
+348,TARA-02594,U.S. International Development Finance Corporation (DFC),Bilateral Development Finance Institution,WLB Asset II C Pte. Ltd.,Indonesia,geo:indonesia,instr:guarantee,15859186,False,2019,dfi_dashboard,65,2
+349,TARA-02594,U.S. International Development Finance Corporation (DFC),Bilateral Development Finance Institution,WLB Asset II D Pte. Ltd.,Indonesia,geo:indonesia,instr:guarantee,15088046,False,2019,dfi_dashboard,65,5
+363,TARA-02594,U.S. International Development Finance Corporation (DFC),Bilateral Development Finance Institution,DAI (Indonesia),Indonesia,geo:indonesia,instr:insurance,2000000,False,2022,dfi_dashboard,65,1
+367,TARA-02594,U.S. International Development Finance Corporation (DFC),Bilateral Development Finance Institution,HDF Energy Indonesia TA,Indonesia,geo:indonesia,instr:grant_ta,600000,False,2022,dfi_dashboard,65,4
+381,TARA-02271,International Finance Corporation (IFC),Multilateral Development Bank (MDB),RMIT INTERNATIONAL UNIVERSITY VIETNAM,Vietnam,geo:vietnam,instr:senior_debt,7500000,False,2002,dfi_dashboard,553,2
+433,TARA-02271,International Finance Corporation (IFC),Multilateral Development Bank (MDB),NGHI SON CEMENT CORPORATION - HANOI BRANCH,Vietnam,geo:vietnam,instr:senior_debt,34440000,False,2008,dfi_dashboard,553,5
+610,TARA-02271,International Finance Corporation (IFC),Multilateral Development Bank (MDB),BRAC BANK LIMITED,Bangladesh,geo:bangladesh,instr:senior_debt,40000000,False,2014,dfi_dashboard,553,1
+833,TARA-02271,International Finance Corporation (IFC),Multilateral Development Bank (MDB),Evolution DC (Thailand) Co. Ltd.,Thailand,geo:thailand,instr:senior_debt,150000000,False,2025,dfi_dashboard,553,4
+929,TARA-02087,DEG,Bilateral Development Finance Institution,"Gulf Renewable Energy Co., Ltd.",Thailand,geo:thailand,instr:senior_debt,34000000,False,2024,dfi_dashboard,31,4
+930,TARA-02087,DEG,Bilateral Development Finance Institution,"BDO Network Bank, Inc.",Philippines,geo:philippines,instr:equity,,False,2024,dfi_dashboard,31,5
+933,TARA-02087,DEG,Bilateral Development Finance Institution,"Osmanthus II Cayman Investment, L.P.",Philippines,geo:philippines,instr:fund_equity,8260000,False,2023,dfi_dashboard,31,2
+956,TARA-01063,Proparco,Bilateral Development Finance Institution,MEF IV,Vietnam,geo:vietnam,instr:equity,13824000,False,,dfi_dashboard,37,3
+959,TARA-01063,Proparco,Bilateral Development Finance Institution,Viyellatex Spinning Limited,Bangladesh,geo:bangladesh,instr:senior_debt,14343990.138,False,,dfi_dashboard,37,1
+963,TARA-01063,Proparco,Bilateral Development Finance Institution,K-Electric Limited,Pakistan,geo:pakistan,instr:senior_debt,30714609.24,False,,dfi_dashboard,37,4
+981,TARA-01063,Proparco,Bilateral Development Finance Institution,NRSP Microfinance Bank Ltd.,Pakistan,geo:pakistan,instr:equity,5070600,False,,dfi_dashboard,37,5
+996,TARA-01062,Norfund,Bilateral Development Finance Institution,GrameenPhone,Bangladesh,geo:bangladesh,instr:senior_debt,,False,2004,dfi_dashboard,46,5
+1016,TARA-01062,Norfund,Bilateral Development Finance Institution,LC Foods,Vietnam,geo:vietnam,instr:senior_debt,4995705.915,False,2025,dfi_dashboard,46,4
+1019,TARA-01062,Norfund,Bilateral Development Finance Institution,Mutual Trust Bank,Bangladesh,geo:bangladesh,instr:senior_debt,24978529.575,False,2025,dfi_dashboard,46,2
+1021,TARA-01062,Norfund,Bilateral Development Finance Institution,Genomar,Philippines,geo:philippines,instr:senior_debt,,False,2006,dfi_dashboard,46,3
+1024,TARA-01062,Norfund,Bilateral Development Finance Institution,Vietnam Prosperity Joint Stock Commercial Bank,Vietnam,geo:vietnam,instr:senior_debt,11416187.156958,False,2023,dfi_dashboard,46,1
+1027,TARA-02166,Finnfund,Bilateral Development Finance Institution,TPL Insurance Ltd.,Pakistan,geo:pakistan,instr:senior_debt,3000000,False,2022,dfi_dashboard,9,5
+1028,TARA-02166,Finnfund,Bilateral Development Finance Institution,VinFast Trading and Production Joint Stock Company,Vietnam,geo:vietnam,instr:senior_debt,15000000,False,2022,dfi_dashboard,9,1
+1036,TARA-02166,Finnfund,Bilateral Development Finance Institution,Nordic Impact Cooperation AS,Vietnam,geo:vietnam,instr:equity,7992000,False,2021,dfi_dashboard,9,4
+1038,TARA-02166,Finnfund,Bilateral Development Finance Institution,Kashf Foundation,Pakistan,geo:pakistan,instr:senior_debt,10000000,False,2024,dfi_dashboard,9,3
+1040,TARA-02166,Finnfund,Bilateral Development Finance Institution,Kashf Foundation,Pakistan,geo:pakistan,instr:senior_debt,10000000,False,2026,dfi_dashboard,9,2
+1044,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Bilateral Development Finance Institution,Navegar II,Philippines,geo:philippines,instr:fund_equity,15000000,False,2019,dfi_dashboard,6,1
+1046,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Bilateral Development Finance Institution,SME Finance Indonesia (ex-Indosurya),Indonesia,geo:indonesia,instr:senior_debt,12000000,False,2017,dfi_dashboard,6,2
+1047,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Bilateral Development Finance Institution,Mutual Trust Bank Limited,Bangladesh,geo:bangladesh,instr:senior_debt,8000000,False,2024,dfi_dashboard,6,3
+1048,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Bilateral Development Finance Institution,Excelsior Capital Vietnam Partners II,Vietnam,geo:vietnam,instr:fund_equity,20000000,False,2025,dfi_dashboard,6,5
+1049,TARA-02493,SIFEM (Swiss Investment Fund for Emerging Markets),Bilateral Development Finance Institution,Navegar III,Philippines,geo:philippines,instr:fund_equity,15000000,False,2026,dfi_dashboard,6,4
+1064,TARA-01056,BII (British International Investment),Bilateral Development Finance Institution,Jinnat Textile Mills Limited,Bangladesh,geo:bangladesh,instr:senior_debt,51800000,False,2022,dfi_dashboard,54,5
+1071,TARA-01056,BII (British International Investment),Bilateral Development Finance Institution,Metro Wind Power Limited,Pakistan,geo:pakistan,instr:guarantee,9789267,False,2021,dfi_dashboard,54,3
+1077,TARA-01056,BII (British International Investment),Bilateral Development Finance Institution,Pubali Bank PLC,Bangladesh,geo:bangladesh,instr:senior_debt,30000000,False,2022,dfi_dashboard,54,2
+1089,TARA-01056,BII (British International Investment),Bilateral Development Finance Institution,Frontier Bangladesh II LP,Bangladesh,geo:bangladesh,instr:fund_equity,20000000,False,2015,dfi_dashboard,54,1
+1092,TARA-02533,Swedfund,Bilateral Development Finance Institution,EVF General Finance JSC (EVF),Vietnam,geo:vietnam,instr:senior_debt,20000000,False,2025,dfi_dashboard,17,5
+1093,TARA-02533,Swedfund,Bilateral Development Finance Institution,Excelsior Fund II,Vietnam,geo:vietnam,instr:fund_equity,15000000,False,2025,dfi_dashboard,17,4
+1094,TARA-02533,Swedfund,Bilateral Development Finance Institution,Mutual Trust Bank PLC (MTB),Bangladesh,geo:bangladesh,instr:senior_debt,20000000,False,2025,dfi_dashboard,17,1
+1096,TARA-02533,Swedfund,Bilateral Development Finance Institution,Amartha,Indonesia,geo:indonesia,instr:senior_debt,25000000,False,2025,dfi_dashboard,17,3
+1104,TARA-02533,Swedfund,Bilateral Development Finance Institution,VP Bank,Vietnam,geo:vietnam,instr:senior_debt,25000000,False,2023,dfi_dashboard,17,2
+1117,TARA-01188,FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden),Bilateral Development Finance Institution,Lima Impact Fund Pte. Ltd.,Indonesia,geo:indonesia,instr:fund_equity,20000000,False,2025,dfi_dashboard,26,3
+1221,TARA-01993,BIO,Asset Manager / Fund,Prime Bank,Bangladesh,geo:bangladesh,instr:senior_debt,21600000,False,2026,dfi_dashboard,18,2
+1225,TARA-01993,BIO,Asset Manager / Fund,Excelsior Capital Vietnam Partners II,Vietnam,geo:vietnam,instr:equity,16200000,False,2025,dfi_dashboard,18,3
+1226,TARA-01993,BIO,Asset Manager / Fund,Amartha - Inclusive Capital Fund SPV,Indonesia,geo:indonesia,instr:fund_equity,16200000,False,2025,dfi_dashboard,18,5
+1229,TARA-01993,BIO,Asset Manager / Fund,Mutual Trust Bank,Bangladesh,geo:bangladesh,instr:senior_debt,16200000,False,2024,dfi_dashboard,18,4
+1241,TARA-02254,IFU (Denmark),Bilateral Development Finance Institution,Asia Business Builders,Vietnam,geo:vietnam,instr:equity,,False,2025,dfi_dashboard,12,1
+1242,TARA-02254,IFU (Denmark),Bilateral Development Finance Institution,Maj Invest Equity Vietnam,Vietnam,geo:vietnam,instr:equity,,False,2025,dfi_dashboard,12,4
+1244,TARA-02254,IFU (Denmark),Bilateral Development Finance Institution,CPC Vietnam,Vietnam,geo:vietnam,instr:senior_debt,,False,2025,dfi_dashboard,12,3
+1248,TARA-02254,IFU (Denmark),Bilateral Development Finance Institution,Sierra Madre Philippines,Philippines,geo:philippines,instr:equity,,False,2025,dfi_dashboard,12,5
+1249,TARA-02254,IFU (Denmark),Bilateral Development Finance Institution,Pakistan Clean Energy,Pakistan,geo:pakistan,instr:senior_debt,,False,2025,dfi_dashboard,12,2

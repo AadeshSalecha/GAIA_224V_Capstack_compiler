@@ -60,12 +60,16 @@ SYSTEM = """You write short rationales for an investment analyst choosing capita
 Write two or three plain sentences per provider: why it fits or does not, what the strongest evidence is, and what the analyst would need to confirm. Use only what is in the trace and its quotes. Do not add facts about the provider from your own knowledge, do not speculate about appetite, and say plainly when the fit rests on defaults or missing data."""
 
 
+def user_content(deal_summary, slot_label, traces):
+    return f"Deal: {deal_summary}\nSlot: {slot_label}\n\nProviders:\n{json.dumps(traces, default=str)}"
+
+
 def llm_rationales(deal_summary, slot_label, traces, client=None):
     """traces: list of {canonical_id, name, category, verdict, fields, assumptions, pivotal}. Returns {id: text}."""
     client = client or anthropic.Anthropic()
     resp = client.messages.parse(
         model=MODEL, max_tokens=16000, system=SYSTEM,
-        messages=[{"role": "user", "content": f"Deal: {deal_summary}\nSlot: {slot_label}\n\nProviders:\n{json.dumps(traces, default=str)}"}],
+        messages=[{"role": "user", "content": user_content(deal_summary, slot_label, traces)}],
         output_format=Rationales)
     if resp.parsed_output is None:
         return {}, resp.usage

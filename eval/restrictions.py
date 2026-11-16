@@ -10,7 +10,7 @@ Writes eval/results/restriction_results.csv. Costs about 200 judge calls.
 """
 import csv, os, sys, json, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from evaldb import RESULTS
+from evaldb import OUTPUT as RESULTS      # eval/results unless OFFLINE_SCRATCH is set
 from concurrent.futures import ThreadPoolExecutor
 import anthropic
 from capstack import pipeline, verdict as V, shortlist as S
@@ -113,11 +113,10 @@ def to_deal(d):
     return {"name": "stress", "country": d["country"], "sectors": d["sectors"], "slots": [d["slot"]]}
 
 
-def main():
+def prepare():
+    """Everything but the LLM judge. Returns (rows, judge_jobs); judge_jobs are (row, repeat, deal text, slot text, provider, mandate)."""
     conn = connect(); cur = conn.cursor(); vocab = Vocab(cur)
     cases = build_cases(cur, vocab)
-    client = anthropic.Anthropic()
-    usage = {"in": 0, "out": 0, "calls": 0}; lock = threading.Lock()
     jobs = []      # (case, kind, variant index, deal dict)
     for c in cases:
         jobs.append((c, "control", 0, c["control"]))
@@ -146,6 +145,13 @@ def main():
         for rep in range(REPEATS):
             judge_jobs.append((rec, rep, pipeline.describe_deal(facts, vocab), pipeline.describe_slot(facts, slot, vocab), info, mand))
     conn.close()
+    return out, judge_jobs
+
+
+def main():
+    out, judge_jobs = prepare()
+    client = anthropic.Anthropic()
+    usage = {"in": 0, "out": 0, "calls": 0}; lock = threading.Lock()
 
     def judge(job):
         rec, rep, dt, st, info, mand = job
@@ -157,12 +163,17 @@ def main():
         for rec, rep, j in ex.map(judge, judge_jobs):
             rec[f"judge_verdict_{rep}"] = j.verdict if j else "error"
             rec[f"judge_rationale_{rep}"] = j.rationale if j else ""
+    write(out, usage)
+
+
+def write(out, usage, skipped=None):
+    skipped = SKIPPED if skipped is None else skipped
     with open(os.path.join(RESULTS, "restriction_results.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, list(out[0].keys())); w.writeheader(); w.writerows(out)
     json.dump(usage, open(os.path.join(RESULTS, "restriction_usage.json"), "w"))
     viol = [r for r in out if r["kind"] == "violating"]; ctrl = [r for r in out if r["kind"] == "control"]
-    print("left out (several alternative limits on one field):", len(SKIPPED), "restrictions at", len({c for c, _ in SKIPPED}), "providers")
-    print(len(cases), "restrictions,", len(ctrl), "control deals,", len(viol), "violating deals;", usage)
+    print("left out (several alternative limits on one field):", len(skipped), "restrictions at", len({c for c, _ in skipped}), "providers")
+    print(len(ctrl), "restrictions,", len(ctrl), "control deals,", len(viol), "violating deals;", usage)
     print("solver: rejects violating", sum(r["solver_verdict_strict"] == "ineligible" for r in viol), "/", len(viol),
           "| accepts control", sum(r["solver_verdict_strict"] == "eligible" for r in ctrl), "/", len(ctrl),
           "| pivotal names the changed field", sum(r["field"] in r["pivotal_fields"].split("|") for r in viol), "/", len(viol))

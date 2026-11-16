@@ -342,6 +342,10 @@ A single page served by FastAPI (`capstack/app.py`, `web/index.html`). The scree
 
 *Figure D. The guarantee slot. Tenor and currency are not in the brief (dashed chips). IFC again ranks first on 31 recorded guarantee deals. CGIF, the region's specialist bond guarantor, is ninth, behind DEG, DFC, two Vietnamese financial institutions and two Japanese regional banks (The Nishi-Nippon City Bank and Shiga Bank) whose chips show evidence on geography, sector and instrument. This is the ranking weakness that the evaluation measures: the order inside the eligible set follows how much evidence a row has, not how likely the provider is to do this deal.*
 
+![Chip hover](img/ui_chip_hover.png)
+
+*Figure A2. Hovering (or tabbing to) a fact chip shows the words in the brief it was read from: here the currency chip, read from "preferably in Vietnamese dong". Every fact the intake extracts carries such a quote; a fact with no supporting words in the brief is dropped.*
+
 ![Weights](img/ui_weights.png)
 
 *Figure E. The ranking-weights panel, with the defaults: geography 2, instrument 2, sector 1.5, ticket 1, tenor 0.5, currency 0.5, past deals (bonus) 1.6. The text explains the formula. Changing a weight re-ranks the current results in the browser without another search.*
@@ -382,12 +386,15 @@ The two lookups have no mandate knowledge; they are a floor, and a surprisingly 
 | Second run, n = 329 | top 5 | top 10 | top 20 | top 50 | top 100 |
 |---|---|---|---|---|---|
 | `popularity_overall` | 4.6% | 9.1% | 17.0% | 32.2% | 37.7% |
-| `popularity_country` | **16.1%** | **22.2%** | **26.4%** | 28.6% | 28.6% |
+| `popularity_country` | **16.1%** | 22.2% | 26.4% | 28.6% | 28.6% |
 | `rules_only` | 8.5% | 15.8% | 26.7% | 45.6% | 54.7% |
-| `full` (no bonus) | 7.9% | 13.1% | 26.1% | **52.0%** | **70.8%** |
+| `full` (no bonus) | 7.9% | 13.1% | 26.1% | 52.0% | 70.8% |
+| `full` (bonus 1.6)\* | 12.5% | **22.8%** | **29.5%** | **52.6%** | **72.0%** |
 | `abl_no_missing_policy` | 7.9% | 12.2% | 23.4% | 51.7% | 69.9% |
 | `abl_no_shortlist` | 7.9% | 13.1% | 25.8% | 51.7% | 69.3% |
 | `abl_trust_unvalidated` | 7.9% | 13.1% | 26.1% | 52.0% | 70.8% |
+
+\* The bonus weight was chosen on the dev half of these 329 deals (section 8.2.1), so this row is slightly optimistic; the clean comparison is the test-half table in 8.2.1. The ablation rows have no bonus and compare with `full` (no bonus).
 
 ![Recall on held-out deals](img/chart_recall_heldout.png)
 
@@ -397,7 +404,7 @@ The two lookups have no mandate knowledge; they are a floor, and a surprisingly 
 
 - **Recall of the SQL pass is total.** 329 of 329 true investors survived it, in both runs. Median rank in the shortlist: 64 of 4,667.
 - **The solver stage helps depth.** `full` beats `rules_only` by 6 points at top 50 and 16 at top 100.
-- **The lookup wins the top.** `popularity_country` has twice `full`'s top-5 recall, but stops at 29%: it cannot find an investor with no other deal in that country. Split by investor frequency (09, Test 1), for the 218 deals whose investor has 1 to 3 recorded deals `full` finds 36.7% in the top 50 against 5.5% for the lookup.
+- **The lookup wins the very top.** Without the bonus, `popularity_country` has twice `full`'s top-5 recall; with it, `full` still trails at top 5 (12.5% against 16.1%) but matches or passes the lookup from top 10 on. The lookup stops at 29%: it cannot find an investor with no other deal in that country. Split by investor frequency (09, Test 1), for the 218 deals whose investor has 1 to 3 recorded deals `full` finds 36.7% in the top 50 against 5.5% for the lookup.
 - **LLM judge (first run, 24 deals):** 16.7% at top 5 against 4.2% for `full`; 29.2% against 54.2% at top 50. Twenty-four deals is too few to call the top-5 gap a result.
 - **The 300-provider cut is cheap:** `abl_no_shortlist` is within 2 points at every k up to 100.
 - **`abl_trust_unvalidated` equals `full`:** the 60 checkable restrictions almost never touch these deals.

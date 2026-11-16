@@ -20,3 +20,10 @@ if os.environ.get("EVAL_USE_MAIN") != "1":
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 RESULTS = os.path.join(ROOT, "eval", "results")
+# OFFLINE_SCRATCH=1 (or a directory): tests write results, top lists and case-study runs under a scratch directory
+# (default data/private/offline_scratch/) instead of eval/results and the caches. Inputs are still read from the real places.
+SCRATCH = os.environ.get("OFFLINE_SCRATCH") or None
+if SCRATCH:
+    SCRATCH = os.path.join(ROOT, "data", "private", "offline_scratch") if SCRATCH == "1" else os.path.abspath(SCRATCH)
+OUTPUT = os.path.join(SCRATCH, "results") if SCRATCH else RESULTS
+os.makedirs(OUTPUT, exist_ok=True)
