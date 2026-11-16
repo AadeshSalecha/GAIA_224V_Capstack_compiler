@@ -115,8 +115,8 @@ def main():
         instr = {t for t, k in terms if k == "instrument"}
         kind_of = dict(terms)
         system = system_prompt(terms)
-        cur.execute("create table if not exists kb.extraction_log (canonical_id text primary key, extractor text, "
-                    "n_kept int, n_rejected int, input_tokens int, output_tokens int, note text, ran_at timestamptz default now())")
+        import llm_clauses_io
+        cur.execute(llm_clauses_io.DDL)
         if a.redo:
             cur.execute("delete from kb.mandate_clause where extractor = %s", (EXTRACTOR,))
             cur.execute("delete from kb.extraction_log where extractor = %s", (EXTRACTOR,))
@@ -146,7 +146,7 @@ def main():
                 except Exception as e:           # log and move on; the provider stays un-extracted
                     print(f"  failed {r['cid']}: {type(e).__name__}: {str(e)[:120]}")
                     continue
-                n_ok = 0
+                n_ok, found = 0, set()
                 for cl, section in good:
                     vt, slot = cl.value_term, cl.slot if cl.slot in instr else None
                     if cl.field in ("geography", "sector", "instrument", "currency"):
@@ -169,11 +169,11 @@ def main():
                                 (cid, cl.field, cl.polarity, vt, vmin, vmax, vtext, slot,
                                  f"{cl.year}-01-01" if cl.year and 1990 <= cl.year <= 2026 else None, taken_at,
                                  "medium" if kind == "desk_research" else "low", kind, cl.quote, EXTRACTOR))
-                    n_ok += 1
-                cur.execute("insert into kb.extraction_log (canonical_id, extractor, n_kept, n_rejected, input_tokens, output_tokens, note) "
-                            "values (%s,%s,%s,%s,%s,%s,%s) on conflict (canonical_id) do update set n_kept = excluded.n_kept, "
-                            "n_rejected = excluded.n_rejected, extractor = excluded.extractor, note = excluded.note, ran_at = now()",
-                            (cid, EXTRACTOR, n_ok, len(bad), usage.input_tokens + (usage.cache_read_input_tokens or 0)
+                    n_ok += 1; found.add(cl.field)
+                cur.execute("delete from kb.extraction_log where canonical_id = %s and extractor = %s", (cid, EXTRACTOR))
+                cur.execute("insert into kb.extraction_log (canonical_id, extractor, n_kept, n_rejected, fields_found, input_tokens, output_tokens, note) "
+                            "values (%s,%s,%s,%s,%s,%s,%s,%s)",
+                            (cid, EXTRACTOR, n_ok, len(bad), sorted(found), usage.input_tokens + (usage.cache_read_input_tokens or 0)
                              + (usage.cache_creation_input_tokens or 0), usage.output_tokens, note))
                 c.commit()
                 kept += n_ok; rejected += len(bad)

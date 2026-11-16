@@ -1,10 +1,12 @@
 """Pick the held-out deals, remove them from the evaluation database and rebuild the clauses that came from deals.
 
 Test set: disclosed deals with a resolved investor, a mapped instrument and a country in the vocabulary;
-at most 5 per investor (chosen by a hash of the row id, so the choice is fixed), so one prolific DFI
-cannot dominate. Writes eval/results/heldout_deals.csv.
+at most 5 per investor (chosen by a hash of the row id), so one prolific DFI cannot dominate.
+The test set is frozen: if eval/results/heldout_deals.csv exists, exactly those deals are held out (each row is checked
+against the database by id, source, investor and counterparty) and the file is left as it is, so adding deals to the
+database does not change the test. `--reselect` draws a new set and overwrites the file.
 """
-import csv, os
+import csv, os, sys
 from evaldb import RESULTS
 import psycopg, common, build_clauses
 
@@ -29,11 +31,24 @@ with common.local() as c:
         n_main = main.execute("select count(*) from gaia.deal_history").fetchone()[0]
     if cur.execute("select count(*) from gaia.deal_history").fetchone()[0] != n_main:
         raise SystemExit("deal history already reduced; recreate the evaluation database first (scripts/make_eval_db.sh)")
-    cur.execute(PICK)
-    cols = [d.name for d in cur.description]
-    rows = cur.fetchall()
-    with open(os.path.join(RESULTS, "heldout_deals.csv"), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(cols); w.writerows(rows)
+    path = os.path.join(RESULTS, "heldout_deals.csv")
+    if os.path.exists(path) and "--reselect" not in sys.argv:
+        frozen = list(csv.DictReader(open(path)))
+        rows = []
+        for f in frozen:
+            db = cur.execute("select deal_history_id, investor_id, counterparty_name, source from gaia.deal_history "
+                             "where deal_history_id = %s", (int(f["deal_history_id"]),)).fetchone()
+            if not db or (db[1], db[2] or "", db[3]) != (f["investor_id"], f["counterparty_name"], f["source"]):
+                raise SystemExit(f"held-out deal {f['deal_history_id']} no longer matches the database; "
+                                 "deal ids changed. Restore the deal order or run with --reselect (a new test set).")
+            rows.append((db[0], db[1], None, None, db[2]))
+        print("using the frozen test set in", os.path.relpath(path))
+    else:
+        cur.execute(PICK)
+        cols = [d.name for d in cur.description]
+        rows = cur.fetchall()
+        with open(path, "w", newline="") as f:
+            w = csv.writer(f); w.writerow(cols); w.writerows(rows)
     cur.execute("delete from gaia.deal_history where deal_history_id = any(%s)", ([r[0] for r in rows],))
     # A quote from desk or web research about the investor can describe the held-out deal itself. Remove every such
     # clause from this copy: any clause of a held-out investor whose quote names that deal's counterparty.

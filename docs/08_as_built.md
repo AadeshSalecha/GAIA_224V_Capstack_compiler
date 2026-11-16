@@ -114,7 +114,8 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 - **Upstream merges.** Ids that GAIA itself had merged away are also written to `gaia.provider_id_map` (`merge_cause = 'gaia_upstream'`), so old ids in the warm-intro tables will resolve.
 - **Orphan names.** Of the six institutions GAIA's de-duplication may have lost, the owner kept one as a thin provider (MBK Guarantee, `G224-00042`, unverified) and three as aliases on the same bank's other Vietnam branch; two ambiguous Japanese names were left out.
 - **Validations survive rebuilds.** Marking a restriction as validated also writes `data/curation/validations.csv`; `build_all.sh` re-applies it at the end (`scripts/validations.py`).
-- **`kb.extraction_log`** was added to `db/schema.sql`.
+- **`kb.extraction_log`** records every attempt to read mandate facts for a provider, one row per attempt: the LLM extraction over GAIA text and each web-research attempt, including those that found nothing (`n_kept = 0`, `note` = 'nothing found' or 'findings, none usable'). `fields_found` lists the fields an attempt produced clauses for, so "searched for ticket size and found none" is `n_kept` known and `'ticket_usd'` absent. Web attempts are rebuilt from `data/snapshot/<date>/web_enrichment.jsonl` on every rebuild. Check it before researching a provider again.
+- **Build order.** `build_all.sh` loads interviews before deals, because interviews add aliases ("AIIB", "BRAC Bank") that deal-name resolution needs.
 - **A country beats global** on merge, as planned, so some international DFIs carry a `home_market` (BII is filed under Vietnam). This only affects the low-confidence "GAIA files this institution under X" clause.
 
 ## Not verified
