@@ -8416,8 +8416,6 @@
 "is_true_investor": false,
 "proposed_by": [
 "agent",
-"full",
-"full_dealcount_1.6",
 "llm_web"
 ]
 },
@@ -8472,7 +8470,8 @@
 "full",
 "full_dealcount_1.6",
 "llm_web",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-00823": {
@@ -8496,7 +8495,8 @@
 "agent",
 "full",
 "full_dealcount_1.6",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-00825": {
@@ -8540,7 +8540,8 @@
 "full",
 "full_dealcount_1.6",
 "llm_web",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-00828": {
@@ -9156,7 +9157,10 @@
 "is_true_investor": false,
 "proposed_by": [
 "agent",
-"popularity_country"
+"full",
+"full_dealcount_1.6",
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-00876": {
@@ -9170,7 +9174,8 @@
 "full",
 "full_dealcount_1.6",
 "llm_web",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-00877": {
@@ -9198,7 +9203,8 @@
 "agent",
 "full",
 "full_dealcount_1.6",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-00879": {
@@ -9344,7 +9350,8 @@
 "full",
 "full_dealcount_1.6",
 "llm_judge",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-00889": {
@@ -9765,8 +9772,6 @@
 "is_true_investor": false,
 "proposed_by": [
 "agent",
-"full",
-"full_dealcount_1.6",
 "llm_judge",
 "llm_web",
 "rules_only"
@@ -10295,7 +10300,8 @@
 "full_dealcount_1.6",
 "llm_judge",
 "popularity_country",
-"rag"
+"rag",
+"rules_only"
 ]
 },
 "ho-00958": {
@@ -10342,13 +10348,12 @@
 "ho-00961": {
 "type": "heldout",
 "deal_history_id": "168",
-"provider_key": "TARA-02594",
-"provider": "U.S. International Development Finance Corporation (DFC)",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
 "is_true_investor": false,
 "proposed_by": [
 "full",
 "full_dealcount_1.6",
-"llm_judge",
 "popularity_country",
 "rules_only"
 ]
@@ -10369,15 +10374,28 @@
 "ho-00963": {
 "type": "heldout",
 "deal_history_id": "168",
-"provider_key": "TARA-01687",
-"provider": "Muangthai Capital Public Company Limited",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"llm_judge",
+"popularity_country"
+]
+},
+"ho-00964": {
+"type": "heldout",
+"deal_history_id": "168",
+"provider_key": "TARA-THCOOP-1020000525223",
+"provider": "\u0e0a\u0e38\u0e21\u0e19\u0e38\u0e21\u0e2a\u0e2b\u0e01\u0e23\u0e13\u0e4c\u0e40\u0e04\u0e23\u0e14\u0e34\u0e15\u0e22\u0e39\u0e40\u0e19\u0e35\u0e48\u0e22\u0e19\u0e41\u0e2b\u0e48\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e44\u0e17\u0e22 \u0e08\u0e33\u0e01\u0e31\u0e14",
 "is_true_investor": false,
 "proposed_by": [
 "full",
 "full_dealcount_1.6"
 ]
 },
-"ho-00964": {
+"ho-00965": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01188",
@@ -10390,7 +10408,7 @@
 "llm_web"
 ]
 },
-"ho-00965": {
+"ho-00966": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01949",
@@ -10404,7 +10422,7 @@
 "rules_only"
 ]
 },
-"ho-00966": {
+"ho-00967": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-01188",
@@ -10416,7 +10434,7 @@
 "popularity_country"
 ]
 },
-"ho-00967": {
+"ho-00968": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-02166",
@@ -10428,7 +10446,7 @@
 "popularity_country"
 ]
 },
-"ho-00968": {
+"ho-00969": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-01056",
@@ -10442,7 +10460,7 @@
 "rules_only"
 ]
 },
-"ho-00969": {
+"ho-00970": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-01063",
@@ -10451,10 +10469,11 @@
 "proposed_by": [
 "full",
 "full_dealcount_1.6",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
-"ho-00970": {
+"ho-00971": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-02087",
@@ -10466,7 +10485,7 @@
 "popularity_country"
 ]
 },
-"ho-00971": {
+"ho-00972": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-02533",
@@ -10478,7 +10497,7 @@
 "popularity_country"
 ]
 },
-"ho-00972": {
+"ho-00973": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-06524",
@@ -10490,7 +10509,7 @@
 "llm_judge"
 ]
 },
-"ho-00973": {
+"ho-00974": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02087",
@@ -10503,7 +10522,7 @@
 "popularity_country"
 ]
 },
-"ho-00974": {
+"ho-00975": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02166",
@@ -10517,7 +10536,7 @@
 "rag"
 ]
 },
-"ho-00975": {
+"ho-00976": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01188",
@@ -10530,7 +10549,7 @@
 "popularity_country"
 ]
 },
-"ho-00976": {
+"ho-00977": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02254",
@@ -10542,7 +10561,7 @@
 "popularity_country"
 ]
 },
-"ho-00977": {
+"ho-00978": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02594",
@@ -10556,7 +10575,7 @@
 "rules_only"
 ]
 },
-"ho-00978": {
+"ho-00979": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01062",
@@ -10568,7 +10587,7 @@
 "popularity_country"
 ]
 },
-"ho-00979": {
+"ho-00980": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01063",
@@ -10580,7 +10599,7 @@
 "popularity_country"
 ]
 },
-"ho-00980": {
+"ho-00981": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01634",
@@ -10591,7 +10610,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-00981": {
+"ho-00982": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01687",
@@ -10602,7 +10621,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-00982": {
+"ho-00983": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01188",
@@ -10616,7 +10635,7 @@
 "rules_only"
 ]
 },
-"ho-00983": {
+"ho-00984": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-02533",
@@ -10628,7 +10647,7 @@
 "popularity_country"
 ]
 },
-"ho-00984": {
+"ho-00985": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-00392",
@@ -10640,7 +10659,7 @@
 "popularity_country"
 ]
 },
-"ho-00985": {
+"ho-00986": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01062",
@@ -10654,7 +10673,7 @@
 "rules_only"
 ]
 },
-"ho-00986": {
+"ho-00987": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01063",
@@ -10668,7 +10687,7 @@
 "rules_only"
 ]
 },
-"ho-00987": {
+"ho-00988": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01993",
@@ -10682,7 +10701,7 @@
 "rules_only"
 ]
 },
-"ho-00988": {
+"ho-00989": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-02087",
@@ -10696,7 +10715,7 @@
 "rules_only"
 ]
 },
-"ho-00989": {
+"ho-00990": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-03131",
@@ -10707,7 +10726,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-00990": {
+"ho-00991": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01993",
@@ -10719,7 +10738,7 @@
 "popularity_country"
 ]
 },
-"ho-00991": {
+"ho-00992": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-02166",
@@ -10731,22 +10750,9 @@
 "popularity_country"
 ]
 },
-"ho-00992": {
-"type": "heldout",
-"deal_history_id": "433",
-"provider_key": "TARA-00392",
-"provider": "Japan International Cooperation Agency (JICA)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"llm_judge",
-"rules_only"
-]
-},
 "ho-00993": {
 "type": "heldout",
-"deal_history_id": "1024",
+"deal_history_id": "433",
 "provider_key": "TARA-00392",
 "provider": "Japan International Cooperation Agency (JICA)",
 "is_true_investor": false,
@@ -10844,8 +10850,8 @@
 "ho-01001": {
 "type": "heldout",
 "deal_history_id": "180",
-"provider_key": "TARA-02594",
-"provider": "U.S. International Development Finance Corporation (DFC)",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -10858,17 +10864,31 @@
 "ho-01002": {
 "type": "heldout",
 "deal_history_id": "180",
-"provider_key": "TARA-01063",
-"provider": "Proparco",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
 "full_dealcount_1.6",
 "llm_judge",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-01003": {
+"type": "heldout",
+"deal_history_id": "180",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"llm_judge",
+"rules_only"
+]
+},
+"ho-01004": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-02087",
@@ -10880,7 +10900,7 @@
 "popularity_country"
 ]
 },
-"ho-01004": {
+"ho-01005": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-02533",
@@ -10892,7 +10912,7 @@
 "popularity_country"
 ]
 },
-"ho-01005": {
+"ho-01006": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-01188",
@@ -10904,7 +10924,7 @@
 "popularity_country"
 ]
 },
-"ho-01006": {
+"ho-01007": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-06524",
@@ -10915,7 +10935,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01007": {
+"ho-01008": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01993",
@@ -10928,7 +10948,7 @@
 "rules_only"
 ]
 },
-"ho-01008": {
+"ho-01009": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-00392",
@@ -10943,7 +10963,7 @@
 "rules_only"
 ]
 },
-"ho-01009": {
+"ho-01010": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01062",
@@ -10955,7 +10975,7 @@
 "popularity_country"
 ]
 },
-"ho-01010": {
+"ho-01011": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-02166",
@@ -10966,7 +10986,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01011": {
+"ho-01012": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01993",
@@ -10978,7 +10998,7 @@
 "popularity_country"
 ]
 },
-"ho-01012": {
+"ho-01013": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-02166",
@@ -10989,7 +11009,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01013": {
+"ho-01014": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-02254",
@@ -11001,25 +11021,11 @@
 "popularity_country"
 ]
 },
-"ho-01014": {
+"ho-01015": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-02271",
 "provider": "International Finance Corporation (IFC)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"llm_judge",
-"popularity_country",
-"rules_only"
-]
-},
-"ho-01015": {
-"type": "heldout",
-"deal_history_id": "1021",
-"provider_key": "TARA-01188",
-"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11032,6 +11038,20 @@
 "ho-01016": {
 "type": "heldout",
 "deal_history_id": "1021",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"llm_judge",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01017": {
+"type": "heldout",
+"deal_history_id": "1021",
 "provider_key": "TARA-02594",
 "provider": "U.S. International Development Finance Corporation (DFC)",
 "is_true_investor": false,
@@ -11043,7 +11063,7 @@
 "rules_only"
 ]
 },
-"ho-01017": {
+"ho-01018": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-01062",
@@ -11057,7 +11077,7 @@
 "rules_only"
 ]
 },
-"ho-01018": {
+"ho-01019": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-01063",
@@ -11071,7 +11091,7 @@
 "rules_only"
 ]
 },
-"ho-01019": {
+"ho-01020": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-02533",
@@ -11085,7 +11105,7 @@
 "rules_only"
 ]
 },
-"ho-01020": {
+"ho-01021": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-00392",
@@ -11097,7 +11117,7 @@
 "popularity_country"
 ]
 },
-"ho-01021": {
+"ho-01022": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-01993",
@@ -11111,7 +11131,7 @@
 "rules_only"
 ]
 },
-"ho-01022": {
+"ho-01023": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-02087",
@@ -11125,7 +11145,7 @@
 "rules_only"
 ]
 },
-"ho-01023": {
+"ho-01024": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-03131",
@@ -11136,7 +11156,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01024": {
+"ho-01025": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01188",
@@ -11148,7 +11168,7 @@
 "popularity_country"
 ]
 },
-"ho-01025": {
+"ho-01026": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-02271",
@@ -11162,7 +11182,7 @@
 "rules_only"
 ]
 },
-"ho-01026": {
+"ho-01027": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-02087",
@@ -11175,7 +11195,7 @@
 "rules_only"
 ]
 },
-"ho-01027": {
+"ho-01028": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-06289",
@@ -11188,7 +11208,7 @@
 "popularity_country"
 ]
 },
-"ho-01028": {
+"ho-01029": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01063",
@@ -11201,7 +11221,7 @@
 "rules_only"
 ]
 },
-"ho-01029": {
+"ho-01030": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-02594",
@@ -11215,7 +11235,7 @@
 "rules_only"
 ]
 },
-"ho-01030": {
+"ho-01031": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01056",
@@ -11229,7 +11249,7 @@
 "rules_only"
 ]
 },
-"ho-01031": {
+"ho-01032": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-02533",
@@ -11241,7 +11261,7 @@
 "rules_only"
 ]
 },
-"ho-01032": {
+"ho-01033": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01993",
@@ -11253,7 +11273,7 @@
 "popularity_country"
 ]
 },
-"ho-01033": {
+"ho-01034": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-02166",
@@ -11264,25 +11284,11 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01034": {
+"ho-01035": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-02271",
 "provider": "International Finance Corporation (IFC)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"llm_judge",
-"popularity_country",
-"rules_only"
-]
-},
-"ho-01035": {
-"type": "heldout",
-"deal_history_id": "119",
-"provider_key": "TARA-01188",
-"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11295,6 +11301,20 @@
 "ho-01036": {
 "type": "heldout",
 "deal_history_id": "119",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"llm_judge",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01037": {
+"type": "heldout",
+"deal_history_id": "119",
 "provider_key": "TARA-02087",
 "provider": "DEG",
 "is_true_investor": false,
@@ -11306,7 +11326,7 @@
 "rules_only"
 ]
 },
-"ho-01037": {
+"ho-01038": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-01062",
@@ -11320,7 +11340,7 @@
 "rules_only"
 ]
 },
-"ho-01038": {
+"ho-01039": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-01993",
@@ -11334,7 +11354,7 @@
 "rules_only"
 ]
 },
-"ho-01039": {
+"ho-01040": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-02533",
@@ -11347,7 +11367,7 @@
 "rules_only"
 ]
 },
-"ho-01040": {
+"ho-01041": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-00982",
@@ -11359,11 +11379,11 @@
 "rules_only"
 ]
 },
-"ho-01041": {
+"ho-01042": {
 "type": "heldout",
 "deal_history_id": "119",
-"provider_key": "TARA-02594",
-"provider": "U.S. International Development Finance Corporation (DFC)",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11373,7 +11393,20 @@
 "rules_only"
 ]
 },
-"ho-01042": {
+"ho-01043": {
+"type": "heldout",
+"deal_history_id": "119",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"llm_judge",
+"popularity_country"
+]
+},
+"ho-01044": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-03434",
@@ -11384,19 +11417,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01043": {
-"type": "heldout",
-"deal_history_id": "119",
-"provider_key": "TARA-06524",
-"provider": "Private Infrastructure Development Group (PIDG)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"rag"
-]
-},
-"ho-01044": {
+"ho-01045": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02271",
@@ -11410,7 +11431,7 @@
 "rules_only"
 ]
 },
-"ho-01045": {
+"ho-01046": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02166",
@@ -11424,7 +11445,7 @@
 "rules_only"
 ]
 },
-"ho-01046": {
+"ho-01047": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-01188",
@@ -11438,7 +11459,7 @@
 "rules_only"
 ]
 },
-"ho-01047": {
+"ho-01048": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-01062",
@@ -11452,7 +11473,7 @@
 "rules_only"
 ]
 },
-"ho-01048": {
+"ho-01049": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02087",
@@ -11466,7 +11487,7 @@
 "rules_only"
 ]
 },
-"ho-01049": {
+"ho-01050": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-00982",
@@ -11479,7 +11500,21 @@
 "rules_only"
 ]
 },
-"ho-01050": {
+"ho-01051": {
+"type": "heldout",
+"deal_history_id": "196",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"llm_judge",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01052": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02254",
@@ -11493,7 +11528,7 @@
 "rules_only"
 ]
 },
-"ho-01051": {
+"ho-01053": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02533",
@@ -11502,11 +11537,10 @@
 "proposed_by": [
 "full",
 "full_dealcount_1.6",
-"popularity_country",
-"rules_only"
+"popularity_country"
 ]
 },
-"ho-01052": {
+"ho-01054": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02594",
@@ -11518,19 +11552,7 @@
 "popularity_country"
 ]
 },
-"ho-01053": {
-"type": "heldout",
-"deal_history_id": "196",
-"provider_key": "TARA-03434",
-"provider": "ORZON Ventures",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"llm_judge"
-]
-},
-"ho-01054": {
+"ho-01055": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-02271",
@@ -11543,7 +11565,7 @@
 "popularity_country"
 ]
 },
-"ho-01055": {
+"ho-01056": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01188",
@@ -11555,7 +11577,7 @@
 "llm_judge"
 ]
 },
-"ho-01056": {
+"ho-01057": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01063",
@@ -11568,7 +11590,21 @@
 "popularity_country"
 ]
 },
-"ho-01057": {
+"ho-01058": {
+"type": "heldout",
+"deal_history_id": "1016",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"llm_judge",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01059": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-02087",
@@ -11581,7 +11617,7 @@
 "popularity_country"
 ]
 },
-"ho-01058": {
+"ho-01060": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01062",
@@ -11595,7 +11631,7 @@
 "rules_only"
 ]
 },
-"ho-01059": {
+"ho-01061": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-02594",
@@ -11609,7 +11645,7 @@
 "rules_only"
 ]
 },
-"ho-01060": {
+"ho-01062": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01993",
@@ -11623,20 +11659,7 @@
 "rules_only"
 ]
 },
-"ho-01061": {
-"type": "heldout",
-"deal_history_id": "1016",
-"provider_key": "TARA-01056",
-"provider": "BII (British International Investment)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"llm_judge",
-"popularity_country"
-]
-},
-"ho-01062": {
+"ho-01063": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-02166",
@@ -11646,10 +11669,11 @@
 "full",
 "full_dealcount_1.6",
 "llm_judge",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
-"ho-01063": {
+"ho-01064": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01949",
@@ -11662,7 +11686,7 @@
 "rules_only"
 ]
 },
-"ho-01064": {
+"ho-01065": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02271",
@@ -11675,7 +11699,7 @@
 "rules_only"
 ]
 },
-"ho-01065": {
+"ho-01066": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-01188",
@@ -11687,7 +11711,7 @@
 "popularity_country"
 ]
 },
-"ho-01066": {
+"ho-01067": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02594",
@@ -11700,7 +11724,7 @@
 "rules_only"
 ]
 },
-"ho-01067": {
+"ho-01068": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02166",
@@ -11710,19 +11734,6 @@
 "full",
 "full_dealcount_1.6",
 "popularity_country"
-]
-},
-"ho-01068": {
-"type": "heldout",
-"deal_history_id": "349",
-"provider_key": "TARA-00206",
-"provider": "PT Jamkrindo (Jaminan Kredit Indonesia)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"rag",
-"rules_only"
 ]
 },
 "ho-01069": {
@@ -11747,10 +11758,24 @@
 "proposed_by": [
 "full",
 "full_dealcount_1.6",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
 "ho-01071": {
+"type": "heldout",
+"deal_history_id": "349",
+"provider_key": "TARA-00206",
+"provider": "PT Jamkrindo (Jaminan Kredit Indonesia)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"rag",
+"rules_only"
+]
+},
+"ho-01072": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02087",
@@ -11762,7 +11787,7 @@
 "popularity_country"
 ]
 },
-"ho-01072": {
+"ho-01073": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02533",
@@ -11774,7 +11799,7 @@
 "popularity_country"
 ]
 },
-"ho-01073": {
+"ho-01074": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-06524",
@@ -11785,24 +11810,11 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01074": {
+"ho-01075": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01188",
 "provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"popularity_country",
-"rules_only"
-]
-},
-"ho-01075": {
-"type": "heldout",
-"deal_history_id": "285",
-"provider_key": "TARA-02271",
-"provider": "International Finance Corporation (IFC)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11814,8 +11826,8 @@
 "ho-01076": {
 "type": "heldout",
 "deal_history_id": "285",
-"provider_key": "TARA-01056",
-"provider": "BII (British International Investment)",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11827,8 +11839,8 @@
 "ho-01077": {
 "type": "heldout",
 "deal_history_id": "285",
-"provider_key": "TARA-02087",
-"provider": "DEG",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11840,8 +11852,8 @@
 "ho-01078": {
 "type": "heldout",
 "deal_history_id": "285",
-"provider_key": "TARA-01063",
-"provider": "Proparco",
+"provider_key": "TARA-02087",
+"provider": "DEG",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11853,8 +11865,8 @@
 "ho-01079": {
 "type": "heldout",
 "deal_history_id": "285",
-"provider_key": "TARA-01993",
-"provider": "BIO",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11866,8 +11878,8 @@
 "ho-01080": {
 "type": "heldout",
 "deal_history_id": "285",
-"provider_key": "TARA-01062",
-"provider": "Norfund",
+"provider_key": "TARA-01993",
+"provider": "BIO",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11879,6 +11891,19 @@
 "ho-01081": {
 "type": "heldout",
 "deal_history_id": "285",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01082": {
+"type": "heldout",
+"deal_history_id": "285",
 "provider_key": "TARA-02166",
 "provider": "Finnfund",
 "is_true_investor": false,
@@ -11887,7 +11912,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01082": {
+"ho-01083": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-00392",
@@ -11899,24 +11924,11 @@
 "popularity_country"
 ]
 },
-"ho-01083": {
+"ho-01084": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01189",
 "provider": "Green Climate Fund (GCF)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"popularity_country",
-"rules_only"
-]
-},
-"ho-01084": {
-"type": "heldout",
-"deal_history_id": "959",
-"provider_key": "TARA-02271",
-"provider": "International Finance Corporation (IFC)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11928,8 +11940,8 @@
 "ho-01085": {
 "type": "heldout",
 "deal_history_id": "959",
-"provider_key": "TARA-01188",
-"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -11941,16 +11953,30 @@
 "ho-01086": {
 "type": "heldout",
 "deal_history_id": "959",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01087": {
+"type": "heldout",
+"deal_history_id": "959",
 "provider_key": "TARA-01056",
 "provider": "BII (British International Investment)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
 "full_dealcount_1.6",
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
-"ho-01087": {
+"ho-01088": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-01063",
@@ -11963,7 +11989,7 @@
 "rules_only"
 ]
 },
-"ho-01088": {
+"ho-01089": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-01062",
@@ -11976,7 +12002,20 @@
 "rules_only"
 ]
 },
-"ho-01089": {
+"ho-01090": {
+"type": "heldout",
+"deal_history_id": "959",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01091": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-02087",
@@ -11988,19 +12027,7 @@
 "popularity_country"
 ]
 },
-"ho-01090": {
-"type": "heldout",
-"deal_history_id": "959",
-"provider_key": "TARA-01993",
-"provider": "BIO",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"popularity_country"
-]
-},
-"ho-01091": {
+"ho-01092": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00001",
@@ -12012,7 +12039,7 @@
 "popularity_country"
 ]
 },
-"ho-01092": {
+"ho-01093": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-01949",
@@ -12021,11 +12048,10 @@
 "proposed_by": [
 "full",
 "full_dealcount_1.6",
-"popularity_country",
-"rules_only"
+"popularity_country"
 ]
 },
-"ho-01093": {
+"ho-01094": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-02254",
@@ -12037,7 +12063,7 @@
 "popularity_country"
 ]
 },
-"ho-01094": {
+"ho-01095": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01188",
@@ -12050,7 +12076,7 @@
 "rules_only"
 ]
 },
-"ho-01095": {
+"ho-01096": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-02271",
@@ -12063,7 +12089,7 @@
 "rules_only"
 ]
 },
-"ho-01096": {
+"ho-01097": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01056",
@@ -12076,7 +12102,7 @@
 "rules_only"
 ]
 },
-"ho-01097": {
+"ho-01098": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-02087",
@@ -12089,7 +12115,7 @@
 "rules_only"
 ]
 },
-"ho-01098": {
+"ho-01099": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01063",
@@ -12102,7 +12128,7 @@
 "rules_only"
 ]
 },
-"ho-01099": {
+"ho-01100": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01993",
@@ -12115,7 +12141,7 @@
 "rules_only"
 ]
 },
-"ho-01100": {
+"ho-01101": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01062",
@@ -12128,7 +12154,7 @@
 "rules_only"
 ]
 },
-"ho-01101": {
+"ho-01102": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-02166",
@@ -12139,7 +12165,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01102": {
+"ho-01103": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-00392",
@@ -12151,7 +12177,7 @@
 "popularity_country"
 ]
 },
-"ho-01103": {
+"ho-01104": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01189",
@@ -12164,7 +12190,7 @@
 "rules_only"
 ]
 },
-"ho-01104": {
+"ho-01105": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02271",
@@ -12177,24 +12203,11 @@
 "rules_only"
 ]
 },
-"ho-01105": {
+"ho-01106": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-01188",
 "provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"popularity_country",
-"rules_only"
-]
-},
-"ho-01106": {
-"type": "heldout",
-"deal_history_id": "1046",
-"provider_key": "TARA-01062",
-"provider": "Norfund",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -12213,10 +12226,24 @@
 "full",
 "full_dealcount_1.6",
 "popularity_country",
-"rag"
+"rag",
+"rules_only"
 ]
 },
 "ho-01108": {
+"type": "heldout",
+"deal_history_id": "1046",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01109": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-01993",
@@ -12229,7 +12256,7 @@
 "rules_only"
 ]
 },
-"ho-01109": {
+"ho-01110": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-01063",
@@ -12242,7 +12269,7 @@
 "rules_only"
 ]
 },
-"ho-01110": {
+"ho-01111": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02594",
@@ -12255,7 +12282,7 @@
 "rules_only"
 ]
 },
-"ho-01111": {
+"ho-01112": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02087",
@@ -12267,7 +12294,7 @@
 "popularity_country"
 ]
 },
-"ho-01112": {
+"ho-01113": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02254",
@@ -12279,11 +12306,11 @@
 "popularity_country"
 ]
 },
-"ho-01113": {
+"ho-01114": {
 "type": "heldout",
 "deal_history_id": "1046",
-"provider_key": "TARA-06384",
-"provider": "Mirova",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -12291,7 +12318,7 @@
 "rules_only"
 ]
 },
-"ho-01114": {
+"ho-01115": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02271",
@@ -12304,7 +12331,7 @@
 "rules_only"
 ]
 },
-"ho-01115": {
+"ho-01116": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01188",
@@ -12316,7 +12343,7 @@
 "popularity_country"
 ]
 },
-"ho-01116": {
+"ho-01117": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02087",
@@ -12329,7 +12356,7 @@
 "rules_only"
 ]
 },
-"ho-01117": {
+"ho-01118": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01993",
@@ -12341,7 +12368,7 @@
 "popularity_country"
 ]
 },
-"ho-01118": {
+"ho-01119": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02254",
@@ -12353,7 +12380,7 @@
 "popularity_country"
 ]
 },
-"ho-01119": {
+"ho-01120": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01062",
@@ -12366,7 +12393,20 @@
 "rules_only"
 ]
 },
-"ho-01120": {
+"ho-01121": {
+"type": "heldout",
+"deal_history_id": "956",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"is_true_investor": true,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01122": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02594",
@@ -12379,7 +12419,7 @@
 "rules_only"
 ]
 },
-"ho-01121": {
+"ho-01123": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02166",
@@ -12390,19 +12430,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01122": {
-"type": "heldout",
-"deal_history_id": "956",
-"provider_key": "TARA-01063",
-"provider": "Proparco",
-"is_true_investor": true,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"popularity_country"
-]
-},
-"ho-01123": {
+"ho-01124": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01056",
@@ -12415,7 +12443,7 @@
 "rules_only"
 ]
 },
-"ho-01124": {
+"ho-01125": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-00982",
@@ -12427,7 +12455,7 @@
 "rules_only"
 ]
 },
-"ho-01125": {
+"ho-01126": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-00391",
@@ -12440,7 +12468,7 @@
 "rules_only"
 ]
 },
-"ho-01126": {
+"ho-01127": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-01056",
@@ -12452,7 +12480,7 @@
 "rules_only"
 ]
 },
-"ho-01127": {
+"ho-01128": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-01188",
@@ -12464,7 +12492,7 @@
 "rules_only"
 ]
 },
-"ho-01128": {
+"ho-01129": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-02729",
@@ -12476,7 +12504,19 @@
 "rules_only"
 ]
 },
-"ho-01129": {
+"ho-01130": {
+"type": "heldout",
+"deal_history_id": "43",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"rules_only"
+]
+},
+"ho-01131": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-02166",
@@ -12488,7 +12528,7 @@
 "rules_only"
 ]
 },
-"ho-01130": {
+"ho-01132": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-02271",
@@ -12500,7 +12540,7 @@
 "rules_only"
 ]
 },
-"ho-01131": {
+"ho-01133": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-00396",
@@ -12512,7 +12552,7 @@
 "rules_only"
 ]
 },
-"ho-01132": {
+"ho-01134": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-00399",
@@ -12523,19 +12563,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01133": {
-"type": "heldout",
-"deal_history_id": "43",
-"provider_key": "TARA-00400",
-"provider": "Diamond Edge Ventures",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"rag"
-]
-},
-"ho-01134": {
+"ho-01135": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-02271",
@@ -12548,7 +12576,7 @@
 "rules_only"
 ]
 },
-"ho-01135": {
+"ho-01136": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-01188",
@@ -12561,7 +12589,7 @@
 "rules_only"
 ]
 },
-"ho-01136": {
+"ho-01137": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-02087",
@@ -12574,7 +12602,7 @@
 "rules_only"
 ]
 },
-"ho-01137": {
+"ho-01138": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-01062",
@@ -12587,7 +12615,7 @@
 "rules_only"
 ]
 },
-"ho-01138": {
+"ho-01139": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-01993",
@@ -12600,7 +12628,7 @@
 "rules_only"
 ]
 },
-"ho-01139": {
+"ho-01140": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-02533",
@@ -12613,7 +12641,7 @@
 "rules_only"
 ]
 },
-"ho-01140": {
+"ho-01141": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-00982",
@@ -12625,11 +12653,11 @@
 "rules_only"
 ]
 },
-"ho-01141": {
+"ho-01142": {
 "type": "heldout",
 "deal_history_id": "930",
-"provider_key": "TARA-02594",
-"provider": "U.S. International Development Finance Corporation (DFC)",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -12638,7 +12666,19 @@
 "rules_only"
 ]
 },
-"ho-01142": {
+"ho-01143": {
+"type": "heldout",
+"deal_history_id": "930",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"popularity_country"
+]
+},
+"ho-01144": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-03434",
@@ -12649,19 +12689,7 @@
 "full_dealcount_1.6"
 ]
 },
-"ho-01143": {
-"type": "heldout",
-"deal_history_id": "930",
-"provider_key": "TARA-06524",
-"provider": "Private Infrastructure Development Group (PIDG)",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"rag"
-]
-},
-"ho-01144": {
+"ho-01145": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-02271",
@@ -12674,7 +12702,7 @@
 "rules_only"
 ]
 },
-"ho-01145": {
+"ho-01146": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-01188",
@@ -12687,7 +12715,7 @@
 "rules_only"
 ]
 },
-"ho-01146": {
+"ho-01147": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-01056",
@@ -12700,24 +12728,11 @@
 "rules_only"
 ]
 },
-"ho-01147": {
+"ho-01148": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-01063",
 "provider": "Proparco",
-"is_true_investor": false,
-"proposed_by": [
-"full",
-"full_dealcount_1.6",
-"popularity_country",
-"rules_only"
-]
-},
-"ho-01148": {
-"type": "heldout",
-"deal_history_id": "1221",
-"provider_key": "TARA-01062",
-"provider": "Norfund",
 "is_true_investor": false,
 "proposed_by": [
 "full",
@@ -12742,6 +12757,19 @@
 "ho-01150": {
 "type": "heldout",
 "deal_history_id": "1221",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"is_true_investor": false,
+"proposed_by": [
+"full",
+"full_dealcount_1.6",
+"popularity_country",
+"rules_only"
+]
+},
+"ho-01151": {
+"type": "heldout",
+"deal_history_id": "1221",
 "provider_key": "TARA-01993",
 "provider": "BIO",
 "is_true_investor": true,
@@ -12751,7 +12779,7 @@
 "popularity_country"
 ]
 },
-"ho-01151": {
+"ho-01152": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-00001",
@@ -12763,7 +12791,7 @@
 "popularity_country"
 ]
 },
-"ho-01152": {
+"ho-01153": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-01949",
@@ -12775,7 +12803,7 @@
 "popularity_country"
 ]
 },
-"ho-01153": {
+"ho-01154": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-02254",
@@ -12787,7 +12815,7 @@
 "popularity_country"
 ]
 },
-"ho-01154": {
+"ho-01155": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-01188",
@@ -12800,7 +12828,7 @@
 "rules_only"
 ]
 },
-"ho-01155": {
+"ho-01156": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-02271",
@@ -12813,7 +12841,7 @@
 "rules_only"
 ]
 },
-"ho-01156": {
+"ho-01157": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-00001",
@@ -12826,7 +12854,7 @@
 "rag"
 ]
 },
-"ho-01157": {
+"ho-01158": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-01056",
@@ -12839,7 +12867,7 @@
 "rules_only"
 ]
 },
-"ho-01158": {
+"ho-01159": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-01063",
@@ -12852,7 +12880,7 @@
 "rules_only"
 ]
 },
-"ho-01159": {
+"ho-01160": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-01993",
@@ -12865,7 +12893,7 @@
 "rules_only"
 ]
 },
-"ho-01160": {
+"ho-01161": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-01949",
@@ -12877,7 +12905,7 @@
 "popularity_country"
 ]
 },
-"ho-01161": {
+"ho-01162": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-02087",
@@ -12890,7 +12918,7 @@
 "rules_only"
 ]
 },
-"ho-01162": {
+"ho-01163": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-01189",
@@ -12903,7 +12931,7 @@
 "rules_only"
 ]
 },
-"ho-01163": {
+"ho-01164": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-01062",
@@ -12916,7 +12944,7 @@
 "rules_only"
 ]
 },
-"ho-01164": {
+"ho-01165": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-01119",
@@ -12926,7 +12954,7 @@
 "llm_judge"
 ]
 },
-"ho-01165": {
+"ho-01166": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-06280",
@@ -12936,7 +12964,7 @@
 "llm_judge"
 ]
 },
-"ho-01166": {
+"ho-01167": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-01120",
@@ -12946,7 +12974,7 @@
 "llm_judge"
 ]
 },
-"ho-01167": {
+"ho-01168": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-01949",
@@ -12957,7 +12985,7 @@
 "rules_only"
 ]
 },
-"ho-01168": {
+"ho-01169": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-02254",
@@ -12968,7 +12996,7 @@
 "popularity_country"
 ]
 },
-"ho-01169": {
+"ho-01170": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-06300",
@@ -12978,7 +13006,7 @@
 "llm_judge"
 ]
 },
-"ho-01170": {
+"ho-01171": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-01993",
@@ -12988,29 +13016,27 @@
 "llm_judge"
 ]
 },
-"ho-01171": {
+"ho-01172": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-02833",
 "provider": "SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital",
 "is_true_investor": false,
 "proposed_by": [
-"llm_judge",
-"rules_only"
+"llm_judge"
 ]
 },
-"ho-01172": {
+"ho-01173": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01867",
 "provider": "Abu Dhabi Fund for Development",
 "is_true_investor": false,
 "proposed_by": [
-"llm_judge",
-"rules_only"
+"llm_judge"
 ]
 },
-"ho-01173": {
+"ho-01174": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-02082",
@@ -13020,7 +13046,7 @@
 "llm_judge"
 ]
 },
-"ho-01174": {
+"ho-01175": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "G224-00005",
@@ -13031,7 +13057,7 @@
 "rules_only"
 ]
 },
-"ho-01175": {
+"ho-01176": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-00392",
@@ -13043,7 +13069,7 @@
 "rules_only"
 ]
 },
-"ho-01176": {
+"ho-01177": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-06255",
@@ -13053,7 +13079,7 @@
 "llm_judge"
 ]
 },
-"ho-01177": {
+"ho-01178": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02321",
@@ -13064,7 +13090,7 @@
 "rules_only"
 ]
 },
-"ho-01178": {
+"ho-01179": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01867",
@@ -13076,7 +13102,7 @@
 "rules_only"
 ]
 },
-"ho-01179": {
+"ho-01180": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01056",
@@ -13087,7 +13113,7 @@
 "rules_only"
 ]
 },
-"ho-01180": {
+"ho-01181": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-02302",
@@ -13098,7 +13124,7 @@
 "rag"
 ]
 },
-"ho-01181": {
+"ho-01182": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-02089",
@@ -13108,7 +13134,7 @@
 "llm_judge"
 ]
 },
-"ho-01182": {
+"ho-01183": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01867",
@@ -13119,7 +13145,7 @@
 "rules_only"
 ]
 },
-"ho-01183": {
+"ho-01184": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01964",
@@ -13129,7 +13155,7 @@
 "llm_judge"
 ]
 },
-"ho-01184": {
+"ho-01185": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01949",
@@ -13137,22 +13163,30 @@
 "is_true_investor": false,
 "proposed_by": [
 "llm_judge",
-"llm_web",
-"rules_only"
+"llm_web"
 ]
 },
-"ho-01185": {
+"ho-01186": {
+"type": "heldout",
+"deal_history_id": "1024",
+"provider_key": "TARA-00392",
+"provider": "Japan International Cooperation Agency (JICA)",
+"is_true_investor": false,
+"proposed_by": [
+"llm_judge"
+]
+},
+"ho-01187": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-06584",
 "provider": "Symbiotics Group",
 "is_true_investor": false,
 "proposed_by": [
-"llm_judge",
-"rules_only"
+"llm_judge"
 ]
 },
-"ho-01186": {
+"ho-01188": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01867",
@@ -13162,7 +13196,7 @@
 "llm_judge"
 ]
 },
-"ho-01187": {
+"ho-01189": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-01056",
@@ -13174,7 +13208,7 @@
 "popularity_country"
 ]
 },
-"ho-01188": {
+"ho-01190": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-06524",
@@ -13185,7 +13219,7 @@
 "rag"
 ]
 },
-"ho-01189": {
+"ho-01191": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-02594",
@@ -13196,7 +13230,7 @@
 "rules_only"
 ]
 },
-"ho-01190": {
+"ho-01192": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00392",
@@ -13208,7 +13242,7 @@
 "rules_only"
 ]
 },
-"ho-01191": {
+"ho-01193": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-02089",
@@ -13218,7 +13252,7 @@
 "llm_judge"
 ]
 },
-"ho-01192": {
+"ho-01194": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-01867",
@@ -13228,7 +13262,7 @@
 "llm_judge"
 ]
 },
-"ho-01193": {
+"ho-01195": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-06404",
@@ -13239,7 +13273,7 @@
 "rules_only"
 ]
 },
-"ho-01194": {
+"ho-01196": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "G224-00005",
@@ -13250,7 +13284,7 @@
 "rules_only"
 ]
 },
-"ho-01195": {
+"ho-01197": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-06220",
@@ -13260,18 +13294,7 @@
 "llm_judge"
 ]
 },
-"ho-01196": {
-"type": "heldout",
-"deal_history_id": "180",
-"provider_key": "TARA-01056",
-"provider": "BII (British International Investment)",
-"is_true_investor": false,
-"proposed_by": [
-"llm_judge",
-"rules_only"
-]
-},
-"ho-01197": {
+"ho-01198": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-01189",
@@ -13281,7 +13304,7 @@
 "llm_judge"
 ]
 },
-"ho-01198": {
+"ho-01199": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-00344",
@@ -13291,7 +13314,7 @@
 "llm_judge"
 ]
 },
-"ho-01199": {
+"ho-01200": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-06255",
@@ -13302,7 +13325,7 @@
 "rules_only"
 ]
 },
-"ho-01200": {
+"ho-01201": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-02254",
@@ -13312,7 +13335,7 @@
 "llm_judge"
 ]
 },
-"ho-01201": {
+"ho-01202": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-00344",
@@ -13322,7 +13345,7 @@
 "llm_judge"
 ]
 },
-"ho-01202": {
+"ho-01203": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-06255",
@@ -13333,7 +13356,7 @@
 "rules_only"
 ]
 },
-"ho-01203": {
+"ho-01204": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-02594",
@@ -13344,7 +13367,7 @@
 "rules_only"
 ]
 },
-"ho-01204": {
+"ho-01205": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-00392",
@@ -13355,7 +13378,7 @@
 "rules_only"
 ]
 },
-"ho-01205": {
+"ho-01206": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-02306",
@@ -13365,7 +13388,7 @@
 "llm_judge"
 ]
 },
-"ho-01206": {
+"ho-01207": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-00047",
@@ -13377,7 +13400,7 @@
 "rules_only"
 ]
 },
-"ho-01207": {
+"ho-01208": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-01056",
@@ -13388,7 +13411,7 @@
 "rules_only"
 ]
 },
-"ho-01208": {
+"ho-01209": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-06316",
@@ -13398,7 +13421,7 @@
 "llm_judge"
 ]
 },
-"ho-01209": {
+"ho-01210": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-06524",
@@ -13409,7 +13432,7 @@
 "rules_only"
 ]
 },
-"ho-01210": {
+"ho-01211": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01949",
@@ -13419,7 +13442,7 @@
 "llm_judge"
 ]
 },
-"ho-01211": {
+"ho-01212": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-06220",
@@ -13429,7 +13452,7 @@
 "llm_judge"
 ]
 },
-"ho-01212": {
+"ho-01213": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-00391",
@@ -13440,7 +13463,7 @@
 "rules_only"
 ]
 },
-"ho-01213": {
+"ho-01214": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01189",
@@ -13451,7 +13474,7 @@
 "rules_only"
 ]
 },
-"ho-01214": {
+"ho-01215": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "G224-00005",
@@ -13461,7 +13484,7 @@
 "llm_judge"
 ]
 },
-"ho-01215": {
+"ho-01216": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-01056",
@@ -13470,17 +13493,6 @@
 "proposed_by": [
 "llm_judge",
 "rules_only"
-]
-},
-"ho-01216": {
-"type": "heldout",
-"deal_history_id": "119",
-"provider_key": "TARA-01063",
-"provider": "Proparco",
-"is_true_investor": false,
-"proposed_by": [
-"llm_judge",
-"popularity_country"
 ]
 },
 "ho-01217": {
@@ -13508,23 +13520,22 @@
 "ho-01219": {
 "type": "heldout",
 "deal_history_id": "196",
+"provider_key": "TARA-03434",
+"provider": "ORZON Ventures",
+"is_true_investor": false,
+"proposed_by": [
+"llm_judge"
+]
+},
+"ho-01220": {
+"type": "heldout",
+"deal_history_id": "196",
 "provider_key": "TARA-01056",
 "provider": "BII (British International Investment)",
 "is_true_investor": false,
 "proposed_by": [
 "llm_judge",
 "rules_only"
-]
-},
-"ho-01220": {
-"type": "heldout",
-"deal_history_id": "196",
-"provider_key": "TARA-01063",
-"provider": "Proparco",
-"is_true_investor": false,
-"proposed_by": [
-"llm_judge",
-"popularity_country"
 ]
 },
 "ho-01221": {
@@ -14139,16 +14150,6 @@
 },
 "ho-01281": {
 "type": "heldout",
-"deal_history_id": "168",
-"provider_key": "TARA-02533",
-"provider": "Swedfund",
-"is_true_investor": false,
-"proposed_by": [
-"popularity_country"
-]
-},
-"ho-01282": {
-"type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-02254",
 "provider": "IFU (Denmark)",
@@ -14157,7 +14158,7 @@
 "popularity_country"
 ]
 },
-"ho-01283": {
+"ho-01282": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-01062",
@@ -14167,7 +14168,7 @@
 "popularity_country"
 ]
 },
-"ho-01284": {
+"ho-01283": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-01993",
@@ -14177,7 +14178,7 @@
 "popularity_country"
 ]
 },
-"ho-01285": {
+"ho-01284": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02533",
@@ -14187,7 +14188,7 @@
 "popularity_country"
 ]
 },
-"ho-01286": {
+"ho-01285": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01189",
@@ -14198,7 +14199,7 @@
 "rules_only"
 ]
 },
-"ho-01287": {
+"ho-01286": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-02254",
@@ -14208,7 +14209,7 @@
 "popularity_country"
 ]
 },
-"ho-01288": {
+"ho-01287": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-02493",
@@ -14218,7 +14219,7 @@
 "popularity_country"
 ]
 },
-"ho-01289": {
+"ho-01288": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-02254",
@@ -14228,7 +14229,7 @@
 "popularity_country"
 ]
 },
-"ho-01290": {
+"ho-01289": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-01062",
@@ -14238,7 +14239,7 @@
 "popularity_country"
 ]
 },
-"ho-01291": {
+"ho-01290": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-01136",
@@ -14248,7 +14249,7 @@
 "popularity_country"
 ]
 },
-"ho-01292": {
+"ho-01291": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-01177",
@@ -14258,7 +14259,7 @@
 "popularity_country"
 ]
 },
-"ho-01293": {
+"ho-01292": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-01062",
@@ -14268,7 +14269,7 @@
 "popularity_country"
 ]
 },
-"ho-01294": {
+"ho-01293": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-02254",
@@ -14278,9 +14279,19 @@
 "popularity_country"
 ]
 },
-"ho-01295": {
+"ho-01294": {
 "type": "heldout",
 "deal_history_id": "221",
+"provider_key": "TARA-01189",
+"provider": "Green Climate Fund (GCF)",
+"is_true_investor": false,
+"proposed_by": [
+"popularity_country"
+]
+},
+"ho-01295": {
+"type": "heldout",
+"deal_history_id": "269",
 "provider_key": "TARA-01189",
 "provider": "Green Climate Fund (GCF)",
 "is_true_investor": false,
@@ -14290,7 +14301,7 @@
 },
 "ho-01296": {
 "type": "heldout",
-"deal_history_id": "269",
+"deal_history_id": "1021",
 "provider_key": "TARA-01189",
 "provider": "Green Climate Fund (GCF)",
 "is_true_investor": false,
@@ -14300,16 +14311,6 @@
 },
 "ho-01297": {
 "type": "heldout",
-"deal_history_id": "1021",
-"provider_key": "TARA-01189",
-"provider": "Green Climate Fund (GCF)",
-"is_true_investor": false,
-"proposed_by": [
-"popularity_country"
-]
-},
-"ho-01298": {
-"type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01062",
 "provider": "Norfund",
@@ -14318,7 +14319,7 @@
 "popularity_country"
 ]
 },
-"ho-01299": {
+"ho-01298": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-02254",
@@ -14328,7 +14329,7 @@
 "popularity_country"
 ]
 },
-"ho-01300": {
+"ho-01299": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-01189",
@@ -14338,7 +14339,7 @@
 "popularity_country"
 ]
 },
-"ho-01301": {
+"ho-01300": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-02254",
@@ -14348,7 +14349,7 @@
 "popularity_country"
 ]
 },
-"ho-01302": {
+"ho-01301": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-02493",
@@ -14358,7 +14359,7 @@
 "popularity_country"
 ]
 },
-"ho-01303": {
+"ho-01302": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-01062",
@@ -14368,7 +14369,7 @@
 "popularity_country"
 ]
 },
-"ho-01304": {
+"ho-01303": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-01993",
@@ -14378,9 +14379,19 @@
 "popularity_country"
 ]
 },
-"ho-01305": {
+"ho-01304": {
 "type": "heldout",
 "deal_history_id": "285",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"is_true_investor": false,
+"proposed_by": [
+"popularity_country"
+]
+},
+"ho-01305": {
+"type": "heldout",
+"deal_history_id": "224",
 "provider_key": "TARA-01949",
 "provider": "Asian Development Bank",
 "is_true_investor": false,
@@ -14390,25 +14401,16 @@
 },
 "ho-01306": {
 "type": "heldout",
-"deal_history_id": "224",
-"provider_key": "TARA-01949",
-"provider": "Asian Development Bank",
-"is_true_investor": false,
-"proposed_by": [
-"popularity_country"
-]
-},
-"ho-01307": {
-"type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02533",
 "provider": "Swedfund",
 "is_true_investor": false,
 "proposed_by": [
-"popularity_country"
+"popularity_country",
+"rules_only"
 ]
 },
-"ho-01308": {
+"ho-01307": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-06289",
@@ -14418,17 +14420,7 @@
 "popularity_country"
 ]
 },
-"ho-01309": {
-"type": "heldout",
-"deal_history_id": "930",
-"provider_key": "TARA-01063",
-"provider": "Proparco",
-"is_true_investor": false,
-"proposed_by": [
-"popularity_country"
-]
-},
-"ho-01310": {
+"ho-01308": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-01189",
@@ -14438,7 +14430,7 @@
 "popularity_country"
 ]
 },
-"ho-01311": {
+"ho-01309": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-00392",
@@ -14448,7 +14440,7 @@
 "popularity_country"
 ]
 },
-"ho-01312": {
+"ho-01310": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-03019",
@@ -14458,7 +14450,7 @@
 "rag"
 ]
 },
-"ho-01313": {
+"ho-01311": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-00289",
@@ -14468,7 +14460,7 @@
 "rag"
 ]
 },
-"ho-01314": {
+"ho-01312": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-06455",
@@ -14478,7 +14470,7 @@
 "rag"
 ]
 },
-"ho-01315": {
+"ho-01313": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-01939",
@@ -14488,7 +14480,7 @@
 "rag"
 ]
 },
-"ho-01316": {
+"ho-01314": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-01985",
@@ -14498,7 +14490,7 @@
 "rag"
 ]
 },
-"ho-01317": {
+"ho-01315": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-01219",
@@ -14508,7 +14500,7 @@
 "rag"
 ]
 },
-"ho-01318": {
+"ho-01316": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-00909",
@@ -14518,7 +14510,7 @@
 "rag"
 ]
 },
-"ho-01319": {
+"ho-01317": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-00896",
@@ -14528,7 +14520,7 @@
 "rag"
 ]
 },
-"ho-01320": {
+"ho-01318": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-02057",
@@ -14538,7 +14530,7 @@
 "rag"
 ]
 },
-"ho-01321": {
+"ho-01319": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-02307",
@@ -14548,7 +14540,7 @@
 "rag"
 ]
 },
-"ho-01322": {
+"ho-01320": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-01703",
@@ -14558,7 +14550,7 @@
 "rag"
 ]
 },
-"ho-01323": {
+"ho-01321": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-00913",
@@ -14568,7 +14560,7 @@
 "rag"
 ]
 },
-"ho-01324": {
+"ho-01322": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01746",
@@ -14578,7 +14570,7 @@
 "rag"
 ]
 },
-"ho-01325": {
+"ho-01323": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01016",
@@ -14588,7 +14580,7 @@
 "rag"
 ]
 },
-"ho-01326": {
+"ho-01324": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01734",
@@ -14598,7 +14590,7 @@
 "rag"
 ]
 },
-"ho-01327": {
+"ho-01325": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01017",
@@ -14608,7 +14600,7 @@
 "rag"
 ]
 },
-"ho-01328": {
+"ho-01326": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01737",
@@ -14618,7 +14610,7 @@
 "rag"
 ]
 },
-"ho-01329": {
+"ho-01327": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01744",
@@ -14628,7 +14620,7 @@
 "rag"
 ]
 },
-"ho-01330": {
+"ho-01328": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-03029",
@@ -14638,7 +14630,7 @@
 "rag"
 ]
 },
-"ho-01331": {
+"ho-01329": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01015",
@@ -14648,7 +14640,7 @@
 "rag"
 ]
 },
-"ho-01332": {
+"ho-01330": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-01738",
@@ -14658,7 +14650,7 @@
 "rag"
 ]
 },
-"ho-01333": {
+"ho-01331": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-02813",
@@ -14668,7 +14660,7 @@
 "rag"
 ]
 },
-"ho-01334": {
+"ho-01332": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-06368",
@@ -14678,7 +14670,7 @@
 "rag"
 ]
 },
-"ho-01335": {
+"ho-01333": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-06072",
@@ -14688,7 +14680,7 @@
 "rag"
 ]
 },
-"ho-01336": {
+"ho-01334": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-02302",
@@ -14698,7 +14690,7 @@
 "rag"
 ]
 },
-"ho-01337": {
+"ho-01335": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-06269",
@@ -14708,7 +14700,7 @@
 "rag"
 ]
 },
-"ho-01338": {
+"ho-01336": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-06564",
@@ -14718,7 +14710,7 @@
 "rag"
 ]
 },
-"ho-01339": {
+"ho-01337": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-02089",
@@ -14728,7 +14720,7 @@
 "rag"
 ]
 },
-"ho-01340": {
+"ho-01338": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "DHAMANA-UG-UGANDAENERGYCREDITCAPITALISATION",
@@ -14738,7 +14730,7 @@
 "rag"
 ]
 },
-"ho-01341": {
+"ho-01339": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01219",
@@ -14748,7 +14740,7 @@
 "rag"
 ]
 },
-"ho-01342": {
+"ho-01340": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02302",
@@ -14758,7 +14750,7 @@
 "rag"
 ]
 },
-"ho-01343": {
+"ho-01341": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02371",
@@ -14768,7 +14760,7 @@
 "rag"
 ]
 },
-"ho-01344": {
+"ho-01342": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02191",
@@ -14778,7 +14770,7 @@
 "rag"
 ]
 },
-"ho-01345": {
+"ho-01343": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02089",
@@ -14788,7 +14780,7 @@
 "rag"
 ]
 },
-"ho-01346": {
+"ho-01344": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02286",
@@ -14798,7 +14790,7 @@
 "rag"
 ]
 },
-"ho-01347": {
+"ho-01345": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02186",
@@ -14808,7 +14800,7 @@
 "rag"
 ]
 },
-"ho-01348": {
+"ho-01346": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-02811",
@@ -14818,7 +14810,7 @@
 "rag"
 ]
 },
-"ho-01349": {
+"ho-01347": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01243",
@@ -14828,7 +14820,7 @@
 "rag"
 ]
 },
-"ho-01350": {
+"ho-01348": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-00780",
@@ -14838,7 +14830,7 @@
 "rag"
 ]
 },
-"ho-01351": {
+"ho-01349": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01217",
@@ -14848,7 +14840,7 @@
 "rag"
 ]
 },
-"ho-01352": {
+"ho-01350": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-01238",
@@ -14858,7 +14850,7 @@
 "rag"
 ]
 },
-"ho-01353": {
+"ho-01351": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01016",
@@ -14868,7 +14860,7 @@
 "rag"
 ]
 },
-"ho-01354": {
+"ho-01352": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01017",
@@ -14878,7 +14870,7 @@
 "rag"
 ]
 },
-"ho-01355": {
+"ho-01353": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01746",
@@ -14888,7 +14880,7 @@
 "rag"
 ]
 },
-"ho-01356": {
+"ho-01354": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01734",
@@ -14898,7 +14890,7 @@
 "rag"
 ]
 },
-"ho-01357": {
+"ho-01355": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01737",
@@ -14908,7 +14900,7 @@
 "rag"
 ]
 },
-"ho-01358": {
+"ho-01356": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01015",
@@ -14918,7 +14910,7 @@
 "rag"
 ]
 },
-"ho-01359": {
+"ho-01357": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-03029",
@@ -14928,7 +14920,7 @@
 "rag"
 ]
 },
-"ho-01360": {
+"ho-01358": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01744",
@@ -14938,7 +14930,7 @@
 "rag"
 ]
 },
-"ho-01361": {
+"ho-01359": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-06520",
@@ -14948,7 +14940,7 @@
 "rag"
 ]
 },
-"ho-01362": {
+"ho-01360": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-01738",
@@ -14958,7 +14950,7 @@
 "rag"
 ]
 },
-"ho-01363": {
+"ho-01361": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01016",
@@ -14968,7 +14960,7 @@
 "rag"
 ]
 },
-"ho-01364": {
+"ho-01362": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01017",
@@ -14978,7 +14970,7 @@
 "rag"
 ]
 },
-"ho-01365": {
+"ho-01363": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01746",
@@ -14988,7 +14980,7 @@
 "rag"
 ]
 },
-"ho-01366": {
+"ho-01364": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01734",
@@ -14998,7 +14990,7 @@
 "rag"
 ]
 },
-"ho-01367": {
+"ho-01365": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01737",
@@ -15008,7 +15000,7 @@
 "rag"
 ]
 },
-"ho-01368": {
+"ho-01366": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01015",
@@ -15018,7 +15010,7 @@
 "rag"
 ]
 },
-"ho-01369": {
+"ho-01367": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-03029",
@@ -15028,7 +15020,7 @@
 "rag"
 ]
 },
-"ho-01370": {
+"ho-01368": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01744",
@@ -15038,7 +15030,7 @@
 "rag"
 ]
 },
-"ho-01371": {
+"ho-01369": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-01738",
@@ -15048,7 +15040,7 @@
 "rag"
 ]
 },
-"ho-01372": {
+"ho-01370": {
 "type": "heldout",
 "deal_history_id": "1024",
 "provider_key": "TARA-02302",
@@ -15058,7 +15050,7 @@
 "rag"
 ]
 },
-"ho-01373": {
+"ho-01371": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-01088",
@@ -15068,7 +15060,7 @@
 "rag"
 ]
 },
-"ho-01374": {
+"ho-01372": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-02903",
@@ -15078,7 +15070,7 @@
 "rag"
 ]
 },
-"ho-01375": {
+"ho-01373": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-01085",
@@ -15088,7 +15080,7 @@
 "rag"
 ]
 },
-"ho-01376": {
+"ho-01374": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-06434",
@@ -15098,7 +15090,7 @@
 "rag"
 ]
 },
-"ho-01377": {
+"ho-01375": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-02655",
@@ -15108,7 +15100,7 @@
 "rag"
 ]
 },
-"ho-01378": {
+"ho-01376": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-02118",
@@ -15118,18 +15110,17 @@
 "rag"
 ]
 },
-"ho-01379": {
+"ho-01377": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-00982",
 "provider": "East Ventures",
 "is_true_investor": false,
 "proposed_by": [
-"rag",
-"rules_only"
+"rag"
 ]
 },
-"ho-01380": {
+"ho-01378": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-06501",
@@ -15139,7 +15130,7 @@
 "rag"
 ]
 },
-"ho-01381": {
+"ho-01379": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00139",
@@ -15149,7 +15140,7 @@
 "rag"
 ]
 },
-"ho-01382": {
+"ho-01380": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-02302",
@@ -15159,7 +15150,7 @@
 "rag"
 ]
 },
-"ho-01383": {
+"ho-01381": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00037",
@@ -15169,7 +15160,7 @@
 "rag"
 ]
 },
-"ho-01384": {
+"ho-01382": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00034",
@@ -15179,7 +15170,7 @@
 "rag"
 ]
 },
-"ho-01385": {
+"ho-01383": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00419",
@@ -15189,7 +15180,7 @@
 "rag"
 ]
 },
-"ho-01386": {
+"ho-01384": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00008",
@@ -15199,7 +15190,7 @@
 "rag"
 ]
 },
-"ho-01387": {
+"ho-01385": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00065",
@@ -15209,7 +15200,7 @@
 "rag"
 ]
 },
-"ho-01388": {
+"ho-01386": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00072",
@@ -15219,7 +15210,7 @@
 "rag"
 ]
 },
-"ho-01389": {
+"ho-01387": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-00058",
@@ -15229,7 +15220,7 @@
 "rag"
 ]
 },
-"ho-01390": {
+"ho-01388": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-00539",
@@ -15239,7 +15230,7 @@
 "rag"
 ]
 },
-"ho-01391": {
+"ho-01389": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-00540",
@@ -15249,7 +15240,7 @@
 "rag"
 ]
 },
-"ho-01392": {
+"ho-01390": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-00546",
@@ -15259,7 +15250,7 @@
 "rag"
 ]
 },
-"ho-01393": {
+"ho-01391": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-06368",
@@ -15270,7 +15261,7 @@
 "rules_only"
 ]
 },
-"ho-01394": {
+"ho-01392": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-00552",
@@ -15280,7 +15271,7 @@
 "rag"
 ]
 },
-"ho-01395": {
+"ho-01393": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-01630",
@@ -15290,7 +15281,7 @@
 "rag"
 ]
 },
-"ho-01396": {
+"ho-01394": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-00909",
@@ -15300,7 +15291,7 @@
 "rag"
 ]
 },
-"ho-01397": {
+"ho-01395": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-02302",
@@ -15310,7 +15301,7 @@
 "rag"
 ]
 },
-"ho-01398": {
+"ho-01396": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-01853",
@@ -15320,7 +15311,7 @@
 "rag"
 ]
 },
-"ho-01399": {
+"ho-01397": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-01811",
@@ -15330,7 +15321,7 @@
 "rag"
 ]
 },
-"ho-01400": {
+"ho-01398": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-02191",
@@ -15340,7 +15331,7 @@
 "rag"
 ]
 },
-"ho-01401": {
+"ho-01399": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01017",
@@ -15350,7 +15341,7 @@
 "rag"
 ]
 },
-"ho-01402": {
+"ho-01400": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01018",
@@ -15360,7 +15351,7 @@
 "rag"
 ]
 },
-"ho-01403": {
+"ho-01401": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01015",
@@ -15370,7 +15361,7 @@
 "rag"
 ]
 },
-"ho-01404": {
+"ho-01402": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01746",
@@ -15380,7 +15371,7 @@
 "rag"
 ]
 },
-"ho-01405": {
+"ho-01403": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01734",
@@ -15390,7 +15381,7 @@
 "rag"
 ]
 },
-"ho-01406": {
+"ho-01404": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01737",
@@ -15400,7 +15391,7 @@
 "rag"
 ]
 },
-"ho-01407": {
+"ho-01405": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01027",
@@ -15410,7 +15401,7 @@
 "rag"
 ]
 },
-"ho-01408": {
+"ho-01406": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-03029",
@@ -15420,7 +15411,7 @@
 "rag"
 ]
 },
-"ho-01409": {
+"ho-01407": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01016",
@@ -15430,7 +15421,7 @@
 "rag"
 ]
 },
-"ho-01410": {
+"ho-01408": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01017",
@@ -15440,7 +15431,7 @@
 "rag"
 ]
 },
-"ho-01411": {
+"ho-01409": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01737",
@@ -15450,7 +15441,7 @@
 "rag"
 ]
 },
-"ho-01412": {
+"ho-01410": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01734",
@@ -15460,7 +15451,7 @@
 "rag"
 ]
 },
-"ho-01413": {
+"ho-01411": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-03029",
@@ -15470,7 +15461,7 @@
 "rag"
 ]
 },
-"ho-01414": {
+"ho-01412": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01015",
@@ -15480,7 +15471,7 @@
 "rag"
 ]
 },
-"ho-01415": {
+"ho-01413": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01744",
@@ -15490,7 +15481,7 @@
 "rag"
 ]
 },
-"ho-01416": {
+"ho-01414": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01738",
@@ -15500,7 +15491,7 @@
 "rag"
 ]
 },
-"ho-01417": {
+"ho-01415": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-06524",
@@ -15510,7 +15501,7 @@
 "rag"
 ]
 },
-"ho-01418": {
+"ho-01416": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-02302",
@@ -15520,7 +15511,7 @@
 "rag"
 ]
 },
-"ho-01419": {
+"ho-01417": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-00139",
@@ -15530,7 +15521,7 @@
 "rag"
 ]
 },
-"ho-01420": {
+"ho-01418": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-01867",
@@ -15540,7 +15531,7 @@
 "rag"
 ]
 },
-"ho-01421": {
+"ho-01419": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-06520",
@@ -15550,7 +15541,7 @@
 "rag"
 ]
 },
-"ho-01422": {
+"ho-01420": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-06377",
@@ -15560,7 +15551,7 @@
 "rag"
 ]
 },
-"ho-01423": {
+"ho-01421": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-00037",
@@ -15570,7 +15561,7 @@
 "rag"
 ]
 },
-"ho-01424": {
+"ho-01422": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-00034",
@@ -15580,7 +15571,7 @@
 "rag"
 ]
 },
-"ho-01425": {
+"ho-01423": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-00066",
@@ -15590,7 +15581,7 @@
 "rag"
 ]
 },
-"ho-01426": {
+"ho-01424": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-00758",
@@ -15600,7 +15591,7 @@
 "rag"
 ]
 },
-"ho-01427": {
+"ho-01425": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-00759",
@@ -15610,7 +15601,7 @@
 "rag"
 ]
 },
-"ho-01428": {
+"ho-01426": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-00765",
@@ -15620,7 +15611,7 @@
 "rag"
 ]
 },
-"ho-01429": {
+"ho-01427": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-00763",
@@ -15630,7 +15621,7 @@
 "rag"
 ]
 },
-"ho-01430": {
+"ho-01428": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-02811",
@@ -15640,7 +15631,7 @@
 "rag"
 ]
 },
-"ho-01431": {
+"ho-01429": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-01243",
@@ -15650,7 +15641,7 @@
 "rag"
 ]
 },
-"ho-01432": {
+"ho-01430": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-02342",
@@ -15660,7 +15651,7 @@
 "rag"
 ]
 },
-"ho-01433": {
+"ho-01431": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-00780",
@@ -15670,7 +15661,7 @@
 "rag"
 ]
 },
-"ho-01434": {
+"ho-01432": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-00800",
@@ -15680,7 +15671,7 @@
 "rag"
 ]
 },
-"ho-01435": {
+"ho-01433": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-02302",
@@ -15690,7 +15681,7 @@
 "rag"
 ]
 },
-"ho-01436": {
+"ho-01434": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01629",
@@ -15700,7 +15691,7 @@
 "rag"
 ]
 },
-"ho-01437": {
+"ho-01435": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01016",
@@ -15710,7 +15701,7 @@
 "rag"
 ]
 },
-"ho-01438": {
+"ho-01436": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01124",
@@ -15720,7 +15711,7 @@
 "rag"
 ]
 },
-"ho-01439": {
+"ho-01437": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01854",
@@ -15730,7 +15721,7 @@
 "rag"
 ]
 },
-"ho-01440": {
+"ho-01438": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01853",
@@ -15740,7 +15731,7 @@
 "rag"
 ]
 },
-"ho-01441": {
+"ho-01439": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01811",
@@ -15750,7 +15741,7 @@
 "rag"
 ]
 },
-"ho-01442": {
+"ho-01440": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01813",
@@ -15760,7 +15751,7 @@
 "rag"
 ]
 },
-"ho-01443": {
+"ho-01441": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01812",
@@ -15770,7 +15761,7 @@
 "rag"
 ]
 },
-"ho-01444": {
+"ho-01442": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01017",
@@ -15780,7 +15771,7 @@
 "rag"
 ]
 },
-"ho-01445": {
+"ho-01443": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-01018",
@@ -15790,7 +15781,7 @@
 "rag"
 ]
 },
-"ho-01446": {
+"ho-01444": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-00852",
@@ -15800,7 +15791,7 @@
 "rag"
 ]
 },
-"ho-01447": {
+"ho-01445": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-00853",
@@ -15810,7 +15801,7 @@
 "rag"
 ]
 },
-"ho-01448": {
+"ho-01446": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-00859",
@@ -15820,7 +15811,7 @@
 "rag"
 ]
 },
-"ho-01449": {
+"ho-01447": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-00856",
@@ -15830,7 +15821,7 @@
 "rag"
 ]
 },
-"ho-01450": {
+"ho-01448": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-01523",
@@ -15840,7 +15831,7 @@
 "rag"
 ]
 },
-"ho-01451": {
+"ho-01449": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-06434",
@@ -15850,7 +15841,7 @@
 "rag"
 ]
 },
-"ho-01452": {
+"ho-01450": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-01136",
@@ -15860,7 +15851,7 @@
 "rag"
 ]
 },
-"ho-01453": {
+"ho-01451": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-02302",
@@ -15870,7 +15861,17 @@
 "rag"
 ]
 },
-"ho-01454": {
+"ho-01452": {
+"type": "heldout",
+"deal_history_id": "119",
+"provider_key": "TARA-06524",
+"provider": "Private Infrastructure Development Group (PIDG)",
+"is_true_investor": false,
+"proposed_by": [
+"rag"
+]
+},
+"ho-01453": {
 "type": "heldout",
 "deal_history_id": "119",
 "provider_key": "TARA-01872",
@@ -15880,7 +15881,7 @@
 "rag"
 ]
 },
-"ho-01455": {
+"ho-01454": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-00995",
@@ -15890,7 +15891,7 @@
 "rag"
 ]
 },
-"ho-01456": {
+"ho-01455": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-00977",
@@ -15900,7 +15901,7 @@
 "rag"
 ]
 },
-"ho-01457": {
+"ho-01456": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-00999",
@@ -15910,7 +15911,7 @@
 "rag"
 ]
 },
-"ho-01458": {
+"ho-01457": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-06434",
@@ -15920,7 +15921,7 @@
 "rag"
 ]
 },
-"ho-01459": {
+"ho-01458": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-01872",
@@ -15930,7 +15931,7 @@
 "rag"
 ]
 },
-"ho-01460": {
+"ho-01459": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02303",
@@ -15940,7 +15941,7 @@
 "rag"
 ]
 },
-"ho-01461": {
+"ho-01460": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02302",
@@ -15950,7 +15951,7 @@
 "rag"
 ]
 },
-"ho-01462": {
+"ho-01461": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02655",
@@ -15960,7 +15961,7 @@
 "rag"
 ]
 },
-"ho-01463": {
+"ho-01462": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-02118",
@@ -15970,7 +15971,7 @@
 "rag"
 ]
 },
-"ho-01464": {
+"ho-01463": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01746",
@@ -15980,7 +15981,7 @@
 "rag"
 ]
 },
-"ho-01465": {
+"ho-01464": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01016",
@@ -15990,7 +15991,7 @@
 "rag"
 ]
 },
-"ho-01466": {
+"ho-01465": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01734",
@@ -16000,7 +16001,7 @@
 "rag"
 ]
 },
-"ho-01467": {
+"ho-01466": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01737",
@@ -16010,7 +16011,7 @@
 "rag"
 ]
 },
-"ho-01468": {
+"ho-01467": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01017",
@@ -16020,7 +16021,7 @@
 "rag"
 ]
 },
-"ho-01469": {
+"ho-01468": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-03029",
@@ -16030,7 +16031,7 @@
 "rag"
 ]
 },
-"ho-01470": {
+"ho-01469": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01744",
@@ -16040,7 +16041,7 @@
 "rag"
 ]
 },
-"ho-01471": {
+"ho-01470": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01015",
@@ -16050,7 +16051,7 @@
 "rag"
 ]
 },
-"ho-01472": {
+"ho-01471": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-01738",
@@ -16060,7 +16061,7 @@
 "rag"
 ]
 },
-"ho-01473": {
+"ho-01472": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-02813",
@@ -16070,7 +16071,7 @@
 "rag"
 ]
 },
-"ho-01474": {
+"ho-01473": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-01629",
@@ -16081,7 +16082,7 @@
 "rules_only"
 ]
 },
-"ho-01475": {
+"ho-01474": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-06368",
@@ -16091,7 +16092,7 @@
 "rag"
 ]
 },
-"ho-01476": {
+"ho-01475": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-06072",
@@ -16101,7 +16102,7 @@
 "rag"
 ]
 },
-"ho-01477": {
+"ho-01476": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02302",
@@ -16111,7 +16112,7 @@
 "rag"
 ]
 },
-"ho-01478": {
+"ho-01477": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-06564",
@@ -16121,7 +16122,7 @@
 "rag"
 ]
 },
-"ho-01479": {
+"ho-01478": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-06269",
@@ -16131,7 +16132,7 @@
 "rag"
 ]
 },
-"ho-01480": {
+"ho-01479": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-06517",
@@ -16141,7 +16142,7 @@
 "rag"
 ]
 },
-"ho-01481": {
+"ho-01480": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02089",
@@ -16151,7 +16152,7 @@
 "rag"
 ]
 },
-"ho-01482": {
+"ho-01481": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02057",
@@ -16161,7 +16162,7 @@
 "rag"
 ]
 },
-"ho-01483": {
+"ho-01482": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01016",
@@ -16171,7 +16172,7 @@
 "rag"
 ]
 },
-"ho-01484": {
+"ho-01483": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01017",
@@ -16181,7 +16182,7 @@
 "rag"
 ]
 },
-"ho-01485": {
+"ho-01484": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01734",
@@ -16191,7 +16192,7 @@
 "rag"
 ]
 },
-"ho-01486": {
+"ho-01485": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01737",
@@ -16201,7 +16202,7 @@
 "rag"
 ]
 },
-"ho-01487": {
+"ho-01486": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01053",
@@ -16211,7 +16212,7 @@
 "rag"
 ]
 },
-"ho-01488": {
+"ho-01487": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01820",
@@ -16221,7 +16222,7 @@
 "rag"
 ]
 },
-"ho-01489": {
+"ho-01488": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01027",
@@ -16231,7 +16232,7 @@
 "rag"
 ]
 },
-"ho-01490": {
+"ho-01489": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01018",
@@ -16241,7 +16242,7 @@
 "rag"
 ]
 },
-"ho-01491": {
+"ho-01490": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01015",
@@ -16251,7 +16252,7 @@
 "rag"
 ]
 },
-"ho-01492": {
+"ho-01491": {
 "type": "heldout",
 "deal_history_id": "285",
 "provider_key": "TARA-01744",
@@ -16261,7 +16262,7 @@
 "rag"
 ]
 },
-"ho-01493": {
+"ho-01492": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00139",
@@ -16271,7 +16272,7 @@
 "rag"
 ]
 },
-"ho-01494": {
+"ho-01493": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-06524",
@@ -16281,7 +16282,7 @@
 "rag"
 ]
 },
-"ho-01495": {
+"ho-01494": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-02302",
@@ -16291,7 +16292,7 @@
 "rag"
 ]
 },
-"ho-01496": {
+"ho-01495": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00419",
@@ -16301,7 +16302,7 @@
 "rag"
 ]
 },
-"ho-01497": {
+"ho-01496": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00008",
@@ -16311,7 +16312,7 @@
 "rag"
 ]
 },
-"ho-01498": {
+"ho-01497": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00065",
@@ -16321,7 +16322,7 @@
 "rag"
 ]
 },
-"ho-01499": {
+"ho-01498": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00072",
@@ -16331,7 +16332,7 @@
 "rag"
 ]
 },
-"ho-01500": {
+"ho-01499": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00037",
@@ -16341,7 +16342,7 @@
 "rag"
 ]
 },
-"ho-01501": {
+"ho-01500": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00034",
@@ -16351,7 +16352,7 @@
 "rag"
 ]
 },
-"ho-01502": {
+"ho-01501": {
 "type": "heldout",
 "deal_history_id": "959",
 "provider_key": "TARA-00043",
@@ -16361,7 +16362,7 @@
 "rag"
 ]
 },
-"ho-01503": {
+"ho-01502": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01016",
@@ -16371,7 +16372,7 @@
 "rag"
 ]
 },
-"ho-01504": {
+"ho-01503": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01017",
@@ -16381,7 +16382,7 @@
 "rag"
 ]
 },
-"ho-01505": {
+"ho-01504": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01018",
@@ -16391,7 +16392,7 @@
 "rag"
 ]
 },
-"ho-01506": {
+"ho-01505": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01734",
@@ -16401,7 +16402,7 @@
 "rag"
 ]
 },
-"ho-01507": {
+"ho-01506": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01053",
@@ -16411,7 +16412,7 @@
 "rag"
 ]
 },
-"ho-01508": {
+"ho-01507": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01737",
@@ -16421,7 +16422,7 @@
 "rag"
 ]
 },
-"ho-01509": {
+"ho-01508": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01027",
@@ -16431,7 +16432,7 @@
 "rag"
 ]
 },
-"ho-01510": {
+"ho-01509": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01015",
@@ -16441,7 +16442,7 @@
 "rag"
 ]
 },
-"ho-01511": {
+"ho-01510": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-01820",
@@ -16451,7 +16452,7 @@
 "rag"
 ]
 },
-"ho-01512": {
+"ho-01511": {
 "type": "heldout",
 "deal_history_id": "224",
 "provider_key": "TARA-03029",
@@ -16461,7 +16462,7 @@
 "rag"
 ]
 },
-"ho-01513": {
+"ho-01512": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-00242",
@@ -16471,7 +16472,7 @@
 "rag"
 ]
 },
-"ho-01514": {
+"ho-01513": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02342",
@@ -16481,7 +16482,7 @@
 "rag"
 ]
 },
-"ho-01515": {
+"ho-01514": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02302",
@@ -16491,7 +16492,7 @@
 "rag"
 ]
 },
-"ho-01516": {
+"ho-01515": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-00780",
@@ -16501,7 +16502,7 @@
 "rag"
 ]
 },
-"ho-01517": {
+"ho-01516": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-01867",
@@ -16511,7 +16512,7 @@
 "rag"
 ]
 },
-"ho-01518": {
+"ho-01517": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02245",
@@ -16521,7 +16522,7 @@
 "rag"
 ]
 },
-"ho-01519": {
+"ho-01518": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02186",
@@ -16531,7 +16532,7 @@
 "rag"
 ]
 },
-"ho-01520": {
+"ho-01519": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02082",
@@ -16541,7 +16542,7 @@
 "rag"
 ]
 },
-"ho-01521": {
+"ho-01520": {
 "type": "heldout",
 "deal_history_id": "1046",
 "provider_key": "TARA-02089",
@@ -16551,7 +16552,7 @@
 "rag"
 ]
 },
-"ho-01522": {
+"ho-01521": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01093",
@@ -16561,7 +16562,7 @@
 "rag"
 ]
 },
-"ho-01523": {
+"ho-01522": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02903",
@@ -16571,7 +16572,7 @@
 "rag"
 ]
 },
-"ho-01524": {
+"ho-01523": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01085",
@@ -16581,7 +16582,7 @@
 "rag"
 ]
 },
-"ho-01525": {
+"ho-01524": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02979",
@@ -16591,7 +16592,7 @@
 "rag"
 ]
 },
-"ho-01526": {
+"ho-01525": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02980",
@@ -16601,7 +16602,7 @@
 "rag"
 ]
 },
-"ho-01527": {
+"ho-01526": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-03083",
@@ -16611,7 +16612,7 @@
 "rag"
 ]
 },
-"ho-01528": {
+"ho-01527": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-06507",
@@ -16621,7 +16622,7 @@
 "rag"
 ]
 },
-"ho-01529": {
+"ho-01528": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-06434",
@@ -16631,7 +16632,7 @@
 "rag"
 ]
 },
-"ho-01530": {
+"ho-01529": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02856",
@@ -16641,7 +16642,7 @@
 "rag"
 ]
 },
-"ho-01531": {
+"ho-01530": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-02855",
@@ -16651,7 +16652,7 @@
 "rag"
 ]
 },
-"ho-01532": {
+"ho-01531": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-00394",
@@ -16661,11 +16662,21 @@
 "rag"
 ]
 },
-"ho-01533": {
+"ho-01532": {
 "type": "heldout",
 "deal_history_id": "43",
 "provider_key": "TARA-03107",
 "provider": "Japan Investment Corporation (JIC)",
+"is_true_investor": false,
+"proposed_by": [
+"rag"
+]
+},
+"ho-01533": {
+"type": "heldout",
+"deal_history_id": "43",
+"provider_key": "TARA-00400",
+"provider": "Diamond Edge Ventures",
 "is_true_investor": false,
 "proposed_by": [
 "rag"
@@ -16805,6 +16816,16 @@
 "ho-01547": {
 "type": "heldout",
 "deal_history_id": "930",
+"provider_key": "TARA-06524",
+"provider": "Private Infrastructure Development Group (PIDG)",
+"is_true_investor": false,
+"proposed_by": [
+"rag"
+]
+},
+"ho-01548": {
+"type": "heldout",
+"deal_history_id": "930",
 "provider_key": "TARA-01523",
 "provider": "Navegar (Navegar I Parallel L.P. / Navegar Partners)",
 "is_true_investor": false,
@@ -16812,7 +16833,7 @@
 "rag"
 ]
 },
-"ho-01548": {
+"ho-01549": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-03007",
@@ -16822,7 +16843,7 @@
 "rag"
 ]
 },
-"ho-01549": {
+"ho-01550": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-00139",
@@ -16832,7 +16853,7 @@
 "rag"
 ]
 },
-"ho-01550": {
+"ho-01551": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-02302",
@@ -16842,7 +16863,7 @@
 "rag"
 ]
 },
-"ho-01551": {
+"ho-01552": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-06524",
@@ -16852,7 +16873,7 @@
 "rag"
 ]
 },
-"ho-01552": {
+"ho-01553": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-06520",
@@ -16862,7 +16883,7 @@
 "rag"
 ]
 },
-"ho-01553": {
+"ho-01554": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-02186",
@@ -16872,7 +16893,7 @@
 "rag"
 ]
 },
-"ho-01554": {
+"ho-01555": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-02089",
@@ -16882,7 +16903,7 @@
 "rag"
 ]
 },
-"ho-01555": {
+"ho-01556": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-00037",
@@ -16892,7 +16913,7 @@
 "rag"
 ]
 },
-"ho-01556": {
+"ho-01557": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-00034",
@@ -16902,7 +16923,7 @@
 "rag"
 ]
 },
-"ho-01557": {
+"ho-01558": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-00065",
@@ -16912,7 +16933,7 @@
 "rag"
 ]
 },
-"ho-01558": {
+"ho-01559": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-00072",
@@ -16922,7 +16943,7 @@
 "rag"
 ]
 },
-"ho-01559": {
+"ho-01560": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-00139",
@@ -16932,7 +16953,7 @@
 "rag"
 ]
 },
-"ho-01560": {
+"ho-01561": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-06524",
@@ -16942,7 +16963,7 @@
 "rag"
 ]
 },
-"ho-01561": {
+"ho-01562": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-02302",
@@ -16952,7 +16973,7 @@
 "rag"
 ]
 },
-"ho-01562": {
+"ho-01563": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-06520",
@@ -16962,7 +16983,7 @@
 "rag"
 ]
 },
-"ho-01563": {
+"ho-01564": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-06517",
@@ -16972,7 +16993,7 @@
 "rag"
 ]
 },
-"ho-01564": {
+"ho-01565": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-00037",
@@ -16982,7 +17003,7 @@
 "rag"
 ]
 },
-"ho-01565": {
+"ho-01566": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-00034",
@@ -16992,7 +17013,7 @@
 "rag"
 ]
 },
-"ho-01566": {
+"ho-01567": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-00008",
@@ -17002,7 +17023,7 @@
 "rag"
 ]
 },
-"ho-01567": {
+"ho-01568": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-00419",
@@ -17012,7 +17033,7 @@
 "rag"
 ]
 },
-"ho-01568": {
+"ho-01569": {
 "type": "heldout",
 "deal_history_id": "363",
 "provider_key": "TARA-00852",
@@ -17022,7 +17043,7 @@
 "rules_only"
 ]
 },
-"ho-01569": {
+"ho-01570": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-00982",
@@ -17032,7 +17053,7 @@
 "rules_only"
 ]
 },
-"ho-01570": {
+"ho-01571": {
 "type": "heldout",
 "deal_history_id": "168",
 "provider_key": "TARA-01056",
@@ -17042,17 +17063,17 @@
 "rules_only"
 ]
 },
-"ho-01571": {
+"ho-01572": {
 "type": "heldout",
-"deal_history_id": "168",
-"provider_key": "TARA-06584",
-"provider": "Symbiotics Group",
+"deal_history_id": "381",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
 "is_true_investor": false,
 "proposed_by": [
 "rules_only"
 ]
 },
-"ho-01572": {
+"ho-01573": {
 "type": "heldout",
 "deal_history_id": "381",
 "provider_key": "TARA-02108",
@@ -17062,37 +17083,7 @@
 "rules_only"
 ]
 },
-"ho-01573": {
-"type": "heldout",
-"deal_history_id": "381",
-"provider_key": "TARA-06382",
-"provider": "Global Agriculture and Food Security Program (GAFSP)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
 "ho-01574": {
-"type": "heldout",
-"deal_history_id": "381",
-"provider_key": "TARA-02369",
-"provider": "Nordic Development Fund",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01575": {
-"type": "heldout",
-"deal_history_id": "348",
-"provider_key": "TARA-06382",
-"provider": "Global Agriculture and Food Security Program (GAFSP)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01576": {
 "type": "heldout",
 "deal_history_id": "348",
 "provider_key": "TARA-02152",
@@ -17102,7 +17093,7 @@
 "rules_only"
 ]
 },
-"ho-01577": {
+"ho-01575": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-02108",
@@ -17112,17 +17103,7 @@
 "rules_only"
 ]
 },
-"ho-01578": {
-"type": "heldout",
-"deal_history_id": "833",
-"provider_key": "TARA-06382",
-"provider": "Global Agriculture and Food Security Program (GAFSP)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01579": {
+"ho-01576": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01927",
@@ -17132,7 +17113,7 @@
 "rules_only"
 ]
 },
-"ho-01580": {
+"ho-01577": {
 "type": "heldout",
 "deal_history_id": "833",
 "provider_key": "TARA-01961",
@@ -17142,7 +17123,17 @@
 "rules_only"
 ]
 },
-"ho-01581": {
+"ho-01578": {
+"type": "heldout",
+"deal_history_id": "833",
+"provider_key": "TARA-01964",
+"provider": "AXA Investment Managers - Real Assets",
+"is_true_investor": false,
+"proposed_by": [
+"rules_only"
+]
+},
+"ho-01579": {
 "type": "heldout",
 "deal_history_id": "138",
 "provider_key": "TARA-06584",
@@ -17152,7 +17143,7 @@
 "rules_only"
 ]
 },
-"ho-01582": {
+"ho-01580": {
 "type": "heldout",
 "deal_history_id": "433",
 "provider_key": "TARA-02108",
@@ -17162,27 +17153,27 @@
 "rules_only"
 ]
 },
-"ho-01583": {
+"ho-01581": {
 "type": "heldout",
 "deal_history_id": "433",
-"provider_key": "TARA-06382",
-"provider": "Global Agriculture and Food Security Program (GAFSP)",
+"provider_key": "TARA-01927",
+"provider": "Antin Infrastructure Partners",
 "is_true_investor": false,
 "proposed_by": [
 "rules_only"
 ]
 },
-"ho-01584": {
+"ho-01582": {
 "type": "heldout",
 "deal_history_id": "1024",
-"provider_key": "TARA-06384",
-"provider": "Mirova",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
 "is_true_investor": false,
 "proposed_by": [
 "rules_only"
 ]
 },
-"ho-01585": {
+"ho-01583": {
 "type": "heldout",
 "deal_history_id": "245",
 "provider_key": "TARA-00391",
@@ -17192,7 +17183,7 @@
 "rules_only"
 ]
 },
-"ho-01586": {
+"ho-01584": {
 "type": "heldout",
 "deal_history_id": "1019",
 "provider_key": "TARA-02108",
@@ -17202,7 +17193,7 @@
 "rules_only"
 ]
 },
-"ho-01587": {
+"ho-01585": {
 "type": "heldout",
 "deal_history_id": "339",
 "provider_key": "TARA-02152",
@@ -17212,17 +17203,7 @@
 "rules_only"
 ]
 },
-"ho-01588": {
-"type": "heldout",
-"deal_history_id": "180",
-"provider_key": "TARA-06382",
-"provider": "Global Agriculture and Food Security Program (GAFSP)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01589": {
+"ho-01586": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-02152",
@@ -17232,7 +17213,7 @@
 "rules_only"
 ]
 },
-"ho-01590": {
+"ho-01587": {
 "type": "heldout",
 "deal_history_id": "180",
 "provider_key": "TARA-00982",
@@ -17242,7 +17223,7 @@
 "rules_only"
 ]
 },
-"ho-01591": {
+"ho-01588": {
 "type": "heldout",
 "deal_history_id": "221",
 "provider_key": "TARA-01867",
@@ -17252,7 +17233,7 @@
 "rules_only"
 ]
 },
-"ho-01592": {
+"ho-01589": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-01867",
@@ -17262,7 +17243,7 @@
 "rules_only"
 ]
 },
-"ho-01593": {
+"ho-01590": {
 "type": "heldout",
 "deal_history_id": "269",
 "provider_key": "TARA-02311",
@@ -17272,7 +17253,7 @@
 "rules_only"
 ]
 },
-"ho-01594": {
+"ho-01591": {
 "type": "heldout",
 "deal_history_id": "1077",
 "provider_key": "TARA-02108",
@@ -17282,7 +17263,7 @@
 "rules_only"
 ]
 },
-"ho-01595": {
+"ho-01592": {
 "type": "heldout",
 "deal_history_id": "1021",
 "provider_key": "TARA-00391",
@@ -17292,7 +17273,7 @@
 "rules_only"
 ]
 },
-"ho-01596": {
+"ho-01593": {
 "type": "heldout",
 "deal_history_id": "278",
 "provider_key": "TARA-02803",
@@ -17302,7 +17283,7 @@
 "rules_only"
 ]
 },
-"ho-01597": {
+"ho-01594": {
 "type": "heldout",
 "deal_history_id": "196",
 "provider_key": "TARA-00391",
@@ -17312,7 +17293,17 @@
 "rules_only"
 ]
 },
-"ho-01598": {
+"ho-01595": {
+"type": "heldout",
+"deal_history_id": "1016",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
+"is_true_investor": false,
+"proposed_by": [
+"rules_only"
+]
+},
+"ho-01596": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-02833",
@@ -17322,7 +17313,7 @@
 "rules_only"
 ]
 },
-"ho-01599": {
+"ho-01597": {
 "type": "heldout",
 "deal_history_id": "1016",
 "provider_key": "TARA-06368",
@@ -17332,47 +17323,17 @@
 "rules_only"
 ]
 },
-"ho-01600": {
+"ho-01598": {
 "type": "heldout",
 "deal_history_id": "1016",
-"provider_key": "TARA-02369",
-"provider": "Nordic Development Fund",
+"provider_key": "TARA-02205",
+"provider": "GMO Payment Gateway",
 "is_true_investor": false,
 "proposed_by": [
 "rules_only"
 ]
 },
-"ho-01601": {
-"type": "heldout",
-"deal_history_id": "1016",
-"provider_key": "TARA-02043",
-"provider": "Celsius Industries",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01602": {
-"type": "heldout",
-"deal_history_id": "1016",
-"provider_key": "TARA-02082",
-"provider": "Curve Point Capital",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01603": {
-"type": "heldout",
-"deal_history_id": "1016",
-"provider_key": "TARA-02175",
-"provider": "Foresight Group",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01604": {
+"ho-01599": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "G224-00005",
@@ -17382,7 +17343,7 @@
 "rules_only"
 ]
 },
-"ho-01605": {
+"ho-01600": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-06404",
@@ -17392,17 +17353,7 @@
 "rules_only"
 ]
 },
-"ho-01606": {
-"type": "heldout",
-"deal_history_id": "349",
-"provider_key": "TARA-06382",
-"provider": "Global Agriculture and Food Security Program (GAFSP)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01607": {
+"ho-01601": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-02152",
@@ -17412,7 +17363,7 @@
 "rules_only"
 ]
 },
-"ho-01608": {
+"ho-01602": {
 "type": "heldout",
 "deal_history_id": "349",
 "provider_key": "TARA-00391",
@@ -17422,9 +17373,69 @@
 "rules_only"
 ]
 },
-"ho-01609": {
+"ho-01603": {
 "type": "heldout",
 "deal_history_id": "285",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"is_true_investor": false,
+"proposed_by": [
+"rules_only"
+]
+},
+"ho-01604": {
+"type": "heldout",
+"deal_history_id": "285",
+"provider_key": "TARA-06584",
+"provider": "Symbiotics Group",
+"is_true_investor": false,
+"proposed_by": [
+"rules_only"
+]
+},
+"ho-01605": {
+"type": "heldout",
+"deal_history_id": "959",
+"provider_key": "TARA-02493",
+"provider": "SIFEM (Swiss Investment Fund for Emerging Markets)",
+"is_true_investor": false,
+"proposed_by": [
+"rules_only"
+]
+},
+"ho-01606": {
+"type": "heldout",
+"deal_history_id": "959",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
+"is_true_investor": false,
+"proposed_by": [
+"rules_only"
+]
+},
+"ho-01607": {
+"type": "heldout",
+"deal_history_id": "959",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"is_true_investor": false,
+"proposed_by": [
+"rules_only"
+]
+},
+"ho-01608": {
+"type": "heldout",
+"deal_history_id": "959",
+"provider_key": "TARA-06584",
+"provider": "Symbiotics Group",
+"is_true_investor": false,
+"proposed_by": [
+"rules_only"
+]
+},
+"ho-01609": {
+"type": "heldout",
+"deal_history_id": "224",
 "provider_key": "TARA-02594",
 "provider": "U.S. International Development Finance Corporation (DFC)",
 "is_true_investor": false,
@@ -17434,7 +17445,7 @@
 },
 "ho-01610": {
 "type": "heldout",
-"deal_history_id": "285",
+"deal_history_id": "224",
 "provider_key": "TARA-06584",
 "provider": "Symbiotics Group",
 "is_true_investor": false,
@@ -17444,105 +17455,15 @@
 },
 "ho-01611": {
 "type": "heldout",
-"deal_history_id": "959",
-"provider_key": "TARA-02594",
-"provider": "U.S. International Development Finance Corporation (DFC)",
-"is_true_investor": false,
+"deal_history_id": "1046",
+"provider_key": "TARA-02493",
+"provider": "SIFEM (Swiss Investment Fund for Emerging Markets)",
+"is_true_investor": true,
 "proposed_by": [
 "rules_only"
 ]
 },
 "ho-01612": {
-"type": "heldout",
-"deal_history_id": "959",
-"provider_key": "TARA-06584",
-"provider": "Symbiotics Group",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01613": {
-"type": "heldout",
-"deal_history_id": "959",
-"provider_key": "TARA-00392",
-"provider": "Japan International Cooperation Agency (JICA)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01614": {
-"type": "heldout",
-"deal_history_id": "959",
-"provider_key": "TARA-02108",
-"provider": "Trade and Development Bank (TDB)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01615": {
-"type": "heldout",
-"deal_history_id": "959",
-"provider_key": "TARA-06384",
-"provider": "Mirova",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01616": {
-"type": "heldout",
-"deal_history_id": "224",
-"provider_key": "TARA-02594",
-"provider": "U.S. International Development Finance Corporation (DFC)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01617": {
-"type": "heldout",
-"deal_history_id": "224",
-"provider_key": "TARA-06584",
-"provider": "Symbiotics Group",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01618": {
-"type": "heldout",
-"deal_history_id": "1046",
-"provider_key": "TARA-06584",
-"provider": "Symbiotics Group",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01619": {
-"type": "heldout",
-"deal_history_id": "1046",
-"provider_key": "TARA-01949",
-"provider": "Asian Development Bank",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01620": {
-"type": "heldout",
-"deal_history_id": "1046",
-"provider_key": "TARA-02108",
-"provider": "Trade and Development Bank (TDB)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01621": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-00392",
@@ -17552,7 +17473,7 @@
 "rules_only"
 ]
 },
-"ho-01622": {
+"ho-01613": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01136",
@@ -17562,7 +17483,7 @@
 "rules_only"
 ]
 },
-"ho-01623": {
+"ho-01614": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01915",
@@ -17572,7 +17493,7 @@
 "rules_only"
 ]
 },
-"ho-01624": {
+"ho-01615": {
 "type": "heldout",
 "deal_history_id": "956",
 "provider_key": "TARA-01867",
@@ -17582,27 +17503,7 @@
 "rules_only"
 ]
 },
-"ho-01625": {
-"type": "heldout",
-"deal_history_id": "956",
-"provider_key": "TARA-06382",
-"provider": "Global Agriculture and Food Security Program (GAFSP)",
-"is_true_investor": false,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01626": {
-"type": "heldout",
-"deal_history_id": "43",
-"provider_key": "TARA-00397",
-"provider": "Mitsui & Co.",
-"is_true_investor": true,
-"proposed_by": [
-"rules_only"
-]
-},
-"ho-01627": {
+"ho-01616": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-00391",
@@ -17612,7 +17513,7 @@
 "rules_only"
 ]
 },
-"ho-01628": {
+"ho-01617": {
 "type": "heldout",
 "deal_history_id": "930",
 "provider_key": "TARA-01056",
@@ -17622,7 +17523,7 @@
 "rules_only"
 ]
 },
-"ho-01629": {
+"ho-01618": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-02594",
@@ -17632,7 +17533,7 @@
 "rules_only"
 ]
 },
-"ho-01630": {
+"ho-01619": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-00392",
@@ -17642,7 +17543,7 @@
 "rules_only"
 ]
 },
-"ho-01631": {
+"ho-01620": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-02108",
@@ -17652,7 +17553,7 @@
 "rules_only"
 ]
 },
-"ho-01632": {
+"ho-01621": {
 "type": "heldout",
 "deal_history_id": "1221",
 "provider_key": "TARA-00047",
@@ -17662,7 +17563,7 @@
 "rules_only"
 ]
 },
-"ho-01633": {
+"ho-01622": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-02594",
@@ -17672,7 +17573,7 @@
 "rules_only"
 ]
 },
-"ho-01634": {
+"ho-01623": {
 "type": "heldout",
 "deal_history_id": "24",
 "provider_key": "TARA-06584",
