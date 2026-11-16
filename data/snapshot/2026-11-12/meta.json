@@ -1,0 +1,18 @@
+{
+ "taken_at": "2026-11-12T09:12:54.012840+00:00",
+ "source": "supabase:mpraefffesshegofgfbr",
+ "rows": {
+  "institutions": 12164,
+  "aliases": 1490,
+  "labels": 25,
+  "sector_scores": 276600,
+  "evidence": 5862,
+  "sector_research": 589,
+  "dossiers": 924,
+  "transactions": 523,
+  "role_tags": 11299,
+  "category_confidence": 1328,
+  "source_records": 14145,
+  "institution_status": 12265
+ }
+}

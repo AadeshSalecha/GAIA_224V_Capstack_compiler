@@ -1,0 +1,10 @@
+drive_file_id,title,kind,doc_date,institution,canonical_id,is_capital_provider,note
+1N9dimsAVW7eZoAbILFjd6zxdJAkMXMFP,21-MUFG.docx,desk_research,,MUFG,TARA-00344,true,"Deal-tracking spreadsheet, not an interview; MUFG Bank entity row"
+1UwErEZVzNjecXlPpBVxvruoafNceAnz-,22-CPI.docx,interview,2026-03-26,CPI,TARA-02075,false,Think tank / advisory partner; no clauses
+1ipjOvRmF_C4Yz92oC2822mI8O5-HVbQ9,23-Lightrock.docx,interview,,Lightrock,TARA-02311,true,Second-hand recollection by email; conversation date not stated
+1fLo3At2xsOD-e0K1MpdIgpOMGcIy8g-H,24-Leapfrog.docx,interview,,LeapFrog Investments,TARA-02303,true,Second-hand recollection by email; conversation date not stated
+1Ca2peUlR9RUBlDHVTgOAoLYOooETNAs_,25-CGIF.docx,pitchbook,,CGIF,TARA-01629,true,Pitchbook Jul 2026; no interview
+17uROSJKoPy6ZvRajLzjVEN_Ug5memVCK,26-MIGA.docx,pitchbook,,MIGA,TARA-06404,true,Portfolio-approach deck Sep 2025; no interview
+1I0M1qYYWq88NJqSNo1d2NZdS0nDMrMLJ,27-NCGCL.docx,pitchbook,,NCGCL,TARA-00701,true,Corporate deck 2025; no interview
+1wK8eMv7Td-JdY30rZYGeMDI-CZAKbFcI,28-Green-Guarantee-Company.docx,pitchbook,,Green Guarantee Company,G224-00005,true,Overview presentation Sep 2024; no interview; id from new_providers.csv
+1qye6DmPJ2c0j0R1TuBGbUXtYF4qQ3gqA,29-Ecofy.docx,interview,,Ecofy,,false,"Originator (borrower); written notes, date not stated; not in database"

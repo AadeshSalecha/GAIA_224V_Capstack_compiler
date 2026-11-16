@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-01686",
+  "name": "Central Pattana Public Company Limited (CPN)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Thailand",
+  "website": "https://www.centralpattana.co.th"
+ },
+ {
+  "canonical_id": "TARA-01703",
+  "name": "Asia Sermkij Leasing Public Company Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Thailand",
+  "website": "https://www.ask.co.th"
+ },
+ {
+  "canonical_id": "TARA-01821",
+  "name": "AIA Vietnam (AIA Life Insurance Vietnam)",
+  "category": "Insurance Company",
+  "home_market": "Vietnam",
+  "website": "aia.com.vn"
+ },
+ {
+  "canonical_id": "TARA-03292",
+  "name": "MAGM Ventures",
+  "category": "Asset Manager / Fund",
+  "home_market": "Pakistan",
+  "website": "https://magmventures.com"
+ },
+ {
+  "canonical_id": "TARA-KE-MKOPAKENYAMOBILITY",
+  "name": "M-KOPA Kenya Mobility Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-RW-KIGALI",
+  "name": "Bank of Kigali Plc",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Rwanda",
+  "website": "https://bk.rw/"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-GATEWAYPARTNERS",
+  "name": "Gateway Partners",
+  "category": "Asset Manager / Fund",
+  "home_market": "Uganda",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01554",
+  "name": "RAFI Micro-finance, Inc.",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Philippines",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01624",
+  "name": "Sikat Solar Challenge Foundation, Inc.",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://sikatfoundation.org/"
+ },
+ {
+  "canonical_id": "TARA-KE-ABSAKENYA",
+  "name": "ABSA Bank Kenya PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Kenya",
+  "website": "https://www.absabank.co.ke"
+ },
+ {
+  "canonical_id": "TARA-KE-ECOBANKKENYA",
+  "name": "Ecobank Kenya Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Kenya",
+  "website": "https://www.ecobank.com"
+ },
+ {
+  "canonical_id": "TARA-KE-NCBAKENYA",
+  "name": "NCBA Bank Kenya PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Kenya",
+  "website": "https://www.ncbagroup.com"
+ },
+ {
+  "canonical_id": "TARA-KE-OPERATIVEKENYA",
+  "name": "Co-operative Bank of Kenya Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Kenya",
+  "website": "https://www.co-opbank.co.ke"
+ },
+ {
+  "canonical_id": "TARA-01619",
+  "name": "Aboitiz Foundation, Inc.",
+  "category": "Foundation / Philanthropy",
+  "home_market": "Philippines",
+  "website": "https://aboitiz.com/our-businesses/aboitiz-foundation/"
+ },
+ {
+  "canonical_id": "TARA-02539",
+  "name": "Tangible",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": null,
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06056",
+  "name": "PT Sarana Global Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-RW-IMRWANDA",
+  "name": "I&M Bank (Rwanda) Plc",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Rwanda",
+  "website": "https://www.imbankgroup.com/rw/"
+ },
+ {
+  "canonical_id": "TARA-06081",
+  "name": "PT Indomarco Financial Services",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://indofs.co.id/"
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-MOGOCREDIT",
+  "name": "MOGO CREDIT LIMITED",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Tanzania",
+  "website": "https://mogo.co.tz"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-MOGOLOANSSMC",
+  "name": "Mogo Loans - SMC Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Uganda",
+  "website": "https://www.mogo.co.ug"
+ },
+ {
+  "canonical_id": "TARA-KE-KENYADEVELOPMENTKDC",
+  "name": "Kenya Development Corporation Ltd (KDC)",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Kenya",
+  "website": "https://www.kdc.go.ke/"
+ },
+ {
+  "canonical_id": "TARA-00005",
+  "name": "United Finance PLC",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Bangladesh",
+  "website": "https://www.ufplc.com/"
+ },
+ {
+  "canonical_id": "TARA-00007",
+  "name": "Phoenix Finance and Investments Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Bangladesh",
+  "website": "https://phoenixfinance.com.bd/"
+ },
+ {
+  "canonical_id": "TARA-00049",
+  "name": "Dhaka Bank PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Bangladesh",
+  "website": "https://www.dhakabankltd.com/"
+ },
+ {
+  "canonical_id": "TARA-00054",
+  "name": "Meghna Bank PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Bangladesh",
+  "website": "https://www.meghnabank.com.bd/"
+ }
+]

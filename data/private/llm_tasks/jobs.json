@@ -1,0 +1,380 @@
+[
+{
+"stage": "heldout_judge",
+"name": "hj01",
+"n": 17,
+"tools": "none",
+"bytes": 195974
+},
+{
+"stage": "heldout_judge",
+"name": "hj03",
+"n": 17,
+"tools": "none",
+"bytes": 199661
+},
+{
+"stage": "heldout_judge",
+"name": "hj05",
+"n": 18,
+"tools": "none",
+"bytes": 208888
+},
+{
+"stage": "heldout_judge",
+"name": "hj07",
+"n": 13,
+"tools": "none",
+"bytes": 91631
+},
+{
+"stage": "heldout_judge",
+"name": "hj09",
+"n": 19,
+"tools": "none",
+"bytes": 173804
+},
+{
+"stage": "heldout_judge",
+"name": "hj11",
+"n": 18,
+"tools": "none",
+"bytes": 209909
+},
+{
+"stage": "heldout_judge",
+"name": "hj13",
+"n": 20,
+"tools": "none",
+"bytes": 243952
+},
+{
+"stage": "heldout_judge",
+"name": "hj14",
+"n": 1,
+"tools": "none",
+"bytes": 5898
+},
+{
+"stage": "heldout_judge",
+"name": "hj15",
+"n": 20,
+"tools": "none",
+"bytes": 231062
+},
+{
+"stage": "heldout_judge",
+"name": "hj16",
+"n": 1,
+"tools": "none",
+"bytes": 6660
+},
+{
+"stage": "heldout_judge",
+"name": "hj17",
+"n": 20,
+"tools": "none",
+"bytes": 248709
+},
+{
+"stage": "heldout_judge",
+"name": "hj19",
+"n": 18,
+"tools": "none",
+"bytes": 173154
+},
+{
+"stage": "heldout_rag",
+"name": "hr0",
+"n": 5,
+"tools": "none",
+"bytes": 97473
+},
+{
+"stage": "heldout_rag",
+"name": "hr1",
+"n": 5,
+"tools": "none",
+"bytes": 116656
+},
+{
+"stage": "heldout_rag",
+"name": "hr2",
+"n": 5,
+"tools": "none",
+"bytes": 98483
+},
+{
+"stage": "heldout_rag",
+"name": "hr3",
+"n": 5,
+"tools": "none",
+"bytes": 96186
+},
+{
+"stage": "heldout_web",
+"name": "hw0",
+"n": 5,
+"tools": "web",
+"bytes": 4259
+},
+{
+"stage": "heldout_web",
+"name": "hw1",
+"n": 5,
+"tools": "web",
+"bytes": 4177
+},
+{
+"stage": "heldout_web",
+"name": "hw2",
+"n": 5,
+"tools": "web",
+"bytes": 4261
+},
+{
+"stage": "heldout_agent",
+"name": "ha0",
+"n": 3,
+"tools": "sql+web",
+"bytes": 7012
+},
+{
+"stage": "heldout_agent",
+"name": "ha1",
+"n": 3,
+"tools": "sql+web",
+"bytes": 6997
+},
+{
+"stage": "heldout_agent",
+"name": "ha2",
+"n": 3,
+"tools": "sql+web",
+"bytes": 6983
+},
+{
+"stage": "heldout_agent",
+"name": "ha3",
+"n": 3,
+"tools": "sql+web",
+"bytes": 7051
+},
+{
+"stage": "heldout_agent",
+"name": "ha4",
+"n": 3,
+"tools": "sql+web",
+"bytes": 6999
+},
+{
+"stage": "casestudy",
+"name": "cj00",
+"n": 20,
+"tools": "none",
+"bytes": 247149
+},
+{
+"stage": "casestudy",
+"name": "cj01",
+"n": 20,
+"tools": "none",
+"bytes": 232012
+},
+{
+"stage": "casestudy",
+"name": "cj02",
+"n": 20,
+"tools": "none",
+"bytes": 214329
+},
+{
+"stage": "casestudy",
+"name": "cj03",
+"n": 20,
+"tools": "none",
+"bytes": 228038
+},
+{
+"stage": "casestudy",
+"name": "cj04",
+"n": 20,
+"tools": "none",
+"bytes": 220098
+},
+{
+"stage": "casestudy",
+"name": "cj05",
+"n": 20,
+"tools": "none",
+"bytes": 231996
+},
+{
+"stage": "casestudy",
+"name": "cj06",
+"n": 20,
+"tools": "none",
+"bytes": 205060
+},
+{
+"stage": "casestudy",
+"name": "cj07",
+"n": 20,
+"tools": "none",
+"bytes": 252760
+},
+{
+"stage": "casestudy",
+"name": "cj08",
+"n": 20,
+"tools": "none",
+"bytes": 251937
+},
+{
+"stage": "casestudy",
+"name": "cj09",
+"n": 20,
+"tools": "none",
+"bytes": 205779
+},
+{
+"stage": "casestudy",
+"name": "cj10",
+"n": 20,
+"tools": "none",
+"bytes": 259188
+},
+{
+"stage": "casestudy",
+"name": "ce0",
+"n": 6,
+"tools": "none",
+"bytes": 103648
+},
+{
+"stage": "casestudy",
+"name": "ce1",
+"n": 5,
+"tools": "none",
+"bytes": 73934
+},
+{
+"stage": "casestudy",
+"name": "cr0",
+"n": 4,
+"tools": "none",
+"bytes": 118888
+},
+{
+"stage": "casestudy",
+"name": "cr1",
+"n": 4,
+"tools": "none",
+"bytes": 126865
+},
+{
+"stage": "casestudy",
+"name": "cr2",
+"n": 3,
+"tools": "none",
+"bytes": 87769
+},
+{
+"stage": "casestudy",
+"name": "cw0",
+"n": 4,
+"tools": "web",
+"bytes": 11034
+},
+{
+"stage": "casestudy",
+"name": "cw1",
+"n": 4,
+"tools": "web",
+"bytes": 10978
+},
+{
+"stage": "casestudy",
+"name": "cw2",
+"n": 3,
+"tools": "web",
+"bytes": 8760
+},
+{
+"stage": "casestudy",
+"name": "ca0",
+"n": 3,
+"tools": "sql+web",
+"bytes": 12631
+},
+{
+"stage": "casestudy",
+"name": "ca1",
+"n": 3,
+"tools": "sql+web",
+"bytes": 12363
+},
+{
+"stage": "casestudy",
+"name": "ca2",
+"n": 3,
+"tools": "sql+web",
+"bytes": 12469
+},
+{
+"stage": "casestudy",
+"name": "ca3",
+"n": 2,
+"tools": "sql+web",
+"bytes": 9615
+},
+{
+"stage": "restrictions_judge",
+"name": "rj0",
+"n": 26,
+"tools": "none",
+"bytes": 211815
+},
+{
+"stage": "restrictions_judge",
+"name": "rj1",
+"n": 26,
+"tools": "none",
+"bytes": 174670
+},
+{
+"stage": "restrictions_judge",
+"name": "rj2",
+"n": 26,
+"tools": "none",
+"bytes": 259013
+},
+{
+"stage": "restrictions_judge",
+"name": "rj3",
+"n": 26,
+"tools": "none",
+"bytes": 154024
+},
+{
+"stage": "restrictions_judge",
+"name": "rj4",
+"n": 26,
+"tools": "none",
+"bytes": 143511
+},
+{
+"stage": "restrictions_judge",
+"name": "rj5",
+"n": 25,
+"tools": "none",
+"bytes": 143202
+},
+{
+"stage": "consistency_intake",
+"name": "ci0",
+"n": 6,
+"tools": "none",
+"bytes": 16249
+}
+]

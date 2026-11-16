@@ -1,0 +1,26 @@
+label_id,kind,group_name,description
+power_rooftop_residential,sector,power,residential rooftop solar for households
+power_ci_solar,sector,power,"commercial and industrial (C&I) solar: rooftop or on-site solar for businesses, factories, commercial buildings, including solar leasing or PPAs to businesses"
+power_shs_offgrid_paygo,sector,power,"solar home systems, off-grid solar products or pay-as-you-go (PAYGo) solar"
+power_minigrid,sector,power,mini-grids or micro-grids (solar or hybrid) serving communities or businesses
+power_btm_storage,sector,power,behind-the-meter battery storage at homes or businesses
+power_solar_irrigation_pue,sector,power,"solar irrigation pumps or other productive-use solar equipment (solar mills, cold storage, dryers) for farmers or small businesses"
+power_energy_efficiency,sector,power,"energy efficiency: efficient equipment, building retrofits, industrial efficiency or ESCO financing"
+power_utility_scale_re,sector,power,"utility-scale renewable energy: large solar farms, wind farms, hydro, geothermal or other grid-scale generation projects"
+mob_e2w,sector,mobility,"electric two-wheelers: e-motorcycles, e-scooters or e-bikes"
+mob_e3w,sector,mobility,"electric three-wheelers: e-rickshaws, e-tuk-tuks or e-trikes"
+mob_ebus,sector,mobility,electric buses
+mob_ev_cars_fleets,sector,mobility,"electric cars, electric fleets, or EVs for ride-hailing, taxi or delivery operators"
+mob_charging,sector,mobility,EV charging infrastructure or charge-point operators
+mob_battery_swap,sector,mobility,battery swapping networks or battery-as-a-service for EVs
+adj_clean_cooking,sector,adjacent,"clean cooking: improved or electric cookstoves, LPG/biogas or other clean cooking solutions"
+adj_green_buildings,sector,adjacent,"green buildings: certified green construction, green mortgages or green real estate"
+adj_agri,sector,adjacent,"agriculture: farm loans, agri inputs, agri equipment, agri value chains or agritech"
+cap_ice_moto_finance,sector,capability,"conventional (petrol/ICE) motorcycle, scooter, tricycle or car finance for consumers or small businesses"
+cap_consumer_durable_finance,sector,capability,"consumer-durable finance: instalment loans or leases for appliances, electronics, phones or household goods"
+cap_msme_equipment_finance,sector,capability,"MSME equipment or asset finance: loans or leases for machinery, vehicles or equipment used by micro, small and medium enterprises"
+generalist,generalist,generalist,"Broad, sector-agnostic lending or investment with no stated sector focus."
+role_capital_provider,role,role,"lends to or invests in other organisations or individuals: loans, leases, bonds bought, equity or fund investments, or grants given as capital"
+role_risk_mitigator,role,role,"takes credit risk on other parties' finance: credit guarantees, partial guarantees, credit insurance, first-loss or risk-sharing facilities"
+role_enabler,role,role,"enables finance without being the main capital or risk provider: arranges or structures deals, aggregates or originates for others, runs a financing platform or programme, provides technical assistance, ratings or verification"
+tag_funds_other_lenders,role,role,"funds or de-risks OTHER LENDERS: on-lending or wholesale credit lines to banks, MFIs or non-bank lenders, equity in lenders, guarantees of lenders' portfolios (typical of DFIs, guarantors and apex/wholesale funds)"

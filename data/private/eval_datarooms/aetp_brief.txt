@@ -1,0 +1,13 @@
+Deal brief: Asia Energy Transition Platform (AETP)
+
+AETP is a venture-building and investment fund, run by a Singapore-based manager with a co-GP, that invests in distributed renewable energy (DRE) developers and operators in Southeast Asia, with a stated aim of listing "ASEAN's first DRE REIT" or a listed platform. The assets are mainly C&I rooftop solar, plus solar with storage, microgrids and some cooling systems. The first operating investee is an EPC/developer in the Philippines with 1.6MW built and a 26MW pipeline. The named pipeline spans the Philippines, Malaysia and Bangladesh; Indonesia and wider Southeast Asia are named for later phases. The deck is dated September 2025.
+
+What is being raised (fund level, equity, in USD):
+- Phase 1, 2024-2026, catalytic seed: USD 4M in total, comprising USD 2M from a sponsor-affiliated cornerstone investor and USD 2M from other cornerstone investors.
+- Phase 2, 2026-2028, Series A and project-level investments: USD 4M of cornerstone capital plus USD 30M of "infrastructure LP capital".
+- Phase 3, from 2028: exit via listing at a market capitalisation of USD 100M+ (target NAV USD 70M plus exit proceeds); this is not a raise.
+Fund term, tenor and instrument terms: not stated. The fund assumes investee projects are financed 50:50 debt to equity at USD 0.5M per MW.
+
+Investee-level asks listed in the deck (six pipeline companies, equity plus debt): for example USD 550k equity plus USD 5M debt, and USD 7M equity plus USD 3M debt. Summed by the analyst, these total about USD 11.6M equity and USD 19.3M debt.
+
+Stage: early, with one portfolio company and further investments in term-sheet or diligence stages. Currency: USD throughout.

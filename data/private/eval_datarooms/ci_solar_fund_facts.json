@@ -1,0 +1,43 @@
+{
+  "company": "Off-grid Renewable Energy II (ORE II), managed by OneTrueValue",
+  "countries": [
+    "Bangladesh",
+    "Nepal",
+    "third South/South-East Asian country (TBD)"
+  ],
+  "asset_types": [
+    "C&I rooftop solar (textile/garment focus) via ESCOs",
+    "battery storage and efficiency (future)"
+  ],
+  "tranches": [
+    {
+      "instrument": "equity (fund)",
+      "amount": 20000000,
+      "currency": "EUR",
+      "amount_usd": null,
+      "tenor_years": 10,
+      "notes": "EUR 1M raised so far; first close EUR 10M; 5y investment + 5y harvest; net IRR target 11-13% EUR"
+    },
+    {
+      "instrument": "equity (possible Phase III fund)",
+      "amount": 40000000,
+      "currency": "EUR",
+      "amount_usd": null,
+      "tenor_years": null,
+      "notes": "'ambition to raise an additional EUR 40m'"
+    },
+    {
+      "instrument": "local bank debt at ESCO level (refinancing)",
+      "amount": null,
+      "currency": null,
+      "amount_usd": null,
+      "tenor_years": null,
+      "notes": "not stated"
+    }
+  ],
+  "stage": "fund in first-close fundraising; operating ESCO portfolios",
+  "sources": {
+    "fund size and terms": "OTV Deck.pdf",
+    "existing portfolio": "OTV Deck.pdf"
+  }
+}

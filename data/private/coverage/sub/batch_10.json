@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-06088",
+  "name": "PT Multindo Auto Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://multindo.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06089",
+  "name": "PT Anugerah Buana Central Multifinance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.abcmultifinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06094",
+  "name": "PT Citra Tirta Mulia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-NMB",
+  "name": "NMB BANK PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Tanzania",
+  "website": "https://www.nmbbank.co.tz"
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-RURALENERGYAGENCYREARURALENERGYF",
+  "name": "Rural Energy Agency (REA) / Rural Energy Fund (REF)",
+  "category": "Apex / Wholesale Fund",
+  "home_market": "Tanzania",
+  "website": "rea.go.tz"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-DIAMONDTRUSTUGANDA",
+  "name": "Diamond Trust Bank Uganda Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Uganda",
+  "website": "https://dtbu.dtbafrica.com"
+ },
+ {
+  "canonical_id": "TARA-00270",
+  "name": "Maxpower Group",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Indonesia",
+  "website": "https://www.maxpower-group.com"
+ },
+ {
+  "canonical_id": "TARA-00305",
+  "name": "PT Astra International Tbk",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Indonesia",
+  "website": "https://www.astra.co.id/"
+ },
+ {
+  "canonical_id": "TARA-00370",
+  "name": "Ryukyu Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.ryugin.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00390",
+  "name": "Mitsubishi HC Capital Trust Corporation",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00705",
+  "name": "Pakistan Development Fund Ltd",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Pakistan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00858",
+  "name": "JG Summit Holdings",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://www.jgsummit.com.ph/"
+ },
+ {
+  "canonical_id": "TARA-01177",
+  "name": "Pakistan Poverty Alleviation Fund (PPAF)",
+  "category": "Apex / Wholesale Fund",
+  "home_market": "Pakistan",
+  "website": "https://www.ppaf.org.pk/"
+ },
+ {
+  "canonical_id": "TARA-01195",
+  "name": "Dawood Hercules Corporation",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Pakistan",
+  "website": "https://www.dawoodhercules.com/"
+ },
+ {
+  "canonical_id": "TARA-01701",
+  "name": "Srisawad Corporation Public Company Limited",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Thailand",
+  "website": "https://www.sawad.co.th"
+ },
+ {
+  "canonical_id": "TARA-01864",
+  "name": "3M",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": null,
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-02747",
+  "name": "Toyota Ventures",
+  "category": "Asset Manager / Fund",
+  "home_market": null,
+  "website": "https://www.toyota.ventures"
+ },
+ {
+  "canonical_id": "TARA-03462",
+  "name": "Saratoga Investama Sedaya",
+  "category": "Asset Manager / Fund",
+  "home_market": "Indonesia",
+  "website": "https://saratoga-investama.com"
+ },
+ {
+  "canonical_id": "TARA-06226",
+  "name": "Shikoku Electric Power Company",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06483",
+  "name": "Global Social Impact Investments",
+  "category": "Asset Manager / Fund",
+  "home_market": "Philippines",
+  "website": "https://globalsocialimpact.es/"
+ },
+ {
+  "canonical_id": "TARA-06502",
+  "name": "Lendable Asset Management LLC",
+  "category": "Asset Manager / Fund",
+  "home_market": "Bangladesh",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06546",
+  "name": "Bill &#038; Melinda Gates Foundation",
+  "category": "Foundation / Philanthropy",
+  "home_market": "Bangladesh",
+  "website": "https://www.gatesfoundation.org"
+ },
+ {
+  "canonical_id": "TARA-KE-ECLOFKENYA",
+  "name": "ECLOF Kenya",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Kenya",
+  "website": "https://www.eclof-kenya.org/"
+ },
+ {
+  "canonical_id": "TARA-RW-JALIFINANCE",
+  "name": "JALI FINANCE LTD.",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Rwanda",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00217",
+  "name": "Clipan Finance (PT Clipan Finance Indonesia Tbk)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.clipanfinance.co.id/"
+ }
+]

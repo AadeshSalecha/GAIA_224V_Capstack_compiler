@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-06084",
+  "name": "PT SGMW Multifinance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06225",
+  "name": "Kansai Electric Power Company (Kanden)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Japan",
+  "website": "https://www.kepco.co.jp/english/"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-EQUITYUGANDA",
+  "name": "Equity Bank Uganda Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Uganda",
+  "website": "https://ug.equitybankgroup.com"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-PEARLUGANDA",
+  "name": "Pearl Bank Uganda Ltd",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Uganda",
+  "website": "https://www.pearlbank.co.ug"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-STANBICUGANDA",
+  "name": "Stanbic Bank Uganda Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Uganda",
+  "website": "https://www.stanbicbank.co.ug"
+ },
+ {
+  "canonical_id": "TARA-00008",
+  "name": "IPDC Finance PLC",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Bangladesh",
+  "website": "https://ipdc.com/"
+ },
+ {
+  "canonical_id": "TARA-00289",
+  "name": "Grab Financial Group Indonesia",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Indonesia",
+  "website": "https://www.grab.com/id/"
+ },
+ {
+  "canonical_id": "TARA-00915",
+  "name": "Ngern Tid Lor PCL (TIDLOR)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Thailand",
+  "website": "https://www.tidlor.com"
+ },
+ {
+  "canonical_id": "TARA-KE-KENYACLIMATEVENTURESKCV",
+  "name": "Kenya Climate Ventures Limited (KCV)",
+  "category": "Asset Manager / Fund",
+  "home_market": "Kenya",
+  "website": "https://www.kcv.co.ke/"
+ },
+ {
+  "canonical_id": "TARA-KE-MOGOAUTO",
+  "name": "Mogo Auto Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-RW-AFRICANLOCALCURRENCYBONDFUNDALCB",
+  "name": "African Local Currency Bond Fund (ALCB Fund) - managed by Cygnum Capital",
+  "category": "Asset Manager / Fund",
+  "home_market": "Rwanda",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00218",
+  "name": "Maybank Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.maybank-finance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-05999",
+  "name": "PT Daindo International Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://id521993-pt-daindo-international-finance.contact.page/"
+ },
+ {
+  "canonical_id": "TARA-06013",
+  "name": "PT Atome Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.atomefinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06066",
+  "name": "Bussan Auto Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.baf.id/"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-NCBAUGANDA",
+  "name": "NCBA Bank Uganda Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Uganda",
+  "website": "https://ug.ncbagroup.com"
+ },
+ {
+  "canonical_id": "TARA-KE-YOUTHENTERPRISEDEVELOPMENTFUNDYE",
+  "name": "Youth Enterprise Development Fund (YEDF)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": "https://www.youthfund.go.ke/"
+ },
+ {
+  "canonical_id": "TARA-01647",
+  "name": "Kiatnakin Phatra Bank Public Company Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Thailand",
+  "website": "https://bank.kkpfg.com"
+ },
+ {
+  "canonical_id": "TARA-06001",
+  "name": "Danareksa Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.danareksa.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06006",
+  "name": "Internusa Tribuana Citra Multi Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://internusatribuanacitramultifinance.web.indotrading.com/about"
+ },
+ {
+  "canonical_id": "TARA-06042",
+  "name": "PT Reksa Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.reksafinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06083",
+  "name": "PT Pacific Multi Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://pacificmultifinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-00142",
+  "name": "ASA (Association for Social Advancement)",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Bangladesh",
+  "website": "asa.org.bd"
+ },
+ {
+  "canonical_id": "TARA-00202",
+  "name": "PT Pegadaian",
+  "category": "Apex / Wholesale Fund",
+  "home_market": "Indonesia",
+  "website": "https://www.pegadaian.co.id/"
+ },
+ {
+  "canonical_id": "TARA-00371",
+  "name": "Okinawa Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.okinawa-bank.co.jp/english/"
+ }
+]

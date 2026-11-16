@@ -1,0 +1,9 @@
+XSolar is a Vietnam-based developer-owner of commercial rooftop solar for small and medium businesses (gyms, hotels, retail, offices, F&B chains) in Ho Chi Minh City. It sells a zero-capex subscription/lease: customers pay at a 15-35% discount to the grid tariff, and XSolar owns the assets and the contracted cash flows (about 5.75-year weighted contract term, 25-year asset life). Battery storage (about 1 MWh live, partner-funded and asset-light) and an energy-efficiency software line are upside outside the core.
+
+Track record (June 2026): about 130 live rooftops, about 6 MWp solar, about 1 MWp added per month, EBITDA-positive since Q1-2026, no payment defaults reported. Capex is about USD 252/kWp. Targets are about 76 MWp by 2027 and about 390 MWp by 2031. Solar is also being built through a 49%-owned, consolidated JV with a listed strategic partner (about 20 MWp pipeline).
+
+The raise: about USD 19M over roughly 18 months across debt and equity, with amounts "open, to be structured". A seed equity round of USD 1.6M has already closed (June 2026).
+- Senior project debt: near-term draw of up to about USD 3M this year; the model assumes long-term debt at about 70% of capex, 8-year tenor, about 10% interest, with a principal grace period in 2026-27. Facility currency is not stated for new debt (existing local facilities are in VND; the model is in USD).
+- Equity (Series A): USD 6M in Q1-2027 and USD 8M in Q1-2028 per the model; the summary gives no separate equity figure.
+- Optional: direct investment in storage assets, terms not stated.
+Use of proceeds: mainly new rooftop capex. Guarantees, mezzanine and grants: not stated.

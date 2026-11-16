@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-KE-CITIBANKNAKENYA",
+  "name": "Citibank N.A Kenya",
+  "category": "Commercial Bank (International)",
+  "home_market": "Kenya",
+  "website": "https://www.citigroup.com/citi/about/countries-and-"
+ },
+ {
+  "canonical_id": "TARA-KE-DRYASSOCIATESTRADINGASDRYASSOCIA",
+  "name": "Dry Associates Limited (Trading as \u201cDry Associates Investment Bank\u201d)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": "https://www.dryassociates.com/about/"
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-TIBDEVELOPMENT",
+  "name": "TIB DEVELOPMENT BANK LIMITED",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Tanzania",
+  "website": "https://www.tib.co.tz/en"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-ABSAUGANDA",
+  "name": "Absa Bank Uganda Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Uganda",
+  "website": "https://www.absa.co.ug"
+ },
+ {
+  "canonical_id": "TARA-00032",
+  "name": "Sonali Bank PLC",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Bangladesh",
+  "website": "https://www.sonalibank.com.bd/"
+ },
+ {
+  "canonical_id": "TARA-00061",
+  "name": "NRB Bank PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Bangladesh",
+  "website": "https://www.nrbbank.com/"
+ },
+ {
+  "canonical_id": "TARA-00520",
+  "name": "Dubai Islamic Bank Pakistan",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Pakistan",
+  "website": "http://www.dibpak.com"
+ },
+ {
+  "canonical_id": "TARA-00790",
+  "name": "CTBC Bank (Philippines) Corporation",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Philippines",
+  "website": "https://www.ctbcbank.com.ph/"
+ },
+ {
+  "canonical_id": "TARA-01146",
+  "name": "United Bank Limited (UBL)",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Pakistan",
+  "website": "http://www.ubl.com.pk"
+ },
+ {
+  "canonical_id": "TARA-03280",
+  "name": "Shizuoka Prefecture Credit Guarantee Association",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://cgc-shizuoka.or.jp"
+ },
+ {
+  "canonical_id": "TARA-03293",
+  "name": "Danto Technologies",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://danto-tec.com"
+ },
+ {
+  "canonical_id": "TARA-05899",
+  "name": "PT BANK OF INDIA INDONESIA Tbk",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.boiindonesia.co.id"
+ },
+ {
+  "canonical_id": "TARA-05908",
+  "name": "PT BANK KEB HANA INDONESIA",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.hanabank.co.id"
+ },
+ {
+  "canonical_id": "TARA-05974",
+  "name": "PT Asiatic Sejahtera Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.asiaticfinance.com/"
+ },
+ {
+  "canonical_id": "TARA-06009",
+  "name": "Karya Technik Multi Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://kt-multifinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06016",
+  "name": "PT Orico Balimor Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.obf.id/"
+ },
+ {
+  "canonical_id": "TARA-06027",
+  "name": "PT Multifinance Anak Bangsa",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.mab.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06028",
+  "name": "PT Resona Indonesia Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://resonaindonesiafinance.web.indotrading.com/"
+ },
+ {
+  "canonical_id": "TARA-06069",
+  "name": "PT Lentera Inspirasi Pembiayaan",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.lenteradana.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06086",
+  "name": "Shakti Top Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://shakti.co.id/"
+ },
+ {
+  "canonical_id": "TARA-00524",
+  "name": "MCB Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Pakistan",
+  "website": "https://www.mcb.com.pk/personal/consumer-loans/mcb-green-ghar-finance"
+ },
+ {
+  "canonical_id": "TARA-01710",
+  "name": "Siam Commercial Bank Public Company Limited (SCB)",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Thailand",
+  "website": "https://www.scb.co.th/en/"
+ },
+ {
+  "canonical_id": "TARA-01837",
+  "name": "MCredit Finance Company Limited (MB Finance)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": "https://mcredit.com.vn/"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-UGANDAENERGYCREDITCAPITALISATION",
+  "name": "Uganda Energy Credit Capitalisation Company",
+  "category": "Apex / Wholesale Fund",
+  "home_market": "Uganda",
+  "website": "https://www.ueccc.or.ug"
+ },
+ {
+  "canonical_id": "TARA-00004",
+  "name": "LankaBangla Finance PLC",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Bangladesh",
+  "website": "https://lankabangla.com/"
+ }
+]

@@ -1,0 +1,36 @@
+{
+  "company": "SOLshare (ME SOLshare Ltd / SOLshare International Pte. Ltd.)",
+  "countries": [
+    "Bangladesh"
+  ],
+  "asset_types": [
+    "electric three-wheeler lithium batteries (leasing/PAYG)",
+    "V2G / virtual power plant",
+    "C&I rooftop solar (OPEX/CAPEX)",
+    "solar-integrated EV charging garages"
+  ],
+  "tranches": [
+    {
+      "instrument": "equity (corporate)",
+      "amount": 3500000,
+      "currency": "USD",
+      "amount_usd": 3500000,
+      "tenor_years": null,
+      "notes": "USD 3.5M for 20% equity, USD 17.5M pre-money; 70% battery procurement & SPV capitalisation."
+    },
+    {
+      "instrument": "asset financing to E3 SPV (debt-like; instrument not fixed)",
+      "amount": 1217595,
+      "currency": "USD",
+      "amount_usd": 1217595,
+      "tenor_years": 2,
+      "notes": "First 1,000 batteries (USD 1,110,900) + infrastructure (USD 106,695). 8 quarterly repayments; modelled as declining-balance debt at 11.2% or bullet at 6.2%; IRR 11.9%, multiple 1.134x. Revenue BDT, costs USD. Tenor derived from 8 quarterly payments."
+    }
+  ],
+  "stage": "Pilot-to-scale; seeking equity and SPV asset financing (financier diligence Q&A dated May 2026)",
+  "sources": {
+    "USD 3.5M for 20%": "SOLshare Pitch Deck.pdf (p24)",
+    "SPV/E3 financing terms": "1st June Financial Model for TPC-GRST-SOLshare v3-2.xlsx (Model, Sheet1)",
+    "pilot site": "MoU - SOLShare x DESCO.docx; EOI - SOLshare x DESCO.pdf"
+  }
+}

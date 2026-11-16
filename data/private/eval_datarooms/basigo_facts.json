@@ -1,0 +1,44 @@
+{
+  "company": "BasiGo",
+  "countries": [
+    "Kenya",
+    "Rwanda"
+  ],
+  "asset_types": [
+    "electric buses, coaches and vans on pay-as-you-drive lease",
+    "DC fast charging"
+  ],
+  "tranches": [
+    {
+      "instrument": "equity (Series B)",
+      "amount": 18000000,
+      "currency": "USD",
+      "amount_usd": 18000000,
+      "tenor_years": null,
+      "notes": "status 'not known' per internal brief"
+    },
+    {
+      "instrument": "AssetCo SPV funding (vehicle SPV + charging SPV, infrastructure capital)",
+      "amount": null,
+      "currency": "USD",
+      "amount_usd": null,
+      "tenor_years": null,
+      "notes": "Size not stated by BasiGo; USD fixed lease fee, target asset-backed USD IRR >20%; deck per-bus case 65% leverage, 10%, 6 yrs; internal brief illustrates ~$25-30M first close (analyst figure)"
+    },
+    {
+      "instrument": "equity (further equity into BasiGo to 2030)",
+      "amount": 20000000,
+      "currency": "USD",
+      "amount_usd": 20000000,
+      "tenor_years": null,
+      "notes": "'only $20M of equity capital into BasiGo'"
+    }
+  ],
+  "stage": "growth, loss-making through 2029 per plan; Series B in market",
+  "sources": {
+    "Series B $18M": "BasiGo - Investor Introduction - May 2026.pdf",
+    "AssetCo structure": "BasiGo - Investor Introduction - May 2026.pdf",
+    "equity need $20M": "Hyfin BasiGo Opp Brief Oct 2026.docx",
+    "existing financing": "BasiGo - Investor Introduction - May 2026.pdf"
+  }
+}

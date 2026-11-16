@@ -1,0 +1,25 @@
+{"canonical_id": "TARA-KE-CITIBANKNAKENYA", "clauses": [{"field": "sector", "polarity": "allows", "value_term": "sector:power_shs_offgrid_paygo", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "$156M Sun King Securitization to Deliver Solar for Over a Million Kenyans", "url": "https://www.citigroup.com/global/about-us/global-presence/kenya"}]}
+{"canonical_id": "TARA-KE-DRYASSOCIATESTRADINGASDRYASSOCIA", "clauses": [{"field": "currency", "polarity": "allows", "value_term": "ccy:kes", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Kenya Shilling and US Dollar financing", "url": "https://www.dryassociates.com/about/"}, {"field": "currency", "polarity": "allows", "value_term": "ccy:usd", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Kenya Shilling and US Dollar financing", "url": "https://www.dryassociates.com/about/"}]}
+{"canonical_id": "DHAMANA-TZ-TIBDEVELOPMENT", "clauses": [{"field": "instrument", "polarity": "allows", "value_term": "instr:senior_debt", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Term Loans", "url": "https://sadc-dfrc.org/dfi-network-members/tib-development-bank/"}, {"field": "instrument", "polarity": "allows", "value_term": "instr:guarantee", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Guarantees", "url": "https://sadc-dfrc.org/dfi-network-members/tib-development-bank/"}, {"field": "instrument", "polarity": "allows", "value_term": "instr:equity", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Equity Investment Solutions", "url": "https://sadc-dfrc.org/dfi-network-members/tib-development-bank/"}]}
+{"canonical_id": "DHAMANA-UG-UGANDAENERGYCREDITCAPITALISATION", "clauses": [{"field": "sector", "polarity": "allows", "value_term": "sector:power_energy_efficiency", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "innovative financing of electricity access, clean energy adoption & energy efficiency", "url": "https://www.ueccc.or.ug/esco/"}]}
+{"canonical_id": "DHAMANA-UG-ABSAUGANDA", "clauses": []}
+{"canonical_id": "TARA-00032", "clauses": []}
+{"canonical_id": "TARA-00061", "clauses": [{"field": "sector", "polarity": "allows", "value_term": "sector:power", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "investment in sectors like Renewable Energy, Green Brick Manufacturing and Waste Management etc.", "url": "https://www.nrbbankbd.com/green-financing/"}]}
+{"canonical_id": "TARA-00520", "clauses": []}
+{"canonical_id": "TARA-00790", "clauses": []}
+{"canonical_id": "TARA-01146", "clauses": []}
+{"canonical_id": "TARA-03280", "clauses": []}
+{"canonical_id": "TARA-03293", "clauses": []}
+{"canonical_id": "TARA-05899", "clauses": []}
+{"canonical_id": "TARA-05908", "clauses": []}
+{"canonical_id": "TARA-05974", "clauses": []}
+{"canonical_id": "TARA-06009", "clauses": []}
+{"canonical_id": "TARA-06016", "clauses": [{"field": "sector", "polarity": "allows", "value_term": "sector:asset_finance", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Simulasi Kredit Newcar", "url": "https://www.obf.id/"}]}
+{"canonical_id": "TARA-06027", "clauses": []}
+{"canonical_id": "TARA-06028", "clauses": []}
+{"canonical_id": "TARA-06069", "clauses": []}
+{"canonical_id": "TARA-06086", "clauses": []}
+{"canonical_id": "TARA-00524", "clauses": []}
+{"canonical_id": "TARA-01710", "clauses": []}
+{"canonical_id": "TARA-01837", "clauses": []}
+{"canonical_id": "TARA-00004", "clauses": [{"field": "sector", "polarity": "allows", "value_term": "sector:cap_ice_moto_finance", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Owning a Bike Now Easier Than Ever", "url": "https://lankabangla.com/"}]}

@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-00375",
+  "name": "Tokyo Star Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "http://www.tokyostarbank.co.jp/profile/en/index.html"
+ },
+ {
+  "canonical_id": "TARA-00384",
+  "name": "Japan Housing Finance Agency (JHF)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00504",
+  "name": "Astra Credit Companies (ACC)",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00611",
+  "name": "Burj Clean Energy Modaraba",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Pakistan",
+  "website": "https://burjmodaraba.com/disclaimer/"
+ },
+ {
+  "canonical_id": "TARA-00707",
+  "name": "Parwaaz Financial Services Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Pakistan",
+  "website": "https://parwaaz.com.pk/"
+ },
+ {
+  "canonical_id": "TARA-00796",
+  "name": "Toyota Financial Services Philippines",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://www.toyotafinancial.ph/"
+ },
+ {
+  "canonical_id": "TARA-00802",
+  "name": "Global Dominion Financing Inc.",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Philippines",
+  "website": "https://gdfi.com.ph/"
+ },
+ {
+  "canonical_id": "TARA-00803",
+  "name": "Radiowealth Finance Company",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Philippines",
+  "website": "https://rfc.com.ph/"
+ },
+ {
+  "canonical_id": "TARA-00854",
+  "name": "Ayala Corporation (ACMobility, ACEN)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00859",
+  "name": "Metro Pacific Investments (MPIC)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://www.mpic.com.ph/"
+ },
+ {
+  "canonical_id": "TARA-00924",
+  "name": "BMW Financial Services (Thailand)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Thailand",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00995",
+  "name": "PTT PCL / PTT Oil & Retail (OR)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Thailand",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00999",
+  "name": "Arun Plus (PTT) / On-ion",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Thailand",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01093",
+  "name": "Mekong Capital",
+  "category": "Asset Manager / Fund",
+  "home_market": "Vietnam",
+  "website": "https://www.mekongcapital.com/"
+ },
+ {
+  "canonical_id": "TARA-01198",
+  "name": "Arif Habib Corporation",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Pakistan",
+  "website": "https://www.arifhabibcorp.com/"
+ },
+ {
+  "canonical_id": "TARA-01200",
+  "name": "Nishat Group (Nishat Power / Nishat Chunian Power)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Pakistan",
+  "website": "https://www.nishat.net/"
+ },
+ {
+  "canonical_id": "TARA-01202",
+  "name": "Aga Khan Foundation Pakistan",
+  "category": "Foundation / Philanthropy",
+  "home_market": "Pakistan",
+  "website": "https://www.akdn.org/where-we-work/south-asia/pakistan"
+ },
+ {
+  "canonical_id": "TARA-01205",
+  "name": "FINCA Microfinance Bank Pakistan (now ABHI Microfinance Bank)",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Pakistan",
+  "website": "https://abhibank.com"
+ },
+ {
+  "canonical_id": "TARA-01208",
+  "name": "Acumen Climate Action Pakistan Cooperatief U.A.",
+  "category": "Asset Manager / Fund",
+  "home_market": "Pakistan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-02342",
+  "name": "Mitsubishi UFJ Financial Group (MUFG)",
+  "category": "Commercial Bank (International)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-02787",
+  "name": "UOB",
+  "category": "Commercial Bank (International)",
+  "home_market": null,
+  "website": "https://www.uobgroup.com"
+ },
+ {
+  "canonical_id": "TARA-02814",
+  "name": "Indonesia \u2013 LPDP Green lines",
+  "category": "Foundation / Philanthropy",
+  "home_market": "Indonesia",
+  "website": "https://lpdp.kemenkeu.go.id"
+ },
+ {
+  "canonical_id": "TARA-03107",
+  "name": "Japan Investment Corporation (JIC)",
+  "category": "Sovereign Wealth Fund",
+  "home_market": "Japan",
+  "website": "https://www.j-ic.co.jp/en/"
+ },
+ {
+  "canonical_id": "TARA-04086",
+  "name": "Toyota Shinkin Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.toyotabank.com/"
+ },
+ {
+  "canonical_id": "TARA-04329",
+  "name": "Ashikaga Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": "https://www.ashikagabank.co.jp/english/"
+ }
+]

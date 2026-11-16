@@ -1,0 +1,12 @@
+Deal brief: Gridless (Kenya-based; operations in Africa)
+
+Gridless places containerised bitcoin-mining units on rural renewable power plants (mainly micro-hydro, with geothermal and biomass also mentioned) whose output is otherwise stranded or under-used. Revenue is shared 70% to Gridless and 30% to the energy partner. The deck reports 3MW across six sites in Kenya, Malawi and Zambia, cumulative capacity of 8MW by 2025 after adding sites in Guinea and the DR Congo, and a plan of 16MW in 2026 and 26MW by 2028. Stated 2025 mining revenue is $1.2M, with a net loss of $0.5M.
+
+Next stage: Gridless intends to build and own the power generation itself, using a separate vehicle (Outpost Power) "to access traditional project financing". A separate pilot brief describes a 75kW solar plus 373kWh storage microgrid in Korr, Kenya, anchored by a 10kW AI-inference server and about 30kW of bitcoin mining, with total capex of about $369,000 and year-one EBITDA of about $6,000. How the pilot is to be funded is not stated.
+
+What is being raised:
+- Convertible note (equity-linked, instrument at corporate level): $5M, in USD. Use of funds: $0.5M general operations, $1.25M new mining operations, $3.25M owned energy development. Tenor, interest rate, discount and conversion terms: not stated.
+- Project-level financing for owned energy (via the separate vehicle): amount, instrument and tenor not stated.
+- Korr pilot ($369,000 capex): instrument, tenor and facility currency not stated.
+
+Stage: operating sites in several countries, loss-making, raising corporate growth capital before moving into asset ownership. USD equivalent: amounts are given in USD.

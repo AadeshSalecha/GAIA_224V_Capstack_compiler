@@ -7,7 +7,15 @@ cd "$(dirname "$0")/.."
 C=gaia224v-db
 EVAL=gaia224v_eval
 MAIN=gaia224v
-psql_pg() { docker exec "$C" psql -U gaia -d postgres -v ON_ERROR_STOP=1 -qAt "$@"; }
+# With Docker (the laptop) the tools run inside the container; without it (a cloud machine set up by
+# scripts/cloud_setup.sh) they run directly against the server on 127.0.0.1:5433.
+if docker exec "$C" true >/dev/null 2>&1; then
+  pg() { docker exec "$C" "$@"; }
+else
+  export PGHOST=127.0.0.1 PGPORT=5433 PGPASSWORD=gaia_local
+  pg() { "$@"; }
+fi
+psql_pg() { pg psql -U gaia -d postgres -v ON_ERROR_STOP=1 -qAt "$@"; }
 
 echo "1/5 terminating connections to $EVAL"
 psql_pg -c "select count(pg_terminate_backend(pid)) from pg_stat_activity where datname = '$EVAL' and pid <> pg_backend_pid()" >/dev/null
@@ -18,11 +26,11 @@ psql_pg -c "create database $EVAL template template0"
 psql_pg -c "alter database $EVAL set jit = off"
 psql_pg -c "alter database $EVAL set max_parallel_workers_per_gather = 0"
 echo "3/5 copying $MAIN into $EVAL (pg_dump | psql)"
-docker exec "$C" sh -c "pg_dump -U gaia -d $MAIN | psql -q -U gaia -d $EVAL >/dev/null"     # errors, if any, still print
+pg sh -c "pg_dump -U gaia -d $MAIN | psql -q -U gaia -d $EVAL >/dev/null"     # errors, if any, still print
 echo "4/5 checking the copy"
 for t in gaia.provider gaia.deal_history kb.mandate_clause kb.vocab_term; do
-  a=$(docker exec "$C" psql -U gaia -d $MAIN -qAt -c "select count(*) from $t")
-  b=$(docker exec "$C" psql -U gaia -d $EVAL -qAt -c "select count(*) from $t")
+  a=$(pg psql -U gaia -d $MAIN -qAt -c "select count(*) from $t")
+  b=$(pg psql -U gaia -d $EVAL -qAt -c "select count(*) from $t")
   echo "   $t: main $a, eval $b"
   [ "$t" = kb.mandate_clause ] || [ "$a" = "$b" ] || { echo "copy incomplete for $t"; exit 1; }
 done

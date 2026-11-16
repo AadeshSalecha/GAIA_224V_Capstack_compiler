@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-05989",
+  "name": "PT Nusantara Finance Cakrawala",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://revenu.co.id/"
+ },
+ {
+  "canonical_id": "TARA-05993",
+  "name": "PT BRI Multifinance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-05997",
+  "name": "PT Chandra Sakti Utama Leasing",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.chandrasakti.com/contact.html"
+ },
+ {
+  "canonical_id": "TARA-06003",
+  "name": "PT Dipo Star Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.dipostar.com/"
+ },
+ {
+  "canonical_id": "TARA-06007",
+  "name": "PT Indonesia Airawata Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.iaf.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06017",
+  "name": "PT MNC Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.mncfinance.com/"
+ },
+ {
+  "canonical_id": "TARA-06021",
+  "name": "PT Mahada Adipratama Sejati Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://mahadafinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06033",
+  "name": "PT Swadharma Bhakti Sedaya Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06034",
+  "name": "PT Shinhan Indo Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://shinhanindofinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06055",
+  "name": "PT Astrido Pacific Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06087",
+  "name": "PT Armada Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://newarmadagroup.com/financial"
+ },
+ {
+  "canonical_id": "TARA-RW-NCBARWANDA",
+  "name": "NCBA Bank Rwanda Plc",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Rwanda",
+  "website": "https://ncbagroup.com/rw/"
+ },
+ {
+  "canonical_id": "TARA-RW-RWANDAINNOVATIONFUNDMANAGEDBYANG",
+  "name": "Rwanda Innovation Fund (managed by Angaza Capital)",
+  "category": "Asset Manager / Fund",
+  "home_market": "Rwanda",
+  "website": "https://www.angazacapital.com/the-rwanda-innovation-fund"
+ },
+ {
+  "canonical_id": "TARA-00395",
+  "name": "Japan Finance Corporation (JFC)",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Japan",
+  "website": "https://www.jfc.go.jp/n/english/"
+ },
+ {
+  "canonical_id": "TARA-RW-DEVELOPMENTRWANDABRD",
+  "name": "Development Bank of Rwanda (BRD)",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Rwanda",
+  "website": "https://www.brd.rw"
+ },
+ {
+  "canonical_id": "TARA-06024",
+  "name": "Pratama Interdana Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-OPERATIVETANZANIA",
+  "name": "CO-OPERATIVE BANK TANZANIA PUBLIC LIMITED COMPANY",
+  "category": "Rural / Community Bank",
+  "home_market": "Tanzania",
+  "website": "https://www.coopbank.co.tz"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-CENTENARYRURALDEVELOPMENT",
+  "name": "Centenary Rural Development Bank Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Uganda",
+  "website": "https://centenarybank.co.ug"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-DFCU",
+  "name": "DFCU Bank Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Uganda",
+  "website": "https://dfcugroup.com"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-FINANCETRUST",
+  "name": "Finance Trust",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Uganda",
+  "website": "https://www.financetrust.co.ug"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-UGAFODE",
+  "name": "UGAFODE",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Uganda",
+  "website": "https://www.ugafode.co.ug"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-VERDANTCAPITAL",
+  "name": "Verdant Capital",
+  "category": "Asset Manager / Fund",
+  "home_market": "Uganda",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00347",
+  "name": "Resona Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": "https://www.resona-gr.co.jp/resonabank/"
+ },
+ {
+  "canonical_id": "TARA-00348",
+  "name": "Sumitomo Mitsui Trust Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": "https://www.smtb.jp/english"
+ },
+ {
+  "canonical_id": "TARA-00351",
+  "name": "Chiba Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.chibabank.co.jp/english/"
+ }
+]

@@ -1,0 +1,3974 @@
+{
+"rel-00000": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00001": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00002": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00003": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00004": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00005": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00006": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge"
+]
+},
+"rel-00007": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02493",
+"provider": "SIFEM (Swiss Investment Fund for Emerging Markets)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00008": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge"
+]
+},
+"rel-00009": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00010": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00011": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02803",
+"provider": "CDP (Cassa Depositi e Prestiti) \u2013 Green programs",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00012": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-00397",
+"provider": "Mitsui & Co.",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00013": {
+"type": "relevance",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-00399",
+"provider": "Itochu Corporation",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00014": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00015": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00016": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-03354",
+"provider": "Suzuki Global Ventures",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00017": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00018": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-01136",
+"provider": "InfraCo Asia",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00019": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00020": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-02370",
+"provider": "Nordic Environment Finance Corporation (NEFCO)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00021": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00022": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00023": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-00385",
+"provider": "Japan Energy Fund Ventures",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00024": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-02311",
+"provider": "Lightrock",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00025": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00026": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00027": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-01890",
+"provider": "Africa Finance Corporation (AFC)",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00028": {
+"type": "relevance",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00029": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00030": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00031": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge"
+]
+},
+"rel-00032": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00033": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00034": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02493",
+"provider": "SIFEM (Swiss Investment Fund for Emerging Markets)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00035": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00036": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-03354",
+"provider": "Suzuki Global Ventures",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00037": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00038": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01189",
+"provider": "Green Climate Fund (GCF)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00039": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00040": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00041": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00042": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-00773",
+"provider": "Land Bank of the Philippines (LandBank)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00043": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-01189",
+"provider": "Green Climate Fund (GCF)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00044": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-06368",
+"provider": "United Nations Capital Development Fund (UNCDF)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00045": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-00001",
+"provider": "IDCOL (Infrastructure Development Company Limited)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00046": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-00242",
+"provider": "Bank Negara Indonesia (BNI)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00047": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-01016",
+"provider": "BIDV (Bank for Investment and Development of Vietnam JSC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00048": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-01698",
+"provider": "Export-Import Bank of Thailand",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00049": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-06220",
+"provider": "ADB-Private Sector Window",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00050": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00051": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-02803",
+"provider": "CDP (Cassa Depositi e Prestiti) \u2013 Green programs",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00052": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"provider_key": "TARA-00397",
+"provider": "Mitsui & Co.",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00053": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "DHAMANA-UG-INVESTINTERNATIONALORIOINFRASTRU",
+"provider": "Invest International (ORIO Infrastructure fund), Netherlands",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00054": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-01867",
+"provider": "Abu Dhabi Fund for Development",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00055": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-02287",
+"provider": "KfW Development Bank",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00056": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-02370",
+"provider": "Nordic Environment Finance Corporation (NEFCO)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00057": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00058": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-02120",
+"provider": "EIB (European Investment Bank)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00059": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00060": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-02803",
+"provider": "CDP (Cassa Depositi e Prestiti) \u2013 Green programs",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00061": {
+"type": "relevance",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"provider_key": "TARA-02577",
+"provider": "Trellis",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00062": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00063": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00064": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00065": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00066": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00067": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00068": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00069": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00070": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-01890",
+"provider": "Africa Finance Corporation (AFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge"
+]
+},
+"rel-00071": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-02493",
+"provider": "SIFEM (Swiss Investment Fund for Emerging Markets)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00072": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00073": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-01867",
+"provider": "Abu Dhabi Fund for Development",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00074": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00075": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00076": {
+"type": "relevance",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"provider_key": "TARA-02803",
+"provider": "CDP (Cassa Depositi e Prestiti) \u2013 Green programs",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00077": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00078": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00079": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00080": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00081": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00082": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00083": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00084": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00085": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-00242",
+"provider": "Bank Negara Indonesia (BNI)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00086": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-06220",
+"provider": "ADB-Private Sector Window",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00087": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00088": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00089": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00090": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00091": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00092": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00093": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00094": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00095": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-03354",
+"provider": "Suzuki Global Ventures",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00096": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00097": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-00345",
+"provider": "Mizuho Bank",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00098": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00099": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-06063",
+"provider": "Tempo Utama Finance",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00100": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-01867",
+"provider": "Abu Dhabi Fund for Development",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00101": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-00047",
+"provider": "City Bank PLC",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00102": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-06466",
+"provider": "Credit Saison Co., Ltd.",
+"proposed_by": [
+"abl_no_missing_policy",
+"rules_only"
+]
+},
+"rel-00103": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-00385",
+"provider": "Japan Energy Fund Ventures",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00104": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-00272",
+"provider": "PT Sarana Multi Infrastruktur (PT SMI)",
+"proposed_by": [
+"abl_no_missing_policy",
+"rules_only"
+]
+},
+"rel-00105": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-00982",
+"provider": "East Ventures",
+"proposed_by": [
+"abl_no_missing_policy",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00106": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-03434",
+"provider": "ORZON Ventures",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00107": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-00852",
+"provider": "ADB Ventures",
+"proposed_by": [
+"abl_no_missing_policy",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00108": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-05971",
+"provider": "STANDARD CHARTERED BANK",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00109": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00110": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-00853",
+"provider": "Openspace Ventures",
+"proposed_by": [
+"abl_no_missing_policy",
+"llm_judge"
+]
+},
+"rel-00111": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-01136",
+"provider": "InfraCo Asia",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00112": {
+"type": "relevance",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"abl_no_missing_policy",
+"llm_judge"
+]
+},
+"rel-00113": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00114": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00115": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00116": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-00110",
+"provider": "ME SOLshare",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00117": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge"
+]
+},
+"rel-00118": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-00136",
+"provider": "bKash Limited",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00119": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00120": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-00107",
+"provider": "Grameen Shakti",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00121": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-00853",
+"provider": "Openspace Ventures",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00122": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge"
+]
+},
+"rel-00123": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00124": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00125": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00045",
+"provider": "BRAC Bank PLC",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00126": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00110",
+"provider": "ME SOLshare",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00127": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00050",
+"provider": "Dutch-Bangla Bank PLC",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00128": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00051",
+"provider": "Eastern Bank PLC",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00129": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00139",
+"provider": "Bangladesh Infrastructure Finance Fund Limited (BIFFL)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge"
+]
+},
+"rel-00130": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00107",
+"provider": "Grameen Shakti",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00131": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00130",
+"provider": "Rahimafrooz Group",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00132": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_trust_unvalidated",
+"full",
+"rules_only"
+]
+},
+"rel-00133": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"abl_no_missing_policy",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00134": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00135": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00136": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-00345",
+"provider": "Mizuho Bank",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00137": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00138": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00139": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00047",
+"provider": "City Bank PLC",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00140": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00141": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00392",
+"provider": "Japan International Cooperation Agency (JICA)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00142": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00143": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-02276",
+"provider": "Islamic Development Bank (IsDB)",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00144": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00345",
+"provider": "Mizuho Bank",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00145": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-01867",
+"provider": "Abu Dhabi Fund for Development",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00146": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-02296",
+"provider": "Korea Eximbank (KEXIM)",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00147": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00773",
+"provider": "Land Bank of the Philippines (LandBank)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00148": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-02254",
+"provider": "IFU (Denmark)",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00149": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"provider_key": "TARA-00398",
+"provider": "Marubeni Ventures",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00150": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00151": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00001",
+"provider": "IDCOL (Infrastructure Development Company Limited)",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00152": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00066",
+"provider": "Pubali Bank Limited",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00153": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00154": {
+"type": "relevance",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"abl_no_shortlist"
+]
+},
+"rel-00155": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00156": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00157": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00158": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00159": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00160": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00161": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01746",
+"provider": "VPBank (Vietnam Prosperity Commercial JSB)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00162": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00163": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01027",
+"provider": "Ho Chi Minh City Development Bank (HDBank)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00164": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01045",
+"provider": "VP Bank (Vietnam Prosperity Joint Stock Commercial Bank)",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00165": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00166": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00167": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00168": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-02254",
+"provider": "IFU (Denmark)",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge"
+]
+},
+"rel-00169": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00170": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00171": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00172": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00173": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"proposed_by": [
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full"
+]
+},
+"rel-00174": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-02833",
+"provider": "SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital",
+"proposed_by": [
+"abl_no_missing_policy",
+"abl_no_shortlist",
+"abl_trust_unvalidated",
+"full",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00175": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"abl_no_missing_policy",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00176": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00177": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01053",
+"provider": "Vietnam Development Bank (VDB)",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00178": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-02108",
+"provider": "Trade and Development Bank (TDB)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00179": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-06368",
+"provider": "United Nations Capital Development Fund (UNCDF)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00180": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-06220",
+"provider": "ADB-Private Sector Window",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00181": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-00392",
+"provider": "Japan International Cooperation Agency (JICA)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00182": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-00392",
+"provider": "Japan International Cooperation Agency (JICA)",
+"proposed_by": [
+"abl_no_missing_policy",
+"rules_only"
+]
+},
+"rel-00183": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"proposed_by": [
+"abl_no_missing_policy",
+"rules_only"
+]
+},
+"rel-00184": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-01136",
+"provider": "InfraCo Asia",
+"proposed_by": [
+"abl_no_missing_policy",
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00185": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"proposed_by": [
+"rules_only"
+]
+},
+"rel-00186": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"proposed_by": [
+"llm_judge",
+"rules_only"
+]
+},
+"rel-00187": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-02813",
+"provider": "Vietnam \u2013 VEPF",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00188": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01734",
+"provider": "Techcombank (Vietnam Technological and Commercial JSB)",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00189": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"provider_key": "TARA-01017",
+"provider": "Vietcombank (Joint Stock Commercial Bank for Foreign Trade of Vietnam)",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00190": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-00397",
+"provider": "Mitsui & Co.",
+"proposed_by": [
+"llm_judge"
+]
+},
+"rel-00191": {
+"type": "relevance",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"proposed_by": [
+"llm_judge"
+]
+},
+"gr-00192": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund fits on geography, instrument and ticket size: it has 9 recorded deals in Indonesia (2004-2024), 9 recorded LP fund commitments (2000-2024), and desk research cites $1-50M tickets, which covers the $30M slot. The sector match is weaker than it looks, because the quote cited is about a Climate Investment Fund deal in Indian renewables. Currency fit is only a category default for hard currency, so the analyst should confirm a USD commitment and its relevance to C&I solar, storage and mini-grids."
+},
+"gr-00193": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO is well supported on geography and instrument, with 19 recorded deals in Indonesia (2015-2025) and 11 LP fund commitments (2013-2026). Desk research lists mini-grids and captive power among its eligible segments and US dollars among its currencies. There is no evidence on ticket size, and its recorded deals ($13.5M-$20M) sit below the $30M ask, so the analyst should confirm capacity at this size. The analyst should also check its exclusions of real estate and the financial sector by hand."
+},
+"gr-00194": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO matches on geography (4 recorded Indonesia deals, 2014-2025), mini-grids (desk research), and US dollars (desk research). Its LP fund experience rests on a single recorded deal from 2025. There is no ticket-size evidence, so the analyst should confirm a $30M commitment is feasible and check the Harmonized EDFI Exclusion List."
+},
+"gr-00195": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG matches on Indonesia (4 recorded deals, 2023-2025) and on 3 recorded LP fund commitments (2021-2023). Desk research lists mini-grids and captive power among its segments and US dollars among its currencies. Its emerging-markets-only restriction should be satisfied for ASEAN. However, there is no ticket-size evidence, and its recorded range of $5.7M-$13.7M is well below $30M, so size is the key point to confirm."
+},
+"gr-00196": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"rationale": "OeEB's strongest evidence is its stated mandate. It describes a fund of funds investing in about ten private equity and infrastructure funds across Asia, Africa and Latin America, and it offers financing in EUR or USD. Its emerging-markets-only restriction fits ASEAN, but the geography evidence is regional (Asia) rather than country-specific, and the sector support is a general desk-research note on renewables. Ticket size is missing, and the EDFI and fossil-fuel exclusions need a manual check."
+},
+"gr-00197": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII has 2 recorded Indonesia deals (2024) and 6 LP fund commitments (2015-2024). Its sector tag for behind-the-meter storage comes from a model-tagged Sub-Saharan Africa distributed solar and storage investment, not an ASEAN one. Currency is only a category default, and there is no ticket-size evidence; its recorded $5.7M-$25M range falls below $30M. The analyst should confirm USD capacity and commitment size."
+},
+"gr-00198": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"rationale": "Proparco has 4 recorded Indonesia deals (2025), and desk research lists mini-grids, captive power and stand-alone solar among its segments. Its 4 LP fund commitments are undated. Currency rests on a category default, and there is no ticket-size evidence; its recorded $14.4M-$17.9M range is below $30M. The analyst should confirm size, USD, and its exclusion list."
+},
+"gr-00199": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-02493",
+"provider": "SIFEM (Swiss Investment Fund for Emerging Markets)",
+"rationale": "SIFEM has 3 recorded LP fund commitments (2019-2026), and desk research describes its sector as renewables via funds, which suits an LP slot. Its Indonesia evidence is a single 2017 deal, and currency is only a category default. There is no ticket-size evidence; its recorded $15M-$19M range is below $30M. Size, USD, and the EDFI exclusion list all need confirming."
+},
+"gr-00200": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC has 38 recorded fund LP commitments with an observed $10M\u2013$55M range that comfortably brackets the $30M slot, and its stated mandate explicitly covers distributed/captive renewable energy and storage, including a USD15m commitment to SEACEF II for rooftop solar in Indonesia, Vietnam and the Philippines. Its deep deal history across ASEAN markets (Indonesia, Vietnam, Philippines, Thailand) and global remit support the geography, and no recorded exclusion or currency constraint conflicts with a US dollar commitment."
+},
+"gr-00201": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-02803",
+"provider": "CDP (Cassa Depositi e Prestiti) \u2013 Green programs",
+"rationale": "CDP's Italian Climate Fund mandate explicitly allows investments in funds and financing in US dollars, which matches a $30M USD LP commitment. Its stated perimeter covers ODA-eligible countries, which includes most ASEAN markets, and model tags point to Vietnam, Thailand and Indonesia; Africa is the declared priority but is not exclusive, and no ticket-size limits are recorded."
+},
+"gr-00202": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII's mandate covers fund equity (six recorded LP commitments, including $15M to the SUSI Asia Energy Transition Fund), South East Asia (Indonesia, Philippines, Vietnam, Thailand), and C&I solar plus behind-the-meter storage, with hard-currency investing as the default. The $30M ticket sits somewhat above the observed $5.7M\u2013$25M range for fund commitments, but that range is not a stated limit, and the mini-grid fit is inferred from off-grid investments rather than directly recorded."
+},
+"gr-00203": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO's mandate supports the fit: it allows fund equity (11 recorded fund deals and an LP stake in the ASEAN clean-energy fund SEACEF II), USD, and the deal's sectors of C&I solar (BECIS), mini-grids and off-grid power. It is also active across ASEAN, including Indonesia, Vietnam, the Philippines and Thailand. The main gap is ticket size: the $30M commitment sits above its observed fund-equity range of about $13.5\u201320M, but that range is observed rather than a stated limit, so it lowers the score without blocking eligibility."
+},
+"gr-00204": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-00397",
+"provider": "Mitsui & Co.",
+"rationale": "Mitsui has an observed fund-equity commitment (2023) and co-sponsors the A-SIF vehicle with PATRIZIA, which committed up to US$100m to Philippine C&I rooftop solar. It also holds a direct stake in Indonesian C&I solar developer Xurya and has well-documented ASEAN activity, so sector, geography and instrument all fit an LP slot. The only currency signal is a low-confidence category default to local currency, and the A-SIF USD commitment outweighs it; no ticket-size limits are recorded, so the $30M size is unverified rather than a mismatch."
+},
+"gr-00205": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"rationale": "DFC's mandate covers power and renewables, it has deep observed activity in ASEAN markets (Indonesia, Vietnam, Philippines, Thailand), hard currency is its default, and it has two recorded fund-equity commitments, so an LP slot fits its toolkit. The main uncertainty is size: fund commitments have no recorded ticket range, and $30M sits above its observed direct-equity range of about $12\u201320M, though that range is observed rather than a stated limit and nothing in the mandate excludes it."
+},
+"gr-00206": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"rationale": "OeEB's stated mandate restricts it to emerging markets, which covers ASEAN, and it explicitly invests in infrastructure funds across Asia, supports renewable energy and energy efficiency, and lends in USD, so a $30M dollar LP commitment to a C&I solar, storage and mini-grid fund fits its instruments, sector, geography and currency. No ticket size limits are recorded, and the exclusions (EDFI list, oil, coal and gas) do not touch this deal, though the fund-equity evidence comes from a fund-of-funds vehicle rather than its direct LP programme."
+},
+"gr-00207": {
+"type": "grounding",
+"dataroom": "aetp",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund has a record of fund equity (LP) commitments (9 observed deals), a renewables and power focus covering solar, and deep ASEAN activity in Vietnam, Indonesia, the Philippines and Thailand, with hard-currency USD as the default. The $30M ticket sits within the stated $1\u201350M range but above the observed fund-equity range of about $3.8\u201314.4M, so the size is the main point to confirm."
+},
+"gr-00208": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII looks like a strong fit. Its stated mandate covers Africa, four recorded direct equity deals (2015-2024) show an observed range of $10.2M to $98.9M that contains $20M, and a model tag links it to electric buses through a $33M commitment to GreenCell Mobility in India. US dollar fit is only a category default for hard currency, and the sector tag has not been checked by a human, so the analyst should confirm USD equity appetite and e-mobility interest in Kenya specifically."
+},
+"gr-00209": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC fits on geography, with a global mandate across more than 100 countries, and on instrument, with 83 recorded direct equity deals whose observed range of $2.7M to $49.7M covers $20M. An interview mentions e-bus and e-truck fleet procurement. There is no evidence on currency, and the file records only local currency, so the analyst should confirm a USD equity ticket and check by hand the weapons and tobacco exclusions."
+},
+"gr-00210": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-03354",
+"provider": "Suzuki Global Ventures",
+"rationale": "Suzuki Global Ventures has a direct Kenya link: it invested in Cordia Directions, which runs Peach Cars in Kenya, and it has made direct equity investments such as movus technologies in Indonesia. The sector evidence is weak, since it is only a Japanese listing-rule TCFD disclosure requirement rather than a mandate for climate assets. Currency is a category default and ticket size is unknown, so the analyst would need to confirm e-mobility appetite, a $20M ticket, and USD capability."
+},
+"gr-00211": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"rationale": "JBIC's stated mandate supports environmental projects in developing countries through loans, guarantees and equity, and names Africa as a focus for renewable and next-generation energy. There is no evidence on currency (the file records local currency) or on ticket size. The analyst should confirm USD direct equity at $20M and whether e-buses and charging fall within its environmental project scope."
+},
+"gr-00212": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01136",
+"provider": "InfraCo Asia",
+"rationale": "InfraCo Asia is a good match on paper. Desk research lists E-Mobility among its sectors, describes investing across Africa, and cites equity and quasi-equity tickets of USD 5-25m, which contains $20M, though $20M sits near the top of that range. All of this evidence is medium-confidence desk research and currency is only a category default, so the analyst should confirm its Africa activity and USD terms."
+},
+"gr-00213": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"rationale": "ElectriFI has a dedicated EUR 30 million Kenya window, and its stated mandate covers equity and quasi-equity, which supports geography and instrument. The window is for the Kenyan renewable energy market, and there is no sector evidence for e-mobility (recorded sectors are distributed and utility power). Ticket size is unknown and currency is a default, so the analyst should confirm sector eligibility, a $20M ticket against a EUR 30M window, and USD."
+},
+"gr-00214": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02370",
+"provider": "Nordic Environment Finance Corporation (NEFCO)",
+"rationale": "NEFCO has Kenya activity under a program that contracted EUR 16 million across nine projects, and it offers equity-type financing for green investments. That offer is described for Nordic SMEs and midcap companies, so eligibility may depend on a Nordic link, which the trace does not resolve. Ticket size is missing, currency is a category default, and the fossil fuel exclusions should be checked by hand."
+},
+"gr-00215": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO's stated mandate covers direct investment in Africa, desk research lists US dollars among its currencies, and one recorded direct equity deal from 2021 supports the instrument. There is no evidence for e-mobility (recorded sectors are solar, power, efficiency and mini-grids), and ticket size is unknown. The analyst should confirm sector fit and a $20M ticket, and check by hand the real estate and financial sector exclusions."
+},
+"gr-00216": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII's recorded mandate explicitly allows e-buses (a $33M GreenCell Mobility commitment), EV charging, and Kenya (ARC Ride), and its stated mandate covers Africa. It also shows direct equity with an observed ticket range of about $10M\u2013$99M, which comfortably fits a $20M hard-currency USD equity slot."
+},
+"gr-00217": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC's mandate explicitly allows direct equity (83 observed equity deals with a typical ticket of $2.7M\u2013$49.7M) and e-bus fleet procurement, and it has a recorded $20M quasi-equity e-mobility example. Kenya is covered by its global and Africa geography records, USD is not restricted, and no exclusion applies, though no Kenya-specific deal is recorded."
+},
+"gr-00218": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01136",
+"provider": "InfraCo Asia",
+"rationale": "InfraCo Asia's mandate explicitly lists E-Mobility as a sector and Africa as a target geography (desk research, 2025), and it does equity investments of USD 5\u201325m, so a $20M direct equity ticket fits. Hard currency is the category default, which matches USD, though most of its geographic history is Asian (the name and Pakistan filing reflect that), so its Africa appetite for Kenya should be confirmed."
+},
+"gr-00219": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-03354",
+"provider": "Suzuki Global Ventures",
+"rationale": "Suzuki Global Ventures has a high-confidence record of direct equity in Kenya (Cordia Directions / Peach Cars), and its stated fields of mobility and carbon neutrality cover electric buses and EV charging. Nothing in the mandate sets a ticket size, and USD capability rests only on a low-confidence category default, so the $20M dollar commitment is unconfirmed but not excluded, which keeps the score short of a strong match."
+},
+"gr-00220": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG's mandate allows direct equity and US dollar financing, and it explicitly covers transport and energy infrastructure in OECD-listed developing countries, which includes Kenya. The $20M ticket sits just above the observed 90th-percentile equity range of about $18.8M, which is not a stated limit, and the recorded deals are concentrated in Asia with no Kenya-specific history, so the fit is good but not strong."
+},
+"gr-00221": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund's recorded mandate allows direct equity, and the $20M ticket falls inside both its observed equity range ($4.6\u201323.2M) and its stated $1\u201350M check size, in hard currency. Africa appears in its geography only through a low-confidence GAIA field, and its sector evidence is renewables and power rather than e-mobility or charging, so Kenya and the transport sector fit are plausible but unconfirmed."
+},
+"gr-00222": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01890",
+"provider": "Africa Finance Corporation (AFC)",
+"rationale": "AFC's recorded mandate allows direct equity (development and construction equity), covers Africa including Kenya, and accepts hard currency, though the currency signal is only a low-confidence category prior. The $20M ticket sits at the top of the cited $1M\u201320M range, and the only recorded sector is power, so EV charging fits as consumer-facing electricity distribution while electric buses are adjacent and not explicitly covered, which lowers the fit score."
+},
+"gr-00223": {
+"type": "grounding",
+"dataroom": "basigo",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02311",
+"provider": "Lightrock",
+"rationale": "Lightrock's recorded mandate allows equity, a $10\u201340M ticket that contains the $20M ask, hard-currency deployment, and climate and asset-finance themes that fit electric buses and EV charging. Kenya is not named, since the recorded geographies are India, Vietnam and a general emerging-markets climate interest, and every field is low-confidence, so the fit is plausible but unconfirmed."
+},
+"gr-00224": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"rationale": "OeEB is the best-documented fit here: its stated mandate describes a fund of funds investing in about ten private equity and infrastructure funds across Asia, and it covers EUR and tenors up to 15 years, which accommodates a 10-year commitment. The sector link is weaker, resting on desk research that describes renewable energy financing generally rather than C&I solar. The analyst should confirm that the target Asian markets qualify as developing or emerging markets outside the EU, check the EDFI exclusion list and its fossil-fuel exclusions by hand, and settle ticket size."
+},
+"gr-00225": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO looks like a reasonable fit. Its mandate cites fund and direct investments in Asia excluding China, and it has 11 recorded LP fund commitments from 2013 to 2026. Desk research shows it backs the C&I solar platform BECIS in Indonesia and lists Euros among its currencies. There is no evidence on tenor, so the analyst needs to confirm a 10-year commitment, make sure the fund has no China exposure, and check the real estate and financial-sector exclusions."
+},
+"gr-00226": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund has a strong record on the instrument, with 9 recorded fund LP deals, and has deals in Bangladesh. Its mandate references a $100 million investment in an Indian renewable energy company, which supports the power sector. The currency fit is only a category default for hard currency, not evidence of Euro capability, and tenor has no evidence at all. The analyst should confirm Euro commitments, the 10-year tenor and ticket size."
+},
+"gr-00227": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII's mandate covers Asia, and it has 6 recorded fund LP commitments, so geography and instrument are well supported. The C&I solar tag rests on a model tag that cites a distributed solar company in Sub-Saharan Africa, not Asia. Currency is a category default rather than evidence of Euro, and tenor is missing, so the analyst should confirm Euro commitments, the 10-year horizon and ticket size."
+},
+"gr-00228": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG has 3 recorded fund LP deals from 2021 to 2023 and deals in Bangladesh. Desk research lists Euros and covers captive power and stand-alone solar, which is relevant to C&I solar. Tenor is unevidenced, and financing is limited to countries on the OECD development list, so the analyst should confirm the target markets qualify. The analyst should also confirm a 10-year commitment, ticket size and the waste-trade exclusion."
+},
+"gr-00229": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-02493",
+"provider": "SIFEM (Swiss Investment Fund for Emerging Markets)",
+"rationale": "SIFEM has 3 recorded fund LP deals and one deal in Bangladesh, and desk research describes its sector focus as renewables via funds, which suits an LP slot. Its Euro fit is only a category default, and there is no tenor evidence. The analyst should confirm Euro commitments, the 10-year term, ticket size and the EDFI exclusion list."
+},
+"gr-00230": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"rationale": "DFC's evidence is thin. It has only 2 recorded fund LP deals, and its single Bangladesh deal dates from 2007; the sector link is a general desk-research reference to financing climate-linked renewables. Currency is a hard-currency category default rather than evidence of Euro, and tenor is missing, so Euro capability, the 10-year horizon and ticket size all need direct confirmation."
+},
+"gr-00231": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "full",
+"provider_key": "TARA-03354",
+"provider": "Suzuki Global Ventures",
+"rationale": "Suzuki Global Ventures is the weakest fit despite being marked eligible. Its geography evidence is a mobility investment in Indonesia, and its sector evidence is a general TCFD disclosure rule rather than any climate or solar mandate. Its one fund LP example is a technology and AI growth fund. Currency is a category default and tenor is missing, so the analyst would need to establish whether it invests in climate-asset funds at all, as well as Euro capability, tenor and ticket size."
+},
+"gr-00232": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "full",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"rationale": "ElectriFI is rated eligible, and the clearest evidence is on instrument: its mandate says it combines technical assistance and risk capital. The geography support comes from a global window for all emerging markets, which does not specifically name Asia. The sector quote refers only to a Kenyan renewable energy window, so the analyst should confirm that Asian C&I solar qualifies under the global window, along with currency, ticket size and tenor, which the deal brief leaves open."
+},
+"gr-00233": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "full",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII's mandate states it invests in Asia and explicitly allows grants for project preparation and technical assistance, so geography and instrument are well supported. The sector match rests on a medium-confidence model tag citing a distributed solar investment in Sub-Saharan Africa rather than Asia. The analyst should confirm appetite for C&I solar TA in Asia and settle currency, ticket size and tenor, which the brief leaves unresolved."
+},
+"gr-00234": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "full",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"rationale": "DFC is eligible mainly on past deals: two recorded grant/TA deals in 2022\u20132024 and one Bangladesh deal from 2007. The sector support is medium-confidence desk research describing renewables financing via debt and equity, which does not mention grants. The Asia evidence is a single dated deal, so the analyst should confirm current Asian geography, whether TA is available for this sector, and the unresolved currency, ticket size and tenor."
+},
+"gr-00235": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "full",
+"provider_key": "TARA-00773",
+"provider": "Land Bank of the Philippines (LandBank)",
+"rationale": "LandBank fits only if the project is in the Philippines, since its mandate restricts eligible projects to that country; its mandate also names solar among eligible technologies. The grant/TA support rests on a single undated past deal. The mandate's financing terms are framed as loans of $50k\u2013$2M with tenors up to 15 years, so the analyst should confirm the Philippines location, actual grant availability, fit within those limits, and that the coal/diesel exclusion does not apply."
+},
+"gr-00236": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "full",
+"provider_key": "TARA-01189",
+"provider": "Green Climate Fund (GCF)",
+"rationale": "GCF has funded distributed solar for SMEs and agribusinesses in Pakistan, which is the basis for its geography and sector match. The TA support comes from interview notes only. Those notes say TA must be anchored to specific ideas rather than a blind pool and that India is excluded (low-confidence, not verbatim), so the analyst should confirm the deal's country is not India, frame the request around specific TA activities, and resolve currency, ticket size and tenor."
+},
+"gr-00237": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "full",
+"provider_key": "TARA-06368",
+"provider": "United Nations Capital Development Fund (UNCDF)",
+"rationale": "UNCDF's mandate states it uses grants among other tools for clean energy projects, giving high-confidence support for sector and instrument. The Asia geography (Bangladesh, Philippines, Vietnam, Thailand) rests only on a low-confidence GAIA field. The analyst should verify the target country is covered and resolve currency, ticket size and tenor, which are not set in the brief."
+},
+"gr-00238": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "full",
+"provider_key": "TARA-00001",
+"provider": "IDCOL (Infrastructure Development Company Limited)",
+"rationale": "IDCOL is rated eligible based on two undated past deals in Bangladesh and desk research saying it gives grants and subsidies through partner organizations. The sector support is a general Bangladeshi regulator rule on green finance, not evidence of C&I solar specifically. The analyst should confirm the deal is in Bangladesh, whether grants can flow to C&I solar (possibly only via partners), and the unresolved currency, ticket size and tenor."
+},
+"gr-00239": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "full",
+"provider_key": "TARA-00242",
+"provider": "Bank Negara Indonesia (BNI)",
+"rationale": "BNI's fit is weak on instrument: the TA evidence is desk research describing ESG advisory for its own debtors on the Indonesian taxonomy, not standalone grant funding. Geography (Indonesia) also rests on medium-confidence desk research, and the sector support is only a general OJK sustainable finance rule. The analyst should confirm the project is in Indonesia, whether TA is available outside a lending relationship, and resolve currency, ticket size and tenor."
+},
+"gr-00240": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO's mandate explicitly allows fund equity in Asia (excluding China), with recorded LP positions such as SEACEF II and 11 fund-equity deals, and it has backed C&I solar directly through BECIS in Indonesia. Euro is a stated currency, and the mandate sets no tenor limit, so a 10-year Euro LP commitment fits, provided the fund avoids China and stays within the observed fund ticket range of about USD 13.5\u201320m."
+},
+"gr-00241": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-02493",
+"provider": "SIFEM (Swiss Investment Fund for Emerging Markets)",
+"rationale": "SIFEM's stated mandate covers investing in emerging-market funds through equity structures, and desk research describes it as backing renewables mainly via funds. It has recorded fund equity deals across Asian markets (Philippines, Vietnam, Indonesia, Bangladesh), so an LP commitment to an Asian C&I solar fund fits, with ticket sizes near USD 15-19M, though the EUR denomination and 10-year term are not confirmed in its record."
+},
+"gr-00242": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG has a recorded history of fund equity (LP) commitments, invests in power and renewables including captive and stand-alone solar, lends and invests in euros, and has deal activity across many Asian emerging markets such as Vietnam, Bangladesh, Indonesia, Thailand and the Philippines. The main limits are its stated restriction to OECD-listed developing countries, which would exclude markets like Japan, and its thin fund-equity track record (3 deals, roughly USD 5.7-13.7M); neither the 10-year tenor nor the ticket size is contradicted by the mandate."
+},
+"gr-00243": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"rationale": "OeEB's stated mandate allows fund equity, through a fund of funds that invests in private equity and infrastructure funds across Asia. The same mandate allows EUR, emerging markets, power and renewable energy, and tenors up to 15 years, so a 10-year euro LP commitment to Asian C&I solar fits with no applicable exclusions. The main open points are that the fund-of-funds evidence may describe a specific vehicle rather than OeEB's direct LP appetite, and the 15-year tenor cap is quoted for loans, not fund commitments."
+},
+"gr-00244": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO's mandate records fund equity commitments (an observed 2025 deal and a EUR 10M fund LP stake), EUR as an allowed currency, a 7-18 year tenor range that covers 10 years, and repeated deals in Asian emerging markets such as Vietnam, Bangladesh, Indonesia and the Philippines. C&I solar is not tagged explicitly, but it sits close to the recorded IPP, decentralized and off-grid renewable focus, and no exclusion conflicts, so the fit is strong despite the sector-tag gap."
+},
+"gr-00245": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII has six recorded fund equity commitments, including USD 15M to the SUSI Asia Energy Transition Fund and EUR 30m to AREF II, which shows it takes LP positions, in Euro, in energy transition funds. Its stated mandate covers South and South East Asia and its record includes C&I solar (SPS), so the main open points are fund-specific appetite (an interview signals funds are only a possible conversation) and confirming the 10-year term."
+},
+"gr-00246": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-02803",
+"provider": "CDP (Cassa Depositi e Prestiti) \u2013 Green programs",
+"rationale": "CDP's Italian Climate Fund mandate explicitly allows investments in funds, financing in euro, and an ODA-eligible emerging-markets perimeter, which covers most Asian C&I solar markets, so a 10-year euro LP commitment fits. The score is held back because Africa is the stated geographic priority and the Asia-specific signals (Vietnam, Thailand, Indonesia) come only from low-confidence model tags, while tenor is not addressed and so is not counted against the provider."
+},
+"gr-00247": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:fund_equity",
+"system": "llm_judge",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund has a high-confidence record of 9 fund equity (LP) commitments through 2024, a stated renewables focus that includes solar, and extensive observed deal activity across South and Southeast Asia, including solar in the Philippines and India. The mandate says nothing on Euro denomination or a 10-year fund term, and these gaps are not grounds for rejection, so they only temper the fit score slightly."
+},
+"gr-00248": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "llm_judge",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII's stated mandate explicitly allows grants for project preparation and technical assistance (high confidence), and its recorded sector tags include C&I solar, with stated geography covering South and Southeast Asia. The main caveat is an interview remark that its TA grants are 'pretty small', so the slot size should be confirmed."
+},
+"gr-00249": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "llm_judge",
+"provider_key": "TARA-02287",
+"provider": "KfW Development Bank",
+"rationale": "KfW's mandate explicitly allows commercial rooftop solar and grant/TA instruments, including EUR8.5M in grants alongside a loan for rooftop solar in Bangladesh and German-government-funded grants to developing countries. Its geography covers multiple Asian markets (Bangladesh, Indonesia, Philippines, Thailand, Vietnam), though several of these signals are low-confidence model or field tags and the provider record is unverified."
+},
+"gr-00250": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "llm_judge",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
+"rationale": "Swedfund has 11 recorded grant/TA deals (2017-2025, typically about $0.4-1.2M), and its stated mandate covers South and Southeast Asia, with repeated deals in Indonesia, Vietnam, the Philippines, Thailand and Bangladesh. C&I solar is not caught by its fossil-energy or EDFI exclusions, though Asian deals are limited to OECD/DAC developing countries and its stated instrument list (equity, loans, guarantees) omits grants, so TA scope and sector focus are worth confirming."
+},
+"gr-00251": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "llm_judge",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"rationale": "ElectriFI's stated mandate explicitly combines technical assistance with risk capital in clean power, and its global emerging-markets window plus confirmed activity in Indonesia, Philippines, Vietnam, Thailand and Bangladesh covers Asian C&I solar. The record does not say whether standalone grant/TA is offered without accompanying investment, nor give TA ticket sizes, so the fit is strong but not certain."
+},
+"gr-00252": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "llm_judge",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"rationale": "ADB's mandate records C&I solar explicitly, including a USD 12M Philippine C&I rooftop deal and an interview note that ADB favours C&I over residential, and Asia-Pacific is its core geography. Grant/TA is also recorded, through Japanese-government grant funding layered onto ADB loans, though that evidence is medium-confidence desk research and appears tied to accompanying loans rather than standalone grants."
+},
+"gr-00253": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "llm_judge",
+"provider_key": "TARA-01867",
+"provider": "Abu Dhabi Fund for Development",
+"rationale": "ADFD's mandate allows grants in several sources (GAIA fields plus desk research on a $50M renewable energy grant scheme), and it is global with model-tagged relevance to Vietnam, Thailand, Indonesia, the Philippines, Pakistan and Bangladesh. It has also backed 19 renewable energy projects, so a grant or TA slot for Asian C&I solar fits, although grant ticket sizes are unrecorded and most evidence is low-to-medium confidence."
+},
+"gr-00254": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "llm_judge",
+"provider_key": "TARA-02803",
+"provider": "CDP (Cassa Depositi e Prestiti) \u2013 Green programs",
+"rationale": "CDP's Italian Climate Fund mandate explicitly allocates 40 million euro per year for project-preparation grants and technical assistance, which matches this slot directly. Its perimeter covers the 140 ODA-eligible countries, which includes most of Asia, though the stated priority is Africa and the Asian country tags (Vietnam, Thailand, Indonesia) come only from low-confidence model output, so Asian C&I solar is plausible but not a confirmed focus."
+},
+"gr-00255": {
+"type": "grounding",
+"dataroom": "ci_solar_fund",
+"slot": "instr:grant_ta",
+"system": "llm_judge",
+"provider_key": "TARA-01189",
+"provider": "Green Climate Fund (GCF)",
+"rationale": "GCF has a recorded track record in C&I and distributed solar across Asia, including a USD 1M grant alongside the Pakistan solar guarantee, and the interview confirms it can provide TA when positioned around 3-4 specific ideas. The grant-TA exclusion applies only to blind pools, not to anchored TA, so this slot fits as long as the TA request is tied to concrete project activities and avoids India, where GCF says its exposure is full."
+},
+"gr-00256": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO is eligible, with support on geography, sector, instrument, currency and ticket size. The strongest evidence is 11 recorded senior debt deals from 2014 to 2026 and an observed ticket range of $2.8M to $16.2M, which brackets the $5M slot. The geography, sector and US dollar evidence comes from unvalidated desk research of medium confidence, tenor is unresolved, and the analyst should check the deal by hand against the Harmonized EDFI Exclusion List."
+},
+"gr-00257": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO is eligible: its stated mandate covers Africa, it has 9 recorded debt deals from 2021, and desk research lists US dollars among the currencies it uses. The sector evidence is a senior loan to solar projects in Pakistan, which is utility-scale renewables rather than mini-grids specifically. There is no evidence on ticket size, so the analyst must confirm that a $5M ticket is acceptable and should also check the real estate and financial sector exclusions by hand."
+},
+"gr-00258": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"rationale": "OeEB is eligible: its stated mandate supports emerging-market geography, senior debt, and lending in EUR or USD. The sector and instrument evidence describes refinancing lines to financial institutions for purposes such as small hydro and energy efficiency, so the analyst should confirm that a direct mini-grid loan fits. Ticket size has no evidence, tenor is unresolved, and the EDFI and fossil fuel exclusions need a manual check."
+},
+"gr-00259": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"rationale": "JBIC is eligible on its stated mandate for renewable energy in Africa and for photovoltaic and energy-efficiency projects. However, its senior debt evidence refers to two-step loans to financial institutions rather than direct project lending. There is no evidence of US dollar lending (the only recorded currency is local currency) and none on ticket size, so the analyst must confirm currency, the $5M amount and the lending structure."
+},
+"gr-00260": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund is eligible, with 23 recorded senior debt deals from 2004 to 2025 and an observed ticket range of $970k to $26M that covers $5M. The Africa geography rests on a low-confidence GAIA field, and the sector quote cites an Indian renewable energy investment rather than African mini-grids. The US dollar fit is only a category default, so the analyst should confirm currency and Africa focus directly."
+},
+"gr-00261": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"rationale": "ElectriFI is eligible on its stated mandate, which covers emerging markets, includes a Kenyan renewable energy window, and offers junior and senior debt. The currency fit is only a category default for hard currency, not a fact about this provider, and there is no ticket size evidence. The analyst needs to confirm US dollar lending and that $5M is within range."
+},
+"gr-00262": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII is eligible: its stated mandate includes Africa and it has 2 recorded, undated debt deals. The sector evidence is a medium-confidence tag tied to a fund investment in African renewables. The currency fit is a category default, and its recorded tickets of $15M to $50M sit above this $5M slot, so the analyst should confirm both currency and whether a ticket this small is feasible."
+},
+"gr-00263": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC is eligible on a global mandate that explicitly includes distributed and captive renewable energy, plus 2 recorded, undated debt deals. There is no evidence of US dollar lending (the only recorded currency is local currency), and its recorded tickets of $10.5M to $150M sit above $5M, so currency and ticket size both need confirmation. Tenor is unresolved, and the weapons and tobacco exclusions need a manual check."
+},
+"gr-00264": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO's mandate explicitly allows mini-grids, off-grid and utility-scale power, Africa and emerging markets, USD lending, and senior and subordinated debt. The $5M ticket sits inside its observed senior debt range of about $2.8M\u2013$16.2M, and no exclusion appears to apply."
+},
+"gr-00265": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO's mandate explicitly lists mini-grids and stand-alone solar as eligible segments, names Africa as a target geography, allows US dollars, and shows debt (including senior debt) as an established instrument. No ticket limit is recorded for debt (the only observed range applies to fund equity), so whether a $5M ticket is too small is unknown rather than disqualifying, and the energy deal hits none of the recorded exclusions."
+},
+"gr-00266": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"rationale": "OeEB's stated mandate allows senior debt in USD for private-sector power and renewable energy projects in developing countries, and Africa is an explicitly allowed geography, so a $5M USD debt slot for African mini-grids and distributed power fits. No exclusion applies to renewable mini-grids, and while no ticket-size bounds are recorded, $5M is plausible for a bilateral DFI of its scale."
+},
+"gr-00267": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"rationale": "Finnfund's mandate explicitly allows mini-grids, it provides long-term senior and mezzanine loans, and its observed senior debt tickets of $4M\u2013$15M comfortably cover a $5M slot. Its geography is recorded as global across developing countries with no exclusion of Africa, and the note on offering local currency suggests US dollar lending is the default, though Africa-specific deal evidence and an explicit USD record are missing."
+},
+"gr-00268": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-02803",
+"provider": "CDP (Cassa Depositi e Prestiti) \u2013 Green programs",
+"rationale": "CDP's Italian Climate Fund mandate states high-confidence allowances for loans (senior debt), USD financing, and Africa as a geographic priority with at least EUR 3 billion earmarked, which matches a $5M USD debt slot for African mini-grid and distributed power. No ticket size or sector exclusions are recorded, so the small $5M size is unconfirmed but not grounds for rejection."
+},
+"gr-00269": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"rationale": "ElectriFI's stated mandate covers clean energy access and power, includes senior and junior debt, and has a global emerging-markets window and a Kenya window, with a recent loan in Mozambique showing active African lending. Hard currency is the category default and no ticket-size limit is recorded, so a $5M USD debt slot for African mini-grids fits well; the Asia-only geography tags are not exclusionary."
+},
+"gr-00270": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01890",
+"provider": "Africa Finance Corporation (AFC)",
+"rationale": "AFC's observed mandate covers power generation, distribution and off-grid in Africa, offers senior and subordinated debt, and lends in hard currency, so a USD debt slot for mini-grids fits. The $5M ticket sits within the observed $1M\u201320M range, though that range comes from its Project Development Facilities, and the currency evidence is only an imputed category default, which tempers confidence somewhat."
+},
+"gr-00271": {
+"type": "grounding",
+"dataroom": "gridless",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund's mandate allows senior and project-level debt in the power sector, Africa appears as a target geography, and the $5M ticket falls within both its observed senior-debt range ($1M-$26M) and its stated $1-50M range. Hard-currency (USD) lending is the default for this category, though the Africa evidence is low-confidence and mini-grids are not specifically recorded, which tempers the score."
+},
+"gr-00272": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO is marked eligible on geography, debt and dollars: past deals show 19 Indonesia transactions (2015-2025) and 9 debt deals in 2021, and desk research lists US dollars among its currencies. There is no evidence on battery swapping or two-wheelers (recorded sectors are solar, mini-grids, energy efficiency and power), and none on a $5M-$10M ticket or a 3-year tenor. The analyst should confirm sector appetite, ticket and tenor, and check by hand the noted exclusions on real estate and the financial sector."
+},
+"gr-00273": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC is marked eligible with strong Indonesia evidence (120 recorded deals, 2000-2025) and debt use, though only 2 undated debt deals are recorded. Its interview-sourced tenor evidence (a 13-year loan) covers 3 years only as an upper bound. Sector is unconfirmed (recorded e-mobility is buses and cars, not two-wheelers), currency is unknown (only local currency recorded), and its observed tickets of $10.5M-$150M sit above this deal, so ticket size and dollar lending need confirming."
+},
+"gr-00274": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"rationale": "Finnfund is marked eligible with direct support on most fields: 6 Indonesia deals, desk research listing \"E-Mobility\", 6 senior debt deals from 2020-2026, and observed tickets of $4M-$15M that cover this slot. Two gaps remain. Currency is unknown, with only local currency recorded, and its observed tenor of 5-15 years is longer than the 3-year deal, though that is not a stated limit. The analyst should confirm US dollar lending and short tenor."
+},
+"gr-00275": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"rationale": "ADB is the closest fit in the trace: it co-arranged a $15M green loan in December 2024 so TBS Energi Utama could buy Electrum e-motorcycles and build battery-swap stations in Indonesia. Its stated mandate allows US dollar financing and nonsovereign debt up to $20M, which covers this ticket. Tenor is the open point, since its recorded tenor is at least 7 years against the deal's 3, so the analyst should confirm it would lend shorter."
+},
+"gr-00276": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII is marked eligible with 2 Indonesia deals in 2024, debt use, and a model-tagged $5M investment in ARC Ride, a Kenyan battery-as-a-service business for electric two-wheelers, which is relevant sector evidence. The currency fit rests only on a category default for hard currency, not provider-specific evidence. Its observed tickets of $15M-$50M exceed this deal and tenor is unknown, so ticket, tenor and dollar lending all need confirming."
+},
+"gr-00277": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO is marked eligible with 4 Indonesia deals, 11 senior debt deals (2014-2026), desk research citing US dollars, and observed tickets of $2.8M-$16.2M that cover this slot. There is no sector evidence (recorded sectors are mini-grids, solar home systems and utility renewables). Its observed tenor of 7-18 years is longer than the 3-year deal, so the analyst should confirm e-mobility appetite and short tenor and check the EDFI exclusion list by hand."
+},
+"gr-00278": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund is marked eligible with 9 Indonesia deals, 23 senior debt deals, and observed tickets of $970k-$26M that cover this slot. Sector evidence is missing (recorded sectors are power and utility renewables), and tenor is unknown. Currency fit rests only on a category default for hard currency, so the analyst should confirm US dollar lending, two-wheeler appetite and 3-year tenor."
+},
+"gr-00279": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"rationale": "DFC is marked eligible with 15 Indonesia deals, 15 senior debt deals, and a wide observed ticket range of $1.3M-$260M that includes this slot. There is no sector evidence (recorded sectors are climate-smart agriculture and power), and tenor is unknown. Currency rests on a category default rather than provider data, so sector, tenor and US dollar lending need confirming."
+},
+"gr-00280": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC is marked eligible on geography and instrument: past deals show 120 deals in Indonesia (2000-2025) and 83 direct equity deals. There is no evidence on battery swapping or electric two-wheelers; its recorded sectors include electric buses and electric cars and fleets, but not this sector. The analyst should confirm sector appetite and check by hand the weapons and tobacco exclusions and a file note on quasi-equity; currency, ticket size and tenor cannot be assessed until the deal defines them."
+},
+"gr-00281": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO is marked eligible on geography and instrument, with 19 recorded deals in Indonesia (2015-2025). Its direct equity evidence is thin: only one recorded deal, in 2021. There is no sector evidence (recorded sectors are solar, power, efficiency and mini-grids), so the analyst should confirm e-mobility appetite and check the real estate and financial sector exclusions; currency, ticket and tenor are unresolved on the deal side."
+},
+"gr-00282": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"rationale": "Finnfund is one of the better-evidenced fits. It has 6 deals in Indonesia (2012-2025) and 3 direct equity deals (2020-2023), and desk research lists 'E-Mobility' as a sector, though at medium confidence and not human-validated. Its only restriction excludes grants and technical assistance, which does not affect an equity slot; the analyst should confirm that the e-mobility focus extends to two-wheeler battery swapping and check fit once currency, ticket and tenor are set."
+},
+"gr-00283": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund is marked eligible on geography and instrument, with 9 Indonesian deals (2004-2024) and 13 direct equity deals in its record. There is no sector evidence; its recorded sectors are power and utility-scale renewables only, so fit with battery swapping is unestablished. The analyst should confirm sector appetite; currency, ticket and tenor await deal definition."
+},
+"gr-00284": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG is marked eligible on geography and instrument, with 4 deals in Indonesia (2023-2025) and 8 direct equity deals (2022-2025). It is restricted to emerging and developing countries on the OECD list. Sector evidence is missing (recorded sectors are power and mini-grids), so the analyst should confirm e-mobility appetite, confirm Indonesia's status on that list, and check the Basel Convention waste-trade exclusion by hand, which may matter for battery handling."
+},
+"gr-00285": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"rationale": "DFC is marked eligible on geography and instrument, with 15 recorded Indonesian deals (2007-2024). Direct equity evidence is limited to 3 deals (2022-2023). There is no sector evidence (recorded sectors are climate-smart agriculture and power), so the analyst needs to confirm appetite for two-wheeler battery swapping as well as currency, ticket and tenor once the deal resolves them."
+},
+"gr-00286": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII has the most direct sector evidence: a $5 million investment in ARC Ride, a Kenyan battery-as-a-service model for electric two-wheelers. That evidence comes from a model tag at medium confidence and is not human-validated. It also has 2 deals in Indonesia (2024) and 4 direct equity deals (2015-2024); the analyst should validate the sector tag and confirm currency, ticket and tenor once the deal defines them."
+},
+"gr-00287": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02533",
+"provider": "Swedfund",
+"rationale": "Swedfund is marked eligible on geography and instrument, with 6 deals in Indonesia (2021-2025). Direct equity support rests on a single 2024 deal, and there is no sector evidence at all. Its mandate limits it to developing countries as defined by OECD/DAC, so the analyst should confirm Indonesia qualifies, confirm sector appetite, and check the fossil fuel and EDFI exclusions by hand; currency, ticket and tenor are unresolved."
+},
+"gr-00288": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII's mandate explicitly covers battery swapping and electric two-wheelers (including a $5m debt deal into ARC Ride's BaaS swap network), lists Indonesia as an observed market with Southeast Asia in its stated geography, and records debt instruments with hard currency as the default. The main gap is ticket size: observed senior debt deals sit at roughly $15M-$50M, above this $5M-$10M slot, though the ARC Ride precedent and the observed-not-stated nature of that range make it a soft concern rather than a bar."
+},
+"gr-00289": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-00242",
+"provider": "Bank Negara Indonesia (BNI)",
+"rationale": "BNI's recorded mandate covers Indonesia, senior debt, US dollar lending (a USD 14M solar project loan) and the electric two-wheeler sector, so a $5M-$10M, 3-year USD loan falls within its observed scope. Fit is not higher because its e2w evidence is retail BNI Fleksi consumer credit rather than corporate or infrastructure lending to a battery-swapping operator, and the only tenor evidence (up to 3 years) comes from that retail product."
+},
+"gr-00290": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"rationale": "ADB matches the deal closely on sector, geography, instrument, currency and ticket size: it co-financed a USD15m green loan for TBS Energi Utama's Electrum e-motorcycles and battery-swap stations in Indonesia with a $5m share, and its stated nonsovereign debt limit of $20m covers a $5M\u2013$10M USD loan. The main risk is tenor, since medium-confidence desk research says its typical tenor is 7 years or longer for corporate loans, so a 3-year loan would sit below its usual range and needs confirming."
+},
+"gr-00291": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO has a well-documented debt track record, 19 recorded deals in Indonesia, explicit USD lending capability, and an energy mandate covering off-grid and efficiency solutions, so it is a plausible lender for a $5M-$10M, 3-year USD facility. The mandate does not specifically mention e-mobility or battery swapping, and the only recorded ticket range applies to fund equity rather than debt, so sector fit and debt sizing are unconfirmed rather than excluded."
+},
+"gr-00292": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"rationale": "OeEB's stated mandate allows near-market USD debt with tenors up to 15 years in developing and emerging markets outside the EU, so a 3-year USD loan in Indonesia fits on currency, tenor, instrument and geography. The sector match is less direct: the recorded focus is renewable energy, energy efficiency and SMEs, and nothing names e-mobility or battery swapping, though nothing in the exclusions rules it out and the ticket size is unconstrained in the record."
+},
+"gr-00293": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01867",
+"provider": "Abu Dhabi Fund for Development",
+"rationale": "ADFD's mandate records concessional senior loans of USD 5-15M per project, which covers the $5-10M debt slot, and allows global geography with a specific Indonesia tag. It also allows hard-currency (USD) lending and tenors up to 20 years. The sector evidence is limited to renewable power, so e-mobility battery swapping is adjacent rather than confirmed, and that gap tempers the score rather than ruling the provider out."
+},
+"gr-00294": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-05971",
+"provider": "STANDARD CHARTERED BANK",
+"rationale": "Standard Chartered Indonesia's mandate allows Indonesian geography (medium-confidence interview), debt instruments (medium-confidence interview) and EV/mobility lending (a low-confidence interview note that they want to do more EV lending), all consistent with this battery-swapping debt slot. Nothing in the mandate excludes the slot, but the USD capability is only a low-confidence category prior and no ticket-size or tenor limits are recorded, so the fit is plausible rather than confirmed."
+},
+"gr-00295": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-00391",
+"provider": "Japan Bank for International Cooperation (JBIC)",
+"rationale": "JBIC's recorded mandate allows debt (high-confidence stated two-step and senior loans), covers emerging markets and Asia with Indonesia specifically tagged, and includes climate and environmental projects broadly under GREEN, which plausibly extends to e-mobility battery swapping. There is no recorded exclusion on US dollar lending, the $5M to $10M ticket, or the 3-year tenor, but the mandate evidence centres on power and renewables rather than transport, so sector fit is inferred and only moderately strong."
+},
+"gr-00296": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII's mandate records battery swapping (ARC Ride, Battery Smart) and electric two-wheelers as allowed sectors, and lists Indonesia (2 recorded deals in 2024) and South East Asia as stated geographies. Direct equity is an observed instrument, with deals such as $15m in TI Clean Mobility and an observed equity ticket range of roughly $10m\u2013$99m, so it could plausibly fill a direct equity slot subject to deal size."
+},
+"gr-00297": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-00852",
+"provider": "ADB Ventures",
+"rationale": "ADB Ventures' recorded portfolio shows battery-swapping (Tiger New Energy), e-two-wheelers (Selex Motors) and Indonesian EV logistics (Blitz), and its mandate describes it as a patient venture and seed equity investor across 18+ Asian countries. Sector, geography and direct-equity instrument all match on medium-confidence desk research. Ticket size, stage and currency are not recorded, so they leave the fit open rather than counting against it."
+},
+"gr-00298": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"rationale": "Finnfund's mandate explicitly allows E-Mobility, and it has six recorded deals in Indonesia, so battery swapping for electric two-wheelers falls within its sector and geography. It also has three recorded direct equity deals (roughly $0.6M\u2013$7M) from 2020-2023, which supports filling a direct equity slot, though the desk research emphasizes loans and mezzanine."
+},
+"gr-00299": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-03354",
+"provider": "Suzuki Global Ventures",
+"rationale": "Suzuki Global Ventures has a stated record of direct equity investment in Indonesian mobility, including movus technologies' 2026 Series B, and its investment fields explicitly list sustainability/mobility and carbon neutrality, which fits battery swapping for electric two-wheelers. Its ticket size is not recorded and its home market is Japan, but neither of these rules it out of a direct equity slot in Indonesia."
+},
+"gr-00300": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-00853",
+"provider": "Openspace Ventures",
+"rationale": "Openspace Ventures is a Singapore-based Southeast Asia VC whose record describes it as a pure equity provider. It has also backed MAKA Motors, an Indonesian electric-motorcycle maker, and Ampd Energy in battery storage, so electric two-wheelers, Indonesia and direct equity all line up with this slot. The fit falls short of top marks only because battery swapping itself has no recorded deal and the Philippines home-market tag and on-lending label are low-confidence, but neither excludes the deal."
+},
+"gr-00301": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01136",
+"provider": "InfraCo Asia",
+"rationale": "InfraCo Asia's recorded mandate explicitly allows E-Mobility and Battery/Storage, covers southeast Asia (ASEAN, with an Indonesia relevance tag), and lists direct equity and quasi-equity tickets of USD 5-25m, which matches a direct equity slot for Indonesian electric two-wheeler battery swapping. Confidence is tempered because the Indonesia signal is model-derived, the record is unverified, and the deal size is not given to check against the ticket range."
+},
+"gr-00302": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"rationale": "ADB's record covers this deal's sector and market: it co-financed TBS Energi Utama's Electrum e-motorcycles and battery-swap stations in Indonesia in December 2024, and its mandate allows direct equity (via Japan-funded trust funds) with nonsovereign equity tickets noted at up to $10m. The score is held below the top because its observed EV and battery-swap deals in this space were debt rather than equity, and the equity allowance rests on medium-confidence dossier and trust-fund evidence."
+},
+"gr-00303": {
+"type": "grounding",
+"dataroom": "oyika",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-03434",
+"provider": "ORZON Ventures",
+"rationale": "ORZON Ventures has observed direct equity deals, including leading SLEEK EV's Pre-Series A to electrify Southeast Asian two-wheelers, which matches both the sector and the instrument closely. Its geography covers Thailand and broader Southeast Asia, with a low-confidence model tag for Indonesia, so the Indonesia fit is plausible but not yet confirmed by a recorded deal there."
+},
+"gr-00304": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO is eligible, with strong Bangladesh evidence from past deals (41 recorded deals, 2013-2026) and desk research showing it does US dollars and backs C&I solar, though the solar example cited is in Indonesia. Direct equity rests on a single recorded deal from 2021, and there is no evidence on whether it does a $3.5M ticket. The analyst should confirm ticket size and check by hand the noted exclusions (real estate, financial sector, the Ventures Program's China exclusion)."
+},
+"gr-00305": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC is eligible, with deep past-deal evidence: 99 recorded deals in Bangladesh and 83 direct equity deals, with a $3.5M ticket inside its observed $2.7M-$49.7M range (an observed range, not a stated limit). There is no evidence that it covers this deal's sectors, since recorded sectors include electric buses and cars but not three-wheelers or C&I solar. Currency evidence is also missing, with only local currency recorded, so the analyst should confirm sector fit and US dollar appetite."
+},
+"gr-00306": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund is eligible, backed by 16 recorded deals in Bangladesh, 13 direct equity deals, and desk research citing $1-50M tickets across equity and debt with a renewables focus, which covers $3.5M. Sector support is for distributed and utility power, and the cited quote is about an Indian renewable energy investment, so fit with e-three-wheelers and EV charging is not shown. US dollar fit is only a low-confidence category default, so the analyst should confirm currency and sector coverage."
+},
+"gr-00307": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-00110",
+"provider": "ME SOLshare",
+"rationale": "ME SOLshare is eligible, with the closest sector match: it is tagged for electric three-wheelers through its PAYG lithium-ion battery leasing model, and it has 5 recorded Bangladesh deals. Its 2 recorded direct equity deals are undated and medium confidence. There is no evidence on currency or ticket size, so the analyst would need to confirm both, including whether it can deploy $3.5M in US dollars."
+},
+"gr-00308": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO is eligible, with 7 recorded Bangladesh deals, 4 direct equity deals (2020-2025), and desk research confirming US dollars. There is no evidence on this deal's sectors, as recorded sectors are mini-grids, solar home systems and utility-scale renewables. Its observed tickets of $4.5M-$14.6M sit above $3.5M (observed, not a limit), so the analyst should confirm sector, ticket size and the EDFI exclusion list check."
+},
+"gr-00309": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-00136",
+"provider": "bKash Limited",
+"rationale": "bKash is eligible on the basis of 3 recorded Bangladesh deals and 3 direct equity deals, all from 2013-2019. Its sector support comes from a regulator's rule extending green finance targets to NBFIs, not from any shown activity in e-mobility or solar. Currency and ticket size are both missing, so the fit leans heavily on generic and dated evidence and needs direct confirmation."
+},
+"gr-00310": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG is eligible, with 7 recorded Bangladesh deals, 8 direct equity deals (2022-2025), and desk research confirming US dollars. Its sector support covers captive power and stand-alone solar but not explicitly e-mobility. Bangladesh should fall within its emerging-markets-only restriction (OECD list). Its observed tickets of $4.8M-$18.8M are above $3.5M (not a stated limit), so the analyst should confirm ticket size and e-mobility appetite."
+},
+"gr-00311": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-00107",
+"provider": "Grameen Shakti",
+"rationale": "Grameen Shakti is eligible, with a C&I solar tag supported by its 850+ rooftop solar installations and 3 recorded Bangladesh deals, all undated. Direct equity rests on a single undated recorded deal. Currency and ticket size are missing, so the analyst must confirm whether it can provide a $3.5M US dollar equity ticket."
+},
+"gr-00312": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO is eligible on geography and instrument, citing 41 recorded deals in Bangladesh from 2013 to 2026 and recorded debt deals in 2021. Its sector support is medium-confidence desk research about a C&I solar platform in Indonesia, not Bangladesh, and nothing covers the three-wheeler or EV charging lines. Ticket size, tenor and currency have no evidence, so the analyst should confirm that a $1.2M, 2-year loan is in range and check by hand that the financial-sector exclusion does not apply to this deal."
+},
+"gr-00313": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC's best evidence is geography: 99 recorded deals in Bangladesh from 2000 to 2026. Its debt evidence rests on only 2 undated deals, and a 13-year loan cited in an interview suggests a 2-year tenor sits within its range. There is no sector evidence for three-wheelers, EV charging or C&I solar, and its recorded tickets of $10.5M to $150M are well above $1.2M, though that is an observed range rather than a stated limit, so sector appetite and the minimum ticket both need confirming."
+},
+"gr-00314": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-00045",
+"provider": "BRAC Bank PLC",
+"rationale": "BRAC Bank is eligible on Bangladesh and debt, based on 5 recorded deals in Bangladesh and 4 debt deals from 2022 to 2024. The sector link is low-confidence and indirect: an undated quote on a EUR 60M EIB green credit line to BRAC Bank for green transportation lending. Ticket size, tenor and currency have no evidence and need confirming."
+},
+"gr-00315": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-00110",
+"provider": "ME SOLshare",
+"rationale": "ME SOLshare has the closest sector match, with a model tag tying it to electric three-wheelers through its PAYG lithium-ion battery leasing model. Its geography and debt evidence is thin: 5 undated deals in Bangladesh and only 1 undated debt deal. Ticket size, tenor and currency have no evidence, so the analyst should confirm it actually provides $1.2M debt to third parties."
+},
+"gr-00316": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-00050",
+"provider": "Dutch-Bangla Bank PLC",
+"rationale": "Dutch-Bangla Bank fits on geography and debt from 2 recorded 2024 deals. Its sector support comes from a Bangladesh Bank rule requiring a minimum share of green term loans, which is general rather than evidence of appetite for these specific sectors. Ticket size, tenor and currency have no evidence and need confirming."
+},
+"gr-00317": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-00051",
+"provider": "Eastern Bank PLC",
+"rationale": "Eastern Bank fits on geography and debt from 2 recorded 2025 deals. Its sector fit rests on the general Bangladesh Bank green-finance rule rather than any deal in e-mobility or solar. Ticket size, tenor and currency have no evidence, so the analyst should confirm all three directly."
+},
+"gr-00318": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-00139",
+"provider": "Bangladesh Infrastructure Finance Fund Limited (BIFFL)",
+"rationale": "BIFFL is eligible on geography and debt from 2 recorded deals from 2024 to 2026. Its sector support comes from the Bangladesh Bank rule that applies green-finance targets to non-bank financial institutions, not from specific deals in these sectors. Ticket size, tenor and currency have no evidence, so the analyst should check whether a $1.2M, 2-year loan fits."
+},
+"gr-00319": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "full",
+"provider_key": "TARA-00107",
+"provider": "Grameen Shakti",
+"rationale": "Grameen Shakti has a C&I solar sector link through a model tag citing 850+ rooftop solar systems (10 MWp). Its geography and debt evidence is thin: 3 undated deals in Bangladesh and 1 undated debt deal. Ticket size, tenor and currency have no evidence, so the analyst should confirm it lends at this size and tenor to third parties."
+},
+"gr-00320": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"rationale": "ElectriFI's stated mandate explicitly allows equity, quasi-equity and junior/senior debt, and its global window covers all emerging markets, with Bangladesh named as an active country by desk research and GAIA data. Its clean energy access focus fits C&I solar and plausibly EV charging and e-mobility, and the default is hard-currency USD, though the record has no ticket-size range against which to check the $3.5M direct equity slot."
+},
+"gr-00321": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02254",
+"provider": "IFU (Denmark)",
+"rationale": "IFU is recorded with two 2025 deals in Bangladesh and six observed equity deals, and its desk-researched sector preference for renewables and green transition covers C&I solar and, plausibly, EV charging and electric three-wheelers. A $3.5M direct equity ticket in US dollars matches its hard-currency default, though the record gives no ticket-size bounds and does not explicitly address e-mobility, so those points are worth confirming."
+},
+"gr-00322": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund has a well-documented Bangladesh track record, including 16 recorded deals and a direct equity stake in Mutual Trust Bank, and its Asia team explicitly covers Bangladesh. It does direct equity at TopCo and project level with a renewables/solar focus, and the $3.5M USD ticket sits inside its stated $1-50M range, though slightly below its observed direct-equity range of about $4.6-23M and with no recorded e-mobility or charging activity."
+},
+"gr-00323": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG has a strong recorded record in Bangladesh (7 deals), takes direct equity (8 observed deals), and accepts US dollars, and its renewables and captive-power focus covers the C&I solar component, though e-mobility and EV charging are not explicitly in its recorded sectors. The $3.5M ticket sits somewhat below the observed equity range of about $4.8M\u2013$18.8M, but that range describes past deals rather than a stated limit, so it only lowers fit modestly."
+},
+"gr-00324": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"rationale": "Finnfund has three recorded equity deals between 2020 and 2023, with an observed range of about $0.6M to $7.0M, so the $3.5M direct equity ticket sits inside its demonstrated band. Its recorded sectors include e-mobility and solar, and its geography covers Asia with a model tag for Bangladesh, though it has no recorded Bangladesh deals and no explicit EV-charging or commercial-and-industrial solar focus, which is why the score is not higher."
+},
+"gr-00325": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC's mandate explicitly allows direct equity, Bangladesh (99 recorded deals), and the deal's sectors: distributed/captive renewables, energy efficiency, and e-mobility fleet structures. The $3.5M ticket sits near the low end of IFC's observed equity range (10th percentile about $2.7M), and USD is clearly supported, so fit is good but the small ticket size tempers the score."
+},
+"gr-00326": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01056",
+"provider": "BII (British International Investment)",
+"rationale": "BII's mandate explicitly covers Bangladesh (19 recorded deals), direct equity, and all three deal sectors: e-three-wheelers, EV charging and C&I solar. The $3.5M ticket is below its observed equity range of roughly $10\u201399M, but a $3.5M equity commitment to Vecmocon shows it does write cheques this size, and USD hard currency is its default."
+},
+"gr-00327": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-00398",
+"provider": "Marubeni Ventures",
+"rationale": "Marubeni Ventures has a recorded deal in Bangladesh and observed early-stage equity deals (3 in 2019-2021), and its cleantech focus on distributed energy fits EV charging and C&I solar. A $3.5M USD direct equity ticket is plausible for a corporate VC, though the currency support is only an imputed category default and the sector signals are low-confidence."
+},
+"gr-00328": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"rationale": "ElectriFI's stated mandate covers senior and junior debt for clean energy access across all emerging markets, and Bangladesh is specifically recorded as an active geography, so a $1.2M two-year debt slot fits its instruments and reach. The recorded sector evidence centres on power/renewables, which clearly covers C&I solar and plausibly EV charging; the electric three-wheeler component and local-currency availability are unconfirmed, so fit is high but not certain."
+},
+"gr-00329": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-00001",
+"provider": "IDCOL (Infrastructure Development Company Limited)",
+"rationale": "IDCOL is a Bangladesh-based government-owned renewable energy financier, and its observed mandate allows debt (including senior term loans) and sectors that cover C&I rooftop solar, battery charging stations and solar-powered transportation, which align with the electric three-wheeler, EV charging and C&I solar components. Ticket size and tenor limits are not recorded, so the $1.2M, 2-year slot is not contradicted, though its on-lending model and preference for longer-term concessionary loans leave some uncertainty about the structure."
+},
+"gr-00330": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-00066",
+"provider": "Pubali Bank Limited",
+"rationale": "Pubali Bank is a Bangladesh-domiciled commercial bank with observed senior debt lending, a regulatory green-finance mandate, and access to Bangladesh Bank green refinance schemes covering renewable energy and energy efficiency, which fits C&I solar and plausibly EV charging and electric three-wheelers. A $1.2M, 2-year local-currency loan is within a universal bank's normal ticket and tenor range, and no exclusions or size limits are recorded, though e-mobility is not explicitly named in the mandate."
+},
+"gr-00331": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-00047",
+"provider": "City Bank PLC",
+"rationale": "City Bank PLC is a Bangladesh commercial bank that on-lends NDB and Bangladesh Bank green refinance funds as senior debt into clean energy, energy efficiency and e-mobility, with tags covering C&I solar and electric two-wheelers, so this deal's geography, sectors and debt instrument all match. The only ticket and tenor evidence comes from a retail bike-loan product (up to BDT 10 lac, 24+ months), which says nothing either way about a $1.2M 2-year facility and is not grounds for rejection, though local-currency (BDT) lending is likely."
+},
+"gr-00332": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund has 16 recorded Bangladesh deals and 23 senior debt deals, and its observed debt tickets run from about $0.97M to $26M, so a $1.2M loan sits at the low end but within range. Its sector record centres on renewables, so the commercial and industrial solar component fits better than the e-three-wheelers and EV charging, and the short 2-year tenor and the currency still need confirming."
+},
+"gr-00333": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-00139",
+"provider": "Bangladesh Infrastructure Finance Fund Limited (BIFFL)",
+"rationale": "BIFFL is a Bangladesh-based NBFI whose recorded mandate allows debt and senior debt, including long-term loans to commercial and industrial rooftop solar, so it matches the deal's geography, instrument and C&I solar component. Nothing on record covers electric three-wheelers or EV charging, BIFFL's focus is long-term local-currency infrastructure lending that may sit awkwardly with a 2-year tenor, and no ticket-size limits are recorded, which tempers the fit score but does not rule it out."
+},
+"gr-00334": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-02387",
+"provider": "OeEB",
+"rationale": "OeEB's stated mandate covers debt in USD for private-sector renewable energy and energy-efficiency projects in emerging markets outside the EU, which includes Bangladesh, and a 2-year tenor sits well within its 15-year ceiling. No recorded exclusion applies, but the record gives no minimum ticket and much of its lending runs through financial-institution credit lines, so a $1.2M direct loan may be small or need an intermediary."
+},
+"gr-00335": {
+"type": "grounding",
+"dataroom": "solshare",
+"slot": "instr:debt",
+"system": "llm_judge",
+"provider_key": "TARA-02276",
+"provider": "Islamic Development Bank (IsDB)",
+"rationale": "IsDB's recorded mandate allows debt, including senior project-level debt. It also allows renewable generation such as solar (covering the C&I solar component), and Bangladesh is tagged at p=0.94, though only by a low-confidence model tag. The 2-year tenor sits within the 20-year maximum and no Shariah exclusion applies, but the e-mobility components are not explicitly covered, the stated focus is long-term lending, and $1.2M may be small for an MDB, so the fit is moderate rather than strong."
+},
+"gr-00336": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "full",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC fits on geography, instrument and tenor: 104 recorded Vietnam deals, 350 senior debt deals, and a stated mandate of loans \"typically for seven to 12 years,\" which covers the 8-year tenor. There is no evidence on C&I solar or storage, and its recorded tickets ($10.5M to $150M) sit well above the $3M slot, though that is an observed range, not a limit. The analyst should confirm sector appetite, whether a $3M ticket is feasible, and the deal currency."
+},
+"gr-00337": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO has 24 recorded Vietnam deals, desk research ties it to C&I solar through backing of the BECIS platform, and it acted as senior lender on Pakistani PV projects. That sector evidence is medium confidence and concerns Indonesia, not Vietnam, and there is no evidence on ticket size or tenor. The analyst should confirm $3M and 8-year fit, the currency, and check the exclusion list by hand."
+},
+"gr-00338": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "full",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund is one of the better-evidenced fits: 13 Vietnam deals, 23 senior debt deals, and a recorded ticket range of $970k to $26M that includes $3M. Its sector match is only distributed and utility power in general, and the quoted evidence is an Indian renewables investment. There is no tenor evidence, so the analyst must confirm 8-year lending, C&I and storage appetite, and the currency."
+},
+"gr-00339": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "full",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"rationale": "DFC has 11 Vietnam deals, 15 senior debt deals, and a recorded ticket range of $1.3M to $260M that includes $3M. Its sector support comes from a medium-confidence desk research line about financing renewables and infrastructure generally. There is no tenor evidence, so the analyst should confirm 8-year terms, appetite for C&I solar and storage, and the currency."
+},
+"gr-00340": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "full",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG has 11 Vietnam deals and 15 senior debt deals, and desk research lists captive power and stand-alone solar among its sectors, which is relevant to behind-the-meter assets. Its recorded tickets ($20.5M to $50M) are far above $3M, though that is an observed range, not a limit, and there is no tenor evidence. The analyst should confirm small-ticket and tenor fit, the currency, and that Vietnam qualifies under its OECD emerging-markets restriction."
+},
+"gr-00341": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "full",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"rationale": "Proparco's fit rests mainly on 10 recorded Vietnam deals and 24 senior debt deals. There is no sector evidence for C&I solar or storage, and its recorded tickets ($8.9M to $42.9M) exceed $3M. Tenor is also unknown, so the analyst would need to confirm sector, ticket, tenor and currency, and check its exclusion list."
+},
+"gr-00342": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "full",
+"provider_key": "TARA-01746",
+"provider": "VPBank (Vietnam Prosperity Commercial JSB)",
+"rationale": "VPBank is a domestic lender with 7 recorded Vietnam deals, but its other support is weak. The sector support is a regulatory rule on environmental risk assessment rather than a C&I solar mandate, and the senior debt support comes from an \"On-Lending\" financing-model field. Its recorded tickets ($81M to $180M) are far above $3M and tenor is unknown, so the analyst should confirm direct project lending, ticket, tenor and currency."
+},
+"gr-00343": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "full",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO matches several hard terms. It has 7 Vietnam deals and 11 senior debt deals, and its recorded ticket range of $2.8M to $16.2M includes $3M. Desk research cites 7 to 18 year tenors (off-grid 7-12, on-grid 12-18), which covers 8 years. There is no evidence on C&I solar or storage, so the analyst should confirm sector appetite and currency, and check the EDFI exclusion list."
+},
+"gr-00344": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC fits on geography, instrument and ticket: past deals show 104 deals in Vietnam and 83 direct equity deals, and the $8M ticket sits inside its observed $2.7M\u2013$49.7M range (an observed range, not a stated limit). There is no evidence on C&I solar or storage; its recorded sectors are areas like energy efficiency, e-mobility and green buildings, so the sector fit is unconfirmed. The analyst should confirm sector appetite and hand-check the weapons and tobacco exclusions. Currency and tenor are unresolved on the deal side."
+},
+"gr-00345": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01188",
+"provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+"rationale": "FMO has the most direct sector evidence: desk research (medium confidence) says it backs the regional C&I solar platform BECIS through a joint USD50m facility and a December 2024 equity round. Past deals show 24 deals in Vietnam but only 1 recorded direct equity deal (2021), and there is no evidence on ticket size. The analyst should confirm that it does direct equity at $8M and check the real estate and financial sector exclusions."
+},
+"gr-00346": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG is a well-evidenced fit: 11 deals in Vietnam, 8 direct equity deals from 2022 to 2025, and an observed ticket range of $4.8M\u2013$18.8M that covers $8M. Desk research lists captive power and stand-alone solar under its power focus, which is close to C&I solar but does not name storage. Its emerging-markets-only restriction (OECD list) should be checked for Vietnam, along with the Basel Convention waste exclusion."
+},
+"gr-00347": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02254",
+"provider": "IFU (Denmark)",
+"rationale": "IFU has 6 deals in Vietnam and 6 direct equity deals, all in 2025, and desk research notes a preference for renewables, which supports the power sector only at a general level. There is no evidence on ticket size, so the $8M size is unverified. The analyst should confirm ticket range and specific interest in C&I solar with storage."
+},
+"gr-00348": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO fits on geography, instrument and ticket: it has 7 Vietnam deals and 4 direct equity deals, and $8M sits within its observed $4.5M\u2013$14.6M range, though that range rests on only 4 deals. There is no sector evidence; its recorded sectors are mini-grids, solar home systems and utility-scale renewables, not C&I solar or storage. The analyst should confirm sector appetite and the EDFI exclusion list."
+},
+"gr-00349": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund has evidence on every resolved field, with no assumptions flagged. It has 13 Vietnam deals and 13 direct equity deals, and $8M falls within its observed $4.6M\u2013$23.2M ticket range (based on 5 deals). The sector support comes from a quote about a $100M investment in an Indian renewable energy company, which is general renewables rather than C&I solar or storage specifically. That specific fit is worth confirming."
+},
+"gr-00350": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-01063",
+"provider": "Proparco",
+"rationale": "Proparco's fit rests mainly on geography: it has 10 Vietnam deals from 2022 to 2024. It has only 2 undated direct equity deals, and there is no evidence on sector or ticket size; its recorded sectors are off-grid, efficiency and utility-scale. The analyst would need to confirm C&I solar/storage appetite, an $8M equity ticket, and its exclusion list."
+},
+"gr-00351": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "full",
+"provider_key": "TARA-02166",
+"provider": "Finnfund",
+"rationale": "Finnfund is the weakest fit on the evidence. It has 4 Vietnam deals (most recent 2022) and 3 direct equity deals, with no sector evidence; its recorded sectors are off-grid, efficiency and e-mobility. Its recorded tickets of $605.7k\u2013$7M fall below the $8M ask, though that is an observed range, not a limit. The analyst should confirm it can write $8M of equity and that it does C&I solar."
+},
+"gr-00352": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "llm_judge",
+"provider_key": "TARA-02594",
+"provider": "U.S. International Development Finance Corporation (DFC)",
+"rationale": "DFC has 11 recorded deals in Vietnam (2020-2024), 15 recorded senior debt deals, and a stated preference for climate-linked renewables financing, so the slot fits its geography, instrument and sector. The $3M ticket sits inside its observed senior-debt range of about $1.3M to $260M, though near the low end, and no tenor or currency constraint in the mandate rules out an 8-year loan."
+},
+"gr-00353": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "llm_judge",
+"provider_key": "TARA-02813",
+"provider": "Vietnam \u2013 VEPF",
+"rationale": "VEPF is a Vietnamese state fund whose mandate covers C&I solar, with a rooftop factory solar project as precedent, and energy-saving technologies. It makes concessional senior project loans of up to 10 years, so a $3M, 8-year Vietnam senior debt slot fits. Storage is not named explicitly, ticket-size limits are unknown and currency capability is only imputed, so the fit is strong but not certain."
+},
+"gr-00354": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "llm_judge",
+"provider_key": "TARA-01949",
+"provider": "Asian Development Bank",
+"rationale": "ADB's recorded mandate covers C&I solar (the Buskowitz rooftop deal and interview notes), Vietnam (a recorded deal and the $135M climate loan), and senior debt. The 8-year tenor falls inside its 7-to-15+ year range. The $3M ticket is within the \u2264$20M nonsovereign debt line, though it is small next to observed ADB deals and behind-the-meter storage is not explicitly recorded, so the fit is good rather than certain."
+},
+"gr-00355": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "llm_judge",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund's mandate fits the deal: it has 13 recorded deals in Vietnam with a Bangkok-led team covering the country, a stated renewables and solar focus, and 23 observed senior debt deals. The $3M ticket falls inside both the observed senior debt range (~$1M-$26M) and the stated $1-50M check size. The main uncertainties are that the evidence centres on utility-scale renewables rather than C&I or behind-the-meter storage, and that the 8-year tenor is not recorded."
+},
+"gr-00356": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "llm_judge",
+"provider_key": "TARA-01734",
+"provider": "Techcombank (Vietnam Technological and Commercial JSB)",
+"rationale": "Techcombank is a Vietnam-based commercial bank that offers senior debt and green loans, and its EIB-backed credit line explicitly expands lending to renewable energy and energy efficiency, which covers C&I solar with behind-the-meter storage. The 8-year tenor sits at the observed maximum (taken from vehicle loans) and no ticket-size limit is recorded, so tenor is a mild uncertainty rather than a disqualifier."
+},
+"gr-00357": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "llm_judge",
+"provider_key": "TARA-01993",
+"provider": "BIO",
+"rationale": "BIO has 11 recorded senior debt deals and 7 recorded deals in Vietnam, and the $3M ticket sits inside its observed senior debt range of about $2.8M\u2013$16.2M, though near the low end. C&I solar and behind-the-meter storage are not named in its sectors, but its stated interest in decentralized renewables supports the fit. The 8-year tenor fits the off-grid band (7\u201312 years) but not the 12\u201318 years listed for on-grid, so it should be checked."
+},
+"gr-00358": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "llm_judge",
+"provider_key": "TARA-06220",
+"provider": "ADB-Private Sector Window",
+"rationale": "The recorded mandate allows C&I solar (backed by a Bangladesh rooftop portfolio), Vietnam (the 50-MW TTC solar plant), senior debt under a stated mandate, and a 7\u201315 year tenor that covers the 8-year request. The mandate records no ticket size and no explicit behind-the-meter storage evidence, so the $3M amount, which looks small for a direct MDB loan, is the main uncertainty but not grounds to reject."
+},
+"gr-00359": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:senior_debt",
+"system": "llm_judge",
+"provider_key": "TARA-01053",
+"provider": "Vietnam Development Bank (VDB)",
+"rationale": "VDB is Vietnam's state development bank, and its mandate records senior debt, renewable energy (including solar project finance) and energy efficiency lending in Vietnam, so it fits this deal's geography, instrument and sector. The 8-year tenor sits within the recorded 15-year maximum, and the lack of a recorded ticket size and the only imputed currency stance (C&I behind-the-meter is close to, but not the same as, utility-scale RE) temper confidence but do not exclude it."
+},
+"gr-00360": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02087",
+"provider": "DEG",
+"rationale": "DEG's record covers every requirement of this slot: 11 observed deals in Vietnam, an OECD developing-country mandate that includes Vietnam, a stated preference for renewables including captive power, and 8 observed direct equity deals. The $8M ticket falls inside its observed direct-equity range of $4.8M\u2013$18.8M, no exclusion applies, and the only gap is that behind-the-meter storage is not explicitly named in its sector notes."
+},
+"gr-00361": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02833",
+"provider": "SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital",
+"rationale": "SEACEF made a direct $10M equity investment in Nami Distributed Energy, a Vietnamese C&I rooftop solar company, in 2024, and its stated focus covers distributed energy in Vietnam. The $8M ticket sits inside its observed equity range of $6.8M\u2013$10M, and although behind-the-meter storage is not explicitly recorded, it falls within the distributed-energy and grid-management scope."
+},
+"gr-00362": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01062",
+"provider": "Norfund",
+"rationale": "Norfund has a strong recorded presence in Vietnam (13 observed deals and an Asia team covering the country) and a power and renewables mandate that includes solar. It also makes direct equity at both TopCo and project level, with an observed equity range of about $4.6M\u2013$23M that comfortably fits the $8M ticket, though C&I and behind-the-meter storage are not explicitly named in the mandate."
+},
+"gr-00363": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02271",
+"provider": "International Finance Corporation (IFC)",
+"rationale": "IFC's stated mandate explicitly covers renewable energy including distributed/captive energy solutions, and its desk research notes storage, with 104 recorded deals in Vietnam and Vietnam named as a target market. Direct equity is a core product (83 recorded equity deals), and the $8M ask falls within the observed 10th-90th percentile equity range of $2.7M-$49.7M, though it sits toward the lower end."
+},
+"gr-00364": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-01136",
+"provider": "InfraCo Asia",
+"rationale": "InfraCo Asia's desk research records equity and quasi-equity tickets of USD 5-25m, which covers the $8M direct equity slot. Its sector list includes captive power, stand-alone solar and battery/storage, and its stated geography covers southeast Asia, which includes Vietnam."
+},
+"gr-00365": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-02254",
+"provider": "IFU (Denmark)",
+"rationale": "IFU's recorded mandate covers renewables and the power sector, with six observed 2025 deals in Vietnam and six observed equity deals, which matches a direct equity slot in C&I solar and behind-the-meter storage. Ticket size and currency preferences aren't confirmed (currency is only a low-confidence category default), but nothing in the mandate rules out an $8M direct equity position."
+},
+"gr-00366": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-06300",
+"provider": "ElectriFI",
+"rationale": "ElectriFI's stated mandate explicitly allows equity and quasi-equity (high confidence), covers power/clean energy, and its global emerging-markets window plus confirmed activity in Vietnam fit a C&I solar and storage deal there. No ticket-size limits are recorded to test the $8M direct equity slot, and missing information is not grounds for rejection, so the fit is strong but unconfirmed on size."
+},
+"gr-00367": {
+"type": "grounding",
+"dataroom": "xsolar",
+"slot": "instr:equity",
+"system": "llm_judge",
+"provider_key": "TARA-00397",
+"provider": "Mitsui & Co.",
+"rationale": "Mitsui's mandate shows observed C&I solar equity in Southeast Asia: a share subscription in Indonesian developer Xurya, and up to US$100m via A-SIF into Philippine rooftop solar developer Buskowitz. Desk research also confirms it as an active Vietnam energy investor. Direct equity is a recorded instrument, and the coal-only exclusions do not touch this deal; the remaining gaps are no stated ticket-size range to confirm an $8M cheque and no explicit behind-the-meter storage tag."
+}
+}

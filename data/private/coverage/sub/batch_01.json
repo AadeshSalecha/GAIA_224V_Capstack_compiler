@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-02204",
+  "name": "Global Sustainable Future",
+  "category": "Asset Manager / Fund",
+  "home_market": null,
+  "website": null
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-DEEMFINANCE",
+  "name": "DEEM FINANCE LIMITED",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Tanzania",
+  "website": "www.deemfinance.co.tz"
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-JAMIIIMPACTFINANCIALSERVICES",
+  "name": "JAMII IMPACT FINANCIAL SERVICES LIMITED",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Tanzania",
+  "website": "www.jamii-impact.com"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-BRACUGANDA",
+  "name": "BRAC Uganda Bank Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Uganda",
+  "website": "https://www.bracugandabankltd.com"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-OPPORTUNITYUGANDA",
+  "name": "Opportunity Bank Uganda Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Uganda",
+  "website": "https://opportunitybank.co.ug"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-UGANDADEVELOPMENT",
+  "name": "Uganda Development Bank Limited",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Uganda",
+  "website": "https://www.udbl.co.ug"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-UGANDADEVELOPMENT-2",
+  "name": "Uganda Development Corporation",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Uganda",
+  "website": "https://www.udc.go.ug"
+ },
+ {
+  "canonical_id": "TARA-00334",
+  "name": "Sumitomo Life Insurance",
+  "category": "Insurance Company",
+  "home_market": "Japan",
+  "website": "https://www.sumitomolife.co.jp/english/"
+ },
+ {
+  "canonical_id": "TARA-00350",
+  "name": "Bank of Yokohama (Yokohama Bank)",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.boy.co.jp/e/index.html"
+ },
+ {
+  "canonical_id": "TARA-00352",
+  "name": "Fukuoka Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.fukuokabank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00357",
+  "name": "Bank of Kyoto (Kyoto Bank)",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.kyotobank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00358",
+  "name": "Iyo Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.iyobank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00360",
+  "name": "Hokkaido Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.hokkaidobank.co.jp/english/"
+ },
+ {
+  "canonical_id": "TARA-00362",
+  "name": "Akita Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.akita-bank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00366",
+  "name": "Kansai Mirai Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.kansaimiraibank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00367",
+  "name": "Kiraboshi Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.kiraboshibank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00368",
+  "name": "Higo Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.higobank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00372",
+  "name": "North Pacific Bank (Hokuyobank)",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.hokuyobank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00373",
+  "name": "Tomato Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.tomatobank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00389",
+  "name": "Mizuho Securities Co. Ltd.",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00666",
+  "name": "SAFCO Microfinance Company (Pvt) Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Pakistan",
+  "website": "https://safcomicrofinance.com.pk"
+ },
+ {
+  "canonical_id": "TARA-01512",
+  "name": "Energy Development Corporation (EDC)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://energy.com.ph"
+ },
+ {
+  "canonical_id": "TARA-01513",
+  "name": "Republic of the Philippines (Bureau of the Treasury)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://www.treasury.gov.ph"
+ },
+ {
+  "canonical_id": "TARA-01514",
+  "name": "Ayala Land Inc.",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://ayalaland.com.ph"
+ },
+ {
+  "canonical_id": "TARA-01515",
+  "name": "Citicore Energy REIT Corp. (CREIT)",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://creit.com.ph"
+ }
+]

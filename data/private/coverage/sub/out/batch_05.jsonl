@@ -1,0 +1,25 @@
+{"canonical_id": "TARA-01082", "clauses": []}
+{"canonical_id": "TARA-01218", "clauses": []}
+{"canonical_id": "TARA-01454", "clauses": []}
+{"canonical_id": "TARA-01845", "clauses": []}
+{"canonical_id": "TARA-01847", "clauses": [{"field": "sector", "polarity": "allows", "value_term": "sector:asset_finance", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Thuê tài chính máy móc thiết bị", "url": "https://acbleasing.com.vn/"}, {"field": "sector", "polarity": "allows", "value_term": "sector:cap_ice_moto_finance", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Thuê tài chính xe ô tô", "url": "https://acbleasing.com.vn/"}]}
+{"canonical_id": "TARA-01848", "clauses": []}
+{"canonical_id": "TARA-01849", "clauses": []}
+{"canonical_id": "TARA-01850", "clauses": []}
+{"canonical_id": "TARA-01851", "clauses": [{"field": "sector", "polarity": "allows", "value_term": "sector:asset_finance", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "có nhu cầu về máy móc thiết bị của nhà cung cấp", "url": "https://vinaleasing.com"}]}
+{"canonical_id": "TARA-03695", "clauses": []}
+{"canonical_id": "TARA-06029", "clauses": []}
+{"canonical_id": "TARA-06059", "clauses": []}
+{"canonical_id": "TARA-02205", "clauses": []}
+{"canonical_id": "TARA-00354", "clauses": []}
+{"canonical_id": "TARA-00356", "clauses": []}
+{"canonical_id": "TARA-00361", "clauses": []}
+{"canonical_id": "TARA-00364", "clauses": []}
+{"canonical_id": "TARA-00369", "clauses": []}
+{"canonical_id": "TARA-00374", "clauses": []}
+{"canonical_id": "TARA-00388", "clauses": [{"field": "sector", "polarity": "allows", "value_term": "sector:power_utility_scale_re", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "renewable energy plants such as solar, wind, and hydro", "url": "https://reene-energy.co.jp/en/"}]}
+{"canonical_id": "TARA-01618", "clauses": []}
+{"canonical_id": "TARA-01620", "clauses": []}
+{"canonical_id": "TARA-01828", "clauses": []}
+{"canonical_id": "TARA-06176", "clauses": []}
+{"canonical_id": "DHAMANA-TZ-CRDB", "clauses": [{"field": "geography", "polarity": "allows", "value_term": "geo:tanzania", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "the financial intermediary for the implementation of green financing in Tanzania", "url": "https://thecitizen.co.tz/tanzania/business/crdb-bank-secures-now-green-finance-accreditation-2696988"}, {"field": "ticket_usd", "polarity": "allows", "value_term": null, "value_min": null, "value_max": 250000000, "value_text": null, "slot": null, "year": null, "quote": "to the tune up to $250 million per single project funding proposal", "url": "https://thecitizen.co.tz/tanzania/business/crdb-bank-secures-now-green-finance-accreditation-2696988"}, {"field": "sector", "polarity": "allows", "value_term": "sector:adj_agri", "value_min": null, "value_max": null, "value_text": null, "slot": null, "year": null, "quote": "Proceeds from the bond will finance sustainable development initiatives including climate-smart agriculture", "url": "https://www.ifc.org/en/pressroom/2023/ifc-invests-in-crdb-banks-first-green-bond-to-finance-climate-fr"}]}

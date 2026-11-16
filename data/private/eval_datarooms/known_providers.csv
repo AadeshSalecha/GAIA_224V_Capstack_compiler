@@ -1,0 +1,68 @@
+dataroom,provider_name,relation,instrument,amount,year,source_file,quote
+XSolar,Wavemaker Partners,existing_investor,equity,,2026,01. XSolar - Investment Summary (Jun 2026).pdf,Wavemaker Partners (Southeast Asia early-stage VC) and co-investor Aiviet Ventures (Vietnam early-stage)
+XSolar,Aiviet Ventures,existing_investor,convertible note rolled into seed equity,102521 USD,2026,XSolar - Financial Model (Jun 2026).xlsx,AiViet Ventures' $102.5k was rolled into the Seed round
+XSolar,BO Holding,existing_investor,convertible note converted to equity,100156 USD,2026,XSolar - Financial Model (Jun 2026).xlsx,BO Holding converted in the same round (all convertible → equity 3/4/2026)
+XSolar,OCB Bank,existing_lender,senior debt (VND 900M project loan + VND 3bn credit line),VND 3.9bn (~USD 155K),2026,01. XSolar - Investment Summary (Jun 2026).pdf,~VND 3.9bn (~$155K) of facilities with OCB Bank (a VND 900M project loan plus a VND 3bn credit line)
+XSolar,ACB,in_discussion,collateralized project debt,,2026,01. XSolar - Investment Summary (Jun 2026).pdf,active engagement with ACB and OCB on collateralized project debt
+XSolar,Realize Impact,existing_lender,short-term loan,49742 USD,2025,XSolar - Financial Model (Jun 2026).xlsx,"REALIZE IMPACT 0.09 49.742 (short-term loans, balance 31/12/2025)"
+XSolar,XSolar Venture Pte,other,"shareholder loan (0% interest, short-term)",483202 USD,2026,XSolar - Financial Model (Jun 2026).xlsx,"XSOLAR VENTURE PTE 0 0 483.202 (short-term loans, new draws Q1-26)"
+XSolar,Tasco (BESS partner),other,BESS asset funding by partner (hardware funded and owned by partner),,2026,XSolar - Financial Model (Jun 2026).xlsx,"BESS·Tasco & EE SaaS: asset-light pilots, out of FS/valuation"
+SolShare Bangladesh,IIX (Impact Investment Exchange),existing_investor,,,,SOLshare Pitch Deck.pdf,Backed by: Earthshot Prize · IIX · DF Impact · Future Energy Ventures · KfW · GIZ · AWS
+SolShare Bangladesh,DF Impact (DF Impact Capital),existing_investor,,,,SOLshare Pitch Deck.pdf,Backed by: Earthshot Prize · IIX · DF Impact · Future Energy Ventures · KfW · GIZ · AWS
+SolShare Bangladesh,Future Energy Ventures,existing_investor,,,,SOLshare Pitch Deck.pdf,Backed by: Earthshot Prize · IIX · DF Impact · Future Energy Ventures · KfW · GIZ · AWS
+SolShare Bangladesh,"E.ON Innovation Co-Investments, Inc.",existing_investor,equity,,,SOLshare Pitch Deck.pdf,"Ohad Mamann, Investment Partner, E.ON Innovation Co-Investments, Inc."
+SolShare Bangladesh,EDP Ventures II (EDPV),existing_investor,equity,,,SOLshare Pitch Deck.pdf,"Mariana Costa, Principal, EDP Ventures II, SIC de Capital de Risco Fechada, S.A. (EDPV)"
+SolShare Bangladesh,Impact Capital Holdings Pte. Ltd,existing_investor,equity,,,SOLshare Pitch Deck.pdf,"Robert Kraybill, Managing Director, Impact Capital Holdings Pte. Ltd"
+SolShare Bangladesh,PlanetRise,existing_investor,,,,SOLshare Pitch Deck.pdf,BACKED BY (logo on Partners & Ecosystem slide)
+SolShare Bangladesh,truvalu,existing_investor,,,,SOLshare Pitch Deck.pdf,BACKED BY (logo on Partners & Ecosystem slide)
+SolShare Bangladesh,The Earthshot Prize,grant_funder,prize/grant,,,SOLshare Pitch Deck.pdf,Backed by: Earthshot Prize · IIX · DF Impact
+SolShare Bangladesh,KfW,grant_funder,grant/other,,,SOLshare Pitch Deck.pdf,Backed by: Earthshot Prize · IIX · DF Impact · Future Energy Ventures · KfW · GIZ · AWS
+SolShare Bangladesh,GIZ,grant_funder,grant/other,,,SOLshare Pitch Deck.pdf,Backed by: Earthshot Prize · IIX · DF Impact · Future Energy Ventures · KfW · GIZ · AWS
+SolShare Bangladesh,AWS (Amazon Web Services),other,,,,SOLshare Pitch Deck.pdf,Backed by: Earthshot Prize · IIX · DF Impact · Future Energy Ventures · KfW · GIZ · AWS
+SolShare Bangladesh,KfW DEG,other,,,,SOLshare Pitch Deck.pdf,PARTNERS & CUSTOMERS (logo: KFW DEG)
+SolShare Bangladesh,"UK Foreign, Commonwealth & Development Office",other,,,,SOLshare Pitch Deck.pdf,"PARTNERS & CUSTOMERS (logo: Foreign, Commonwealth & Development Office)"
+SolShare Bangladesh,IDCOL,other,,,,SOLshare Pitch Deck.pdf,PARTNERS & CUSTOMERS (logo: IDCOL)
+SolShare Bangladesh,IDF,other,microfinance distribution/financing partner,,,SOLshare Pitch Deck.pdf,"Existing MFI and banking partnerships (IDF, MTB, Prime Bank) provide a distribution backbone"
+SolShare Bangladesh,MTB (Mutual Trust Bank),other,bank partner (E3 SPV),,,SOLshare Pitch Deck.pdf,"Existing MFI and banking partnerships (IDF, MTB, Prime Bank) provide a distribution backbone"
+SolShare Bangladesh,Prime Bank,other,bank partner (E3 SPV),,,SOLshare Pitch Deck.pdf,"Existing MFI and banking partnerships (IDF, MTB, Prime Bank) provide a distribution backbone"
+SolShare Bangladesh,Grameen Shakti,other,NGO partner,,,SOLshare Pitch Deck.pdf,"NGO (Current Partner: GS, IDF, SAJIDA)"
+SolShare Bangladesh,SAJIDA,other,NGO partner,,,SOLshare Pitch Deck.pdf,"NGO (Current Partner: GS, IDF, SAJIDA)"
+SolShare Bangladesh,TPC,in_discussion,"asset financing (E3 SPV, 1,000 batteries)",1217595 USD,2026,1st June Financial Model for TPC-GRST-SOLshare v3-2.xlsx,Questions to Clarify for Bangladesh Rickshaws (TPC questions sheet); Quarterly payment to Financier after SOLshare & SPV mgt fees
+SolShare Bangladesh,GRST,other,battery supplier / partner named in model title,,2026,1st June Financial Model for TPC-GRST-SOLshare v3-2.xlsx,SOLshare's batteries are supplied by GRST
+basigo,Novastar Ventures,existing_investor,equity,,,BasiGo - Investor Introduction - May 2026.pdf,$38M EQUITY RAISED (logo shown)
+basigo,Africa50,existing_investor,equity,,,BasiGo - Investor Introduction - May 2026.pdf,$38M EQUITY RAISED (logo shown)
+basigo,CFAO Kenya,existing_investor,equity,,,BasiGo - Investor Introduction - May 2026.pdf,$38M EQUITY RAISED (logo shown)
+basigo,Moxxie Ventures,existing_investor,equity,,,BasiGo - Investor Introduction - May 2026.pdf,$38M EQUITY RAISED (logo shown)
+basigo,Trucks VC,existing_investor,equity,,,BasiGo - Investor Introduction - May 2026.pdf,$38M EQUITY RAISED (logo shown)
+basigo,SBI Holdings,existing_investor,equity,,,BasiGo - Investor Introduction - May 2026.pdf,$38M EQUITY RAISED (logo shown)
+basigo,British International Investment,existing_lender,flexible debt (loan),USD 5M,2023,Using-flexible-debt-to-support-capital-intensive-e-mobility-businesses.pdf,$5m initial investment in BasiGo in 2023
+basigo,British International Investment,existing_lender,follow-on loan (Rwanda),USD 7.5M,2024,Using-flexible-debt-to-support-capital-intensive-e-mobility-businesses.pdf,followed by a $7.5 million loan in 2024
+basigo,DFC (US Development Finance Corporation),existing_lender,debt,USD 10M,,Using-flexible-debt-to-support-capital-intensive-e-mobility-businesses.pdf,raised $10 million in additional debt from U.S. Development Finance Corporation (DFC)
+basigo,DEG (KfW),existing_lender,debt,,,BasiGo - Investor Introduction - May 2026.pdf,$23M DEBT RAISED (logo shown)
+basigo,Rwanda Green Fund,existing_lender,debt,,,BasiGo - Investor Introduction - May 2026.pdf,$23M DEBT RAISED (logo shown)
+basigo,Proparco,existing_investor,,,,Hyfin BasiGo Opp Brief Oct 2026.docx,"Africa50, BII, DFC and Proparco already invested"
+basigo,NCBA,existing_lender,"back-to-back lease; direct operator finance up to 1,000 vehicles",,2026,Hyfin BasiGo Opp Brief Oct 2026.docx,"Since August 2026 NCBA has also offered operators direct finance for up to 1,000 BasiGo vehicles"
+basigo,KCB,existing_lender,,,,Hyfin BasiGo Opp Brief Oct 2026.docx,NCBA and KCB already finance BasiGo or its operators
+ci_solar_fund,Bestseller,existing_investor,"equity (ESCO Bangladesh, 32% ORE / other investor)",,2024,OTV Deck.pdf,Equity Partner in Bangladesh ESCO
+ci_solar_fund,NMB Bank,existing_lender,debt credit line (60:40 debt to equity),,,OTV Deck.pdf,NMB has been providing a 60-40% debt to equity credit line since Nepal ESCO inception
+ci_solar_fund,IDCOL,existing_lender,subsidised loans to C&I clients,,,OTV Deck.pdf,IDCOL provides subsidized loans to C&I clients
+ci_solar_fund,Powertrust,in_discussion,impact-linked finance (DREC),,,OTV Deck.pdf,has offered an LOI to ORE II
+ci_solar_fund,SDC (Swiss Agency for Development and Cooperation),grant_funder,impact-linked finance and technical assistance,,,OTV Deck.pdf,SDC provides Impact-linked finance and technical assistance to ORE II
+ci_solar_fund,Global Equity Fund (Nepal),existing_investor,equity (ESCO Nepal),,,OTV Deck.pdf,Other investors (Local PE/VC investor)
+aetp,"CSV (Climate Smart Ventures, per email domain)",other,equity (cornerstone; sponsor-affiliated),USD 2M (Phase 1),2024-2026,AETP Fund Introduction - September 2025.pdf,CSV as Cornerstone Investor: USD 2M
+xsolar,OCB,in_discussion,senior debt (VND),,2026,Pipeline & Workplan,"OCB was positive, and its lead underwriter has asked for more time to consider the structure."
+xsolar,ADB,target_named,blended finance,,2026,Pipeline & Workplan,exploring ADB or IFC blended finance to lower the dong cost.
+xsolar,IFC,target_named,blended finance,,2026,Pipeline & Workplan,exploring ADB or IFC blended finance to lower the dong cost.
+solshare,Renaissance Philanthropy,in_discussion,grant / philanthropic capital,,2026,Pipeline & Workplan,Renaissance Philanthropy sent a second round of diligence questions on 31 Oct
+CEFIL (Pakistan Solar & EV Fund),Tara,approached,grant,USD 1M grant + 200k TA sought in year one (fund-wide),2026,Pipeline & Workplan,Tara is the strongest funder lead.
+CEFIL (Pakistan Solar & EV Fund),ClimateWorks,approached,grant,,2026,Pipeline & Workplan,"Funder asks to ClimateWorks, Growald and Tara must be aligned with RF"
+CEFIL (Pakistan Solar & EV Fund),Growald,approached,grant,,2026,Pipeline & Workplan,"Funder asks to ClimateWorks, Growald and Tara must be aligned with RF"
+basigo,British International Investment,existing_lender,facility; may roll into SPV,USD 2.8M drawn per data room,2026,Pipeline & Workplan,BII may be open to rolling its facility into the SPV.
+basigo,Bank of Kigali,existing_lender,local bank debt (~15% effective rate),,2026,Pipeline & Workplan,the roughly 15% effective rate from Bank of Kigali
+DE Energy,Trine,in_discussion,EUR debt at 9%,,2026,Pipeline & Workplan,Trine has offered 9% EUR debt
+DE Energy,FinFund,in_discussion,debt facility,USD ~10M,2026,Pipeline & Workplan,FinFund is negotiating a facility of about US$10m for DE
+DE Energy,IOB,other,rupee drawdown against EUR deposit (hedge),,2026,Pipeline & Workplan,deposit at IOB to draw rupees at about 4% on 95% of value
+Okapi,Aquila,existing_lender,debt,,2026,Copy of Screening Tool,The EUR facility and Aquila debt may already hold security over current and future receivables.
+Okapi,500 Global Malaysia,target_named,equity (pre-Series A),USD 3M,2026,Pipeline & Workplan,sound out 500 Global Malaysia for the pre-Series A.
+Inovasi,PT SMI,target_named,concessional rupiah debt,,2026,Copy of Screening Tool,Concessional rupiah debt through PT SMI should price below project returns.
+Japan OEMs w/ JBIC,JBIC,target_named,,,2026,Pipeline & Workplan,Japan OEMs w/ JBIC

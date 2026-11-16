@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-01736",
+  "name": "OCB (Orient Commercial JSB)",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Vietnam",
+  "website": "ocb.com.vn"
+ },
+ {
+  "canonical_id": "TARA-01842",
+  "name": "Post and Telecommunication Finance Company (PTF)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": "ptf.com.vn"
+ },
+ {
+  "canonical_id": "TARA-01846",
+  "name": "Kexim Vietnam Leasing Company",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-03159",
+  "name": "Mitsubishi HC Capital",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://mitsubishi-hc-capital.com"
+ },
+ {
+  "canonical_id": "TARA-05909",
+  "name": "PT BANK MNC INTERNASIONAL Tbk",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.mncbank.co.id"
+ },
+ {
+  "canonical_id": "TARA-05916",
+  "name": "PT BANK MIZUHO INDONESIA",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.mizuhobank.co.id"
+ },
+ {
+  "canonical_id": "TARA-05967",
+  "name": "CITIBANK, N.A.",
+  "category": "Commercial Bank (International)",
+  "home_market": "Indonesia",
+  "website": "https://www.citibank.co.id"
+ },
+ {
+  "canonical_id": "TARA-05977",
+  "name": "PT Karunia Multifinance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://karuniamultifinance.com/"
+ },
+ {
+  "canonical_id": "TARA-05979",
+  "name": "Cakrawala Citra Mega Multifinance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.ccmfinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-05983",
+  "name": "PT Artha Prima Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-05984",
+  "name": "Asia Multidana",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.asiamultidana.com/"
+ },
+ {
+  "canonical_id": "TARA-05991",
+  "name": "Bintang Mandiri Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://bmf.co.id/"
+ },
+ {
+  "canonical_id": "TARA-05998",
+  "name": "Ciptadana Multifinance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06000",
+  "name": "Dana Unico Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://danafinance.com/"
+ },
+ {
+  "canonical_id": "TARA-06002",
+  "name": "Proline Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://prolinefinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06005",
+  "name": "PT MNC Guna Usaha Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06008",
+  "name": "PT Fuji Finance Indonesia Tbk",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://fujifinance.com/"
+ },
+ {
+  "canonical_id": "TARA-06022",
+  "name": "PT Permata Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://id315529-pt-permata-finance-indonesia.contact.page/"
+ },
+ {
+  "canonical_id": "TARA-06026",
+  "name": "PT Rabana Investindo",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06030",
+  "name": "PT Sinar Mitra Sepadan Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06036",
+  "name": "PT Trust Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.trustfinanceindonesia.com/"
+ },
+ {
+  "canonical_id": "TARA-06044",
+  "name": "PT Emperor Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://emperorfinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06057",
+  "name": "Credit Saison Indonesia Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://saison-indonesia.com/"
+ },
+ {
+  "canonical_id": "TARA-06061",
+  "name": "Hyundai Capital Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06062",
+  "name": "Koexim Mandiri Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.kmf.co.id/"
+ }
+]

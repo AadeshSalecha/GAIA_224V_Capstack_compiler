@@ -1,0 +1,48 @@
+{
+  "company": "Gridless",
+  "countries": [
+    "Kenya",
+    "Malawi",
+    "Zambia",
+    "Guinea",
+    "DR Congo"
+  ],
+  "asset_types": [
+    "bitcoin-mining containers on stranded renewable (micro-hydro) power",
+    "planned owned renewable generation (Outpost Power vehicle)",
+    "Korr pilot: 75kW solar + 373kWh storage microgrid with AI/bitcoin compute loads"
+  ],
+  "tranches": [
+    {
+      "instrument": "convertible note",
+      "amount": 5000000,
+      "currency": "USD",
+      "amount_usd": 5000000,
+      "tenor_years": null,
+      "notes": "Use of funds $0.5M ops, $1.25M new mining, $3.25M owned energy. Tenor, rate, discount not stated."
+    },
+    {
+      "instrument": "project financing (owned energy, via separate vehicle Outpost Power)",
+      "amount": null,
+      "currency": null,
+      "amount_usd": null,
+      "tenor_years": null,
+      "notes": "Amount/instrument/tenor not stated"
+    },
+    {
+      "instrument": "not stated (Korr pilot capex)",
+      "amount": 369000,
+      "currency": "USD",
+      "amount_usd": 369000,
+      "tenor_years": null,
+      "notes": "Capex ~$369,000 per pilot brief; funding instrument not stated"
+    }
+  ],
+  "stage": "operating, loss-making; Stage 2 raise",
+  "sources": {
+    "convertible note $5M": "GridlessCN-2025_June_v1s_r.pdf",
+    "Outpost Power": "GridlessCN-2025_June_v1s_r.pdf",
+    "Korr pilot capex": "The Korr Emergent Grid Pilot v1.pdf",
+    "countries": "GridlessCN-2025_June_v1s_r.pdf"
+  }
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "canonical_id": "TARA-06064",
+  "name": "PT KDB Tifa Finance Tbk",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.kdbtifa.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06072",
+  "name": "PT SMFL Leasing Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06073",
+  "name": "PT Pool Advista Finance, Tbk",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.paf.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06075",
+  "name": "PT Chailease Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06082",
+  "name": "PT FAZZ CAPITAL FINANCE",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://fazzfinance.id/"
+ },
+ {
+  "canonical_id": "TARA-06085",
+  "name": "Anadana Global Multifinance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.anadana.com/"
+ },
+ {
+  "canonical_id": "TARA-06093",
+  "name": "PT LIUGONG FINANCE INDONESIA",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.liugongfinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06238",
+  "name": "SoftBank Corp",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://www.softbank.jp"
+ },
+ {
+  "canonical_id": "TARA-06434",
+  "name": "ADB Frontier",
+  "category": "Asset Manager / Fund",
+  "home_market": "Thailand",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06068",
+  "name": "PT Modalku Finansial Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01219",
+  "name": "Bangkok Bank Public Co. Ltd.",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Philippines",
+  "website": "https://www.bangkokbank.com/en/"
+ },
+ {
+  "canonical_id": "TARA-01217",
+  "name": "Australia and New Zealand Banking Group Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Philippines",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06019",
+  "name": "PT Usaha Pembiayaan Reliance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06041",
+  "name": "Hexa Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06071",
+  "name": "Fortuna Multi Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01243",
+  "name": "Union Bank of the Philippines",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Philippines",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01697",
+  "name": "Land and Houses Bank Public Company Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Thailand",
+  "website": "https://www.lhbank.co.th"
+ },
+ {
+  "canonical_id": "TARA-05992",
+  "name": "Amartha Warbler Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://amarthafinance.com/"
+ }
+]

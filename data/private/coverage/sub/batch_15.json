@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-04336",
+  "name": "Chugoku Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": "https://www.chugin.co.jp/en/"
+ },
+ {
+  "canonical_id": "TARA-04351",
+  "name": "Ogaki Kyoritsu Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-04358",
+  "name": "Suruga Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": "https://www.surugabank.co.jp/surugabank/common/english/"
+ },
+ {
+  "canonical_id": "TARA-04365",
+  "name": "Yamaguchi Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-04374",
+  "name": "Fukuoka Chuo Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-04376",
+  "name": "Higashi-Nippon Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-04387",
+  "name": "Okinawa Kaiho Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06443",
+  "name": "Audacy",
+  "category": "Asset Manager / Fund",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06520",
+  "name": "Pentagreen Capital Fund Management Pte. Ltd",
+  "category": "Asset Manager / Fund",
+  "home_market": "Bangladesh",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06532",
+  "name": "Sarona Asset Management Inc.",
+  "category": "Asset Manager / Fund",
+  "home_market": "Bangladesh",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-KE-AFRICAENTERPRISECHALLENGEFUNDAEC",
+  "name": "Africa Enterprise Challenge Fund (AECF)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": "https://aecfafrica.org"
+ },
+ {
+  "canonical_id": "TARA-KE-EQUITYKENYA",
+  "name": "Equity Bank Kenya Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Kenya",
+  "website": "https://www.equitybankgroup.com"
+ },
+ {
+  "canonical_id": "TARA-KE-HFCB",
+  "name": "HFCB Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": "https://www.hfcb.co.ke"
+ },
+ {
+  "canonical_id": "TARA-KE-MICROENTERPRISESSUPPORTPROGRAMME",
+  "name": "Micro Enterprises Support Programme Trust (MESPT)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": "https://mespt.org/"
+ },
+ {
+  "canonical_id": "TARA-KE-MKOPALOANKENYA",
+  "name": "M-Kopa Loan Kenya Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-KE-MWALIMUNATIONALSACCOSOCIETY",
+  "name": "Mwalimu National Sacco Society Ltd",
+  "category": "Rural / Community Bank",
+  "home_market": "Kenya",
+  "website": "https://www.mwalimunational.coop/"
+ },
+ {
+  "canonical_id": "TARA-KE-STANBICKENYA",
+  "name": "Stanbic Bank Kenya Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Kenya",
+  "website": "http://www.stanbicbank.co.ke"
+ },
+ {
+  "canonical_id": "TARA-KE-WATUCREDIT",
+  "name": "Watu Credit Ltd",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00192",
+  "name": "Adira Finance (PT Adira Dinamika Multi Finance Tbk)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://adiramultifinance.com/"
+ },
+ {
+  "canonical_id": "TARA-00193",
+  "name": "PT Federal International Finance (FIFGROUP)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://fifgroup.co.id/"
+ },
+ {
+  "canonical_id": "TARA-00226",
+  "name": "Maybank Indonesia",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.maybank.co.id"
+ },
+ {
+  "canonical_id": "TARA-00249",
+  "name": "Bank Jago",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.jago.com"
+ },
+ {
+  "canonical_id": "TARA-00290",
+  "name": "Amartha Mikro Fintek",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.amartha.com"
+ },
+ {
+  "canonical_id": "TARA-05978",
+  "name": "PT Caturnusa Sejahtera Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.paylater.co.id/"
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-TANZANIAAGRICULTURALDEVELOPMENT",
+  "name": "TANZANIA AGRICULTURAL DEVELOPMENT BANK LIMITED",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Tanzania",
+  "website": "https://www.tadb.co.tz/en"
+ }
+]

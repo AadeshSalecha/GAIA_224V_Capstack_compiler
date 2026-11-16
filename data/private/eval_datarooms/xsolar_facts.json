@@ -1,0 +1,52 @@
+{
+  "company": "XSolar",
+  "countries": [
+    "Vietnam"
+  ],
+  "asset_types": [
+    "C&I rooftop solar (SME commercial, subscription/lease)",
+    "battery storage (asset-light, partner-funded)",
+    "energy-efficiency SaaS"
+  ],
+  "tranches": [
+    {
+      "instrument": "equity (total debt+equity need ~US$19M over ~18 months, split open)",
+      "amount": 19000000,
+      "currency": "USD",
+      "amount_usd": 19000000,
+      "tenor_years": null,
+      "notes": "~US$19M is combined debt and equity; amounts 'open, to be structured with investors'. Seed US$1.6M already closed Jun-2026."
+    },
+    {
+      "instrument": "senior debt (project debt, early draw)",
+      "amount": 3000000,
+      "currency": "USD",
+      "amount_usd": 3000000,
+      "tenor_years": 8,
+      "notes": "'up to ~US$3M this year'. Tenor 8y, 70% of capex, ~10% rate are financial-model assumptions for LT project debt; principal grace period flagged. Facility currency not stated (existing OCB facilities are VND)."
+    },
+    {
+      "instrument": "equity (Series A, per model)",
+      "amount": 6000000,
+      "currency": "USD",
+      "amount_usd": 6000000,
+      "tenor_years": null,
+      "notes": "Model: Series A US$6M Q1-2027 then US$8M Q1-2028. Not in investment summary."
+    },
+    {
+      "instrument": "equity (follow-on, per model)",
+      "amount": 8000000,
+      "currency": "USD",
+      "amount_usd": 8000000,
+      "tenor_years": null,
+      "notes": "Q1-2028 per model."
+    }
+  ],
+  "stage": "Seed closed (US$1.6M, Jun-2026); preparing Series A plus project debt",
+  "sources": {
+    "raise ~US$19M, debt draw up to ~US$3M": "01. XSolar - Investment Summary (Jun 2026).pdf/.docx",
+    "Series A 6M/8M, 8y tenor, 70% debt, 10% rate": "XSolar - Financial Model (Jun 2026).xlsx (Summary, Assumptions (Core))",
+    "existing lenders": "XSolar - Financial Model (Jun 2026).xlsx (Financing - Actual)",
+    "assets/portfolio": "Deployed Portfolio Summary (Jun 2026).xlsx"
+  }
+}

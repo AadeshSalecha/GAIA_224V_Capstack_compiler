@@ -1,0 +1,41 @@
+{
+  "company": "Oyika Pte. Ltd.",
+  "countries": [
+    "Indonesia",
+    "Singapore (HQ)"
+  ],
+  "asset_types": [
+    "battery-as-a-service / battery swap stations and batteries",
+    "electric two-wheelers (financed via licensed financing partners)"
+  ],
+  "tranches": [
+    {
+      "instrument": "asset-backed debt facility (pilot tranche)",
+      "amount": 600000,
+      "currency": "USD",
+      "amount_usd": 600000,
+      "tenor_years": 3,
+      "notes": "36-month amortisation; ~500 e2Ws; seniority and pricing not stated; currency inferred from US$"
+    },
+    {
+      "instrument": "asset-backed debt facility (scale tranche, expandable)",
+      "amount": 5000000,
+      "currency": "USD",
+      "amount_usd": 5000000,
+      "tenor_years": 3,
+      "notes": "US$5M expandable to US$10M; 36mo / drawdown, gated on pilot performance"
+    },
+    {
+      "instrument": "equity (concurrent pre-IPO raise)",
+      "amount": null,
+      "currency": null,
+      "amount_usd": null,
+      "tenor_years": null,
+      "notes": "mentioned only; amount not stated"
+    }
+  ],
+  "stage": "operating; unit economics reported positive; FY2027 break-even target; possible Catalist listing",
+  "sources": {
+    "all": "Oyika debt raise one-pager 2026-6-4.pdf"
+  }
+}

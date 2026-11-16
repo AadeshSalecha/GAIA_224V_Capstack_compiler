@@ -1,9 +1,13 @@
 # Secrets and connection strings
 .env
 
-# Exported GAIA data and anything interview-derived. Internal to Hyfin; never commit.
-data/snapshot/
-data/private/
+# Exported GAIA data (data/snapshot/), the database dump (data/db/) and working files (data/private/) ARE committed:
+# this repository is private and must stay private. Never make it public or copy these folders elsewhere.
+# The raw data rooms and the master workbook stay out: they are large, not needed to run anything, and one
+# financial model in them contains a third party's login.
+data/private/datarooms/
+data/private/workbook/
+data/private/**/sql_log/
 
 # Local Postgres volume
 pgdata/

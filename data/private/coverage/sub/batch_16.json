@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-02785",
+  "name": "DBS Bank",
+  "category": "Commercial Bank (International)",
+  "home_market": null,
+  "website": "https://www.dbs.com"
+ },
+ {
+  "canonical_id": "TARA-06244",
+  "name": "SBI Holdings",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://www.sbigroup.co.jp/english/"
+ },
+ {
+  "canonical_id": "TARA-06517",
+  "name": "Nexus for Development",
+  "category": "Asset Manager / Fund",
+  "home_market": "Bangladesh",
+  "website": "https://www.nexusd.org/"
+ },
+ {
+  "canonical_id": "TARA-KE-KCBKENYA",
+  "name": "KCB Bank Kenya Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Kenya",
+  "website": "https://www.kcbbankgroup.com"
+ },
+ {
+  "canonical_id": "TARA-01011",
+  "name": "Krungsri First Choice / Ayudhya Capital",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Thailand",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00526",
+  "name": "Meezan Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Pakistan",
+  "website": "https://www.meezanbank.com/solar-panel-financing/"
+ },
+ {
+  "canonical_id": "TARA-01639",
+  "name": "Government Savings Bank",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Thailand",
+  "website": "https://www.gsb.or.th"
+ },
+ {
+  "canonical_id": "TARA-00034",
+  "name": "Agrani Bank PLC",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Bangladesh",
+  "website": "https://www.agranibank.org/"
+ },
+ {
+  "canonical_id": "TARA-00037",
+  "name": "Bangladesh Development Bank PLC",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Bangladesh",
+  "website": "https://www.bdbl.com.bd/"
+ },
+ {
+  "canonical_id": "TARA-00038",
+  "name": "Bangladesh Krishi Bank",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Bangladesh",
+  "website": "https://www.krishibank.org.bd/"
+ },
+ {
+  "canonical_id": "TARA-00080",
+  "name": "Social Islami Bank PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Bangladesh",
+  "website": "https://www.siblbd.com/"
+ },
+ {
+  "canonical_id": "TARA-00216",
+  "name": "Mandiri Tunas Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.mtunas.co.id/"
+ },
+ {
+  "canonical_id": "TARA-00243",
+  "name": "Bank Tabungan Negara (BTN)",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.btn.co.id"
+ },
+ {
+  "canonical_id": "TARA-00246",
+  "name": "Bank Permata",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.permatabank.com"
+ },
+ {
+  "canonical_id": "TARA-00419",
+  "name": "IDLC Finance PLC",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Bangladesh",
+  "website": "https://idlc.com/"
+ },
+ {
+  "canonical_id": "TARA-00780",
+  "name": "HSBC Philippines",
+  "category": "Commercial Bank (International)",
+  "home_market": "Philippines",
+  "website": "https://www.hsbc.com.ph/"
+ },
+ {
+  "canonical_id": "TARA-01019",
+  "name": "Asia Commercial Bank (ACB)",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Vietnam",
+  "website": "https://acb.com.vn/en"
+ },
+ {
+  "canonical_id": "TARA-01125",
+  "name": "F88",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": "https://f88.vn/aboutf88"
+ },
+ {
+  "canonical_id": "TARA-01152",
+  "name": "Industrial & Commercial Bank of China (ICBC) Pakistan",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Pakistan",
+  "website": "https://www.icbc.com.cn"
+ },
+ {
+  "canonical_id": "TARA-01353",
+  "name": "Partner Rural Bank (Cotabato), Inc.",
+  "category": "Rural / Community Bank",
+  "home_market": "Philippines",
+  "website": "https://partnerbank.com.ph/"
+ },
+ {
+  "canonical_id": "TARA-01425",
+  "name": "Rural Bank of Sagay, Inc.",
+  "category": "Rural / Community Bank",
+  "home_market": "Philippines",
+  "website": "https://rbsagay.com/"
+ },
+ {
+  "canonical_id": "TARA-01450",
+  "name": "Southeast Country Bank Inc. (A Rural Bank)",
+  "category": "Rural / Community Bank",
+  "home_market": "Philippines",
+  "website": "https://www.secbank.ph/"
+ },
+ {
+  "canonical_id": "TARA-01458",
+  "name": "Top Bank Philippines, Inc. (A Rural Bank)",
+  "category": "Rural / Community Bank",
+  "home_market": "Philippines",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01479",
+  "name": "Dumaguete City Development Bank, Inc.",
+  "category": "Rural / Community Bank",
+  "home_market": "Philippines",
+  "website": "https://ph104878-development-bank-of-the-philippines-dumaguete-city.contact.page/"
+ },
+ {
+  "canonical_id": "TARA-01696",
+  "name": "TISCO Bank Public Company Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Thailand",
+  "website": "https://www.tisco.co.th"
+ }
+]

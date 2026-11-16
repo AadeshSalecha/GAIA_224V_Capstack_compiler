@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-01578",
+  "name": "CENECO Employees Multi-Purpose Cooperative (CEMPCO)",
+  "category": "Rural / Community Bank",
+  "home_market": "Philippines",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01724",
+  "name": "ABBank (An Binh Commercial JSB)",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Vietnam",
+  "website": "abbank.vn"
+ },
+ {
+  "canonical_id": "TARA-01743",
+  "name": "Sacombank (SaigonThuong Tin Commercial JSB)",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Vietnam",
+  "website": "sacombank.com"
+ },
+ {
+  "canonical_id": "TARA-01852",
+  "name": "Chailease International Leasing Company Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-03387",
+  "name": "Kyogin Lease & Capital",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://kyotoklc.co.jp"
+ },
+ {
+  "canonical_id": "TARA-03576",
+  "name": "Chugin Lease",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://chuginlease.co.jp"
+ },
+ {
+  "canonical_id": "TARA-03635",
+  "name": "Banpu Innovation & Ventures",
+  "category": "Asset Manager / Fund",
+  "home_market": "Thailand",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-03666",
+  "name": "J-Cam",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://j-cam.co.jp"
+ },
+ {
+  "canonical_id": "TARA-05980",
+  "name": "PT AB Sinar Mas Multifinance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-05987",
+  "name": "PT Batara Internasional Finansindo",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-05994",
+  "name": "PT KB Bukopin Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-05996",
+  "name": "PT Central Java Power",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.pt-cjp.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06011",
+  "name": "PT Akulaku Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.akulakufinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06012",
+  "name": "PT Mega Central Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.mcf.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06014",
+  "name": "PT Mega Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://megafinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06018",
+  "name": "PT Mutiara Multi Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://mutiaramultifinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06023",
+  "name": "PT PPA Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.ptppa.com/company-profile-of-pt-ppa-finance/"
+ },
+ {
+  "canonical_id": "TARA-06031",
+  "name": "PT Suzuki Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.sfi.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06046",
+  "name": "Komatsu Astra Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06060",
+  "name": "PT Mitsubishi HC Capital and Finance Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06074",
+  "name": "PT Indodana Multi Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.indodana.id/"
+ },
+ {
+  "canonical_id": "TARA-06077",
+  "name": "Aditama Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.aditama-finance.com/"
+ },
+ {
+  "canonical_id": "TARA-06091",
+  "name": "PT Satyadhika Bakti Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.sbfinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-06096",
+  "name": "PT Sharia Multifinance Astra",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-02321",
+  "name": "Macquarie",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": null,
+  "website": null
+ }
+]

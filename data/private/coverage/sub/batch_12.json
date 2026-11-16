@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-00919",
+  "name": "AEON Thana Sinsap (Thailand) Public Company Limited",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Thailand",
+  "website": "https://www.aeon.co.th"
+ },
+ {
+  "canonical_id": "TARA-01623",
+  "name": "Peace and Equity Foundation (PEF)",
+  "category": "Foundation / Philanthropy",
+  "home_market": "Philippines",
+  "website": "https://pef.ph/"
+ },
+ {
+  "canonical_id": "TARA-04356",
+  "name": "Shimizu Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": "https://www.shimizubank.co.jp/english/"
+ },
+ {
+  "canonical_id": "TARA-04357",
+  "name": "Shonai Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-04369",
+  "name": "Bank of Nagasaki",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-04378",
+  "name": "Kagawa Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": "https://www.my-kagawa.jp/en"
+ },
+ {
+  "canonical_id": "TARA-04392",
+  "name": "Shizuoka Chuo Bank",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-KE-BRIGHTERLIFEKENYA1",
+  "name": "Brighter Life Kenya 1 Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Kenya",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-RW-BPRRWANDA",
+  "name": "BPR Bank Rwanda Plc",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Rwanda",
+  "website": "https://www.bpr.rw/"
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-WATUCREDITTANZANIA",
+  "name": "WATU CREDIT (TANZANIA) LIMITED",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Tanzania",
+  "website": "www.watuafrica.co.tz"
+ },
+ {
+  "canonical_id": "DHAMANA-UG-ASAAKFINANCIALSERVICES",
+  "name": "ASAAK FINANCIAL SERVICES LIMITED",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Uganda",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00043",
+  "name": "Bank Asia PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Bangladesh",
+  "website": "https://www.bankasia-bd.com/"
+ },
+ {
+  "canonical_id": "TARA-00068",
+  "name": "Shimanto Bank PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Bangladesh",
+  "website": "https://www.shimantobank.com/"
+ },
+ {
+  "canonical_id": "TARA-00197",
+  "name": "PT Indomobil Finance Indonesia (IMFI)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.indomobilfinance.com/"
+ },
+ {
+  "canonical_id": "TARA-00210",
+  "name": "WOM Finance (PT Wahana Ottomitra Multiartha Tbk)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.womfinance.com/"
+ },
+ {
+  "canonical_id": "TARA-00211",
+  "name": "Mandiri Utama Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.mandiriutamafinance.co.id/"
+ },
+ {
+  "canonical_id": "TARA-00213",
+  "name": "Toyota Astra Financial Services (TAF)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.taf.co.id/"
+ },
+ {
+  "canonical_id": "TARA-00224",
+  "name": "CIMB Niaga",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.cimbniaga.co.id"
+ },
+ {
+  "canonical_id": "TARA-00329",
+  "name": "Japan Post Bank",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://www.jp-bank.japanpost.jp/en/"
+ },
+ {
+  "canonical_id": "TARA-01631",
+  "name": "Bangkok Bank Public Company Limited",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Thailand",
+  "website": "https://www.bangkokbank.com"
+ },
+ {
+  "canonical_id": "TARA-01733",
+  "name": "KienLong Bank JSC (KLB)",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Vietnam",
+  "website": "kienlongbank.com"
+ },
+ {
+  "canonical_id": "TARA-05922",
+  "name": "PT BANK CTBC INDONESIA",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Indonesia",
+  "website": "https://www.ctbcbank.co.id"
+ },
+ {
+  "canonical_id": "TARA-05943",
+  "name": "PT BPD JAWA BARAT DAN BANTEN Tbk",
+  "category": "State-Owned / Policy Bank",
+  "home_market": "Indonesia",
+  "website": "https://www.bankbjb.co.id"
+ },
+ {
+  "canonical_id": "TARA-05975",
+  "name": "PT CIMB Niaga Auto Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.cnaf.co.id/"
+ },
+ {
+  "canonical_id": "TARA-05981",
+  "name": "AEON Credit Services Indonesia",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": "https://www.aeon.co.id/"
+ }
+]

@@ -1,0 +1,177 @@
+[
+ {
+  "canonical_id": "TARA-01082",
+  "name": "Sacombank Leasing Limited Company",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01218",
+  "name": "BDO Private Bank, Inc.",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Philippines",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01454",
+  "name": "Sunrise Rural Bank (Rosario, Batangas), Inc.",
+  "category": "Rural / Community Bank",
+  "home_market": "Philippines",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01845",
+  "name": "VINASHIN Finance Leasing Company Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01847",
+  "name": "ACB Leasing Company Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": "https://acbleasing.com.vn/"
+ },
+ {
+  "canonical_id": "TARA-01848",
+  "name": "VietinBank Leasing Company Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01849",
+  "name": "VCB Leasing Company Limited (Vietcombank Leasing)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01850",
+  "name": "Agribank No.1 Leasing Company (ALCI)",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-01851",
+  "name": "Vietnam International Leasing Company Limited",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Vietnam",
+  "website": "vinaleasing.com"
+ },
+ {
+  "canonical_id": "TARA-03695",
+  "name": "Gungin Leasing",
+  "category": "Asset Manager / Fund",
+  "home_market": "Japan",
+  "website": "https://gungin-leasing.co.jp"
+ },
+ {
+  "canonical_id": "TARA-06029",
+  "name": "PT Honest Financial Technologies",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-06059",
+  "name": "PT Mitra Dana Top Finance",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Indonesia",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-02205",
+  "name": "GMO Payment Gateway",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Japan",
+  "website": null
+ },
+ {
+  "canonical_id": "TARA-00354",
+  "name": "Hiroshima Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.hirogin.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00356",
+  "name": "Gunma Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.gunmabank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00361",
+  "name": "Seventy-Seven Bank (77 Bank)",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.77bank.co.jp/english/top.htm"
+ },
+ {
+  "canonical_id": "TARA-00364",
+  "name": "Kagoshima Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.kagin.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00369",
+  "name": "Oita Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "https://www.oitabank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00374",
+  "name": "Keiyo Bank",
+  "category": "Rural / Community Bank",
+  "home_market": "Japan",
+  "website": "http://www.keiyobank.co.jp/"
+ },
+ {
+  "canonical_id": "TARA-00388",
+  "name": "Renewable Japan Co. Ltd.",
+  "category": "Non-Bank Financial Institution (NBFI)",
+  "home_market": "Japan",
+  "website": "https://www.rn-j.com/en/"
+ },
+ {
+  "canonical_id": "TARA-01618",
+  "name": "Ayala Foundation, Inc.",
+  "category": "Foundation / Philanthropy",
+  "home_market": "Philippines",
+  "website": "https://www.ayalafoundation.org/"
+ },
+ {
+  "canonical_id": "TARA-01620",
+  "name": "One Meralco Foundation, Inc.",
+  "category": "Strategic Corporate / Captive Finance",
+  "home_market": "Philippines",
+  "website": "https://www.onemeralcofoundation.org/"
+ },
+ {
+  "canonical_id": "TARA-01828",
+  "name": "TYM (Tinh Thuong One-Member LLC Microfinance Institution)",
+  "category": "Microfinance Institution (MFI)",
+  "home_market": "Vietnam",
+  "website": "https://tymfund.org.vn/en/"
+ },
+ {
+  "canonical_id": "TARA-06176",
+  "name": "Anicom Insurance, Inc.",
+  "category": "Insurance Company",
+  "home_market": "Japan",
+  "website": "https://www.anicom-sompo.co.jp/"
+ },
+ {
+  "canonical_id": "DHAMANA-TZ-CRDB",
+  "name": "CRDB BANK PLC",
+  "category": "Commercial Bank (Private Domestic)",
+  "home_market": "Tanzania",
+  "website": "https://www.crdbbank.co.tz"
+ }
+]

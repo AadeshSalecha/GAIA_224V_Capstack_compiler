@@ -1,0 +1,46 @@
+{
+  "company": "Asia Energy Transition Platform (AETP), managed by Progress Asia Capital & Advisors",
+  "countries": [
+    "Philippines",
+    "Malaysia",
+    "Indonesia",
+    "Bangladesh",
+    "Southeast Asia"
+  ],
+  "asset_types": [
+    "C&I rooftop solar",
+    "solar + storage / microgrids",
+    "distributed renewable energy REIT platform"
+  ],
+  "tranches": [
+    {
+      "instrument": "equity (Phase 1 catalytic seed, cornerstone investors)",
+      "amount": 4000000,
+      "currency": "USD",
+      "amount_usd": 4000000,
+      "tenor_years": null,
+      "notes": "USD 2M sponsor-affiliated + USD 2M other cornerstone; 2024-2026"
+    },
+    {
+      "instrument": "equity (Phase 2 cornerstone)",
+      "amount": 4000000,
+      "currency": "USD",
+      "amount_usd": 4000000,
+      "tenor_years": null,
+      "notes": "2026-2028"
+    },
+    {
+      "instrument": "equity (Phase 2 infrastructure LP capital)",
+      "amount": 30000000,
+      "currency": "USD",
+      "amount_usd": 30000000,
+      "tenor_years": null,
+      "notes": "2026-2028; fund term not stated; 50:50 debt:equity at investee level assumed"
+    }
+  ],
+  "stage": "early fund/platform; one portfolio company; exit via DRE REIT from 2028",
+  "sources": {
+    "phases and amounts": "AETP Fund Introduction - September 2025.pdf",
+    "investee asks": "AETP Fund Introduction - September 2025.pdf"
+  }
+}
