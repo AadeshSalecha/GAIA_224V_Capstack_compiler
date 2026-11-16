@@ -6,7 +6,8 @@ For whoever (person or agent) picks this up on another machine. Read `README.md`
 
 - Laptop with Docker: `./scripts/run.sh` (database in `pgdata/`, not in git).
 - No Docker (cloud): `./scripts/cloud_setup.sh`. It installs Postgres, restores `data/db/gaia224v.sql.gz` on 127.0.0.1:5433, installs the Python packages and rebuilds the evaluation copy. It was written on the laptop and has not been run on a cloud machine yet: expect to fix small things.
-- `ANTHROPIC_API_KEY` must be in the environment (or `.env`) for any LLM step. The key that was in the laptop's `.env` on 2026-11-16 was refused for hitting its monthly limit.
+- `ANTHROPIC_API_KEY` must be in the environment (or `.env`) for any LLM step. The owner's key works as of 2026-11-16 and has about USD 200 for this whole run: enrichment plus every LLM evaluation stage. Track spend and leave a margin.
+- No Supabase access is needed: everything runs on the restored local database.
 - This repository holds proprietary data (`data/snapshot/`, `data/db/`, `data/private/`). It must stay private.
 
 ## What is true now
@@ -20,15 +21,33 @@ For whoever (person or agent) picks this up on another machine. Read `README.md`
 
 ## What is left, in order
 
-1. Finish the LLM-based stages. Two ways, do not mix them within one stage:
-   - With a working API key (preferred, about USD 130): `eval/heldout.py --systems llm_web,rag,agent,llm_judge --split test --sample 30 --save-top 20 --workers 3`, `eval/casestudy.py` (see its flags), `eval/restrictions.py`, `eval/consistency.py`.
-   - Without one: worker subagents answer the task files. `eval/batch.py make/put` packs tasks into one file per worker; `data/private/llm_tasks/jobs.json` lists the batches already made. Then `eval/offline.py consume <stage>` for each stage (`--partial` if some items are missing). Consistency is a chain: `consume consistency_intake`, `emit consistency_judge`, answer, `consume consistency_judge`.
-   - Sample sizes used in the offline run: LLM judge on the first 20 held-out test deals, RAG on 30, web and agent on the first 15, stress-test judge one answer per deal (155) instead of three.
-2. `eval/gpt_grading.py export`, then have a GPT model grade (`docs/CODEX_GRADING.md`), then `eval/gpt_grading.py score`.
-3. `.venv/bin/python -m eval.coverage` and refresh `docs/10_data_coverage.md` with the new numbers (quick wins only).
-4. Rewrite `docs/REPORT.md` and `docs/09_evaluation.md` as ONE final state: the database as it is now (enriched, deal direction corrected), no "first run / second run / before enrichment" history. Add the three new baselines, the corrected held-out numbers, the GPT-graded results, and a short note on how each LLM baseline was run. Update `docs/08_as_built.md`, `README.md`, `ROADMAP.md`.
-5. Regenerate the restriction review sheet (`scripts/review_restrictions.py make`); verdicts already applied are kept.
-6. Commit and push.
+1. **Finish enrichment** (about USD 65). Research the 296 remaining providers: `.venv/bin/python scripts/enrich_web.py --ids-file data/private/coverage/enrich_ids.txt --budget 65` (it skips ids already in the log). It writes clauses straight into `gaia224v`. Then `.venv/bin/python scripts/llm_clauses_io.py export`, re-dump the database (`pg_dump -h 127.0.0.1 -p 5433 -U gaia -d gaia224v | gzip > data/db/gaia224v.sql.gz`), rebuild the evaluation copy (`scripts/make_eval_db.sh`, which also re-removes clauses that name a held-out counterparty), and re-run the systems that need no model (`eval/heldout.py`, as in `09_evaluation.md`). The held-out deals stay the same.
+2. **LLM-based stages, through the API** (about USD 130). Offline answers already in `data/private/llm_tasks/` were made on the database before step 1. Do not mix them with API runs. Use them only if the money runs out, and say so in the report. Commands: `eval/heldout.py --systems llm_web,rag,agent,llm_judge --split test --sample 30 --save-top 20 --workers 3`, `eval/casestudy.py` (see its flags), `eval/restrictions.py`, `eval/consistency.py`. If the budget is short, cut the stress-test judge to one answer per deal first.
+   - Fallback without credit: worker subagents answer the task files (`eval/batch.py make/put`, then `eval/offline.py consume <stage>`). Consistency is a chain: `consume consistency_intake`, `emit consistency_judge`, answer, `consume consistency_judge`.
+3. **GPT grading.** Run `eval/gpt_grading.py export`, commit and push the task files. Then **STOP and tell the owner to run Codex**: the owner does this by hand in the Codex app, following `docs/CODEX_GRADING.md`. Continue with steps 4 and 5 while waiting. Once Codex has pushed its answers, pull and run `eval/gpt_grading.py score`.
+4. `.venv/bin/python -m eval.coverage` and refresh `docs/10_data_coverage.md` (quick wins only).
+5. Regenerate the restriction review sheet (`scripts/review_restrictions.py make`). Verdicts already applied are kept.
+6. **Rewrite the reports** (after the GPT scores are in), following "Report framing" below. Update `docs/09_evaluation.md`, `docs/08_as_built.md`, `README.md` and `ROADMAP.md` to the same final state.
+7. Commit and push.
+
+## Report framing (the owner's instructions)
+
+- **One final state.** The database is simply what the system runs on: enriched, deal direction corrected. Leave out enrichment passes, dossier fixes, first versus second runs, and "before/after enrichment". Graders and Hyfin users care about the systems built on the data, not how the data was obtained. This is not to hide anything, so describe the data sources plainly where a reader needs them.
+- **Two reports.** `docs/REPORT.md` is comprehensive: build on what is there. `docs/REPORT_224V.md` (new) is written for the CS224V teaching team: the pipeline, why its complexity is justified, and the evaluation results.
+- **SatIR and VERDICT by name.** The SQL shortlist pass is the SatIR-style constraint-satisfaction retrieval: call it that, at least in the 224V report. The Z3 MaxSMT step is VERDICT-style.
+- **"Improved upon", not "departs from".** Sections such as "Where this project departs from SatIR/VERDICT" become how we adapted and improved them for this domain, for example validation-gated elimination, ranking inside the pass, and missing data as the normal case. This shows the novelty.
+- **Diagram.** Remove data provenance and enrichment from it. Show the flow from brief intake to typed facts, then the SatIR shortlist (SQL over clauses, with vocabulary closure), then VERDICT (Z3 MaxSMT over the top N per slot), then ranking and explanation. Label SatIR and VERDICT where they act.
+- **AI declaration.** A section of at most 7 bullets on where AI (Claude, and GPT as the second grader) helped: code, data research, evaluation, writing.
+- **LLM-as-judge results** come from the run after all enrichment, graded by both Claude and GPT. Report agreement between the two graders.
+- **ROADMAP.md, add these** (Hyfin-facing, not needed in the 224V report):
+  - An LLM chat in the frontend, to help ingest briefs and to evaluate results.
+  - Better ranking: the score today is mostly a proxy for how much evidence a provider has.
+  - A large de-duplication pass for cases where one institution appears under several names: entity linking (for example Wikipedia/Wikidata ids) plus a quick human review UI that shows two or more candidate names with their evidence, with merge / don't merge buttons.
+  - Capturing human feedback: thumbs up/down, and A/B tests that show two outputs and ask which is better.
+  - Connecting to the warm-intro database.
+  - Graph structure: edges between institutions that have done deals together.
+  - More historical-deal databases. Check whether the scraped Convergence data is already loaded.
+  - The derived "deduction" layer of facts, and how to grow it over time.
 
 ## Rules that still apply
 
