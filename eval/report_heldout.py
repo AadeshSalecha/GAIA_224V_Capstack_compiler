@@ -9,7 +9,8 @@ def group(d):
     n = int(d["investor_deals_total"])
     return "frequent (10+ deals)" if n >= 10 else "occasional (4-9)" if n >= 4 else "rare (1-3)"
 judge_ids = {r["deal_history_id"] for r in rows if r["system"] == "llm_judge"}
-order = ["popularity_overall", "popularity_country", "rules_only", "llm_judge", "full", "abl_no_missing_policy", "abl_no_shortlist", "abl_trust_unvalidated"]
+order = ["popularity_overall", "popularity_country", "rules_only", "full_dealcount_0.05", "full", "abl_no_missing_policy", "abl_no_shortlist",
+         "abl_trust_unvalidated", "llm_judge", "rag", "llm_web", "agent"]
 out = []
 def summarise(label, keep):
     for s in order:
@@ -26,8 +27,11 @@ for g in ("frequent (10+ deals)", "occasional (4-9)", "rare (1-3)"):
     summarise(g, lambda d, r, g=g: group(d) == g)
 summarise("DFI disclosures", lambda d, r: d["source"] == "dfi_dashboard")
 summarise("dossier deals", lambda d, r: d["source"] == "gaia_dossier")
-if judge_ids:
-    summarise("LLM-judge subset", lambda d, r: r["deal_history_id"] in judge_ids)
+# the LLM baselines ran on the first deals of the test half: compare every system on exactly those deals
+for label, sysname in (("RAG subset", "rag"), ("LLM-judge subset", "llm_judge"), ("web and agent subset", "agent")):
+    ids = {r["deal_history_id"] for r in rows if r["system"] == sysname}
+    if ids:
+        summarise(label, lambda d, r, ids=ids: r["deal_history_id"] in ids)
 with open(os.path.join(RESULTS, "heldout_summary.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, list(out[0].keys())); w.writeheader(); w.writerows(out)
 last = None

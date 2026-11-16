@@ -7,4 +7,5 @@ z3-solver
 fastapi
 uvicorn
 pytest
+matplotlib             # eval/coverage.py, eval/charts.py
 sentence-transformers   # eval/baselines.py (RAG baseline embeddings); pulls in torch
