@@ -3,7 +3,11 @@
 CS224V (Agentic AI), Stanford, Fall 2026. Final project report.
 Code: <https://github.com/AadeshSalecha/GAIA_224V_Capstack_compiler> (private). This is the comprehensive version, including how the knowledge base was built; the course-facing version, which treats the knowledge base as given, is [REPORT_224V.md](REPORT_224V.md). Detailed evaluation: [09_evaluation.md](09_evaluation.md). Build notes: [08_as_built.md](08_as_built.md).
 
-**Summary.** An analyst at a fund manager that finances climate assets in Asia and Africa (electric two-wheelers, rooftop solar, battery swapping) pastes a deal brief. The system returns, for each slot of the deal's capital stack, a ranked list of capital providers drawn from 4,667 institutions, each with a verdict (eligible, inconclusive or ineligible), the evidence for each part of the fit, what was assumed, and the one fact that would change the verdict. It adapts two course papers. From SatIR it takes the idea of compiling eligibility into a high-recall SatIR pass that never drops a candidate on missing information. From VERDICT it takes the idea that an LLM should only translate, and a solver (here Z3 with MaxSMT) should decide and explain. On 161 held-out past deals the SatIR pass never eliminated the investor that actually did the deal, and the full pipeline put that investor in the top 10 for 41% of deals, ahead of the SQL ranking alone (29%), a lookup of who has done the most deals in the country (36%) and, on smaller samples, four LLM baselines (*SatIR@20 → LLM*, retrieval-augmented generation, an LLM with web search, and an agent with SQL and web search). Treating missing data as an assumption instead of a rejection kept the 34% of true investors that a strict reading would have thrown out. The solver handled 97 of 97 restriction violations exactly and named the violated fact every time, but an independent audit then found a third of the recorded restrictions wrong: the solver is faithful to its clauses, so it is only as right as they are, which is why no restriction eliminates a provider until a person has validated it. Graded blind by a GPT model, the pipeline's written rationales were the best grounded (94% of claims supported, none contradicted), but *SatIR@20 → LLM* and an LLM agent put more plausible providers in their top 10. The results point to a hybrid: the solver decides who is in and why, and an LLM given the solver's trace orders the eligible top.
+**Summary.** An analyst at a fund manager that finances climate assets in Asia and Africa (electric two-wheelers, rooftop solar, battery swapping) pastes a deal brief. The system returns, for each slot of the deal's capital stack, a ranked list of capital providers drawn from 4,667 institutions, each with a verdict (eligible, inconclusive or ineligible), the evidence for each part of the fit, what was assumed, and the one fact that would change the verdict. It adapts two course papers. SatIR contributes a high-recall first pass that compiles eligibility into a query and never drops a candidate for missing information. VERDICT contributes the split of labour: an LLM only translates, and a solver (here Z3 with MaxSMT) decides and explains.
+
+On 161 held-out past deals, the SatIR pass never eliminated the investor that actually did the deal. The full pipeline put that investor in the top 10 for 41% of deals. The SQL ranking alone managed 29%, and a lookup of who has done the most deals in the country 36%. On smaller samples it was also ahead of four LLM baselines (*SatIR@20 → LLM*, retrieval-augmented generation, an LLM with web search, and an agent with SQL and web search). Treating missing data as an assumption instead of a rejection kept the 34% of true investors that a strict reading would have thrown out.
+
+The solver rejected all 97 restriction violations and named the violated fact every time. Then an independent audit found a third of the recorded restrictions wrong. The solver is faithful to its clauses, so it is only as right as they are; that is why no restriction eliminates a provider until a person has validated it. Graded blind by a GPT model, the pipeline's written rationales were the best grounded (94% of claims supported, none contradicted). But *SatIR@20 → LLM* and an LLM agent put more plausible providers in their top 10. We read this as a case for a hybrid: the solver decides who is in and why, and an LLM given the solver's trace orders the eligible top.
 
 ---
 
@@ -29,7 +33,7 @@ Today this is done from memory, spreadsheets and calls. The fund's research data
 3. **Hard limits hide in documents.** The facts that actually rule a provider out are sentences in PDFs and web pages: "ASEAN+3 companies only", "maximum loan tenor is 20 years", "Fund resources will not be invested as equity". They need to be found, typed and applied exactly.
 4. **Analysts need reasons they can check.** A shortlist is the start of weeks of outreach. An analyst who is told "CGIF is ineligible" needs to know which sentence says so, whether anyone has checked it, and what about the deal would have to change. A score with no provenance is not usable, and a fluent rationale that mixes real and invented facts is worse.
 
-These four properties are the same ones that make clinical-trial matching hard (sparse patient records, eligibility criteria in free text, a need for auditable decisions), which is why the two clinical-trial papers from the course transfer.
+Clinical-trial matching is hard for the same reasons: sparse patient records, eligibility criteria in free text, and decisions that have to be audited. That is why two clinical-trial papers from the course carry over.
 
 ---
 
@@ -80,7 +84,7 @@ The database has three schemas ([db/schema.sql](../db/schema.sql)):
 | `kb` | The mandate layer: vocabulary and typed clauses with provenance. | `vocab_term`, `vocab_ancestor`, `mandate_clause` (and view `mandate_clause_current`), `category_prior`, `confidence_rule`, `source_document`, `extraction_log` |
 | `run` | Pipeline inputs and outputs. | `deal`, `deal_fact`, `match_run`, `match_result` |
 
-The split matters: `gaia` holds what the source says, `kb` holds what this project believes about each mandate and why, and `run` holds what a given query produced. A rebuild can replace `kb` without touching the source, and every result row points at the run, configuration and model that made it.
+The split keeps three things apart: `gaia` holds what the source says, `kb` holds what this project believes about each mandate and why, and `run` holds what a given query produced. A rebuild can replace `kb` without touching the source, and every result row points at the run, configuration and model that made it.
 
 Counts in the local database on 2026-11-16:
 
@@ -106,7 +110,7 @@ description   ADB trust fund established November 2010; funded by $700M in capit
               ASEAN member states; the People's Republic of China; Japan; and the Republic of Korea; ...
 ```
 
-`home_market` records where GAIA filed the institution, not where it invests. This distinction is why geography is never a hard filter by default (section 5.3).
+`home_market` records where GAIA filed the institution, not where it invests, so geography is never a hard filter by default (section 5.3).
 
 ### 3.3 The clause model
 
@@ -142,7 +146,7 @@ And two non-observed kinds:
 | VPBank | sector | allows | Climate assets | observed | high | regulatory_rule | "Mandatory environmental risk assessment in credit extension from 1 June 2023; …" |
 | VPBank | currency | allows | Local currency | imputed | low | category_prior | "Category default for currency (lcy native). Universal banks run direct corporate, MSME and retail books…" |
 
-Each field exists for a reason:
+What each field is for:
 
 - **`polarity`** (`allows` / `only` / `excludes`). "Has done deals in Vietnam" and "lends only in ASEAN+3" are different kinds of statement. An `allows` clause is evidence of fit and can never rule anyone out; only `only` and `excludes` can. Without this split, every observed deal would turn into an implicit restriction on everything the provider has not yet done.
 - **`state`** (`observed` / `imputed` / `searched_not_found` / `quarantined`). VERDICT's distinction between observed, imputed and unresolved facts. An imputed category default ("banks in this category lend in local currency") helps rank but is reported as an assumption; a quarantined clause (8 today, an interview whose institution match is unconfirmed) is ignored. A field with no clause at all is unresolved.
@@ -172,7 +176,7 @@ Matching is hierarchical: a clause value matches a deal value when it equals it 
 | instr:senior_debt | instr:debt | 1 |
 | ccy:vnd | ccy:local | 1 |
 
-The vocabulary is deliberately small (73 terms). Every term is one the solver can reason about; anything else (coal exclusions, minimum credit ratings) stays as free text and is shown to the analyst as "check by hand".
+The vocabulary is small on purpose (73 terms): every term is one the solver can reason about. Anything else (coal exclusions, minimum credit ratings) stays as free text and is shown to the analyst as "check by hand".
 
 ### 3.5 Deal history
 
@@ -219,7 +223,7 @@ SatIR (<https://arxiv.org/abs/2604.08849>) treats clinical-trial retrieval as co
 
 ### 4.2 VERDICT
 
-VERDICT (<https://arxiv.org/abs/2609.03366>) makes the per-trial decision accountable. An LLM only translates criteria and patient facts into formulas; an SMT solver (Z3) decides. Each condition is observed, imputed or unresolved, so the decision states what it assumed. MaxSMT finds the smallest set of patient facts whose change would flip the decision, which gives an actionable, counterfactual rationale. Because the solver, not the LLM, decides, the rationale is faithful by construction and the decision is repeatable.
+VERDICT (<https://arxiv.org/abs/2609.03366>) makes the per-trial decision accountable. An LLM only translates criteria and patient facts into formulas; an SMT solver (Z3) decides. Each condition is observed, imputed or unresolved, so the decision states what it assumed. MaxSMT finds the smallest set of patient facts whose change would flip the decision, so the rationale says what would have to be different. The solver decides, not the LLM, which makes the rationale faithful by construction and the decision repeatable.
 
 ### 4.3 Why SatIR fits
 
@@ -229,7 +233,7 @@ Provider = trial, deal = patient. The fit is close:
 - **Most constraints cannot be translated with confidence.** Like trial criteria, mandate limits are scattered and partly free text. SatIR's rule (drop what you cannot translate, rather than guess) becomes this project's rule: a free-text exclusion is shown, never applied, and a restriction must be validated before it eliminates.
 - **SQL is the right engine for 4,667 candidates.** One query per slot, with hierarchy joins through the closure table, runs in about a second and is easy to audit.
 
-**How this project improves on SatIR for this domain.** The SatIR pass is this project's SatIR pass, adapted as follows.
+**What we changed from SatIR.** Two things.
 
 - **Validation gates elimination.** SatIR eliminates on any translated constraint. Here a translated restriction is only a reason to mark a provider `inconclusive` until a person validates it, because the extracted mandate data is thinner and noisier than trial registries, and an analyst would rather see a doubtful provider than lose a real one. As a consequence, today the SatIR pass eliminates no one (no restriction is validated yet).
 - **Ranking inside the pass.** SatIR leaves ranking to later stages. Here the SatIR pass also orders survivors by evidence (fields with supporting observed clauses, home or stated market, sector probability, deal count), because the solver only sees the top 300 per slot and something has to choose them. Running the solver on everyone changes recall at 100 by under 2 points (section 8.2).
@@ -240,7 +244,7 @@ Provider = trial, deal = patient. The fit is close:
 - **Missing data is the normal case.** VERDICT's observed / imputed / unresolved tiers map directly onto clause states and onto unresolved deal facts.
 - **Repeatability.** Two analysts running the same deal must get the same answer. The solver is deterministic; *SatIR@20 → LLM* is not (section 8.4).
 
-**How this project improves on VERDICT for this domain.** The Z3 stage is this project's VERDICT stage, adapted as follows.
+**What we changed from VERDICT.** Four things.
 
 - **Translation happens offline, with quote checks.** VERDICT translates criteria per query. Here mandates are translated once, stored, and each clause must quote its source verbatim, so a person can validate a clause once and every later query benefits.
 - **Two tiers of hard constraint.** Unvalidated restrictions are solved separately from validated ones; a violation of an unvalidated restriction yields `inconclusive`, not `ineligible`.
@@ -249,14 +253,14 @@ Provider = trial, deal = patient. The fit is close:
 
 ### 4.5 What a plain LLM approach does well
 
-A fair comparison matters, and the evaluation includes one: *SatIR@20 → LLM*, in which an LLM reads each provider's whole mandate record and judges fit for the top 20 of the SatIR shortlist. It does several things well:
+The strongest plain-LLM baseline in the evaluation is *SatIR@20 → LLM*: an LLM reads each provider's whole mandate record and judges fit for the top 20 of the SatIR shortlist. It is better than the pipeline at several things:
 
 - It reads context a typed clause has lost. Asked whether "motorcycle finance (any drivetrain)" covers electric two-wheelers, it says yes, which is arguably right; the vocabulary mapping says no.
 - It hedges where a typed clause is doubtful: 6 of its 13 `inconclusive` answers in the stress test were on restrictions an audit later found wrong (section 8.3).
 - It orders the top more plausibly: under blind grading its top 10 beat the pipeline's (section 8.5).
 - It needs no vocabulary, no schema, and no validation step to start being useful.
 
-What it does less well: it is not exact (it rejected 84 of 97 deals that broke a recorded limit and was undecided on the rest), not repeatable (one provider in ten got a different verdict on a plain rerun), not cheap (20 model calls per slot), it cannot look past the 20 providers it is shown, and its rationales are less grounded (81% of claims supported, against 94% for the pipeline). The project's position is that both have a place (section 9).
+Where it falls short: it is not exact (it rejected 84 of 97 deals that broke a recorded limit and was undecided on the rest), not repeatable (one provider in ten got a different verdict on a plain rerun), not cheap (20 model calls per slot), it cannot look past the 20 providers it is shown, and its rationales are less grounded (81% of claims supported, against 94% for the pipeline). We think both have a place (section 9).
 
 ---
 
@@ -290,7 +294,7 @@ Three rules, applied everywhere:
 2. **A provider field with no clause is unresolved, never a conflict.** "No evidence that CGIF works in Pakistan" is an assumption, listed as such, and costs rank, not eligibility.
 3. **Geography and instrument are not hard filters by default.** GAIA's `home_market` says where a provider is filed, and DFIs, banks and insurers each use several instruments. Only an observed, validated `only`/`excludes` clause eliminates.
 
-Why: in this data, absence of evidence is mostly absence of research. The evaluation tests the policy directly: switching it off (any field without observed support makes the provider ineligible) rejected 52 of the 151 true investors the solver judged (section 8.2, figure 2).
+The reason is that in this data, absence of evidence mostly means nobody has researched it. The evaluation tests the policy directly: switching it off (any field without observed support makes the provider ineligible) rejected 52 of the 151 true investors the solver judged (section 8.2, figure 2).
 
 ### 5.4 Ranking
 
@@ -472,11 +476,11 @@ The LLM systems' top 10s are graded more plausible than the pipeline's, although
 
 *Figure 4. Share of violating deals rejected and controls accepted.*
 
-The solver is exact, and its pivotal condition named the changed fact every time: the counterfactual faithfulness check.
+The solver is exact, and its pivotal condition named the changed fact every time, which is the counterfactual faithfulness check.
 
 **The audit.** An independent agent then checked 60 checkable restrictions against the institutions' current documents: **16 right, 21 wrong, 19 partly right, 4 undecided.** Nearly all the wrong and partly-right ones are one product's or programme's terms recorded as an institution-wide rule: a tenor cap from a single loan product, a ticket range from one lending window, and a "never India" for a fund whose board approved a USD 200 million India facility in 2025. Of the 58 restrictions in the stress test, 14 were judged wrong and 11 partly right.
 
-This changes how the table above should be read. The solver's 97 of 97 is faithfulness to the clauses, not correctness about the world; on the wrong restrictions, exact means exactly wrong. *SatIR@20 → LLM*'s hedging tracked the problem only loosely: 6 of its 13 `inconclusive` answers were on restrictions the audit found wrong, but it also rejected 19 of the 25 deals that broke a wrong restriction. Neither system can tell a bad clause from a good one. The design's answer is the rule that a restriction eliminates only after a person validates it, and the audit shows that rule is doing real work: under *SatIR@300 → VERDICT*, unvalidated restrictions eliminate, a third of the checkable restrictions would reject providers for limits they do not have.
+So the table above needs rereading. The solver's 97 of 97 measures faithfulness to the clauses. It says nothing about whether the clauses are true, and on the wrong restrictions the solver was exactly wrong. *SatIR@20 → LLM*'s hedging tracked the problem only loosely: 6 of its 13 `inconclusive` answers were on restrictions the audit found wrong, but it also rejected 19 of the 25 deals that broke a wrong restriction. Neither system can tell a bad clause from a good one. The design relies on the rule that a restriction eliminates only after a person validates it, and the audit shows how much that rule matters: under *SatIR@300 → VERDICT*, unvalidated restrictions eliminate, a third of the checkable restrictions would reject providers for limits they do not have.
 
 The 21 wrong restrictions are now quarantined. The 16 right ones are recorded but not yet validated, because the audit was done by an agent and validation is a person's decision.
 
@@ -552,20 +556,25 @@ Without the intake, *SatIR@300 → VERDICT* took 0.3 seconds per one-slot held-o
 
 ### 9.1 Where the formal machinery earns its complexity
 
-- **Recall guarantee.** The SatIR pass never dropped a true investor in 161 deals, and cannot by construction until a person validates a restriction. An analyst can trust that absence from the list means "ruled out by a sentence someone checked", not "the model did not think of it".
-- **The missing-data result.** A strict reading rejects 34% of true investors. Making "unknown" an explicit, displayed assumption is the most useful idea in the project, and it needs the observed / imputed / unresolved structure to work.
-- **Ranking, with clean deal data.** The pipeline ranks better than the SatIR pass alone at every depth and better than a deal-count lookup from the top 5 down; most of its margin is for investors with few recorded deals, where a lookup has nothing to go on.
-- **Exact, repeatable, explainable verdicts.** 97 of 97 violations rejected, 58 of 58 controls accepted, the changed fact named every time, and identical on every run. *SatIR@20 → LLM* is undecided on 13% of violations and changes its verdict on one provider in ten between runs.
-- **Speed and cost.** Sub-second per slot after the intake, against tens of model calls per slot for a judge or an agent; the solver looks at 300 providers per slot, *SatIR@20 → LLM* at 20.
-- **Grounded explanations.** The pipeline's rationales had 93.9% of claims supported and none contradicted, against 81.2% and nine contradicted for *SatIR@20 → LLM* (section 8.6).
-- **Provenance.** Every chip in the web page links to a clause with a quote, a source kind and a date. This is what made the audit possible: each restriction could be checked against its own quote and link.
+The first payoff is the recall guarantee. The SatIR pass never dropped a true investor in 161 deals, and by construction it cannot until a person validates a restriction. So when a provider is missing from the list, the analyst knows it was ruled out by a sentence someone checked, not left out because a model did not think of it.
+
+The missing-data result is, to us, the most useful idea in the project. A strict reading rejects 34% of true investors. Making "unknown" an explicit assumption that the page displays avoids that, and it only works because clauses carry the observed / imputed / unresolved distinction.
+
+On ranking, with clean deal data, the pipeline beats the SatIR pass alone at every depth and beats a deal-count lookup from the top 5 down. Most of the margin is on investors with few recorded deals, where a lookup has nothing to go on.
+
+The verdicts are exact and repeatable: 97 of 97 violations rejected, 58 of 58 controls accepted, the changed fact named every time, and the same answer on every run. *SatIR@20 → LLM* is undecided on 13% of violations and changes its verdict on one provider in ten between runs. The pipeline is also fast and cheap. It takes under a second per slot after the intake and looks at 300 providers per slot, where a judge or an agent needs tens of model calls per slot and *SatIR@20 → LLM* looks at 20.
+
+Its explanations are grounded. 93.9% of the claims in its rationales were supported and none contradicted, against 81.2% and nine contradicted for *SatIR@20 → LLM* (section 8.6). And every chip in the web page links to a clause with a quote, a source kind and a date. That provenance is what made the audit possible, since each restriction could be checked against its own quote and link.
 
 ### 9.2 Where it does not
 
-- **The clauses are the weak point.** A third of the checkable restrictions were wrong and another third only partly right, and the solver applied all of them exactly. Mechanical quote-checking catches invented quotes; it does not catch a true quote about one product being read as a rule for the institution. Extraction that asks "what does this limit apply to" would help; validation by a person is the intended fix; neither has happened, so no real deal has produced an `ineligible` verdict.
-- **Typed clauses lose context.** *SatIR@20 → LLM*'s `inconclusive` answers were often better readings of the source than the clause. A scope field richer than "which instrument" (which product, which window, which programme) is the missing piece of the clause model.
-- **Dependence on uneven data.** 82% of providers have no direct evidence at all, and all recorded deals come from 68 investors. The held-out test therefore measures ranking among documented investors; for an investor with one to three recorded deals *SatIR@300 → VERDICT* reaches the top 10 one time in ten ([10_data_coverage.md](10_data_coverage.md)).
-- **Ordering the top.** Graded for plausibility, *SatIR@20 → LLM*'s and the agent's top 10s beat the pipeline's on the case studies (nDCG 0.67 and 0.68 against 0.60) and on held-out deals (0.72 and 0.76 against 0.66 on the same 15 deals). The ranking is a hand-weighted count of documented fit, and documentation is not appetite.
+The clauses are the weak point. A third of the checkable restrictions were wrong and another third only partly right, and the solver applied all of them exactly. Mechanical quote-checking catches invented quotes. It does not catch a true quote about one product being read as a rule for the whole institution. Extraction that asks "what does this limit apply to" would help, and validation by a person is the intended fix. Neither has happened yet, so no real deal has produced an `ineligible` verdict.
+
+Typed clauses also lose context. *SatIR@20 → LLM*'s `inconclusive` answers were often better readings of the source than the clause was. The clause model needs a scope field richer than "which instrument": which product, which window, which programme.
+
+The system depends on uneven data. 82% of providers have no direct evidence at all, and all recorded deals come from 68 investors. The held-out test therefore measures ranking among documented investors. For an investor with one to three recorded deals, *SatIR@300 → VERDICT* reaches the top 10 one time in ten ([10_data_coverage.md](10_data_coverage.md)).
+
+Finally, the ordering of the top. Graded for plausibility, the top 10s of *SatIR@20 → LLM* and the agent beat the pipeline's on the case studies (nDCG 0.67 and 0.68 against 0.60) and on held-out deals (0.72 and 0.76 against 0.66 on the same 15 deals). The ranking is a hand-weighted count of documented fit, and how well a provider is documented says little about its appetite for this deal.
 
 ### 9.3 The design this points to
 
