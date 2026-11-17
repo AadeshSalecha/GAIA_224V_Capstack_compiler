@@ -31,10 +31,11 @@ STYLE = {
     "popularity_country":    dict(color="#7a7a75", ls="-.", marker="x", label="deal-count lookup"),
     "popularity_overall":    dict(color="#b0b0aa", ls=":", marker="+", label="overall deal-count lookup"),
 }
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
-                     "grid.color": "#e4e4e0", "grid.linewidth": 0.8, "axes.axisbelow": True, "axes.edgecolor": "#222222",
-                     "axes.linewidth": 1.3, "axes.labelweight": "bold", "axes.titleweight": "bold",
-                     "xtick.major.width": 1.3, "ytick.major.width": 1.3,
+plt.style.use("default")     # house style, as in eval/paper_figures.py and docs/FIGURE_STYLE.md
+plt.rcParams.update({"font.size": 10, "axes.spines.top": True, "axes.spines.right": True, "axes.grid": True,
+                     "grid.linestyle": "--", "grid.color": "grey", "grid.alpha": 0.7, "grid.linewidth": 0.5,
+                     "axes.axisbelow": True, "axes.edgecolor": "black", "axes.linewidth": 1.0,
+                     "axes.labelweight": "bold", "axes.titleweight": "bold", "axes.labelsize": 12,
                      "figure.dpi": 150, "savefig.bbox": "tight", "legend.frameon": False})
 
 
@@ -60,9 +61,6 @@ def bar_labels(ax, bars, fmt="{:.0%}", size=8):
 
 
 def save(fig, name):
-    for ax in fig.axes:                       # bold tick labels, as in the paper's figures
-        for lab in ax.get_xticklabels() + ax.get_yticklabels():
-            lab.set_fontweight("bold")
     p = os.path.join(OUT, name)
     fig.savefig(p, facecolor="white")
     plt.close(fig)
