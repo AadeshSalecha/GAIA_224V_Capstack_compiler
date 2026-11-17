@@ -192,41 +192,31 @@ The system and all LLM baselines use Claude. To avoid a model grading its own fa
 | *SatIR only* | 20.5% | 28.6% | 45.3% | 65.2% | 74.5% |
 | ***SatIR@300 → VERDICT*** | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
 
-![Recall on held-out deals](img/chart_recall_heldout.png)
+![Recall on held-out deals](img/paper_fig3_recall.png)
 
-*Figure 3. Share of deals with the true investor in the top k. Right: the 15 deals every LLM baseline answered; these baselines return at most 20 to 25 providers.*
+*Figure 3. Held-out recall@k on all 161 deals: the share of deals whose true investor is in the top k. Bands are 95% bootstrap intervals over deals (shown for the two SatIR-based systems). The LLM baselines ran on smaller subsets and are compared on their own deals in Figure 4(a).*
 
 - **Recall.** The SatIR stage kept the true investor in 161 of 161 deals.
 - **The VERDICT stage improves ranking at every depth,** by 5 to 12 points over *SatIR only*.
 - **Gains are largest where deal history runs out.** For the 96 deals whose investor has fewer than ten recorded deals, *SatIR@300 → VERDICT* finds 53% in the top 50 against 8% for the lookup, which cannot see an investor with no other deal in the country (deal B in section 3.3).
-- **No LLM baseline finds the investor more often** on the 15 deals all answered: *SatIR@300 → VERDICT* 73% in the top 10, *LLM agent (SQL + web)* 73%, *SatIR@20 → LLM* 67%, *LLM + web* 27%, *Embed@100 → LLM* 7%.
-  - *Embed@100 → LLM*'s curve is flat because the investor was retrieved at all in only 3 of its 30 deals: a three-fact deal query is not close in embedding space to the right institution's description.
-  - The agent's curve plateaus after k = 10 because it either names the investor near the top (every hit was at rank 8 or better) or not at all. Its hits are mostly deals where the text it read named the deal (see below), so its figure is an upper bound.
+- **No LLM baseline finds the investor more often** when compared on its own deals (Figure 4a): at top 10, *SatIR@20 → LLM* 65% against 70% for *SatIR@300 → VERDICT* on the same 20 deals; *LLM agent (SQL + web)* 73% against 73% (15 deals); *LLM + web* 27% against 73% (15); *Embed@100 → LLM* 7% against 70% (30). The intervals are wide at these sample sizes.
+  - *Embed@100 → LLM* rarely finds the investor because it was retrieved at all in only 3 of 30 deals: a three-fact deal query is not close in embedding space to the right institution's description.
+  - The agent either names the investor near the top (every hit was at rank 8 or better) or not at all. Its hits are mostly deals where the text it read named the deal (see below), so its figure is an upper bound.
 - **Leakage.** Leakage was checked for every LLM baseline: the leak flag marks a deal when text the system read names the true investor together with the deal's counterparty or amount. It fired for 9 of the agent's 15 deals, 1 of *Embed@100 → LLM*'s 30, and none for *LLM + web* or *SatIR@20 → LLM*. The agent's 9 came almost entirely from its SQL queries, not the web: the knowledge-base copy still holds descriptive text that mentions some held-out deals, and every database-backed system, *SatIR@300 → VERDICT* included, reads the same copy. The comparison is therefore like for like: *SatIR@300 → VERDICT* also ranks all 9 flagged deals in its top 10, and on the 6 clean deals both find 2.
 
-**Graded top 10.** One known investor per deal undercounts good answers, so the GPT grader also graded every provider in each held-out top 10 for plausibility (0 to 3). On the 15 shared deals, nDCG@10 was:
+**Graded top 10.** One known investor per deal undercounts good answers, so the GPT grader also graded every provider in each held-out top 10 for plausibility (0 to 3). On the 15 deals every system answered (Figure 4b, upper markers), nDCG@10 is 0.76 for *LLM agent (SQL + web)*, 0.72 for *SatIR@20 → LLM*, 0.70 for *LLM + web*, 0.66 for *SatIR@300 → VERDICT*, 0.64 for *SatIR only* and 0.59 for *Embed@100 → LLM*, with overlapping intervals. The LLM systems' lists read as more plausible, although *SatIR@300 → VERDICT* finds the historical investor as often. As a sanity check, the grader gave the true investor grade 2 or 3 in 23 of 24 cases.
 
-| *LLM agent (SQL + web)* | *SatIR@20 → LLM* | *LLM + web* | ***SatIR@300 → VERDICT*** | *SatIR only* | *Deal-count lookup* | *Embed@100 → LLM* |
-|---|---|---|---|---|---|---|
-| 0.76 | 0.72 | 0.70 | 0.66 | 0.64 | 0.59 | 0.59 |
+![Against the LLM baselines](img/paper_fig4_vs_llm.png)
 
-The LLM systems' lists read as more plausible, although *SatIR@300 → VERDICT* finds the historical investor as often. As a sanity check, the grader gave the true investor grade 2 or 3 in 23 of 24 cases.
+*Figure 4. Against the LLM baselines on shared inputs; bars are 95% bootstrap intervals. (a) Held-out recall@10 of each system on its own sample of deals (n), with* SatIR@300 → VERDICT *on the same deals as a faded dot. (b) Plausibility of the top 10 graded blind by the GPT grader: upper marker, 15 held-out deals every system answered; lower ■, 11 data-room slots. (c) Share of claims in written rationales supported by the writer's evidence (88 rationales per system), with the number of contradicted claims.*
 
 ### 5.3 Missing data as an assumption
 
 Under the strict reading, where any provider field without observed evidence counts against eligibility, 52 of the 151 true investors that reached the solver (34%) come out `ineligible`. With the missing-data policy, none do. This is the single largest effect in the evaluation.
 
-![Missing-data policy](img/chart_missing_policy.png)
-
-*Figure 4. True investors judged ineligible, with and without the missing-data policy.*
-
 ### 5.4 Consistency
 
 On three real briefs rerun on identical input, *SatIR@300 → VERDICT* returned the same top 10 and the same verdicts every time. Everything after the intake is deterministic. *SatIR@20 → LLM* changed its verdict for about one provider in ten (top-10 Jaccard 0.80). We also reworded each brief twice; in our offline run all wordings of a brief were parsed by one agent in one batch, so this did not measure the intake's own variance (Appendix D).
-
-![Consistency](img/chart_consistency.png)
-
-*Figure 5. Consistency under rerun and paraphrase.*
 
 ### 5.5 Restriction stress test
 
@@ -239,10 +229,6 @@ On three real briefs rerun on identical input, *SatIR@300 → VERDICT* returned 
 | Violating deals rejected | 97 / 97 | 97 / 97 | 84 / 97 (13 inconclusive) |
 | Controls accepted | 58 / 58 | 58 / 58 | 57 / 58 |
 | Pivotal condition names the changed fact | 97 / 97 | n/a | n/a |
-
-![Restriction stress test](img/chart_restrictions.png)
-
-*Figure 6. Violating deals rejected and controls accepted.*
 
 The solver is exact, and its counterfactual names the changed fact every time: VERDICT's faithfulness property, checked at scale.
 
@@ -263,11 +249,7 @@ We then had an independent agent check 60 restrictions against the institutions'
 | *SatIR only* | 1.83 | 0.63 | 0.55 |
 | *Embed@100 → LLM* | 1.60 | 0.52 | 0.47 |
 
-![Case studies](img/chart_casestudy.png)
-
-*Figure 7. Precision@10 and nDCG@10 on 11 slots, GPT grader.*
-
-*SatIR@300 → VERDICT* improves on *SatIR only* and on *Embed@100 → LLM*, but trails *SatIR@20 → LLM* and the LLM agent. *SatIR@20 → LLM* reorders the same 20 providers the SatIR shortlist found, so its lead is in ordering. It weighs soft signals, such as an institution's known appetite or its size against the deal, that an evidence-weighted ordering does not. The gap is not explained by the agent choosing better-documented providers: its picks have less direct evidence (3.6 against 4.6 fields) and are still graded higher.
+Figure 4(b), lower markers, shows the nDCG@10 values with intervals. *SatIR@300 → VERDICT* improves on *SatIR only* and on *Embed@100 → LLM*, but trails *SatIR@20 → LLM* and the LLM agent. *SatIR@20 → LLM* reorders the same 20 providers the SatIR shortlist found, so its lead is in ordering. It weighs soft signals, such as an institution's known appetite or its size against the deal, that an evidence-weighted ordering does not. The gap is not explained by the agent choosing better-documented providers: its picks have less direct evidence (3.6 against 4.6 fields) and are still graded higher.
 
 ### 5.7 Grounding of rationales
 
@@ -281,11 +263,7 @@ We then had an independent agent check 60 restrictions against the institutions'
 | *LLM agent (SQL + web)* | 371 | 68.5% | 5 | 25 |
 | *LLM + web* | 226 | 52.2% | 3 | 28 |
 
-![Grounding](img/chart_grounding.png)
-
-*Figure 8. Grounding of rationales, GPT grader.*
-
-Rationales written from the solver trace make the most claims and the most supported ones, and none is contradicted. *SatIR@20 → LLM* reads the same records but adds what it knows, and nine of its claims contradicted them.
+Figure 4(c) shows the supported share with intervals. Rationales written from the solver trace make the most claims and the most supported ones, and none is contradicted. *SatIR@20 → LLM* reads the same records but adds what it knows, and nine of its claims contradicted them.
 
 ### 5.8 Cost
 
@@ -350,9 +328,9 @@ Within a verdict tier, each stated deal field adds `w_field × (1 − w_evidence
 
 Analysts can change every weight in the interface and re-rank without a new search.
 
-![Deal-count prior](img/chart_dealcount.png)
+![Deal-count prior](img/paper_figA1_dealcount.png)
 
-*Figure A1. Held-out recall as the deal-count prior's weight grows. The prior re-orders the top 10 (top-5 recall 23.0% at weight 0.05, 28.0% at 1.6) and leaves the top 50 unchanged. It favours incumbents, which helps when the question is "who will most likely say yes" and hurts when it is "who have we not thought of".*
+*Figure A1. Held-out recall at top 5, 10 and 20 as the deal-count prior's weight grows (161 deals; bands are 95% bootstrap intervals). The prior re-orders the top 10 (top-5 recall 23.0% at weight 0.05, 28.0% at 1.6, within the intervals) and leaves the top 50 unchanged (70.2% at every weight). It favours incumbents, which helps when the question is "who will most likely say yes" and hurts when it is "who have we not thought of".*
 
 ## Appendix B. Ablations
 

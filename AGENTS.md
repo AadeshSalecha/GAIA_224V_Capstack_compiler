@@ -19,7 +19,7 @@ Run everything from the repository root with `.venv/bin/python`.
 | Web app only | `.venv/bin/python -m uvicorn capstack.app:app --port 8000` |
 | Tests (13 solver tests) | `.venv/bin/python -m pytest -q tests` |
 | Rebuild evaluation copy | `./scripts/make_eval_db.sh` |
-| Redraw figures (no database, no API) | `.venv/bin/python eval/charts.py` |
+| Redraw figures (no database, no API) | `.venv/bin/python eval/paper_figures.py` (course paper), `.venv/bin/python eval/charts.py` (other docs) |
 
 ## Rules
 

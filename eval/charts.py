@@ -20,16 +20,16 @@ KS = [5, 10, 20, 50, 100]
 BLUE, ORANGE, AQUA, VIOLET, YELLOW, GREY, LIGHTGREY = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#eda100", "#6b6b66", "#a8a8a2"
 MAGENTA, TEAL = "#b0306a", "#0b7285"
 STYLE = {
-    "full":                  dict(color=BLUE, ls="-", marker="o", label="SatIR@300 → VERDICT"),
-    "full_dealcount_0.05":   dict(color=BLUE, ls="--", marker="D", label="SatIR@300 → VERDICT, deal-count prior 0.05"),
-    "rag":                   dict(color=YELLOW, ls="-", marker="P", label="Embed@100 → LLM"),
-    "llm_web":               dict(color=MAGENTA, ls="-", marker="*", label="LLM + web"),
-    "agent":                 dict(color=TEAL, ls="-", marker="h", label="LLM agent (SQL + web)"),
-    "rules_only":            dict(color=AQUA, ls="-", marker="s", label="SatIR only"),
-    "llm_judge":             dict(color=ORANGE, ls="-", marker="^", label="SatIR@20 → LLM"),
-    "abl_no_missing_policy": dict(color=VIOLET, ls=":", marker="v", label="no missing-data policy"),
-    "popularity_country":    dict(color=GREY, ls="-.", marker="x", label="deal-count lookup"),
-    "popularity_overall":    dict(color=LIGHTGREY, ls=":", marker="+", label="overall deal-count lookup"),
+    "full":                  dict(color="#5f57db", ls="-", marker="o", label="SatIR@300 → VERDICT"),
+    "full_dealcount_0.05":   dict(color="#5f57db", ls="--", marker="D", label="SatIR@300 → VERDICT, deal-count prior 0.05"),
+    "rag":                   dict(color="#ae9204", ls="-", marker="P", label="Embed@100 → LLM"),
+    "llm_web":               dict(color="#8a3928", ls="-", marker="*", label="LLM + web"),
+    "agent":                 dict(color="#a63092", ls="-", marker="h", label="LLM agent (SQL + web)"),
+    "rules_only":            dict(color="#00969a", ls="-", marker="s", label="SatIR only"),
+    "llm_judge":             dict(color="#d9534f", ls="-", marker="^", label="SatIR@20 → LLM"),
+    "abl_no_missing_policy": dict(color="#a9a3ec", ls=":", marker="v", label="no missing-data policy"),
+    "popularity_country":    dict(color="#7a7a75", ls="-.", marker="x", label="deal-count lookup"),
+    "popularity_overall":    dict(color="#b0b0aa", ls=":", marker="+", label="overall deal-count lookup"),
 }
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
                      "grid.color": "#e4e4e0", "grid.linewidth": 0.8, "axes.axisbelow": True, "axes.edgecolor": "#888",
