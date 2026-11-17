@@ -1,0 +1,107 @@
+subset,system,n_deals,recall@5,recall@10,recall@20,recall@50,recall@100,recall@300,MRR,mean_seconds
+all deals,popularity_overall,161,0.155,0.311,0.54,0.559,0.559,0.559,0.108,0.0
+all deals,popularity_country,161,0.267,0.36,0.404,0.404,0.404,0.404,0.153,0.0
+all deals,rules_only,161,0.23,0.329,0.503,0.658,0.745,0.932,0.136,0.8
+all deals,full_dealcount_0.05,161,0.23,0.385,0.565,0.702,0.845,0.932,0.147,0.4
+all deals,full,161,0.267,0.398,0.584,0.702,0.845,0.932,0.151,0.5
+all deals,abl_no_missing_policy,161,0.267,0.36,0.503,0.683,0.851,0.932,0.144,0.5
+all deals,abl_no_shortlist,161,0.267,0.398,0.584,0.702,0.851,0.925,0.151,2.0
+all deals,abl_trust_unvalidated,161,0.267,0.398,0.584,0.702,0.845,0.932,0.151,0.5
+all deals,llm_judge,20,0.55,0.65,0.8,0.8,0.8,0.8,0.37,0.0
+all deals,rag,30,0.067,0.067,0.067,0.067,0.1,0.1,0.067,0.0
+all deals,llm_web,15,0.133,0.267,0.333,0.333,0.333,0.333,0.068,0.0
+all deals,agent,15,0.533,0.733,0.733,0.733,0.733,0.733,0.355,0.0
+frequent (10+ deals),popularity_overall,65,0.385,0.692,1.0,1.0,1.0,1.0,0.24,0.0
+frequent (10+ deals),popularity_country,65,0.631,0.815,0.877,0.877,0.877,0.877,0.355,0.0
+frequent (10+ deals),rules_only,65,0.462,0.569,0.815,0.985,1.0,1.0,0.258,0.9
+frequent (10+ deals),full_dealcount_0.05,65,0.492,0.708,0.892,0.954,0.969,1.0,0.28,0.4
+frequent (10+ deals),full,65,0.569,0.769,0.938,0.954,0.969,1.0,0.29,0.6
+frequent (10+ deals),abl_no_missing_policy,65,0.523,0.631,0.785,0.954,0.969,1.0,0.264,0.5
+frequent (10+ deals),abl_no_shortlist,65,0.569,0.769,0.938,0.954,0.969,1.0,0.29,2.1
+frequent (10+ deals),abl_trust_unvalidated,65,0.569,0.769,0.938,0.954,0.969,1.0,0.29,0.5
+frequent (10+ deals),llm_judge,14,0.714,0.857,1.0,1.0,1.0,1.0,0.453,0.0
+frequent (10+ deals),rag,21,0.048,0.048,0.048,0.048,0.048,0.048,0.048,0.0
+frequent (10+ deals),llm_web,12,0.167,0.333,0.333,0.333,0.333,0.333,0.079,0.0
+frequent (10+ deals),agent,12,0.667,0.833,0.833,0.833,0.833,0.833,0.43,0.0
+occasional (4-9),popularity_overall,37,0.0,0.135,0.541,0.541,0.541,0.541,0.043,0.0
+occasional (4-9),popularity_country,37,0.054,0.081,0.162,0.162,0.162,0.162,0.036,0.0
+occasional (4-9),rules_only,37,0.081,0.27,0.405,0.541,0.622,0.946,0.061,0.8
+occasional (4-9),full_dealcount_0.05,37,0.054,0.27,0.486,0.622,0.865,0.946,0.064,0.4
+occasional (4-9),full,37,0.081,0.297,0.486,0.622,0.865,0.946,0.067,0.5
+occasional (4-9),abl_no_missing_policy,37,0.135,0.324,0.432,0.622,0.865,0.946,0.079,0.5
+occasional (4-9),abl_no_shortlist,37,0.081,0.297,0.486,0.622,0.865,0.919,0.066,2.0
+occasional (4-9),abl_trust_unvalidated,37,0.081,0.297,0.486,0.622,0.865,0.946,0.067,0.5
+occasional (4-9),llm_judge,2,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.0
+occasional (4-9),rag,3,0.0,0.0,0.0,0.0,0.333,0.333,0.004,0.0
+rare (1-3),popularity_overall,59,0.0,0.0,0.034,0.085,0.085,0.085,0.004,0.0
+rare (1-3),popularity_country,59,0.0,0.034,0.034,0.034,0.034,0.034,0.005,0.0
+rare (1-3),rules_only,59,0.068,0.102,0.22,0.373,0.542,0.847,0.05,0.8
+rare (1-3),full_dealcount_0.05,59,0.051,0.102,0.254,0.475,0.695,0.847,0.053,0.4
+rare (1-3),full,59,0.051,0.051,0.254,0.475,0.695,0.847,0.051,0.5
+rare (1-3),abl_no_missing_policy,59,0.068,0.085,0.237,0.424,0.712,0.847,0.053,0.5
+rare (1-3),abl_no_shortlist,59,0.051,0.051,0.254,0.475,0.712,0.847,0.051,1.9
+rare (1-3),abl_trust_unvalidated,59,0.051,0.051,0.254,0.475,0.695,0.847,0.051,0.5
+rare (1-3),llm_judge,4,0.0,0.0,0.25,0.25,0.25,0.25,0.018,0.0
+rare (1-3),rag,6,0.167,0.167,0.167,0.167,0.167,0.167,0.167,0.0
+rare (1-3),llm_web,3,0.0,0.0,0.333,0.333,0.333,0.333,0.022,0.0
+rare (1-3),agent,3,0.0,0.333,0.333,0.333,0.333,0.333,0.056,0.0
+DFI disclosures,popularity_overall,50,0.38,0.8,1.0,1.0,1.0,1.0,0.234,0.0
+DFI disclosures,popularity_country,50,0.52,0.7,0.8,0.8,0.8,0.8,0.323,0.0
+DFI disclosures,rules_only,50,0.52,0.68,0.8,0.98,1.0,1.0,0.28,0.9
+DFI disclosures,full_dealcount_0.05,50,0.52,0.78,0.94,0.98,1.0,1.0,0.291,0.4
+DFI disclosures,full,50,0.46,0.76,0.94,0.98,1.0,1.0,0.255,0.6
+DFI disclosures,abl_no_missing_policy,50,0.5,0.66,0.8,0.98,1.0,1.0,0.267,0.5
+DFI disclosures,abl_no_shortlist,50,0.46,0.76,0.94,0.98,1.0,1.0,0.255,2.2
+DFI disclosures,abl_trust_unvalidated,50,0.46,0.76,0.94,0.98,1.0,1.0,0.255,0.5
+DFI disclosures,llm_judge,11,0.909,1.0,1.0,1.0,1.0,1.0,0.549,0.0
+DFI disclosures,rag,17,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DFI disclosures,llm_web,9,0.111,0.333,0.333,0.333,0.333,0.333,0.069,0.0
+DFI disclosures,agent,9,0.778,1.0,1.0,1.0,1.0,1.0,0.551,0.0
+dossier deals,popularity_overall,111,0.054,0.09,0.333,0.36,0.36,0.36,0.052,0.0
+dossier deals,popularity_country,111,0.153,0.207,0.225,0.225,0.225,0.225,0.077,0.0
+dossier deals,rules_only,111,0.099,0.171,0.369,0.514,0.631,0.901,0.072,0.8
+dossier deals,full_dealcount_0.05,111,0.099,0.207,0.396,0.577,0.775,0.901,0.082,0.4
+dossier deals,full,111,0.18,0.234,0.423,0.577,0.775,0.901,0.104,0.5
+dossier deals,abl_no_missing_policy,111,0.162,0.225,0.369,0.55,0.784,0.901,0.089,0.5
+dossier deals,abl_no_shortlist,111,0.18,0.234,0.423,0.577,0.784,0.892,0.105,1.9
+dossier deals,abl_trust_unvalidated,111,0.18,0.234,0.423,0.577,0.775,0.901,0.104,0.5
+dossier deals,llm_judge,9,0.111,0.222,0.556,0.556,0.556,0.556,0.152,0.0
+dossier deals,rag,13,0.154,0.154,0.154,0.154,0.231,0.231,0.155,0.0
+dossier deals,llm_web,6,0.167,0.167,0.333,0.333,0.333,0.333,0.067,0.0
+dossier deals,agent,6,0.167,0.333,0.333,0.333,0.333,0.333,0.061,0.0
+RAG subset,popularity_overall,30,0.433,0.633,0.767,0.767,0.767,0.767,0.236,0.0
+RAG subset,popularity_country,30,0.633,0.7,0.7,0.7,0.7,0.7,0.391,0.0
+RAG subset,rules_only,30,0.467,0.567,0.767,0.833,0.9,1.0,0.278,0.9
+RAG subset,full_dealcount_0.05,30,0.467,0.633,0.8,0.867,0.933,1.0,0.284,0.4
+RAG subset,full,30,0.533,0.7,0.8,0.867,0.933,1.0,0.291,0.6
+RAG subset,abl_no_missing_policy,30,0.533,0.567,0.7,0.833,0.933,1.0,0.272,0.5
+RAG subset,abl_no_shortlist,30,0.533,0.7,0.8,0.867,0.933,1.0,0.291,2.0
+RAG subset,abl_trust_unvalidated,30,0.533,0.7,0.8,0.867,0.933,1.0,0.291,0.5
+RAG subset,llm_judge,20,0.55,0.65,0.8,0.8,0.8,0.8,0.37,0.0
+RAG subset,rag,30,0.067,0.067,0.067,0.067,0.1,0.1,0.067,0.0
+RAG subset,llm_web,15,0.133,0.267,0.333,0.333,0.333,0.333,0.068,0.0
+RAG subset,agent,15,0.533,0.733,0.733,0.733,0.733,0.733,0.355,0.0
+LLM-judge subset,popularity_overall,20,0.6,0.65,0.75,0.75,0.75,0.75,0.292,0.0
+LLM-judge subset,popularity_country,20,0.7,0.7,0.7,0.7,0.7,0.7,0.45,0.0
+LLM-judge subset,rules_only,20,0.45,0.55,0.75,0.8,0.9,1.0,0.324,0.9
+LLM-judge subset,full_dealcount_0.05,20,0.45,0.65,0.8,0.85,0.95,1.0,0.332,0.4
+LLM-judge subset,full,20,0.55,0.7,0.8,0.85,0.95,1.0,0.343,0.6
+LLM-judge subset,abl_no_missing_policy,20,0.5,0.55,0.7,0.8,0.95,1.0,0.306,0.5
+LLM-judge subset,abl_no_shortlist,20,0.55,0.7,0.8,0.85,0.95,1.0,0.343,2.0
+LLM-judge subset,abl_trust_unvalidated,20,0.55,0.7,0.8,0.85,0.95,1.0,0.343,0.5
+LLM-judge subset,llm_judge,20,0.55,0.65,0.8,0.8,0.8,0.8,0.37,0.0
+LLM-judge subset,rag,20,0.05,0.05,0.05,0.05,0.1,0.1,0.051,0.0
+LLM-judge subset,llm_web,15,0.133,0.267,0.333,0.333,0.333,0.333,0.068,0.0
+LLM-judge subset,agent,15,0.533,0.733,0.733,0.733,0.733,0.733,0.355,0.0
+web and agent subset,popularity_overall,15,0.667,0.733,0.8,0.8,0.8,0.8,0.358,0.0
+web and agent subset,popularity_country,15,0.733,0.733,0.733,0.733,0.733,0.733,0.528,0.0
+web and agent subset,rules_only,15,0.467,0.6,0.8,0.867,0.867,1.0,0.375,0.9
+web and agent subset,full_dealcount_0.05,15,0.467,0.733,0.867,0.933,0.933,1.0,0.386,0.4
+web and agent subset,full,15,0.6,0.733,0.867,0.933,0.933,1.0,0.411,0.6
+web and agent subset,abl_no_missing_policy,15,0.467,0.533,0.733,0.867,0.933,1.0,0.334,0.5
+web and agent subset,abl_no_shortlist,15,0.6,0.733,0.867,0.933,0.933,1.0,0.411,2.1
+web and agent subset,abl_trust_unvalidated,15,0.6,0.733,0.867,0.933,0.933,1.0,0.411,0.5
+web and agent subset,llm_judge,15,0.533,0.667,0.867,0.867,0.867,0.867,0.347,0.0
+web and agent subset,rag,15,0.067,0.067,0.067,0.067,0.067,0.067,0.067,0.0
+web and agent subset,llm_web,15,0.133,0.267,0.333,0.333,0.333,0.333,0.068,0.0
+web and agent subset,agent,15,0.533,0.733,0.733,0.733,0.733,0.733,0.355,0.0

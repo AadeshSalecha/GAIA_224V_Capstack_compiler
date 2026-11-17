@@ -19,7 +19,7 @@ The solver checks six fields: geography, instrument, sector, ticket, tenor and c
 | category default | an imputed clause from `kb.category_prior` |
 | nothing | no clause |
 
-The main score, **direct fields**, counts the six fields with direct evidence (0 to 6). A looser score, counting any observed clause, is in the CSV too, but it says little: GAIA's home-market column gives most providers an "observed" geography whether or not anyone has looked at where they invest. A third score, `evidence_score`, mirrors the ranking's own arithmetic (field weight × best evidence weight, section 5.4 of the report); it correlates with held-out rank more strongly than direct fields do (Spearman −0.57 against −0.39 for `full`), as it should, since it is what the ranking rewards. The text uses the simpler one.
+The main score, **direct fields**, counts the six fields with direct evidence (0 to 6). A looser score, counting any observed clause, is in the CSV too, but it says little: GAIA's home-market column gives most providers an "observed" geography whether or not anyone has looked at where they invest. A third score, `evidence_score`, mirrors the ranking's own arithmetic (field weight × best evidence weight, section 5.4 of the report); it correlates with held-out rank more strongly than direct fields do (Spearman −0.59 against −0.38 for `full`), as it should, since it is what the ranking rewards. The text uses the simpler one.
 
 Tiers: **A** 4 to 6 direct fields; **B** 2 to 3; **C** 1; **D** no direct evidence, only GAIA fields and tags; **E** nothing beyond name and category (no observed clause on any field, no description, no mandate text, no deals).
 
@@ -27,11 +27,11 @@ Tiers: **A** 4 to 6 direct fields; **B** 2 to 3; **C** 1; **D** no direct eviden
 
 ![Coverage distribution](img/coverage_distribution.png)
 
-**Most providers are known only through GAIA's own tags.** 3,809 of 4,667 (82%) have no direct evidence on any solver field. 180 (3.9%) reach tier A. 171 (3.7%) have nothing beyond a name and a category. The focus cohort, the 942 providers whose mandates were researched, is far better off: 712 are in tiers A or B.
+**Most providers are known only through GAIA's own tags.** 3,835 of 4,667 (82%) have no direct evidence on any solver field. 168 (3.6%) reach tier A. 171 (3.7%) have nothing beyond a name and a category. The focus cohort, the 942 providers whose mandates were researched, is far better off: 659 are in tiers A or B, 112 in C and 171 still in D or E.
 
 ![Field coverage](img/coverage_fields.png)
 
-**Ticket, tenor and currency are nearly empty.** Direct evidence on ticket exists for 1.1% of providers, tenor 3.6%, currency 4.1%. For 96% to 97% of providers there is nothing at all on ticket or tenor, and currency is a category default for 95%. Instrument is a category default for 71%. Even among the 64 investors of the held-out deals, which are the best documented providers in the database, 64% have nothing on ticket and 69% nothing on tenor. These are exactly the fields where a restriction (a cap, a minimum, "local currency only") would let the solver earn its keep, and the data almost never has them.
+**Ticket, tenor and currency are nearly empty.** Direct evidence on ticket exists for 1.1% of providers, tenor 3.3%, currency 3.8%. For 96% to 97% of providers there is nothing at all on ticket or tenor, and currency is a category default for 95%. Instrument is a category default for 71%. Even among the 64 investors of the held-out deals, which are the best documented providers in the database, 64% have nothing on ticket and 69% nothing on tenor. These are exactly the fields where a restriction (a cap, a minimum, "local currency only") would let the solver earn its keep, and the data almost never has them.
 
 ![Tiers by category](img/coverage_tiers_by_category.png)
 
@@ -45,17 +45,17 @@ Tiers: **A** 4 to 6 direct fields; **B** 2 to 3; **C** 1; **D** no direct eviden
 | Guarantor | 34 | 2.74 | 9% | 28 |
 | MDB | 60 | 2.25 | 18% | 46 |
 | Apex / wholesale fund | 39 | 1.03 | 67% | 7 |
-| NBFI | 562 | 1.02 | 59% | 63 |
-| MFI | 144 | 0.97 | 69% | 31 |
-| Domestic bank | 513 | 0.79 | 72% | 45 |
-| Rural bank | 135 | 0.79 | 69% | 20 |
-| State / policy bank | 98 | 0.76 | 76% | 11 |
-| Strategic corporate | 344 | 0.72 | 70% | 48 |
+| NBFI | 562 | 0.95 | 60% | 41 |
+| MFI | 144 | 0.91 | 69% | 28 |
+| Domestic bank | 513 | 0.73 | 73% | 31 |
+| State / policy bank | 98 | 0.71 | 76% | 10 |
+| Strategic corporate | 344 | 0.71 | 70% | 45 |
+| Rural bank | 135 | 0.58 | 78% | 4 |
 | Insurer | 415 | 0.20 | 91% | 34 |
-| Fund / asset manager | 1,658 | 0.11 | 96% | 38 |
+| Fund / asset manager | 1,658 | 0.11 | 96% | 34 |
 | Pension fund | 153 | 0.00 | 100% | 0 |
 
-By home market the spread is smaller: the Philippines (0.85), Indonesia (0.83), Thailand (0.78) and Pakistan (0.70) are best; Japan (0.26), Tanzania (0.29), Kenya (0.34), Uganda (0.39) and Rwanda (0.40) are worst. The East African markets and Japan are thin almost everywhere outside their guarantors and DFIs. The heatmap shows the pattern is mostly "which category" rather than "which country".
+By home market the spread is smaller: the Philippines (0.81), Indonesia (0.80), Thailand (0.71) and Pakistan (0.66) are best; Japan (0.24), Tanzania (0.27), Kenya (0.31), Rwanda and Uganda (0.37) are worst. The East African markets and Japan are thin almost everywhere outside their guarantors and DFIs. The heatmap shows the pattern is mostly "which category" rather than "which country".
 
 ![Source mix](img/coverage_sources.png)
 
@@ -63,7 +63,7 @@ By home market the spread is smaller: the Philippines (0.85), Indonesia (0.83), 
 
 ![Concentration](img/coverage_concentration.png)
 
-**Direct evidence is highly concentrated.** Counting all observed clauses, the top 10% of providers hold 41%, which looks fairly even, but only because GAIA tags are spread across everyone. Counting direct-evidence clauses, the top 1% hold 23% and the top 10% hold 80% (Gini 0.89); 82% of providers hold none. Deal history is far more extreme: with the dossier deal direction corrected, only 68 providers (1.5%) have any recorded deal as an investor, and 12 DFIs account for 3,599 of the 3,918 deals.
+**Direct evidence is highly concentrated.** Counting all observed clauses, the top 10% of providers hold 41%, which looks fairly even, but only because GAIA tags are spread across everyone. Counting direct-evidence clauses, the top 1% hold 22% and the top 10% hold 82% (Gini 0.90); 82% of providers hold none. Deal history is far more extreme: with the dossier deal direction corrected, only 68 providers (1.5%) have any recorded deal as an investor, and 12 DFIs account for 933 of the 1,252 deals.
 
 ## How much of each evaluation result is data coverage
 
@@ -78,15 +78,15 @@ Coverage here is measured in the evaluation copy of the database, which is what 
 | 0 | 4 / 3 | 0% | 0% | 0% | 0% |
 | 1 | 2 / 2 | 0% | 0% | 0% | 0% |
 | 2 | 6 / 5 | 17% | 17% | 0% | 0% |
-| 3 | 44 / 21 | 61% | 64% | 25% | 18% |
-| 4 to 6 | 105 / 33 | 81% | 73% | 51% | 53% |
+| 3 | 49 / 22 | 65% | 65% | 24% | 20% |
+| 4 to 6 | 100 / 32 | 80% | 72% | 53% | 56% |
 
 What this shows:
 
 - **The test now sits on the documented head.** 149 of the 161 deals have an investor with three or more direct fields, because the investors of recorded deals were the first to be researched (53 of the 64 have web clauses). The undocumented 82% of the database is represented by 6 deals, and no system finds any of them in the top 50. The held-out numbers in [09_evaluation.md](09_evaluation.md) are therefore a statement about ranking among documented investors.
-- **Coverage still orders the result, but deal history explains most of it.** Spearman correlation between direct fields and `full`'s rank is −0.39 (95% interval −0.59 to −0.13, bootstrapped over investors). In a regression of log rank on direct fields, adding the deals left and the deal source as controls shrinks the effect from −0.50 to −0.19 per field; for `rules_only` and the popularity lookup it nearly vanishes (−0.06 and −0.02). Among the 71 deals whose investor has no deal left, the correlation is −0.24 for `full` and 0.08 for `rules_only`.
-- **A possible label leak does not explain it.** In 22 deals a direct-evidence quote for the true investor contains a word of the held-out counterparty's name. Those deals are not easier (`full` top 50: 64% against 71%), and the coverage relationship is the same without them (−0.39, n = 139).
-- **The pipeline adds most where deal history gives out.** At three direct fields, where the median investor has no deal left, `full` finds 61% in the top 50 against 25% for the lookup. At 4 to 6 fields, mostly frequent investors with deals left (median 5), the lookup is close at the top 10 (49% against 53%).
+- **Coverage still orders the result, but deal history explains most of it.** Spearman correlation between direct fields and `full`'s rank is −0.38 (95% interval −0.59 to −0.12, bootstrapped over investors). In a regression of log rank on direct fields, adding the deals left and the deal source as controls shrinks the effect from −0.48 to −0.13 per field; for `rules_only` and the popularity lookup it vanishes (0.01 and 0.00). Among the 71 deals whose investor has no deal left, the correlation is −0.22 for `full` and 0.08 for `rules_only`.
+- **A possible label leak does not explain it.** In 22 deals a direct-evidence quote for the true investor contains a word of the held-out counterparty's name. Those deals are not easier (`full` top 50: 64% against 71%), and the coverage relationship is the same without them (−0.38, n = 139).
+- **The pipeline adds most where deal history gives out.** At three direct fields, where the median investor has no deal left, `full` finds 65% in the top 50 against 24% for the lookup. At 4 to 6 fields, mostly frequent investors with deals left (median 5), the lookup is close at the top 10 (51% against 56%).
 
 The honest summary: the ranking rewards documentation by design, so "coverage" and "the pipeline" are not separable. On this test the remaining coverage effect is modest because nearly every labelled investor is documented; that is a property of where the labels come from, not evidence that coverage has stopped mattering.
 
@@ -96,11 +96,11 @@ The honest summary: the ranking rewards documentation by design, so "coverage" a
 
 | True investor | Deals / investors | `full` top 50 | `full` median rank | `rules_only` top 50 |
 |---|---|---|---|---|
-| has web clauses | 133 / 53 | 73% | 13 | 68% |
-| none, 2+ direct fields | 24 / 8 | 67% | 33 | 67% |
-| none, 0 to 1 direct fields | 4 / 3 | 0% | 243 | 0% |
+| has web clauses | 133 / 53 | 73% | 13 | 67% |
+| none, 2+ direct fields | 24 / 8 | 67% | 32.5 | 67% |
+| none, 0 to 1 direct fields | 4 / 3 | 0% | 241 | 0% |
 
-Web research went in two passes: first the bilateral DFIs, MDBs and guarantors, then a floor pass over the investors in the evaluations and the thinly documented part of the focus cohort (677 institutions researched in all). The 140 floor-pass institutions where a subagent had found nothing were researched again through the API, and 66 of them yielded clauses; clauses are now kept for 448 institutions. Every attempt, including the 586 that kept nothing, is in `kb.extraction_log`. An evidence-rewarding ranking fed evidence for one group only pushes everyone else down; the floor pass was the answer to that, and after it the investors without web clauses but with other direct evidence do about as well at top 50 as those with (67% against 73%), though they rank lower (median 33 against 13). Eight investors are too few to say more.
+Web research went in two passes: first the bilateral DFIs, MDBs and guarantors, then a floor pass over the investors in the evaluations and the thinly documented part of the focus cohort (677 institutions researched in all, clauses kept for 382). An evidence-rewarding ranking fed evidence for one group only pushes everyone else down; the floor pass was the answer to that, and after it the investors without web clauses but with other direct evidence do about as well at top 50 as those with (67% against 73%), though they rank lower (median 32.5 against 13). Eight investors are too few to say more.
 
 ### Case studies: waiting for grades
 
@@ -108,7 +108,7 @@ The case-study grades are not available yet (the GPT grading in [09_evaluation.m
 
 ### Restriction test and consistency: not coverage-limited, but narrow
 
-The restriction test used the 47 providers that had a testable restriction: mean 3.5 direct fields, 41 of them with web clauses. The solver's 97 of 97 is a property of the solver, not the data, and it holds over 1% of providers. The audit that followed (Test 2) is the more important coverage finding: of 60 checkable restrictions, 21 were wrong and 19 only partly right, mostly one product's terms read as the institution's. More coverage of this kind, without a check on scope, adds wrong clauses as fast as right ones. Consistency depends on the intake, not on provider data.
+The restriction test uses the 47 providers that have a testable restriction: mean 3.5 direct fields, 40 of them with web clauses. The solver's 97 of 97 is a property of the solver, not the data, and it holds over 1% of providers. The audit that followed (Test 2) is the more important coverage finding: of 60 checkable restrictions, 21 were wrong and 19 only partly right, mostly one product's terms read as the institution's. More coverage of this kind, without a check on scope, adds wrong clauses as fast as right ones. Consistency depends on the intake, not on provider data.
 
 ## Do we need more enrichment?
 
