@@ -29,7 +29,7 @@ The task is hard for four reasons:
 3. **The facts that rule a provider out are sentences in documents.** For example, "ASEAN+3 companies only" or "Fund resources will not be invested as equity".
 4. **Analysts need reasons they can check** before weeks of outreach.
 
-These are the properties of clinical-trial matching (sparse records, free-text criteria, auditable decisions), with provider in place of trial and deal in place of patient.
+Clinical-trial matching has the same problems (sparse records, free-text criteria, decisions that must be audited). Read provider for trial and deal for patient, and the methods carry over.
 
 **Contributions.**
 1. **The fin system (*SatIR@300 → VERDICT*).** It maps SatIR's high-recall constraint retrieval and VERDICT's solver-decided, counterfactual verdicts onto capital-provider matching. It runs end to end from a pasted brief to a per-slot ranked list with evidence, assumptions and "fits if…" conditions.
@@ -178,7 +178,7 @@ Each system is named by its two stages, **candidates → ordering**; `@k` is how
 | ***LLM + web*** | The model's knowledge and web search; named institutions are matched to providers | The LLM itself | — | — | ✓ |
 | ***Deal-count lookup*** | Recorded deals in the deal's country | Deal count | — | ✓ (deals only) | — |
 
-The three SatIR-based systems share the same candidate stage and differ only in what follows it. The key comparison is ***SatIR@300 → VERDICT*** against ***SatIR@20 → LLM***: solver against LLM on the same shortlist. The solver judges 300 candidates per slot and the LLM 20, so the LLM row cannot find an investor that SatIR ranks below 20.
+The three SatIR-based systems share the same candidate stage and differ only in what follows it. The comparison we care most about is ***SatIR@300 → VERDICT*** against ***SatIR@20 → LLM***, which puts the solver and an LLM on the same shortlist. The solver judges 300 candidates per slot and the LLM 20, so the LLM row cannot find an investor that SatIR ranks below 20.
 
 The system and all LLM baselines use Claude. To avoid a model grading its own family, all plausibility and grounding grades come from a separate **GPT grader** (GPT-6 Luna), blind to which system proposed what. The LLM baselines ran on samples of 15 to 30 deals (Appendix D).
 
@@ -230,13 +230,13 @@ On three real briefs rerun on identical input, *SatIR@300 → VERDICT* returned 
 | Controls accepted | 58 / 58 | 58 / 58 | 57 / 58 |
 | Pivotal condition names the changed fact | 97 / 97 | n/a | n/a |
 
-The solver is exact, and its counterfactual names the changed fact every time: VERDICT's faithfulness property, checked at scale.
+The solver is exact, and its counterfactual names the changed fact every time. That is VERDICT's faithfulness property, checked on 97 cases.
 
 ![Restrictions and consistency](img/paper_fig5_reliability.png)
 
 *Figure 5. Our pipeline against the LLM baseline in the two tests where the LLM baseline was run. (a) Restriction stress test: each system's second stage judges the same 155 provider–deal pairs, SatIR → VERDICT with the Z3 solver (restrictions treated as validated) and SatIR → LLM with the LLM; share of violating deals rejected and of controls accepted, hatched segments inconclusive. Neither accepted a violation or rejected a control; the SatIR pass on its own also flagged all 97 violations. (b) Consistency on identical input, SatIR@300 → VERDICT against SatIR@20 → LLM: one marker per pair of runs (3 data-room briefs, 2 slots each; 3 reruns and 9 reworded-brief pairs, which in our run read identical facts), the mean as a bar. Ours is deterministic after the intake, so it would also agree perfectly if restricted to the same 20 candidates.*
 
-We then had an independent agent check 60 restrictions against the institutions' current documents: 16 were right, 21 wrong and 19 partly right. Most errors were one product's terms recorded as an institution-wide rule. The solver's exactness is therefore faithfulness to its clauses, not correctness about the world. This is what the validation gate of section 4.2 is for: trusting unvalidated restrictions would reject providers for limits they do not have.
+We then had an independent agent check 60 restrictions against the institutions' current documents: 16 were right, 21 wrong and 19 partly right. Most errors were one product's terms recorded as an institution-wide rule. So the solver's 97 of 97 shows it follows its clauses. It does not show the clauses are true. The validation gate of section 4.2 exists for this reason: if unvalidated restrictions were trusted, providers would be rejected for limits they do not have.
 
 ### 5.6 Data-room case studies
 
@@ -277,19 +277,11 @@ After the intake, *SatIR@300 → VERDICT* takes 0.3 seconds per slot and judges 
 
 ## 6. Discussion
 
-**Where the complexity pays off.** The SatIR and VERDICT stages deliver guarantees an LLM pipeline does not:
-- **Total recall:** no true investor dropped in 161 deals, and none can be until a person validates a restriction.
-- **A missing-data policy that matters:** a strict reading discards a third of true investors.
-- **Exact and repeatable verdicts** with faithful counterfactuals (97 of 97).
-- **The best-grounded explanations:** 94% of claims supported, none contradicted.
+**Where the complexity pays off.** The SatIR and VERDICT stages give guarantees that an LLM pipeline does not. No true investor was dropped in 161 deals, and none can be until a person validates a restriction. The verdicts are exact and repeatable, and the counterfactual named the right fact in 97 of 97 cases. The explanations are the best grounded we measured: 94% of claims supported, none contradicted. The result we find most useful is the simplest one. Reading missing data strictly would have thrown away a third of the true investors, and treating it as an assumption costs nothing in exactness. The system also ranks well where deal history is thin, which is where a lookup fails.
 
-Unlike lookups, the system also ranks well exactly where deal history is thin.
+**Where it does not.** Ordering the top of the list is the weak part. An LLM that reads the records orders it more plausibly to a blind grader. Our ordering is a hand-weighted count of documented fit, and how well an institution is documented says little about whether it wants this deal. The solver is also only as right as its restrictions, which is why the validation gate matters.
 
-**Where it does not.** Ordering the top of the list is the weak part. An LLM that reads the records orders it more plausibly to a blind grader, because the hand-weighted ordering measures documented fit, and documentation is not appetite. The solver is also only as right as its restrictions, which is why the validation gate matters.
-
-**Design implication.** The parts are complementary:
-- The SatIR and VERDICT stages should decide who is eligible, apply validated limits exactly, and state assumptions and counterfactuals.
-- An LLM, given the solver's trace, should re-order the eligible top 20 to 50 per slot, where the grading shows it adds plausibility. Feeding it the trace keeps its rationale grounded, where *SatIR@20 → LLM*, which does not see it, was not.
+**Design implication.** We would split the work. The SatIR and VERDICT stages decide who is eligible, apply validated limits exactly, and state assumptions and counterfactuals. An LLM, given the solver's trace, then re-orders the eligible top 20 to 50 per slot, where the grading shows it adds plausibility. Giving it the trace should also keep its rationale grounded; *SatIR@20 → LLM* did not see a trace, and nine of its claims contradicted the records.
 
 ## 7. Limitations
 
@@ -301,7 +293,7 @@ Unlike lookups, the system also ranks well exactly where deal history is thin.
 
 ## 8. Conclusion
 
-Adapting SatIR and VERDICT from clinical trials to climate finance gives a matching system whose eligibility decisions are high-recall, exact, repeatable and explained in checkable terms, with missing data surfaced rather than punished. Its evidence-weighted ordering of the eligible top is less plausible than an LLM's. Our next step is the hybrid this evaluation points to: an LLM re-ranker over the solver's eligible list, given the solver's trace, evaluated on a fresh held-out split and with analysts.
+SatIR and VERDICT carry over from clinical trials to climate finance. The resulting system did not drop a single true investor in our tests, decides eligibility exactly and the same way every time, and explains each decision in terms an analyst can check. Missing data shows up as an assumption to check instead of a reason to reject. Where it falls short is the order of the eligible top, which a blind grader found less plausible than an LLM's. Our next step is the hybrid this evaluation points to: an LLM re-ranker over the solver's eligible list, given the solver's trace, evaluated on a fresh held-out split and with analysts.
 
 ## AI declaration
 
