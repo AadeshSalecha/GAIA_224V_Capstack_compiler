@@ -20,15 +20,15 @@ KS = [5, 10, 20, 50, 100]
 BLUE, ORANGE, AQUA, VIOLET, YELLOW, GREY, LIGHTGREY = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#eda100", "#6b6b66", "#a8a8a2"
 MAGENTA, TEAL = "#b0306a", "#0b7285"
 STYLE = {
-    "full":                  dict(color=BLUE, ls="-", marker="o", label="fin(VERDICT + SatIR)"),
-    "full_dealcount_0.05":   dict(color=BLUE, ls="--", marker="D", label="fin(VERDICT + SatIR), deal-count prior 0.05"),
-    "rag":                   dict(color=YELLOW, ls="-", marker="P", label="RAG (mandates + descriptions)"),
-    "llm_web":               dict(color=MAGENTA, ls="-", marker="*", label="LLM + web search"),
-    "agent":                 dict(color=TEAL, ls="-", marker="h", label="LLM + web search + DB (via SQL)"),
-    "rules_only":            dict(color=AQUA, ls="-", marker="s", label="SatIR shortlist"),
-    "llm_judge":             dict(color=ORANGE, ls="-", marker="^", label="LLM re-ranker (SatIR top 20)"),
+    "full":                  dict(color=BLUE, ls="-", marker="o", label="SatIR@300 → VERDICT"),
+    "full_dealcount_0.05":   dict(color=BLUE, ls="--", marker="D", label="SatIR@300 → VERDICT, deal-count prior 0.05"),
+    "rag":                   dict(color=YELLOW, ls="-", marker="P", label="Embed@100 → LLM"),
+    "llm_web":               dict(color=MAGENTA, ls="-", marker="*", label="LLM + web"),
+    "agent":                 dict(color=TEAL, ls="-", marker="h", label="LLM agent (SQL + web)"),
+    "rules_only":            dict(color=AQUA, ls="-", marker="s", label="SatIR only"),
+    "llm_judge":             dict(color=ORANGE, ls="-", marker="^", label="SatIR@20 → LLM"),
     "abl_no_missing_policy": dict(color=VIOLET, ls=":", marker="v", label="no missing-data policy"),
-    "popularity_country":    dict(color=GREY, ls="-.", marker="x", label="country deal-count lookup"),
+    "popularity_country":    dict(color=GREY, ls="-.", marker="x", label="deal-count lookup"),
     "popularity_overall":    dict(color=LIGHTGREY, ls=":", marker="+", label="overall deal-count lookup"),
 }
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
@@ -178,8 +178,8 @@ def chart_consistency():
 
 
 CS_SYSTEMS = ["rules_only", "full", "llm_judge", "rag", "llm_web", "agent"]
-XLABEL = {"full": "fin(VERDICT\n+ SatIR)", "rules_only": "SatIR\nshortlist", "llm_judge": "LLM\nre-ranker", "rag": "RAG",
-          "llm_web": "LLM +\nweb search", "agent": "LLM + web\n+ DB (SQL)"}
+XLABEL = {"full": "SatIR@300\n→ VERDICT", "rules_only": "SatIR\nonly", "llm_judge": "SatIR@20\n→ LLM", "rag": "Embed@100\n→ LLM",
+          "llm_web": "LLM +\nweb", "agent": "LLM agent\n(SQL + web)"}
 
 
 def chart_casestudy():
