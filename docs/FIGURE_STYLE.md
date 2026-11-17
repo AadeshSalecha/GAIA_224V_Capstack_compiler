@@ -102,15 +102,16 @@ def save(fig, fig_id, out="."):                     # fig_id like "1A", "2B", "1
 | `popularity_country` | Deal-count lookup | `#7a7a75` | `x` |
 | `popularity_overall` | Overall deal-count lookup | `#b0b0aa` | `+` |
 
-Only `full` uses a filled marker; the others are hollow. The highlight band is `#BEADFA` (from the house pastel list). Other choices in the file:
+Only `full` uses a filled marker; the others are hollow. The highlight band behind our row is `#BEADFA` (from the house pastel list). The rest follows the house style:
 
-- Ink is `#222222` and muted text is `#6b6b66`.
-- Top and right spines are off, axes are 1.1 wide, and the grid is light (`#e6e6e6`, 0.5).
-- Font sizes are ticks 7, labels 7.5 and titles 8, a flatter ratio than the house 15:20.
-- Tick labels are bold too (`bold_ticks`).
-- Intervals are 95% bootstrap (2,000 resamples, seed 224).
-- Figures are saved as PDF and PNG at 300 dpi.
+- `plt.style.use("default")`, all four spines at width 1, black axes and text.
+- Axis labels and titles bold and black; tick labels normal weight. Sizes scaled to the column: labels 9, titles 8, ticks and legend 7.5, close to the house 20 : 16 : 15 ratio.
+- Grid dashed, grey, alpha 0.7, width 0.5, behind the data; on forest and bar panels only along the value axis.
+- Bars with black edges at 0.75; lines with markers, faint bands (alpha about 0.12) for intervals; frameless legends.
+- Intervals are 95% bootstrap (2,000 resamples, seed 224) rather than the house t intervals, because the measures are shares and nDCG on 15 to 161 items.
+- Saved as PDF at dpi 1200 for LaTeX, plus a PNG at 300 dpi for the Markdown.
+- `eval/charts.py`, which draws the comprehensive docs' figures, uses the same rcParams and colours.
 
-How the last two greys and `#ae9204` / `#8a3928` derive from the house palette is not stated in the code *(inferred: darkened warm hues)*.
+The gold `#ae9204`, the rust `#8a3928` and the two greys are not in the house palette: they were added so that six systems stay distinct under colour-vision deficiency, where the house pink and teal look alike.
 
 **For a future agent:** keep this mapping keyed by system name. Look up the colour and marker through `SYS[key]` / `mstyle(key)`, never through list position. Add a new system as a new `SYS` entry with its own marker, and do not reuse a hex code.
