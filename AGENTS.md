@@ -36,7 +36,7 @@ Run everything from the repository root with `.venv/bin/python`.
 
 - Generated outputs are regenerated, not hand-edited: charts (`eval/charts.py`), coverage (`eval/coverage.py`), held-out summaries (`eval/report_heldout.py`).
 - Documentation describes one current state. Do not add "first run / second run" history; update the affected doc in the same change.
-- The CS224V report (`docs/REPORT.md`, `09_evaluation.md`, `10_data_coverage.md`, `eval/results/`) is closed: it describes the evaluation on the database at commit `1f0c669`. Do not refresh its numbers from the extended GAIA database; put new results in `eval/results_archive/` and the GAIA docs.
+- The CS224V report (`docs/REPORT_224V.md` for the course, `docs/REPORT.md` comprehensive, `09_evaluation.md`, `10_data_coverage.md`, `eval/results/`) is closed: it describes the evaluation on the database at commit `1f0c669`. Do not refresh its numbers from the extended GAIA database; put new results in `eval/results_archive/` and the GAIA docs.
 - LLM steps run through the API when `ANTHROPIC_API_KEY` is set, or through the offline harness otherwise. The harness rules are in `data/private/llm_tasks/WORKER.md`; see [docs/09_evaluation.md](docs/09_evaluation.md#reproducing).
 - Human-curated inputs live in `data/curation/`. Anything produced by a run lives in `data/private/` or `eval/results/`.
 - Before researching a provider (web or text), check `kb.extraction_log`: it records every earlier attempt, including those that found nothing. `scripts/enrich_web.py --retry` re-researches on purpose.

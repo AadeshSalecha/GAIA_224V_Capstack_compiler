@@ -1,7 +1,7 @@
 # A capital-stack compiler: constraint-satisfaction retrieval and solver-backed verdicts for climate-finance matching
 
 CS224V (Agentic AI), Stanford, Fall 2026. Final project report.
-Code: <https://github.com/AadeshSalecha/GAIA_224V_Capstack_compiler> (private). Detailed evaluation: [09_evaluation.md](09_evaluation.md). Build notes: [08_as_built.md](08_as_built.md).
+Code: <https://github.com/AadeshSalecha/GAIA_224V_Capstack_compiler> (private). This is the comprehensive version, including how the knowledge base was built; the course-facing version, which treats the knowledge base as given, is [REPORT_224V.md](REPORT_224V.md). Detailed evaluation: [09_evaluation.md](09_evaluation.md). Build notes: [08_as_built.md](08_as_built.md).
 
 **Summary.** An analyst at a fund manager that finances climate assets in Asia and Africa (electric two-wheelers, rooftop solar, battery swapping) pastes a deal brief. The system returns, for each slot of the deal's capital stack, a ranked list of capital providers drawn from 4,667 institutions, each with a verdict (eligible, inconclusive or ineligible), the evidence for each part of the fit, what was assumed, and the one fact that would change the verdict. It adapts two course papers. From SatIR it takes the idea of compiling eligibility into a high-recall SQL pass that never drops a candidate on missing information. From VERDICT it takes the idea that an LLM should only translate, and a solver (here Z3 with MaxSMT) should decide and explain. On 161 held-out past deals the SQL pass never eliminated the investor that actually did the deal, and the full pipeline put that investor in the top 10 for 41% of deals, ahead of the SQL ranking alone (29%), a lookup of who has done the most deals in the country (36%) and, on smaller samples, four LLM baselines (an LLM judge, retrieval-augmented generation, an LLM with web search, and an agent with SQL and web search). Treating missing data as an assumption instead of a rejection kept the 34% of true investors that a strict reading would have thrown out. The solver handled 97 of 97 restriction violations exactly and named the violated fact every time, but an independent audit then found a third of the recorded restrictions wrong: the solver is faithful to its clauses, so it is only as right as they are, which is why no restriction eliminates a provider until a person has validated it. Graded blind by a GPT model, the pipeline's written rationales were the best grounded (94% of claims supported, none contradicted), but an LLM judge and an LLM agent put more plausible providers in their top 10. The results point to a hybrid: the solver decides who is in and why, and an LLM given the solver's trace orders the eligible top.
 
@@ -50,8 +50,8 @@ flowchart LR
   end
   subgraph online["Online pipeline (capstack/)"]
     I["Brief text"] --> J["Intake (LLM)<br/>typed deal facts,<br/>each with a span<br/>(intake.py)"]
-    J --> K["SQL shortlist per slot<br/>eliminate only on validated<br/>restrictions (shortlist.py)"]
-    K --> L["Z3 MaxSMT verdict<br/>top 300 per slot<br/>(verdict.py)"]
+    J --> K["SatIR pass: SQL shortlist per slot<br/>eliminate only on validated<br/>restrictions (shortlist.py)"]
+    K --> L["VERDICT stage: Z3 MaxSMT<br/>top 300 per slot<br/>(verdict.py)"]
     L --> M["Rank: verdict, unproven fit,<br/>deal-count bonus"]
     M --> N["Rationale: template for all,<br/>LLM for top 8 (explain.py)"]
   end
@@ -229,7 +229,7 @@ Provider = trial, deal = patient. The fit is close:
 - **Most constraints cannot be translated with confidence.** Like trial criteria, mandate limits are scattered and partly free text. SatIR's rule (drop what you cannot translate, rather than guess) becomes this project's rule: a free-text exclusion is shown, never applied, and a restriction must be validated before it eliminates.
 - **SQL is the right engine for 4,667 candidates.** One query per slot, with hierarchy joins through the closure table, runs in about a second and is easy to audit.
 
-**Where this project departs from SatIR.**
+**How this project improves on SatIR for this domain.** The SQL pass is this project's SatIR pass, adapted as follows.
 
 - **Validation gates elimination.** SatIR eliminates on any translated constraint. Here a translated restriction is only a reason to mark a provider `inconclusive` until a person validates it, because the extracted mandate data is thinner and noisier than trial registries, and an analyst would rather see a doubtful provider than lose a real one. As a consequence, today the SQL pass eliminates no one (no restriction is validated yet).
 - **Ranking inside the pass.** SatIR leaves ranking to later stages. Here the SQL pass also orders survivors by evidence (fields with supporting observed clauses, home or stated market, sector probability, deal count), because the solver only sees the top 300 per slot and something has to choose them. Running the solver on everyone changes recall at 100 by under 2 points (section 8.2).
@@ -240,7 +240,7 @@ Provider = trial, deal = patient. The fit is close:
 - **Missing data is the normal case.** VERDICT's observed / imputed / unresolved tiers map directly onto clause states and onto unresolved deal facts.
 - **Repeatability.** Two analysts running the same deal must get the same answer. The solver is deterministic; an LLM judge is not (section 8.4).
 
-**Where this project departs from VERDICT.**
+**How this project improves on VERDICT for this domain.** The Z3 stage is this project's VERDICT stage, adapted as follows.
 
 - **Translation happens offline, with quote checks.** VERDICT translates criteria per query. Here mandates are translated once, stored, and each clause must quote its source verbatim, so a person can validate a clause once and every later query benefits.
 - **Two tiers of hard constraint.** Unvalidated restrictions are solved separately from validated ones; a violation of an unvalidated restriction yields `inconclusive`, not `ineligible`.
@@ -606,3 +606,17 @@ At query time the pipeline costs one intake call and, optionally, one rationale 
 6. **More of the vocabulary**: common free-text exclusions (coal, fossil fuels, minimum ratings) as terms the solver can check, and a fix for the motorcycle-finance mapping.
 7. **Partial participation**: a provider whose maximum ticket is below the slot could still join a syndicate; today that is read as not fitting.
 8. **Write-back** of validated clauses, merges and aliases to the source database, through an audited path.
+
+---
+
+## 11. AI declaration
+
+We used Claude (Anthropic), through Claude Code, throughout the project:
+
+- **Implementation.** It wrote most of the code: the import and clause-building scripts, the SatIR pass, the Z3 encoding, the intake and rationale prompts, the web app and the 13 solver tests. We specified the design and reviewed the code.
+- **Knowledge base.** It ran the LLM extraction of mandate clauses from GAIA text and the web research on 677 institutions, under mechanical verbatim-quote checks, and wrote the curation files (duplicate merges, review categories, deal direction). These were reviewed by a subagent, not by a person.
+- **Evaluation harness.** It designed and built the five tests and the four LLM baselines, and the offline harness through which Claude subagents answered the baselines' model calls when API credit ran out.
+- **Components of the system.** Claude models are the pipeline's intake and rationale writer and the model behind every LLM baseline, which is why grading went to a different model family.
+- **Independent checks.** A separate agent audited the solver-checkable restrictions; OpenAI's GPT-6 Luna, through Codex, did the blind grading.
+- **Analysis and writing.** It computed the results, drew the figures and drafted this report and the documentation, which we edited.
+- **Engineering.** It debugged the database, the solver threading and the cloud setup.
