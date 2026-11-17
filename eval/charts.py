@@ -32,7 +32,9 @@ STYLE = {
     "popularity_overall":    dict(color="#b0b0aa", ls=":", marker="+", label="overall deal-count lookup"),
 }
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
-                     "grid.color": "#e4e4e0", "grid.linewidth": 0.8, "axes.axisbelow": True, "axes.edgecolor": "#888",
+                     "grid.color": "#e4e4e0", "grid.linewidth": 0.8, "axes.axisbelow": True, "axes.edgecolor": "#222222",
+                     "axes.linewidth": 1.3, "axes.labelweight": "bold", "axes.titleweight": "bold",
+                     "xtick.major.width": 1.3, "ytick.major.width": 1.3,
                      "figure.dpi": 150, "savefig.bbox": "tight", "legend.frameon": False})
 
 
@@ -58,6 +60,9 @@ def bar_labels(ax, bars, fmt="{:.0%}", size=8):
 
 
 def save(fig, name):
+    for ax in fig.axes:                       # bold tick labels, as in the paper's figures
+        for lab in ax.get_xticklabels() + ax.get_yticklabels():
+            lab.set_fontweight("bold")
     p = os.path.join(OUT, name)
     fig.savefig(p, facecolor="white")
     plt.close(fig)

@@ -37,12 +37,14 @@ SYS = {
 }
 ROW_ORDER = ["full", "llm_judge", "rules_only", "agent", "llm_web", "rag"]
 
-plt.rcParams.update({
+plt.rcParams.update({     # bold labels and ticks, heavier axes: the look of our earlier project's figures
     "font.family": "DejaVu Sans", "font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.5,
+    "axes.labelweight": "bold", "axes.titleweight": "bold",
     "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
-    "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#888888", "axes.linewidth": 0.6,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": INK, "axes.linewidth": 1.1,
     "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.5, "axes.axisbelow": True,
-    "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.color": INK, "ytick.color": INK,
+    "xtick.major.width": 1.1, "ytick.major.width": 1.1, "xtick.major.size": 3.5, "ytick.major.size": 3.5,
+    "xtick.color": INK, "ytick.color": INK,
     "text.color": INK, "axes.labelcolor": INK, "legend.frameon": False,
     "savefig.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": 0.02, "pdf.fonttype": 42,
 })
@@ -73,7 +75,14 @@ def mstyle(key, size=4.2):
                 mfc=col if filled else "white", color=col)
 
 
+def bold_ticks(fig):
+    for ax in fig.axes:
+        for lab in ax.get_xticklabels() + ax.get_yticklabels():
+            lab.set_fontweight("bold")
+
+
 def save(fig, name):
+    bold_ticks(fig)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(OUT, f"{name}.{ext}"), facecolor="white")
     plt.close(fig)
@@ -214,6 +223,63 @@ def fig_dealcount():
     save(fig, "paper_figA1_dealcount")
 
 
+# ---------------------------------------------------------------- Fig 5: restrictions and consistency, ours vs the LLM
+def fig_reliability():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(DOUBLE, 1.9), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.75})
+    # (a) restriction stress test: outcome shares, correct segment in the system colour
+    rr = read("restriction_results.csv")
+    col = {"full": "solver_verdict_strict", "llm_judge": "judge_verdict_0"}
+    rows = [("full", "violating"), ("llm_judge", "violating"), ("full", "control"), ("llm_judge", "control")]
+    for i, (key, kind) in enumerate(rows):
+        y = -i - (0.5 if kind == "control" else 0)
+        vals = [r[col[key]] for r in rr if r["kind"] == kind]
+        n = len(vals)
+        right = "ineligible" if kind == "violating" else "eligible"
+        wrong = "eligible" if kind == "violating" else "ineligible"
+        segs = [(vals.count(right) / n, SYS[key][1], None, vals.count(right)),
+                (vals.count("inconclusive") / n, "white", "////", vals.count("inconclusive")),
+                (vals.count(wrong) / n, INK, None, vals.count(wrong))]
+        left = 0
+        for w, c, hatch, k in segs:
+            if w:
+                a.barh(y, w, left=left, height=0.62, color=c, edgecolor=SYS[key][1], hatch=hatch, lw=0.8)
+                if k and c != "white":
+                    a.annotate(str(k), (left + w / 2, y), ha="center", va="center", fontsize=6.6, fontweight="bold",
+                               color="white")
+            left += w
+        inc = vals.count("inconclusive")
+        a.annotate(f"{inc} inconclusive" if inc else "all correct", (1.02, y), xycoords=("axes fraction", "data"),
+                   ha="left", va="center", fontsize=6.4, color=SYS[key][1] if inc else MUTED, annotation_clip=False)
+        a.annotate(f"{SYS[key][0]}", (-0.02, y), xycoords=("axes fraction", "data"), ha="right", va="center",
+                   fontsize=6.8, fontweight="bold", color=SYS[key][1], annotation_clip=False)
+    for y, lab in ((-0.5, f"violating deals (n={sum(r['kind'] == 'violating' for r in rr)}): should be rejected"),
+                   (-3.0, f"controls (n={sum(r['kind'] == 'control' for r in rr)}): should be accepted")):
+        a.annotate(lab, (0, y + 0.95), fontsize=6.6, color=MUTED, annotation_clip=False)
+    a.set_xlim(0, 1); a.set_yticks([]); a.set_ylim(-4.0, 0.9)
+    a.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    a.grid(axis="y", visible=False)
+    a.set_xlabel("share of deals   (solid: correct   hatched: inconclusive)")
+    a.set_title("(a) Restriction stress test", loc="left", pad=12)
+    # (b) consistency on identical input: one dot per comparison
+    cons = read("consistency.csv")
+    metrics = [("top10_jaccard", "same top 10\n(Jaccard)"), ("verdict_agreement", "same verdict\nper provider")]
+    for j, (m, lab) in enumerate(metrics):
+        for key, off in (("full", 0.18), ("llm_judge", -0.18)):
+            v = [float(r[m]) for r in cons if r["system"] == key]
+            ys = -j + off + RNG.uniform(-0.06, 0.06, len(v))
+            b.plot(v, ys, ls="none", alpha=0.85, **mstyle(key, 3.6))
+            b.plot([np.mean(v)] * 2, [-j + off - 0.13, -j + off + 0.13], color=SYS[key][1], lw=1.6)
+    b.set_yticks([0, -1]); b.set_yticklabels([lab for _, lab in metrics])
+    b.set_ylim(-1.5, 0.5); b.set_xlim(0.6, 1.03)
+    b.grid(axis="y", visible=False); b.tick_params(axis="y", length=0)
+    b.set_xlabel("agreement between two runs")
+    b.set_title("(b) Consistency on identical input", loc="left", pad=12)
+    from matplotlib.lines import Line2D
+    b.legend(handles=[Line2D([], [], ls="none", **mstyle(k, 3.6), label=SYS[k][0]) for k in ("full", "llm_judge")],
+             loc="upper left", bbox_to_anchor=(0.0, -0.32), ncol=2, fontsize=6.5, handletextpad=0.2, columnspacing=1.0)
+    save(fig, "paper_fig5_reliability")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig_recall(); fig_vs_llm(); fig_dealcount()
+    fig_recall(); fig_vs_llm(); fig_reliability(); fig_dealcount()

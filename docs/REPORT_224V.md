@@ -216,7 +216,7 @@ Under the strict reading, where any provider field without observed evidence cou
 
 ### 5.4 Consistency
 
-On three real briefs rerun on identical input, *SatIR@300 → VERDICT* returned the same top 10 and the same verdicts every time. Everything after the intake is deterministic. *SatIR@20 → LLM* changed its verdict for about one provider in ten (top-10 Jaccard 0.80). We also reworded each brief twice; in our offline run all wordings of a brief were parsed by one agent in one batch, so this did not measure the intake's own variance (Appendix D).
+On three real briefs rerun on identical input, *SatIR@300 → VERDICT* returned the same top 10 and the same verdicts every time. Everything after the intake is deterministic. *SatIR@20 → LLM* changed its verdict for about one provider in ten (top-10 Jaccard 0.80). We also reworded each brief twice; in our offline run all wordings of a brief were parsed by one agent in one batch, so this did not measure the intake's own variance (Appendix D). Figure 5(b) shows every comparison.
 
 ### 5.5 Restriction stress test
 
@@ -231,6 +231,10 @@ On three real briefs rerun on identical input, *SatIR@300 → VERDICT* returned 
 | Pivotal condition names the changed fact | 97 / 97 | n/a | n/a |
 
 The solver is exact, and its counterfactual names the changed fact every time: VERDICT's faithfulness property, checked at scale.
+
+![Restrictions and consistency](img/paper_fig5_reliability.png)
+
+*Figure 5. SatIR@300 → VERDICT against SatIR@20 → LLM, the LLM baseline run in these two tests. (a) Restriction stress test: share of violating deals rejected and of control deals accepted (the VERDICT stage's verdict with restrictions treated as validated); hatched segments are inconclusive answers, and neither system accepted a violation or rejected a control. (b) Consistency on identical input: one marker per pair of runs (3 data-room briefs, 2 slots each; 3 reruns and 9 reworded-brief pairs, which in our run read identical facts), with the mean as a bar.*
 
 We then had an independent agent check 60 restrictions against the institutions' current documents: 16 were right, 21 wrong and 19 partly right. Most errors were one product's terms recorded as an institution-wide rule. The solver's exactness is therefore faithfulness to its clauses, not correctness about the world. This is what the validation gate of section 4.2 is for: trusting unvalidated restrictions would reject providers for limits they do not have.
 
