@@ -5,7 +5,7 @@ Code: <https://github.com/AadeshSalecha/GAIA_224V_Capstack_compiler> (private). 
 
 ## Abstract
 
-Assembling the capital stack for a climate asset means finding, for each layer of financing (senior debt, mezzanine, equity, guarantee), institutions whose mandates allow them to fill it. The evidence for those mandates is sparse, uneven and buried in documents. We present **fin** (SatIR@300 → VERDICT), a system that adapts two clinical-trial matching methods to this domain:
+Assembling the capital stack for a climate asset means finding, for each layer of financing (senior debt, mezzanine, equity, guarantee), institutions whose mandates allow them to fill it. The evidence for those mandates is sparse, uneven and buried in documents. We present **fin** (*SatIR@300 → VERDICT*), a system that adapts two clinical-trial matching methods to this domain:
 - A **SatIR** stage compiles eligibility into a high-recall SQL pass over a knowledge base of typed mandate clauses.
 - A **VERDICT** stage has an LLM only translate the deal brief, while an SMT solver (Z3 with MaxSMT) decides eligibility and explains it with assumptions and counterfactual "fits if…" conditions.
 
@@ -15,7 +15,7 @@ We extend both methods for noisy, incomplete mandate data:
 - limits can apply to one capital-stack slot;
 - deal facts are soft constraints and restrictions hard.
 
-On 161 held-out past financings, the SatIR stage never eliminated the true investor, and SatIR@300 → VERDICT ranked it in the top 10 for 41% of deals. That beats SatIR only (29%), a deal-count lookup (36%), and, on the subsets they answered, four LLM baselines. Treating missing data as a rejection would have discarded 34% of true investors. In a restriction stress test the solver rejected 97 of 97 violations, naming the violated fact each time. A blind GPT grader found its rationales the best grounded (94% of claims supported, none contradicted), but rated the top-10 lists of SatIR@20 → LLM and of an LLM agent as more plausible. This points to a hybrid in which the solver decides membership and an LLM orders the eligible top.
+On 161 held-out past financings, the SatIR stage never eliminated the true investor, and *SatIR@300 → VERDICT* ranked it in the top 10 for 41% of deals. That beats *SatIR only* (29%), a deal-count lookup (36%), and, on the subsets they answered, four LLM baselines. Treating missing data as a rejection would have discarded 34% of true investors. In a restriction stress test the solver rejected 97 of 97 violations, naming the violated fact each time. A blind GPT grader found its rationales the best grounded (94% of claims supported, none contradicted), but rated the top-10 lists of *SatIR@20 → LLM* and of an LLM agent as more plausible. This points to a hybrid in which the solver decides membership and an LLM orders the eligible top.
 
 ---
 
@@ -32,7 +32,7 @@ The task is hard for four reasons:
 These are the properties of clinical-trial matching (sparse records, free-text criteria, auditable decisions), with provider in place of trial and deal in place of patient.
 
 **Contributions.**
-1. **The fin system (SatIR@300 → VERDICT).** It maps SatIR's high-recall constraint retrieval and VERDICT's solver-decided, counterfactual verdicts onto capital-provider matching. It runs end to end from a pasted brief to a per-slot ranked list with evidence, assumptions and "fits if…" conditions.
+1. **The fin system (*SatIR@300 → VERDICT*).** It maps SatIR's high-recall constraint retrieval and VERDICT's solver-decided, counterfactual verdicts onto capital-provider matching. It runs end to end from a pasted brief to a per-slot ranked list with evidence, assumptions and "fits if…" conditions.
 2. **Domain extensions to both methods:** a validation gate on extracted restrictions, a missing-data policy that reports unknowns as assumptions, slot-scoped limits, and a MaxSMT formulation in which deal facts are soft.
 3. **An evaluation with no expert-labelled ground truth.** It has five tests (held-out financings, a restriction stress test, consistency, blind-graded case studies and rationale grounding) and four LLM baselines, graded by a model from a different family than the system's.
 
@@ -89,7 +89,7 @@ Every clause keeps the verbatim quote it was typed from. Values come from a 73-t
 
 **Held-out financings.** The main test uses real past deals: a financing, its country, instrument and amount, and the investor that provided it. We hold out 161 deals from 64 investors (at most five per investor): 50 public DFI disclosures and 111 proprietary dossier transactions. Each is removed from a copy of the knowledge base together with every clause derived from it. Two examples:
 
-| | Source | What the system sees | Hidden answer | Rank of the answer: SatIR@300 → VERDICT / SatIR only / deal-count lookup |
+| | Source | What the system sees | Hidden answer | Rank of the answer: *SatIR@300 → VERDICT* / *SatIR only* / deal-count lookup |
 |---|---|---|---|---|
 | A | Public DFI disclosure (2025) | Senior debt, about USD 25M, Bangladesh | Norfund (lending to Mutual Trust Bank) | 5 / 5 / 3 |
 | B | Proprietary dossier (2024) | Debt, about USD 150M, Vietnam | AIIB (lending to VPBank) | 39 / 203 / not found |
@@ -115,7 +115,7 @@ flowchart LR
   M --> O["Analyst view"]
 ```
 
-*Figure 1. fin (SatIR@300 → VERDICT). The only LLM calls at query time are the intake and the prose rationales; every eligibility decision is made by SQL and Z3.*
+*Figure 1. fin (*SatIR@300 → VERDICT*). The only LLM calls at query time are the intake and the prose rationales; every eligibility decision is made by SQL and Z3.*
 
 ### 4.1 Intake
 
@@ -170,15 +170,15 @@ Each system is named by its two stages, **candidates → ordering**; `@k` is how
 
 | System | Candidates come from | Ordered or decided by | SatIR shortlist | Knowledge base | Web |
 |---|---|---|---|---|---|
-| **SatIR@300 → VERDICT** (ours) | SatIR shortlist, top 300 | Z3 verdict, then evidence ranking | ✓ | ✓ | — |
-| **SatIR only** | SatIR shortlist | SatIR's own evidence ordering | ✓ | ✓ | — |
-| **SatIR@20 → LLM** | SatIR shortlist, top 20 | An LLM reads each provider's full mandate record and re-orders them | ✓ | ✓ | — |
-| **Embed@100 → LLM** | Embedding retrieval over descriptions and mandate text, top 100 | An LLM re-orders the top 50 | — | ✓ (text only) | — |
-| **LLM agent (SQL + web)** | The agent's own read-only SQL queries against the knowledge base | The agent itself | — | ✓ (its own queries) | ✓ |
-| **LLM + web** | The model's knowledge and web search; named institutions are matched to providers | The LLM itself | — | — | ✓ |
-| **Deal-count lookup** | Recorded deals in the deal's country | Deal count | — | ✓ (deals only) | — |
+| ***SatIR@300 → VERDICT*** (ours) | SatIR shortlist, top 300 | Z3 verdict, then evidence ranking | ✓ | ✓ | — |
+| ***SatIR only*** | SatIR shortlist | SatIR's own evidence ordering | ✓ | ✓ | — |
+| ***SatIR@20 → LLM*** | SatIR shortlist, top 20 | An LLM reads each provider's full mandate record and re-orders them | ✓ | ✓ | — |
+| ***Embed@100 → LLM*** | Embedding retrieval over descriptions and mandate text, top 100 | An LLM re-orders the top 50 | — | ✓ (text only) | — |
+| ***LLM agent (SQL + web)*** | The agent's own read-only SQL queries against the knowledge base | The agent itself | — | ✓ (its own queries) | ✓ |
+| ***LLM + web*** | The model's knowledge and web search; named institutions are matched to providers | The LLM itself | — | — | ✓ |
+| ***Deal-count lookup*** | Recorded deals in the deal's country | Deal count | — | ✓ (deals only) | — |
 
-The three SatIR-based systems share the same candidate stage and differ only in what follows it. The key comparison is **SatIR@300 → VERDICT** against **SatIR@20 → LLM**: solver against LLM on the same shortlist. The solver judges 300 candidates per slot and the LLM 20, so the LLM row cannot find an investor that SatIR ranks below 20.
+The three SatIR-based systems share the same candidate stage and differ only in what follows it. The key comparison is ***SatIR@300 → VERDICT*** against ***SatIR@20 → LLM***: solver against LLM on the same shortlist. The solver judges 300 candidates per slot and the LLM 20, so the LLM row cannot find an investor that SatIR ranks below 20.
 
 The system and all LLM baselines use Claude. To avoid a model grading its own family, all plausibility and grounding grades come from a separate **GPT grader** (GPT-6 Luna), blind to which system proposed what. The LLM baselines ran on samples of 15 to 30 deals (Appendix D).
 
@@ -188,29 +188,29 @@ The system and all LLM baselines use Claude. To avoid a model grading its own fa
 
 | n = 161 | top 5 | top 10 | top 20 | top 50 | top 100 |
 |---|---|---|---|---|---|
-| Deal-count lookup | 26.7% | 36.0% | 40.4% | 40.4% | 40.4% |
-| SatIR only | 20.5% | 28.6% | 45.3% | 65.2% | 74.5% |
-| **SatIR@300 → VERDICT** | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
+| *Deal-count lookup* | 26.7% | 36.0% | 40.4% | 40.4% | 40.4% |
+| *SatIR only* | 20.5% | 28.6% | 45.3% | 65.2% | 74.5% |
+| ***SatIR@300 → VERDICT*** | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
 
 ![Recall on held-out deals](img/chart_recall_heldout.png)
 
 *Figure 3. Share of deals with the true investor in the top k. Right: the 15 deals every LLM baseline answered; these baselines return at most 20 to 25 providers.*
 
 - **Recall.** The SatIR stage kept the true investor in 161 of 161 deals.
-- **The VERDICT stage improves ranking at every depth,** by 5 to 12 points over SatIR only.
-- **Gains are largest where deal history runs out.** For the 96 deals whose investor has fewer than ten recorded deals, SatIR@300 → VERDICT finds 53% in the top 50 against 8% for the lookup, which cannot see an investor with no other deal in the country (deal B in section 3.3).
-- **No LLM baseline finds the investor more often** on the 15 deals all answered: SatIR@300 → VERDICT 73% in the top 10, LLM agent (SQL + web) 73%, SatIR@20 → LLM 67%, LLM + web 27%, Embed@100 → LLM 7%.
-  - Embed@100 → LLM's curve is flat because the investor was retrieved at all in only 3 of its 30 deals: a three-fact deal query is not close in embedding space to the right institution's description.
+- **The VERDICT stage improves ranking at every depth,** by 5 to 12 points over *SatIR only*.
+- **Gains are largest where deal history runs out.** For the 96 deals whose investor has fewer than ten recorded deals, *SatIR@300 → VERDICT* finds 53% in the top 50 against 8% for the lookup, which cannot see an investor with no other deal in the country (deal B in section 3.3).
+- **No LLM baseline finds the investor more often** on the 15 deals all answered: *SatIR@300 → VERDICT* 73% in the top 10, *LLM agent (SQL + web)* 73%, *SatIR@20 → LLM* 67%, *LLM + web* 27%, *Embed@100 → LLM* 7%.
+  - *Embed@100 → LLM*'s curve is flat because the investor was retrieved at all in only 3 of its 30 deals: a three-fact deal query is not close in embedding space to the right institution's description.
   - The agent's curve plateaus after k = 10 because it either names the investor near the top (every hit was at rank 8 or better) or not at all. Its hits are mostly deals where the text it read named the deal (see below), so its figure is an upper bound.
-- **Leakage.** Leakage was checked for every LLM baseline: the leak flag marks a deal when text the system read names the true investor together with the deal's counterparty or amount. It fired for 9 of the agent's 15 deals, 1 of Embed@100 → LLM's 30, and none for LLM + web or SatIR@20 → LLM. The agent's 9 came almost entirely from its SQL queries, not the web: the knowledge-base copy still holds descriptive text that mentions some held-out deals, and every database-backed system, SatIR@300 → VERDICT included, reads the same copy. The comparison is therefore like for like: SatIR@300 → VERDICT also ranks all 9 flagged deals in its top 10, and on the 6 clean deals both find 2.
+- **Leakage.** Leakage was checked for every LLM baseline: the leak flag marks a deal when text the system read names the true investor together with the deal's counterparty or amount. It fired for 9 of the agent's 15 deals, 1 of *Embed@100 → LLM*'s 30, and none for *LLM + web* or *SatIR@20 → LLM*. The agent's 9 came almost entirely from its SQL queries, not the web: the knowledge-base copy still holds descriptive text that mentions some held-out deals, and every database-backed system, *SatIR@300 → VERDICT* included, reads the same copy. The comparison is therefore like for like: *SatIR@300 → VERDICT* also ranks all 9 flagged deals in its top 10, and on the 6 clean deals both find 2.
 
 **Graded top 10.** One known investor per deal undercounts good answers, so the GPT grader also graded every provider in each held-out top 10 for plausibility (0 to 3). On the 15 shared deals, nDCG@10 was:
 
-| LLM agent (SQL + web) | SatIR@20 → LLM | LLM + web | **SatIR@300 → VERDICT** | SatIR only | Deal-count lookup | Embed@100 → LLM |
+| *LLM agent (SQL + web)* | *SatIR@20 → LLM* | *LLM + web* | ***SatIR@300 → VERDICT*** | *SatIR only* | *Deal-count lookup* | *Embed@100 → LLM* |
 |---|---|---|---|---|---|---|
 | 0.76 | 0.72 | 0.70 | 0.66 | 0.64 | 0.59 | 0.59 |
 
-The LLM systems' lists read as more plausible, although SatIR@300 → VERDICT finds the historical investor as often. As a sanity check, the grader gave the true investor grade 2 or 3 in 23 of 24 cases.
+The LLM systems' lists read as more plausible, although *SatIR@300 → VERDICT* finds the historical investor as often. As a sanity check, the grader gave the true investor grade 2 or 3 in 23 of 24 cases.
 
 ### 5.3 Missing data as an assumption
 
@@ -222,7 +222,7 @@ Under the strict reading, where any provider field without observed evidence cou
 
 ### 5.4 Consistency
 
-On three real briefs rerun on identical input, SatIR@300 → VERDICT returned the same top 10 and the same verdicts every time. Everything after the intake is deterministic. SatIR@20 → LLM changed its verdict for about one provider in ten (top-10 Jaccard 0.80). We also reworded each brief twice; in our offline run all wordings of a brief were parsed by one agent in one batch, so this did not measure the intake's own variance (Appendix D).
+On three real briefs rerun on identical input, *SatIR@300 → VERDICT* returned the same top 10 and the same verdicts every time. Everything after the intake is deterministic. *SatIR@20 → LLM* changed its verdict for about one provider in ten (top-10 Jaccard 0.80). We also reworded each brief twice; in our offline run all wordings of a brief were parsed by one agent in one batch, so this did not measure the intake's own variance (Appendix D).
 
 ![Consistency](img/chart_consistency.png)
 
@@ -234,7 +234,7 @@ On three real briefs rerun on identical input, SatIR@300 → VERDICT returned th
 
 **Method.** For each checkable restriction we built a control deal satisfying all of the provider's restrictions, plus violating deals that differ from it in exactly one fact. This gave 58 restrictions at 47 providers, with 58 control and 97 violating deals; restrictions were treated as correct for the test.
 
-| | VERDICT stage (Z3) | SatIR stage (SQL) | SatIR@20 → LLM |
+| | VERDICT stage (Z3) | SatIR stage (SQL) | *SatIR@20 → LLM* |
 |---|---|---|---|
 | Violating deals rejected | 97 / 97 | 97 / 97 | 84 / 97 (13 inconclusive) |
 | Controls accepted | 58 / 58 | 58 / 58 | 57 / 58 |
@@ -256,18 +256,18 @@ We then had an independent agent check 60 restrictions against the institutions'
 
 | System | Mean grade | Share graded 2 or 3 | nDCG@10 |
 |---|---|---|---|
-| LLM agent (SQL + web) | **2.15** | **0.81** | **0.68** |
-| SatIR@20 → LLM | 2.06 | 0.77 | 0.67 |
-| **SatIR@300 → VERDICT** | 1.90 | 0.67 | 0.60 |
-| LLM + web | 1.95 | 0.75 | 0.59 |
-| SatIR only | 1.83 | 0.63 | 0.55 |
-| Embed@100 → LLM | 1.60 | 0.52 | 0.47 |
+| *LLM agent (SQL + web)* | **2.15** | **0.81** | **0.68** |
+| *SatIR@20 → LLM* | 2.06 | 0.77 | 0.67 |
+| ***SatIR@300 → VERDICT*** | 1.90 | 0.67 | 0.60 |
+| *LLM + web* | 1.95 | 0.75 | 0.59 |
+| *SatIR only* | 1.83 | 0.63 | 0.55 |
+| *Embed@100 → LLM* | 1.60 | 0.52 | 0.47 |
 
 ![Case studies](img/chart_casestudy.png)
 
 *Figure 7. Precision@10 and nDCG@10 on 11 slots, GPT grader.*
 
-SatIR@300 → VERDICT improves on SatIR only and on Embed@100 → LLM, but trails SatIR@20 → LLM and the LLM agent. SatIR@20 → LLM reorders the same 20 providers the SatIR shortlist found, so its lead is in ordering. It weighs soft signals, such as an institution's known appetite or its size against the deal, that an evidence-weighted ordering does not. The gap is not explained by the agent choosing better-documented providers: its picks have less direct evidence (3.6 against 4.6 fields) and are still graded higher.
+*SatIR@300 → VERDICT* improves on *SatIR only* and on *Embed@100 → LLM*, but trails *SatIR@20 → LLM* and the LLM agent. *SatIR@20 → LLM* reorders the same 20 providers the SatIR shortlist found, so its lead is in ordering. It weighs soft signals, such as an institution's known appetite or its size against the deal, that an evidence-weighted ordering does not. The gap is not explained by the agent choosing better-documented providers: its picks have less direct evidence (3.6 against 4.6 fields) and are still graded higher.
 
 ### 5.7 Grounding of rationales
 
@@ -275,21 +275,21 @@ SatIR@300 → VERDICT improves on SatIR only and on Embed@100 → LLM, but trail
 
 | System | Claims | Supported | Contradicted | Fully supported (of 88) |
 |---|---|---|---|---|
-| **SatIR@300 → VERDICT** | 624 | **93.9%** | **0** | **57** |
-| SatIR@20 → LLM | 494 | 81.2% | 9 | 30 |
-| Embed@100 → LLM | 265 | 80.4% | 3 | 52 |
-| LLM agent (SQL + web) | 371 | 68.5% | 5 | 25 |
-| LLM + web | 226 | 52.2% | 3 | 28 |
+| ***SatIR@300 → VERDICT*** | 624 | **93.9%** | **0** | **57** |
+| *SatIR@20 → LLM* | 494 | 81.2% | 9 | 30 |
+| *Embed@100 → LLM* | 265 | 80.4% | 3 | 52 |
+| *LLM agent (SQL + web)* | 371 | 68.5% | 5 | 25 |
+| *LLM + web* | 226 | 52.2% | 3 | 28 |
 
 ![Grounding](img/chart_grounding.png)
 
 *Figure 8. Grounding of rationales, GPT grader.*
 
-Rationales written from the solver trace make the most claims and the most supported ones, and none is contradicted. SatIR@20 → LLM reads the same records but adds what it knows, and nine of its claims contradicted them.
+Rationales written from the solver trace make the most claims and the most supported ones, and none is contradicted. *SatIR@20 → LLM* reads the same records but adds what it knows, and nine of its claims contradicted them.
 
 ### 5.8 Cost
 
-After the intake, SatIR@300 → VERDICT takes 0.3 seconds per slot and judges 300 providers. SatIR@20 → LLM needs 20 model calls per slot to judge 20.
+After the intake, *SatIR@300 → VERDICT* takes 0.3 seconds per slot and judges 300 providers. *SatIR@20 → LLM* needs 20 model calls per slot to judge 20.
 
 ---
 
@@ -307,7 +307,7 @@ Unlike lookups, the system also ranks well exactly where deal history is thin.
 
 **Design implication.** The parts are complementary:
 - The SatIR and VERDICT stages should decide who is eligible, apply validated limits exactly, and state assumptions and counterfactuals.
-- An LLM, given the solver's trace, should re-order the eligible top 20 to 50 per slot, where the grading shows it adds plausibility. Feeding it the trace keeps its rationale grounded, where SatIR@20 → LLM, which does not see it, was not.
+- An LLM, given the solver's trace, should re-order the eligible top 20 to 50 per slot, where the grading shows it adds plausibility. Feeding it the trace keeps its rationale grounded, where *SatIR@20 → LLM*, which does not see it, was not.
 
 ## 7. Limitations
 
@@ -358,10 +358,10 @@ Analysts can change every weight in the interface and re-rank without a new sear
 
 | n = 161 | top 5 | top 10 | top 20 | top 50 | top 100 |
 |---|---|---|---|---|---|
-| SatIR@300 → VERDICT | 28.0% | 41.0% | 56.5% | 70.2% | 85.1% |
-| SatIR@all → VERDICT (no top-300 cut) | 28.0% | 41.0% | 56.5% | 70.2% | 85.1% |
-| SatIR@300 → VERDICT, unvalidated restrictions eliminate | 28.0% | 41.0% | 56.5% | 70.2% | 85.1% |
-| SatIR@300 → VERDICT, strict on missing data | 23.6% | 33.5% | 44.7% | 68.3% | 85.1% |
+| *SatIR@300 → VERDICT* | 28.0% | 41.0% | 56.5% | 70.2% | 85.1% |
+| *SatIR@all → VERDICT* (no top-300 cut) | 28.0% | 41.0% | 56.5% | 70.2% | 85.1% |
+| *SatIR@300 → VERDICT*, unvalidated restrictions eliminate | 28.0% | 41.0% | 56.5% | 70.2% | 85.1% |
+| *SatIR@300 → VERDICT*, strict on missing data | 23.6% | 33.5% | 44.7% | 68.3% | 85.1% |
 
 - **Running the solver on every provider changes nothing** up to the top 100, so the 300-provider cut is safe.
 - **Trusting unvalidated restrictions changes nothing here,** because no checkable restriction touches these deals. Section 5.5 tests that case directly.
@@ -386,16 +386,16 @@ The 13 unit tests check:
 
 ## Appendix D. How the baselines were run
 
-- **SatIR@20 → LLM.** It gets each candidate's complete mandate record: clauses, quotes, description and deals.
-- **Embed@100 → LLM.** It embeds provider descriptions and mandate text with a sentence-transformer, retrieves 100 providers, and has the LLM re-order the top 50.
-- **LLM + web.** It is allowed 5 searches and 3 page fetches per task.
-- **LLM agent (SQL + web).** It is allowed 12 read-only SQL queries through a logging wrapper that blocks the tables holding dossier text, plus 5 web searches.
+- ***SatIR@20 → LLM*.** It gets each candidate's complete mandate record: clauses, quotes, description and deals.
+- ***Embed@100 → LLM*.** It embeds provider descriptions and mandate text with a sentence-transformer, retrieves 100 providers, and has the LLM re-order the top 50.
+- ***LLM + web*.** It is allowed 5 searches and 3 page fetches per task.
+- ***LLM agent (SQL + web)*.** It is allowed 12 read-only SQL queries through a logging wrapper that blocks the tables holding dossier text, plus 5 web searches.
 
 API credit ran out during the evaluation, so the model calls of all LLM baselines were answered by Claude subagents through an offline harness. Each call becomes a task file with its exact prompt and schema, and the harness validates each answer before scoring. This changes nothing in the prompts, but the model is not a pinned API version and tasks were answered in batches.
 
 Samples were limited by worker cost:
-- SatIR@20 → LLM on 20 held-out deals;
-- Embed@100 → LLM on 30;
+- *SatIR@20 → LLM* on 20 held-out deals;
+- *Embed@100 → LLM* on 30;
 - the web and agent baselines on 15;
 - one LLM answer per stress-test deal;
 - the case studies and consistency tests in full.
