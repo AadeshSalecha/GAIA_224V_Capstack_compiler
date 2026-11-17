@@ -20,16 +20,16 @@ KS = [5, 10, 20, 50, 100]
 BLUE, ORANGE, AQUA, VIOLET, YELLOW, GREY, LIGHTGREY = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#eda100", "#6b6b66", "#a8a8a2"
 MAGENTA, TEAL = "#b0306a", "#0b7285"
 STYLE = {
-    "full":                  dict(color=BLUE, ls="-", marker="o", label="full pipeline"),
-    "full_dealcount_0.05":   dict(color=BLUE, ls="--", marker="D", label="full, deal-count bonus 0.05"),
-    "rag":                   dict(color=YELLOW, ls="-", marker="P", label="RAG (retrieve, LLM re-rank)"),
-    "llm_web":               dict(color=MAGENTA, ls="-", marker="*", label="LLM with web search"),
-    "agent":                 dict(color=TEAL, ls="-", marker="h", label="LLM agent (SQL + web)"),
-    "rules_only":            dict(color=AQUA, ls="-", marker="s", label="rules only (SQL pass)"),
-    "llm_judge":             dict(color=ORANGE, ls="-", marker="^", label="LLM judge"),
+    "full":                  dict(color=BLUE, ls="-", marker="o", label="fin(VERDICT + SatIR)"),
+    "full_dealcount_0.05":   dict(color=BLUE, ls="--", marker="D", label="fin(VERDICT + SatIR), deal-count prior 0.05"),
+    "rag":                   dict(color=YELLOW, ls="-", marker="P", label="RAG (mandates + descriptions)"),
+    "llm_web":               dict(color=MAGENTA, ls="-", marker="*", label="LLM + web search"),
+    "agent":                 dict(color=TEAL, ls="-", marker="h", label="LLM + web search + DB (via SQL)"),
+    "rules_only":            dict(color=AQUA, ls="-", marker="s", label="SatIR shortlist"),
+    "llm_judge":             dict(color=ORANGE, ls="-", marker="^", label="LLM re-ranker (SatIR top 20)"),
     "abl_no_missing_policy": dict(color=VIOLET, ls=":", marker="v", label="no missing-data policy"),
-    "popularity_country":    dict(color=GREY, ls="-.", marker="x", label="most deals in country"),
-    "popularity_overall":    dict(color=LIGHTGREY, ls=":", marker="+", label="most deals overall"),
+    "popularity_country":    dict(color=GREY, ls="-.", marker="x", label="country deal-count lookup"),
+    "popularity_overall":    dict(color=LIGHTGREY, ls=":", marker="+", label="overall deal-count lookup"),
 }
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
                      "grid.color": "#e4e4e0", "grid.linewidth": 0.8, "axes.axisbelow": True, "axes.edgecolor": "#888",
@@ -71,7 +71,7 @@ LLM_SYSTEMS = ["llm_judge", "rag", "llm_web", "agent"]
 def chart_recall():
     fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 4.4), gridspec_kw={"width_ratios": [3, 3]})
     n = 0
-    for s in ["popularity_overall", "popularity_country", "rules_only", "abl_no_missing_policy", "full_dealcount_0.05", "full"]:
+    for s in ["popularity_overall", "popularity_country", "rules_only", "full"]:      # ablations: see the appendix tables
         y, n = recall(ranks, s)
         a.plot(KS, y, lw=2, ms=6, **STYLE[s])
     a.set(xscale="log", xticks=KS, xticklabels=KS, ylim=(0, 1), xlabel="k (rank cut-off)",
@@ -177,7 +177,9 @@ def chart_consistency():
     save(fig, "chart_consistency.png")
 
 
-CS_SYSTEMS = ["rules_only", "full", "abl_no_missing_policy", "llm_judge", "rag", "llm_web", "agent"]
+CS_SYSTEMS = ["rules_only", "full", "llm_judge", "rag", "llm_web", "agent"]
+XLABEL = {"full": "fin(VERDICT\n+ SatIR)", "rules_only": "SatIR\nshortlist", "llm_judge": "LLM\nre-ranker", "rag": "RAG",
+          "llm_web": "LLM +\nweb search", "agent": "LLM + web\n+ DB (SQL)"}
 
 
 def chart_casestudy():
@@ -195,7 +197,7 @@ def chart_casestudy():
         bars = ax.bar(range(len(systems)), ys, 0.7, color=[STYLE[s]["color"] for s in systems], edgecolor="white")
         bar_labels(ax, bars, "{:.2f}")
         ax.set(xticks=range(len(systems)), ylim=(0, 1.0), title=title,
-               xticklabels=[STYLE[s]["label"].split(" (")[0].replace(" missing-data", "\nmissing-data").replace("LLM with ", "LLM +\n") for s in systems])
+               xticklabels=[XLABEL.get(s, STYLE[s]["label"]) for s in systems])
         ax.tick_params(axis="x", labelsize=7)
     n = len({(r["dataroom"], r["slot"]) for r in rows})
     fig.suptitle(f"Blind-graded data-room case studies (n = {n} slots; GPT grader, 0 to 3)", fontsize=10, y=1.02)
