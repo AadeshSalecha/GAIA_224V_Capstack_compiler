@@ -3,7 +3,7 @@
 CS224V (Agentic AI), Stanford, Fall 2026. Final project report.
 Code: <https://github.com/AadeshSalecha/GAIA_224V_Capstack_compiler> (private). This is the comprehensive version, including how the knowledge base was built; the course-facing version, which treats the knowledge base as given, is [REPORT_224V.md](REPORT_224V.md). Detailed evaluation: [09_evaluation.md](09_evaluation.md). Build notes: [08_as_built.md](08_as_built.md).
 
-**Summary.** An analyst at a fund manager that finances climate assets in Asia and Africa (electric two-wheelers, rooftop solar, battery swapping) pastes a deal brief. The system returns, for each slot of the deal's capital stack, a ranked list of capital providers drawn from 4,667 institutions, each with a verdict (eligible, inconclusive or ineligible), the evidence for each part of the fit, what was assumed, and the one fact that would change the verdict. It adapts two course papers. From SatIR it takes the idea of compiling eligibility into a high-recall SQL pass that never drops a candidate on missing information. From VERDICT it takes the idea that an LLM should only translate, and a solver (here Z3 with MaxSMT) should decide and explain. On 161 held-out past deals the SQL pass never eliminated the investor that actually did the deal, and the full pipeline put that investor in the top 10 for 41% of deals, ahead of the SQL ranking alone (29%), a lookup of who has done the most deals in the country (36%) and, on smaller samples, four LLM baselines (an LLM judge, retrieval-augmented generation, an LLM with web search, and an agent with SQL and web search). Treating missing data as an assumption instead of a rejection kept the 34% of true investors that a strict reading would have thrown out. The solver handled 97 of 97 restriction violations exactly and named the violated fact every time, but an independent audit then found a third of the recorded restrictions wrong: the solver is faithful to its clauses, so it is only as right as they are, which is why no restriction eliminates a provider until a person has validated it. Graded blind by a GPT model, the pipeline's written rationales were the best grounded (94% of claims supported, none contradicted), but an LLM judge and an LLM agent put more plausible providers in their top 10. The results point to a hybrid: the solver decides who is in and why, and an LLM given the solver's trace orders the eligible top.
+**Summary.** An analyst at a fund manager that finances climate assets in Asia and Africa (electric two-wheelers, rooftop solar, battery swapping) pastes a deal brief. The system returns, for each slot of the deal's capital stack, a ranked list of capital providers drawn from 4,667 institutions, each with a verdict (eligible, inconclusive or ineligible), the evidence for each part of the fit, what was assumed, and the one fact that would change the verdict. It adapts two course papers. From SatIR it takes the idea of compiling eligibility into a high-recall SatIR pass that never drops a candidate on missing information. From VERDICT it takes the idea that an LLM should only translate, and a solver (here Z3 with MaxSMT) should decide and explain. On 161 held-out past deals the SatIR pass never eliminated the investor that actually did the deal, and the full pipeline put that investor in the top 10 for 41% of deals, ahead of the SQL ranking alone (29%), a lookup of who has done the most deals in the country (36%) and, on smaller samples, four LLM baselines (SatIR@20 → LLM, retrieval-augmented generation, an LLM with web search, and an agent with SQL and web search). Treating missing data as an assumption instead of a rejection kept the 34% of true investors that a strict reading would have thrown out. The solver handled 97 of 97 restriction violations exactly and named the violated fact every time, but an independent audit then found a third of the recorded restrictions wrong: the solver is faithful to its clauses, so it is only as right as they are, which is why no restriction eliminates a provider until a person has validated it. Graded blind by a GPT model, the pipeline's written rationales were the best grounded (94% of claims supported, none contradicted), but SatIR@20 → LLM and an LLM agent put more plausible providers in their top 10. The results point to a hybrid: the solver decides who is in and why, and an LLM given the solver's trace orders the eligible top.
 
 ---
 
@@ -50,9 +50,9 @@ flowchart LR
   end
   subgraph online["Online pipeline (capstack/)"]
     I["Brief text"] --> J["Intake (LLM)<br/>typed deal facts,<br/>each with a span<br/>(intake.py)"]
-    J --> K["SatIR pass: SQL shortlist per slot<br/>eliminate only on validated<br/>restrictions (shortlist.py)"]
+    J --> K["SatIR pass: SatIR shortlist per slot<br/>eliminate only on validated<br/>restrictions (shortlist.py)"]
     K --> L["VERDICT stage: Z3 MaxSMT<br/>top 300 per slot<br/>(verdict.py)"]
-    L --> M["Rank: verdict, unproven fit,<br/>deal-count bonus"]
+    L --> M["Rank: verdict, unproven fit,<br/>deal-count prior"]
     M --> N["Rationale: template for all,<br/>LLM for top 8 (explain.py)"]
   end
   KB --> K
@@ -157,7 +157,7 @@ The audit of section 8.3 later judged the second and third of these rows wrong: 
 
 ### 3.4 Vocabulary
 
-Matching is hierarchical: a clause value matches a deal value when it equals it or is an ancestor of it. `kb.vocab_ancestor` is a closure table, so the SQL pass can test ancestry with a join instead of recursion:
+Matching is hierarchical: a clause value matches a deal value when it equals it or is an ancestor of it. `kb.vocab_ancestor` is a closure table, so the SatIR pass can test ancestry with a join instead of recursion:
 
 | term | ancestor | depth |
 |---|---|---|
@@ -183,7 +183,7 @@ The vocabulary is deliberately small (73 terms). Every term is one the solver ca
 | 1284 | dfi_dashboard | BII | Vietnam Prosperity Joint Stock Commercial Bank | Vietnam | senior debt (raw: "Loan") | 50,000,000 | 2025 | high |
 | 1270 | dfi_dashboard | BII | Mega Motor Company (Private) Limited | Pakistan | senior debt | 23,000,000 | 2025 | high |
 
-Deals feed `allows` clauses ("104 recorded deal(s) in Vietnam, 2000–2026"), ticket ranges (10th to 90th percentile, labelled "observed range, not a stated limit"), the ranking bonus (section 5.4), and the held-out evaluation (section 8.2).
+Deals feed `allows` clauses ("104 recorded deal(s) in Vietnam, 2000–2026"), ticket ranges (10th to 90th percentile, labelled "observed range, not a stated limit"), the ranking prior (section 5.4), and the held-out evaluation (section 8.2).
 
 ### 3.6 A run
 
@@ -215,7 +215,7 @@ And rows of `run.match_result` from the same run (13,101 shortlist rows across t
 
 ### 4.1 SatIR
 
-SatIR (<https://arxiv.org/abs/2604.08849>) treats clinical-trial retrieval as constraint satisfaction. Trial eligibility criteria are compiled into structured constraints stored in a database, and the patient record into facts. A SQL pass returns every trial whose constraints the patient does not contradict. Criteria that cannot be translated are dropped rather than guessed, so the pass errs on the side of keeping a trial: its job is recall, and precision is left to later stages.
+SatIR (<https://arxiv.org/abs/2604.08849>) treats clinical-trial retrieval as constraint satisfaction. Trial eligibility criteria are compiled into structured constraints stored in a database, and the patient record into facts. A SatIR pass returns every trial whose constraints the patient does not contradict. Criteria that cannot be translated are dropped rather than guessed, so the pass errs on the side of keeping a trial: its job is recall, and precision is left to later stages.
 
 ### 4.2 VERDICT
 
@@ -229,16 +229,16 @@ Provider = trial, deal = patient. The fit is close:
 - **Most constraints cannot be translated with confidence.** Like trial criteria, mandate limits are scattered and partly free text. SatIR's rule (drop what you cannot translate, rather than guess) becomes this project's rule: a free-text exclusion is shown, never applied, and a restriction must be validated before it eliminates.
 - **SQL is the right engine for 4,667 candidates.** One query per slot, with hierarchy joins through the closure table, runs in about a second and is easy to audit.
 
-**How this project improves on SatIR for this domain.** The SQL pass is this project's SatIR pass, adapted as follows.
+**How this project improves on SatIR for this domain.** The SatIR pass is this project's SatIR pass, adapted as follows.
 
-- **Validation gates elimination.** SatIR eliminates on any translated constraint. Here a translated restriction is only a reason to mark a provider `inconclusive` until a person validates it, because the extracted mandate data is thinner and noisier than trial registries, and an analyst would rather see a doubtful provider than lose a real one. As a consequence, today the SQL pass eliminates no one (no restriction is validated yet).
-- **Ranking inside the pass.** SatIR leaves ranking to later stages. Here the SQL pass also orders survivors by evidence (fields with supporting observed clauses, home or stated market, sector probability, deal count), because the solver only sees the top 300 per slot and something has to choose them. Running the solver on everyone changes recall at 100 by under 2 points (section 8.2).
+- **Validation gates elimination.** SatIR eliminates on any translated constraint. Here a translated restriction is only a reason to mark a provider `inconclusive` until a person validates it, because the extracted mandate data is thinner and noisier than trial registries, and an analyst would rather see a doubtful provider than lose a real one. As a consequence, today the SatIR pass eliminates no one (no restriction is validated yet).
+- **Ranking inside the pass.** SatIR leaves ranking to later stages. Here the SatIR pass also orders survivors by evidence (fields with supporting observed clauses, home or stated market, sector probability, deal count), because the solver only sees the top 300 per slot and something has to choose them. Running the solver on everyone changes recall at 100 by under 2 points (section 8.2).
 
 ### 4.4 Why VERDICT fits
 
 - **Decisions have to be checkable.** An analyst needs "ineligible because of this sentence, validated by this person, and it would fit if the deal were in ASEAN+3". MaxSMT pivotal conditions give exactly that.
 - **Missing data is the normal case.** VERDICT's observed / imputed / unresolved tiers map directly onto clause states and onto unresolved deal facts.
-- **Repeatability.** Two analysts running the same deal must get the same answer. The solver is deterministic; an LLM judge is not (section 8.4).
+- **Repeatability.** Two analysts running the same deal must get the same answer. The solver is deterministic; SatIR@20 → LLM is not (section 8.4).
 
 **How this project improves on VERDICT for this domain.** The Z3 stage is this project's VERDICT stage, adapted as follows.
 
@@ -249,7 +249,7 @@ Provider = trial, deal = patient. The fit is close:
 
 ### 4.5 What a plain LLM approach does well
 
-A fair comparison matters, and the evaluation includes one: an LLM judge that reads each provider's whole mandate record and judges fit for the top 20 of the SQL shortlist. It does several things well:
+A fair comparison matters, and the evaluation includes one: SatIR@20 → LLM, in which an LLM reads each provider's whole mandate record and judges fit for the top 20 of the SatIR shortlist. It does several things well:
 
 - It reads context a typed clause has lost. Asked whether "motorcycle finance (any drivetrain)" covers electric two-wheelers, it says yes, which is arguably right; the vocabulary mapping says no.
 - It hedges where a typed clause is doubtful: 6 of its 13 `inconclusive` answers in the stress test were on restrictions an audit later found wrong (section 8.3).
@@ -297,9 +297,9 @@ Why: in this data, absence of evidence is mostly absence of research. The evalua
 Within each verdict tier, providers are sorted by **rank burden**, lowest first, then by evidence strength:
 
 - **Unproven fit.** Each stated deal field adds `weight × (1 − evidence weight)`. Field weights: geography 2, instrument 2, sector 1.5, ticket 1, tenor 0.5, currency 0.5 (not knowing whether a provider works in the country matters more than not knowing its tenor). Evidence weight: 0 for nothing known, 0.15 for a category default, 0.35 / 0.6 / 0.8 for low / medium / high confidence observed evidence, 1 for a validated clause; set-valued matches through a broader ancestor are discounted a little (for example "emerging markets" counts for less than "Vietnam").
-- **Deal-count bonus.** Minus `1.6 × log2(1 + n)`, where `n` is the provider's recorded deals in the deal's country with a compatible instrument. Each doubling of the deal count is worth 1.6 points, roughly the cost of an unknown geography.
+- **Deal-count prior.** Minus `1.6 × log2(1 + n)`, where `n` is the provider's recorded deals in the deal's country with a compatible instrument. Each doubling of the deal count is worth 1.6 points, roughly the cost of an unknown geography.
 
-The field weights are a first guess. The bonus weight was chosen on an earlier held-out sample; section 8.2.1 shows how recall moves with it. The bonus is a prior toward incumbents, which is useful when the question is "who will most likely say yes" and harmful when it is "who have we not thought of". The web page exposes all seven weights; setting "Past deals (bonus)" to 0 removes it, and the page re-ranks without re-running the search.
+The field weights are a first guess. The prior weight was chosen on an earlier held-out sample; section 8.2.1 shows how recall moves with it. The prior favours incumbents, which is useful when the question is "who will most likely say yes" and harmful when it is "who have we not thought of". The web page exposes all seven weights; setting "Past deals (bonus)" to 0 removes it, and the page re-ranks without re-running the search.
 
 ---
 
@@ -321,7 +321,7 @@ The field weights are a first guess. The bonus weight was chosen on an earlier h
 | 10 | `test_imputed_counts_as_assumption_and_ranks_below_observed` | A category default is reported as imputed and ranks below observed evidence. | The observed / imputed distinction reaches the ranking. |
 | 11 | `test_no_missing_policy_ablation` | With the ablation on, a provider with no clauses is `ineligible`. | The ablation is the strict reading it claims to be. |
 | 12 | `test_ranking_weights_can_be_overridden` | Default weights rank known-geography above known-ticket; overriding them reverses it; an unknown weight name raises. | Weights are explicit, adjustable and validated. |
-| 13 | `test_deal_count_bonus_breaks_ties` | More recorded deals lower the rank burden; the default weight is applied as `1.6 × log2(1 + n)`. | The bonus is monotone and matches its specification. |
+| 13 | `test_deal_count_bonus_breaks_ties` | More recorded deals lower the rank burden; the default weight is applied as `1.6 × log2(1 + n)`. | The prior is monotone and matches its specification. |
 
 ---
 
@@ -331,7 +331,7 @@ A single page served by FastAPI (`capstack/app.py`, `web/index.html`). The scree
 
 ![Overview](img/ui_overview.png)
 
-*Figure A. The analyst pastes a brief (top) and presses "Find providers". The intake took 23 seconds; the chips show the whole-deal facts it read (Vietnam; electric two-wheelers; battery swapping), and hovering a chip shows the words in the brief it came from. One tab per capital-stack slot. For the senior-debt slot, all 4,667 providers survived the SQL pass; the 300 strongest were checked by the solver (298 eligible, 2 inconclusive). Each row shows the verdict, six "fit by field" chips (green: supported by evidence; amber: category default; grey: no evidence; dashed: not in the brief), the number of assumptions and the rank score (lower is better).*
+*Figure A. The analyst pastes a brief (top) and presses "Find providers". The intake took 23 seconds; the chips show the whole-deal facts it read (Vietnam; electric two-wheelers; battery swapping), and hovering a chip shows the words in the brief it came from. One tab per capital-stack slot. For the senior-debt slot, all 4,667 providers survived the SatIR pass; the 300 strongest were checked by the solver (298 eligible, 2 inconclusive). Each row shows the verdict, six "fit by field" chips (green: supported by evidence; amber: category default; grey: no evidence; dashed: not in the brief), the number of assumptions and the rank score (lower is better).*
 
 ![Results](img/ui_results.png)
 
@@ -365,23 +365,33 @@ There is no expert-labelled set of "right" providers for a deal, so the evaluati
 
 **Systems compared:**
 
-| Name | What it is |
-|---|---|
-| `full` | The pipeline: SQL pass, Z3 verdict for the top 300, ranking with the deal-count bonus at 1.6. |
-| `rules_only` | The SQL pass's own ranking. No solver. |
-| `abl_no_missing_policy` | `full`, but a field with no observed evidence makes the provider ineligible. |
-| `abl_no_shortlist` | `full`, but the solver runs on every provider, not the top 300. |
-| `abl_trust_unvalidated` | `full`, but unvalidated restrictions eliminate. |
-| `popularity_overall` | A lookup: providers with the most recorded deals overall. |
-| `popularity_country` | A lookup: most recorded deals in the deal's country, ties broken by instrument. |
-| `llm_judge` | An LLM judges the top 20 of the SQL shortlist from each provider's mandate record and re-orders them. |
-| `rag` | Retrieval-augmented generation: embed provider descriptions and mandate text, retrieve the 50 nearest to the deal, have an LLM re-rank them and return 20. |
-| `llm_web` | An LLM with web search and no database names up to 25 institutions; names are matched to provider records. |
-| `agent` | An LLM agent with read-only SQL on the database (12 queries) and web search (5 searches) returns up to 25 providers. |
+Each system is named by its two stages, **candidates → ordering**; `@k` is how many candidates reach the second stage. The code name used in `eval/results/` is in brackets.
+
+| System | Candidates come from | Ordered or decided by | SatIR shortlist | Knowledge base | Web |
+|---|---|---|---|---|---|
+| **SatIR@300 → VERDICT** (ours) [`full`] | SatIR shortlist, top 300 | Z3 verdict, then evidence ranking with the deal-count prior at 1.6 | ✓ | ✓ | — |
+| **SatIR only** [`rules_only`] | SatIR shortlist | SatIR's own evidence ordering | ✓ | ✓ | — |
+| **SatIR@20 → LLM** [`llm_judge`] | SatIR shortlist, top 20 | An LLM reads each provider's full mandate record, one call per provider, and re-orders them | ✓ | ✓ | — |
+| **Embed@100 → LLM** [`rag`] | Embedding retrieval (sentence-transformers) over descriptions and mandate text, top 100 | An LLM re-orders the top 50; retrieval order fills 51 to 100 | — | ✓ (text only) | — |
+| **LLM agent (SQL + web)** [`agent`] | The agent's own read-only SQL queries (at most 12) against the knowledge base, and web search (at most 5) | The agent itself; up to 25 providers | — | ✓ (its own queries) | ✓ |
+| **LLM + web** [`llm_web`] | The model's knowledge and web search; up to 25 institutions, matched to providers by name | The LLM itself | — | — | ✓ |
+| **Deal-count lookup** [`popularity_country`] | Recorded deals in the deal's country (ties broken by instrument) | Deal count | — | ✓ (deals only) | — |
+| **Overall deal-count lookup** [`popularity_overall`] | All recorded deals | Deal count | — | ✓ (deals only) | — |
+
+Variants of our system:
+
+| Variant | Code name | Change |
+|---|---|---|
+| SatIR@300 → VERDICT, deal-count prior w | `full_dealcount_<w>` | The deal-count prior at weight w; 0.05 is close to none. |
+| SatIR@all → VERDICT | `abl_no_shortlist` | The solver judges every provider, not the top 300. |
+| SatIR@300 → VERDICT, strict on missing data | `abl_no_missing_policy` | A deal field with no observed evidence makes the provider ineligible. |
+| SatIR@300 → VERDICT, unvalidated restrictions eliminate | `abl_trust_unvalidated` | Restrictions no person has validated can eliminate. |
+
+The three SatIR-based systems share the same candidate stage, so SatIR@300 → VERDICT against SatIR@20 → LLM compares solver and LLM on the same shortlist. The solver judges 300 candidates and the LLM 20.
 
 The two lookups have no mandate knowledge; they are a floor.
 
-**How the LLM baselines were run.** The API key ran out of credit during the evaluation, so each of its model calls (baselines, stress-test answers, consistency runs, rationales; not the case-study intake, which was reused from an earlier API run) was written to a file as a task (system prompt, input, answer schema) and answered by a Claude Code subagent under written rules; a harness (`eval/offline.py`) validates each answer and finishes the stage as it would with an API answer. Consequences: the model is the one behind the subagents, not a pinned API model; there are no token or cost figures; tasks without tools were answered in batches, so a worker saw other tasks of its batch; and samples are small (`rag` on 30 held-out deals, `llm_judge` on 20, `llm_web` and `agent` on 15; one judge answer per stress-test deal). The agent reached the database only through a wrapper that logs queries, enforces the budget and blocks the tables holding dossier text.
+**How the LLM baselines were run.** The API key ran out of credit during the evaluation, so each of its model calls (baselines, stress-test answers, consistency runs, rationales; not the case-study intake, which was reused from an earlier API run) was written to a file as a task (system prompt, input, answer schema) and answered by a Claude Code subagent under written rules; a harness (`eval/offline.py`) validates each answer and finishes the stage as it would with an API answer. Consequences: the model is the one behind the subagents, not a pinned API model; there are no token or cost figures; tasks without tools were answered in batches, so a worker saw other tasks of its batch; and samples are small (Embed@100 → LLM on 30 held-out deals, SatIR@20 → LLM on 20, LLM + web and LLM agent (SQL + web) on 15; one judge answer per stress-test deal). The agent reached the database only through a wrapper that logs queries, enforces the budget and blocks the tables holding dossier text.
 
 **Grading.** The systems under test all use Claude, so the blind grading of plausibility (8.2.2, 8.5) and grounding (8.6) was done by a GPT model (GPT-6 Luna, medium reasoning effort) through Codex. Without an OpenAI API key it ran as batches of at most 20 tasks, each graded by a fresh agent with no web access and no knowledge of which system proposed what; all 1,635 tasks were graded. As a check, the grader gave the true investor of a held-out deal grade 2 or 3 in 23 of 24 cases. The evaluation ran on the database committed at `1f0c669`; the GAIA database has since been extended for Hyfin's own use and is not part of it.
 
@@ -393,23 +403,23 @@ The two lookups have no mandate knowledge; they are a floor.
 
 | n = 161 | top 5 | top 10 | top 20 | top 50 | top 100 |
 |---|---|---|---|---|---|
-| `popularity_overall` | 15.5% | 31.1% | 50.9% | 55.9% | 55.9% |
-| `popularity_country` | 26.7% | 36.0% | 40.4% | 40.4% | 40.4% |
-| `rules_only` | 20.5% | 28.6% | 45.3% | 65.2% | 74.5% |
-| `full` | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
-| `abl_no_missing_policy` | 23.6% | 33.5% | 44.7% | 68.3% | **85.1%** |
-| `abl_no_shortlist` | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
-| `abl_trust_unvalidated` | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
+| Overall deal-count lookup | 15.5% | 31.1% | 50.9% | 55.9% | 55.9% |
+| Deal-count lookup | 26.7% | 36.0% | 40.4% | 40.4% | 40.4% |
+| SatIR only | 20.5% | 28.6% | 45.3% | 65.2% | 74.5% |
+| SatIR@300 → VERDICT | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
+| SatIR@300 → VERDICT, strict on missing data | 23.6% | 33.5% | 44.7% | 68.3% | **85.1%** |
+| SatIR@all → VERDICT | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
+| SatIR@300 → VERDICT, unvalidated restrictions eliminate | **28.0%** | **41.0%** | **56.5%** | **70.2%** | **85.1%** |
 
 | The 15 deals every LLM baseline answered | top 5 | top 10 | top 20 |
 |---|---|---|---|
-| `popularity_country` | **73.3%** | **73.3%** | 73.3% |
-| `rules_only` | 46.7% | 60.0% | **86.7%** |
-| `full` | **73.3%** | **73.3%** | **86.7%** |
-| `llm_judge` | 53.3% | 66.7% | **86.7%** |
-| `agent` | 53.3% | **73.3%** | 73.3% |
-| `llm_web` | 13.3% | 26.7% | 33.3% |
-| `rag` | 6.7% | 6.7% | 6.7% |
+| Deal-count lookup | **73.3%** | **73.3%** | 73.3% |
+| SatIR only | 46.7% | 60.0% | **86.7%** |
+| SatIR@300 → VERDICT | **73.3%** | **73.3%** | **86.7%** |
+| SatIR@20 → LLM | 53.3% | 66.7% | **86.7%** |
+| LLM agent (SQL + web) | 53.3% | **73.3%** | 73.3% |
+| LLM + web | 13.3% | 26.7% | 33.3% |
+| Embed@100 → LLM | 6.7% | 6.7% | 6.7% |
 
 ![Recall on held-out deals](img/chart_recall_heldout.png)
 
@@ -417,29 +427,29 @@ The two lookups have no mandate knowledge; they are a floor.
 
 **Results.**
 
-- **Recall of the SQL pass is total.** 161 of 161 true investors survived it. Median rank in the shortlist: 27 of 4,667.
-- **The solver stage helps at every depth.** `full` beats `rules_only` by 5 to 12 points from top 5 to top 100.
-- **`full` matches the country lookup at the very top and passes it below** (28.0% against 26.7% at top 5, 41.0% against 36.0% at top 10). The lookup stops at 40%: it cannot find an investor with no other deal in that country. For the 96 deals whose investor has fewer than ten recorded deals, `full` finds 53% in the top 50 against 8% for the lookup.
-- **No LLM baseline beats `full` on the deals they answered.** The judge is bounded by the 20 providers it is given. The agent found 11 of 15, but in 9 of those the text it saw named the true investor together with the deal's counterparty or amount, so its number is an upper bound. Web search alone named 52 institutions that are not in the database and found a third of the investors. Plain RAG failed: three facts about a deal are not close, in embedding space, to the right provider's description. The subset is small and easy (the lookup scores 73%), so this is weak evidence.
-- **The 300-provider cut is free here** (`abl_no_shortlist` is identical up to top 100), and **`abl_trust_unvalidated` equals `full`**: the checkable restrictions never touch these deals.
+- **Recall of the SatIR pass is total.** 161 of 161 true investors survived it. Median rank in the shortlist: 27 of 4,667.
+- **The solver stage helps at every depth.** SatIR@300 → VERDICT beats SatIR only by 5 to 12 points from top 5 to top 100.
+- **SatIR@300 → VERDICT matches the deal-count lookup at the very top and passes it below** (28.0% against 26.7% at top 5, 41.0% against 36.0% at top 10). The lookup stops at 40%: it cannot find an investor with no other deal in that country. For the 96 deals whose investor has fewer than ten recorded deals, SatIR@300 → VERDICT finds 53% in the top 50 against 8% for the lookup.
+- **No LLM baseline beats SatIR@300 → VERDICT on the deals they answered.** SatIR@20 → LLM is bounded by the 20 providers it is given. The agent found 11 of 15, but in 9 of those the text it saw named the true investor together with the deal's counterparty or amount, so its number is an upper bound. Web search alone named 52 institutions that are not in the database and found a third of the investors. Embed@100 → LLM failed: three facts about a deal are not close, in embedding space, to the right provider's description. The subset is small and easy (the lookup scores 73%), so this is weak evidence.
+- **The 300-provider cut is free here** (SatIR@all → VERDICT is identical up to top 100), and **SatIR@300 → VERDICT, unvalidated restrictions eliminate equals SatIR@300 → VERDICT**: the checkable restrictions never touch these deals.
 
 ![Missing-data ablation](img/chart_missing_policy.png)
 
 *Figure 2. Share of true investors (among those the solver judged) that came out ineligible. With the missing-data policy: 0 of 151. Without: 52 of 151.*
 
-#### 8.2.1 The deal-count bonus
+#### 8.2.1 The deal-count prior
 
-![Deal-count bonus](img/chart_dealcount.png)
+![Deal-count prior](img/chart_dealcount.png)
 
-*Figure 3. Held-out recall as the weight of the deal-count bonus grows, all 161 deals.*
+*Figure 3. Held-out recall as the weight of the deal-count prior grows, all 161 deals.*
 
-The weight (section 5.4) was not re-tuned on these deals. Raising it from 0.05 to 1.6 lifts top-5 recall from 23.0% to 28.0% and top-10 from 37.3% to 41.0%, and changes nothing from top 50 down: the bonus re-orders the head of the list among providers the verdict already put there. It does nothing for investors with no remaining deals, by construction.
+The weight (section 5.4) was not re-tuned on these deals. Raising it from 0.05 to 1.6 lifts top-5 recall from 23.0% to 28.0% and top-10 from 37.3% to 41.0%, and changes nothing from top 50 down: the prior re-orders the head of the list among providers the verdict already put there. It does nothing for investors with no remaining deals, by construction.
 
 #### 8.2.2 The held-out top 10, graded
 
 One known investor per deal undercounts: other providers in a top 10 may be just as good. The GPT grader graded every provider in each system's held-out top 10 (835 pairs) for plausibility, 0 to 3.
 
-| nDCG@10 | `agent` | `llm_judge` | `llm_web` | `full` | `rules_only` | `popularity_country` | `rag` |
+| nDCG@10 | LLM agent (SQL + web) | SatIR@20 → LLM | LLM + web | SatIR@300 → VERDICT | SatIR only | Deal-count lookup | Embed@100 → LLM |
 |---|---|---|---|---|---|---|---|
 | The 15 deals all systems answered | **0.76** | 0.72 | 0.70 | 0.66 | 0.64 | 0.59 | 0.59 |
 | The 30-deal sample | | | | **0.71** | 0.69 | 0.68 | 0.65 |
@@ -450,9 +460,9 @@ The LLM systems' top 10s are graded more plausible than the pipeline's, although
 
 **Question.** When a deal breaks a recorded restriction, does each system reject it, and does it leave a compliant deal alone?
 
-**Method.** For each checkable restriction: a control deal that satisfies all of the provider's restrictions, and violating deals that differ from it in exactly one fact. Restrictions treated as correct for the test. 58 restrictions at 47 providers, 58 control and 97 violating deals; 19 restrictions at 6 providers were left out because several different limits on one field are read as alternatives, so no single one can be violated in isolation. The LLM judge answered each deal once.
+**Method.** For each checkable restriction: a control deal that satisfies all of the provider's restrictions, and violating deals that differ from it in exactly one fact. Restrictions treated as correct for the test. 58 restrictions at 47 providers, 58 control and 97 violating deals; 19 restrictions at 6 providers were left out because several different limits on one field are read as alternatives, so no single one can be violated in isolation. SatIR@20 → LLM answered each deal once.
 
-| | Z3 solver | SQL pass | LLM judge |
+| | Z3 solver | SatIR pass | SatIR@20 → LLM |
 |---|---|---|---|
 | Violating deals rejected | 97 / 97 | 97 / 97 | 84 / 97 (13 inconclusive, 0 eligible) |
 | Controls accepted | 58 / 58 | 58 / 58 | 57 / 58 |
@@ -466,7 +476,7 @@ The solver is exact, and its pivotal condition named the changed fact every time
 
 **The audit.** An independent agent then checked 60 checkable restrictions against the institutions' current documents: **16 right, 21 wrong, 19 partly right, 4 undecided.** Nearly all the wrong and partly-right ones are one product's or programme's terms recorded as an institution-wide rule: a tenor cap from a single loan product, a ticket range from one lending window, and a "never India" for a fund whose board approved a USD 200 million India facility in 2025. Of the 58 restrictions in the stress test, 14 were judged wrong and 11 partly right.
 
-This changes how the table above should be read. The solver's 97 of 97 is faithfulness to the clauses, not correctness about the world; on the wrong restrictions, exact means exactly wrong. The judge's hedging tracked the problem only loosely: 6 of its 13 `inconclusive` answers were on restrictions the audit found wrong, but it also rejected 19 of the 25 deals that broke a wrong restriction. Neither system can tell a bad clause from a good one. The design's answer is the rule that a restriction eliminates only after a person validates it, and the audit shows that rule is doing real work: under `abl_trust_unvalidated`, a third of the checkable restrictions would reject providers for limits they do not have.
+This changes how the table above should be read. The solver's 97 of 97 is faithfulness to the clauses, not correctness about the world; on the wrong restrictions, exact means exactly wrong. SatIR@20 → LLM's hedging tracked the problem only loosely: 6 of its 13 `inconclusive` answers were on restrictions the audit found wrong, but it also rejected 19 of the 25 deals that broke a wrong restriction. Neither system can tell a bad clause from a good one. The design's answer is the rule that a restriction eliminates only after a person validates it, and the audit shows that rule is doing real work: under SatIR@300 → VERDICT, unvalidated restrictions eliminate, a third of the checkable restrictions would reject providers for limits they do not have.
 
 The 21 wrong restrictions are now quarantined. The 16 right ones are recorded but not yet validated, because the audit was done by an agent and validation is a person's decision.
 
@@ -474,9 +484,9 @@ The 21 wrong restrictions are now quarantined. The 16 right ones are recorded bu
 
 **Question.** Does the answer change when the deal does not?
 
-**Method.** Three data-room briefs, first two slots each; rerun the same parsed deal, and reword the brief twice and re-read it. Each of the judge's runs of a slot was answered by a different worker.
+**Method.** Three data-room briefs, first two slots each; rerun the same parsed deal, and reword the brief twice and re-read it. Each of SatIR@20 → LLM's runs of a slot was answered by a different worker.
 
-| | `full` | `llm_judge` |
+| | SatIR@300 → VERDICT | SatIR@20 → LLM |
 |---|---|---|
 | Rerun: top-10 overlap (Jaccard) | 1.00 | 0.80 |
 | Rerun: same verdict per provider | 100% | 89.2% |
@@ -487,7 +497,7 @@ The 21 wrong restrictions are now quarantined. The 16 right ones are recorded bu
 
 *Figure 5. Consistency under rerun and paraphrase.*
 
-Everything after the intake is deterministic, so `full`'s rerun figures hold by construction. Its paraphrase figures are not informative in this run: the reworded briefs of two of the three deals were read by one worker in one batch, which extracted identical facts from each wording, so the intake's variance was not measured. The judge's figures are: on identical input, one provider in ten gets a different verdict.
+Everything after the intake is deterministic, so SatIR@300 → VERDICT's rerun figures hold by construction. Its paraphrase figures are not informative in this run: the reworded briefs of two of the three deals were read by one worker in one batch, which extracted identical facts from each wording, so the intake's variance was not measured. SatIR@20 → LLM's figures are: on identical input, one provider in ten gets a different verdict.
 
 ### 8.5 Data-room case studies, blind-graded
 
@@ -497,44 +507,44 @@ Everything after the intake is deterministic, so `full`'s rerun figures hold by 
 
 | Mean over 11 slots | Mean grade | Share graded 2 or 3 | nDCG@10 |
 |---|---|---|---|
-| `agent` | **2.15** | **0.81** | **0.68** |
-| `llm_judge` | 2.06 | 0.77 | 0.67 |
-| `full` | 1.90 | 0.67 | 0.60 |
-| `llm_web` | 1.95 | 0.75 | 0.59 |
-| `rules_only` | 1.83 | 0.63 | 0.55 |
-| `rag` | 1.60 | 0.52 | 0.47 |
+| LLM agent (SQL + web) | **2.15** | **0.81** | **0.68** |
+| SatIR@20 → LLM | 2.06 | 0.77 | 0.67 |
+| SatIR@300 → VERDICT | 1.90 | 0.67 | 0.60 |
+| LLM + web | 1.95 | 0.75 | 0.59 |
+| SatIR only | 1.83 | 0.63 | 0.55 |
+| Embed@100 → LLM | 1.60 | 0.52 | 0.47 |
 
 ![Case studies](img/chart_casestudy.png)
 
 *Figure 6. Precision@10 and nDCG@10 per system, n = 11 slots, GPT grader.*
 
-The agent and the judge produce the most plausible top 10s; the pipeline is a step behind them and ahead of the SQL pass and RAG. The judge re-orders the same 20 providers the SQL pass found, so its lead is ordering: it weighs soft signals, such as a provider's known appetite or its size against the deal, that the hand-weighted ranking does not. The agent's lead is partly reach, since it can pick providers the shortlist ranks low. Coverage does not explain the gap: the agent's picks have less direct evidence than the pipeline's (3.6 against 4.6 fields) and are still graded higher.
+The agent and SatIR@20 → LLM produce the most plausible top 10s; the pipeline is a step behind them and ahead of the SatIR pass and Embed@100 → LLM. SatIR@20 → LLM re-orders the same 20 providers the SatIR pass found, so its lead is ordering: it weighs soft signals, such as a provider's known appetite or its size against the deal, that the hand-weighted ranking does not. The agent's lead is partly reach, since it can pick providers the shortlist ranks low. Coverage does not explain the gap: the agent's picks have less direct evidence than the pipeline's (3.6 against 4.6 fields) and are still graded higher.
 
-One result needs no grader. Of 14 funders that the data rooms name and that resolve to the database, `full` ranks 5 in its top 10, 6 in its top 20 and 9 in its top 50; `rules_only` 3 / 4 / 7; the agent 5 / 9 / 10; the judge 4 of its 20; RAG 2 / 3 / 3; and web search 8 in its 25. Web search does well here because a company's existing funders are in its press coverage, which the search returned without the company being named.
+One result needs no grader. Of 14 funders that the data rooms name and that resolve to the database, SatIR@300 → VERDICT ranks 5 in its top 10, 6 in its top 20 and 9 in its top 50; SatIR only 3 / 4 / 7; the agent 5 / 9 / 10; SatIR@20 → LLM 4 of its 20; Embed@100 → LLM 2 / 3 / 3; and web search 8 in its 25. Web search does well here because a company's existing funders are in its press coverage, which the search returned without the company being named.
 
 ### 8.6 Grounding of rationales
 
 **Question.** Is every claim in a written rationale supported by the evidence its writer was given?
 
-**Method.** The top 8 rationales per slot for each of the five systems that write one (440 in total); a GPT model splits each into claims and checks them against what the writer had: the solver trace (`full`), the mandate record (`llm_judge`), the retrieved documents (`rag`), the reported search excerpts (`llm_web`), the logged SQL rows and excerpts (`agent`).
+**Method.** The top 8 rationales per slot for each of the five systems that write one (440 in total); a GPT model splits each into claims and checks them against what the writer had: the solver trace (SatIR@300 → VERDICT), the mandate record (SatIR@20 → LLM), the retrieved documents (Embed@100 → LLM), the reported search excerpts (LLM + web), the logged SQL rows and excerpts (LLM agent (SQL + web)).
 
 | | Claims | Supported | Contradicted | Fully supported (of 88) |
 |---|---|---|---|---|
-| `full` | 624 | **93.9%** | **0** | **57** |
-| `llm_judge` | 494 | 81.2% | 9 | 30 |
-| `rag` | 265 | 80.4% | 3 | 52 |
-| `agent` | 371 | 68.5% | 5 | 25 |
-| `llm_web` | 226 | 52.2% | 3 | 28 |
+| SatIR@300 → VERDICT | 624 | **93.9%** | **0** | **57** |
+| SatIR@20 → LLM | 494 | 81.2% | 9 | 30 |
+| Embed@100 → LLM | 265 | 80.4% | 3 | 52 |
+| LLM agent (SQL + web) | 371 | 68.5% | 5 | 25 |
+| LLM + web | 226 | 52.2% | 3 | 28 |
 
 ![Grounding](img/chart_grounding.png)
 
 *Figure 7. Share of claims supported and of rationales with every claim supported, GPT grader.*
 
-The pipeline writes its rationale from the solver trace, so every claim has a row behind it: the most claims, the highest share supported, none contradicted. The judge draws on the same mandate record but adds what it knows, and nine of its claims contradict the record. The web and agent baselines keep only short excerpts, so for them "unsupported" often means "not in the excerpt", not "false".
+The pipeline writes its rationale from the solver trace, so every claim has a row behind it: the most claims, the highest share supported, none contradicted. SatIR@20 → LLM draws on the same mandate record but adds what it knows, and nine of its claims contradict the record. The web and agent baselines keep only short excerpts, so for them "unsupported" often means "not in the excerpt", not "false".
 
 ### 8.7 Speed
 
-Without the intake, `full` took 0.3 seconds per one-slot held-out deal and `rules_only` 0.6 seconds. The LLM baselines were run offline and were not timed; the judge needs 20 model calls per slot and the agent up to 17 tool calls. The intake took 23 seconds on the example brief.
+Without the intake, SatIR@300 → VERDICT took 0.3 seconds per one-slot held-out deal and SatIR only 0.6 seconds. The LLM baselines were run offline and were not timed; SatIR@20 → LLM needs 20 model calls per slot and the agent up to 17 tool calls. The intake took 23 seconds on the example brief.
 
 ---
 
@@ -542,24 +552,24 @@ Without the intake, `full` took 0.3 seconds per one-slot held-out deal and `rule
 
 ### 9.1 Where the formal machinery earns its complexity
 
-- **Recall guarantee.** The SQL pass never dropped a true investor in 161 deals, and cannot by construction until a person validates a restriction. An analyst can trust that absence from the list means "ruled out by a sentence someone checked", not "the model did not think of it".
+- **Recall guarantee.** The SatIR pass never dropped a true investor in 161 deals, and cannot by construction until a person validates a restriction. An analyst can trust that absence from the list means "ruled out by a sentence someone checked", not "the model did not think of it".
 - **The missing-data result.** A strict reading rejects 34% of true investors. Making "unknown" an explicit, displayed assumption is the most useful idea in the project, and it needs the observed / imputed / unresolved structure to work.
-- **Ranking, with clean deal data.** The pipeline ranks better than the SQL pass alone at every depth and better than a deal-count lookup from the top 5 down; most of its margin is for investors with few recorded deals, where a lookup has nothing to go on.
-- **Exact, repeatable, explainable verdicts.** 97 of 97 violations rejected, 58 of 58 controls accepted, the changed fact named every time, and identical on every run. An LLM judge is undecided on 13% of violations and changes its verdict on one provider in ten between runs.
-- **Speed and cost.** Sub-second per slot after the intake, against tens of model calls per slot for a judge or an agent; the solver looks at 300 providers per slot, the judge at 20.
-- **Grounded explanations.** The pipeline's rationales had 93.9% of claims supported and none contradicted, against 81.2% and nine contradicted for the LLM judge (section 8.6).
+- **Ranking, with clean deal data.** The pipeline ranks better than the SatIR pass alone at every depth and better than a deal-count lookup from the top 5 down; most of its margin is for investors with few recorded deals, where a lookup has nothing to go on.
+- **Exact, repeatable, explainable verdicts.** 97 of 97 violations rejected, 58 of 58 controls accepted, the changed fact named every time, and identical on every run. SatIR@20 → LLM is undecided on 13% of violations and changes its verdict on one provider in ten between runs.
+- **Speed and cost.** Sub-second per slot after the intake, against tens of model calls per slot for a judge or an agent; the solver looks at 300 providers per slot, SatIR@20 → LLM at 20.
+- **Grounded explanations.** The pipeline's rationales had 93.9% of claims supported and none contradicted, against 81.2% and nine contradicted for SatIR@20 → LLM (section 8.6).
 - **Provenance.** Every chip in the web page links to a clause with a quote, a source kind and a date. This is what made the audit possible: each restriction could be checked against its own quote and link.
 
 ### 9.2 Where it does not
 
 - **The clauses are the weak point.** A third of the checkable restrictions were wrong and another third only partly right, and the solver applied all of them exactly. Mechanical quote-checking catches invented quotes; it does not catch a true quote about one product being read as a rule for the institution. Extraction that asks "what does this limit apply to" would help; validation by a person is the intended fix; neither has happened, so no real deal has produced an `ineligible` verdict.
-- **Typed clauses lose context.** The judge's `inconclusive` answers were often better readings of the source than the clause. A scope field richer than "which instrument" (which product, which window, which programme) is the missing piece of the clause model.
-- **Dependence on uneven data.** 82% of providers have no direct evidence at all, and all recorded deals come from 68 investors. The held-out test therefore measures ranking among documented investors; for an investor with one to three recorded deals `full` reaches the top 10 one time in ten ([10_data_coverage.md](10_data_coverage.md)).
-- **Ordering the top.** Graded for plausibility, the LLM judge's and the agent's top 10s beat the pipeline's on the case studies (nDCG 0.67 and 0.68 against 0.60) and on held-out deals (0.72 and 0.76 against 0.66 on the same 15 deals). The ranking is a hand-weighted count of documented fit, and documentation is not appetite.
+- **Typed clauses lose context.** SatIR@20 → LLM's `inconclusive` answers were often better readings of the source than the clause. A scope field richer than "which instrument" (which product, which window, which programme) is the missing piece of the clause model.
+- **Dependence on uneven data.** 82% of providers have no direct evidence at all, and all recorded deals come from 68 investors. The held-out test therefore measures ranking among documented investors; for an investor with one to three recorded deals SatIR@300 → VERDICT reaches the top 10 one time in ten ([10_data_coverage.md](10_data_coverage.md)).
+- **Ordering the top.** Graded for plausibility, SatIR@20 → LLM's and the agent's top 10s beat the pipeline's on the case studies (nDCG 0.67 and 0.68 against 0.60) and on held-out deals (0.72 and 0.76 against 0.66 on the same 15 deals). The ranking is a hand-weighted count of documented fit, and documentation is not appetite.
 
 ### 9.3 The design this points to
 
-Keep the SQL pass and the solver for what they are good at: deciding membership, applying validated limits exactly, listing assumptions, and producing pivotal conditions. Use an LLM where reading matters: at extraction time, to record what a limit applies to, and at review time, as a second reader that flags clauses whose quote does not support their scope (the judge's hedging and the audit both did this after the fact). And hand the ordering of the eligible top, say the first 20 to 50 per slot, to an LLM given the solver's trace and evidence: the grading shows an LLM orders the top more plausibly, and giving it the trace keeps its rationale grounded, which is where the plain judge lost ground (nine contradicted claims). The pipeline still finds the historical investor as often as any LLM baseline, so the ordering stage should re-rank the solver's eligible list, not replace the search.
+Keep the SatIR pass and the solver for what they are good at: deciding membership, applying validated limits exactly, listing assumptions, and producing pivotal conditions. Use an LLM where reading matters: at extraction time, to record what a limit applies to, and at review time, as a second reader that flags clauses whose quote does not support their scope (SatIR@20 → LLM's hedging and the audit both did this after the fact). And hand the ordering of the eligible top, say the first 20 to 50 per slot, to an LLM given the solver's trace and evidence: the grading shows an LLM orders the top more plausibly, and giving it the trace keeps its rationale grounded, which is where the plain judge lost ground (nine contradicted claims). The pipeline still finds the historical investor as often as any LLM baseline, so the ordering stage should re-rank the solver's eligible list, not replace the search.
 
 ---
 
@@ -567,12 +577,12 @@ Keep the SQL pass and the solver for what they are good at: deciding membership,
 
 ### 10.1 Limitations and threats to validity
 
-- **Silver labels.** Held-out deals have one known investor each; other good candidates count as misses. 111 of the 161 come from GAIA dossiers and 50 from DFI disclosures, and the systems do much better on the DFI deals (`full` top 10: 72.0% against 27.0%).
-- **Leakage.** Clauses extracted by the LLM from dossier and research text, and the web clauses, were not rebuilt for the held-out copy. 49 clauses naming a held-out counterparty were removed; a cruder word-match still flags 22 of 161 deals, on which recall is no higher. The agent and the web baseline can find the deal itself.
-- **Offline LLM runs.** The LLM baselines and the judge were answered by subagents, in batches, on small samples, without a pinned model or cost figures. The paraphrase test of the intake is uninformative.
+- **Silver labels.** Held-out deals have one known investor each; other good candidates count as misses. 111 of the 161 come from GAIA dossiers and 50 from DFI disclosures, and the systems do much better on the DFI deals (SatIR@300 → VERDICT top 10: 72.0% against 27.0%).
+- **Leakage.** Clauses extracted by the LLM from dossier and research text, and the web clauses, were not rebuilt for the held-out copy. 49 clauses naming a held-out counterparty were removed; a cruder word-match still flags 22 of 161 deals, on which recall is no higher. The agent and LLM + web can find the deal itself.
+- **Offline LLM runs.** The LLM baselines and SatIR@20 → LLM were answered by subagents, in batches, on small samples, without a pinned model or cost figures. The paraphrase test of the intake is uninformative.
 - **One model grader.** Plausibility and grounding rest on one GPT model, run as batched agents rather than one API call per task; no person has graded anything, and the grader's agreement with a person is unknown.
 - **Restrictions.** The stress test assumes they are right, and the audit shows a third are not. The audit was done by an agent; 16 restrictions it did not cover remain unchecked.
-- **The bonus weight** was chosen on an earlier sample of held-out deals that overlaps this one.
+- **The prior weight** was chosen on an earlier sample of held-out deals that overlaps this one.
 - **Data quality.** Unmerged duplicates remain (two VPBank rows in figure B); ticket size, tenor and currency are empty for most providers; the vocabulary misses some distinctions (motorcycle finance against electric two-wheelers).
 - **Operations.** The local Postgres container crashed several times under evaluation load, cause unknown; runs were completed with retries.
 
@@ -582,7 +592,7 @@ Keep the SQL pass and the solver for what they are good at: deciding membership,
 |---|---|---|
 | Bulk mandate extraction (939 providers) | Claude Sonnet 5.5, API | about USD 12 |
 | Web enrichment (677 institutions researched) | Claude Sonnet 5.5 with web search | about USD 46 at list prices for the first 162 institutions; not recorded for the rest |
-| Evaluation: LLM judge, RAG, web, agent, case studies, stress-test judge, consistency | subagents, through the offline harness | not metered; the same stages through the API are estimated at USD 130 |
+| Evaluation: SatIR@20 → LLM, Embed@100 → LLM, LLM + web, LLM agent (SQL + web), case studies, stress-test answers, consistency | subagents, through the offline harness | not metered; the same stages through the API are estimated at USD 130 |
 
 At query time the pipeline costs one intake call and, optionally, one rationale call per slot.
 
