@@ -1,0 +1,13 @@
+**
+!capstack/
+!capstack/*.py
+!db/
+!db/schema.sql
+!demo/
+!demo/requirements.txt
+!demo/start.sh
+!demo/seed.py
+!demo/app.py
+!demo/public_seed.json
+!demo/static/
+!demo/static/**

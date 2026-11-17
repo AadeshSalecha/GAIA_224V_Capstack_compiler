@@ -1,0 +1,8 @@
+psycopg[binary]>=3.2
+python-dotenv
+pandas
+anthropic>=2.8
+pydantic>=2
+z3-solver
+fastapi
+uvicorn

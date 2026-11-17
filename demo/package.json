@@ -1,0 +1,13 @@
+{
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.1",
+    "cf": "^1.0.0-rc.1",
+    "vite": "^8.3.8"
+  },
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build-assets.mjs && cf build",
+    "deploy": "node deploy.mjs"
+  }
+}

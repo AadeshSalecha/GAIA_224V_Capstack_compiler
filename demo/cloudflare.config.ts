@@ -1,0 +1,4 @@
+import {defineConfig, defineContainer, bindings, exports} from 'cf/config';
+import * as entrypoint from './worker.mjs' with {type:'cf-worker'};
+const container=defineContainer({name:'gaia-224v-demo',schedulingPolicy:'durable-object',images:{base:{reference:'registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-224v-demo@sha256:94890a3db8a766eab4234fe23a76b36caef88976df282f2430f9d1c6b0eda53e'}},observability:{logs:{enabled:true}}});
+export default defineConfig({accountId:'901763c0a6f9e041084fd13ce3dacf69',worker:{name:'gaia-224v-demo',entrypoint,compatibilityDate:'2026-11-17',workersDev:true,env:{DEMO:bindings.durableObject({worker:'gaia-224v-demo',exportName:'DemoContainer'})},exports:{DemoContainer:exports.durableObject({storage:'sqlite',container})},observability:{enabled:true,traces:{enabled:true}}},containers:[container]});

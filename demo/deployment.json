@@ -1,0 +1,22 @@
+{
+  "url": "https://gaia-224v-demo.seaceline-family-aadesh.workers.dev/",
+  "account_id": "901763c0a6f9e041084fd13ce3dacf69",
+  "worker": "gaia-224v-demo",
+  "worker_deployment_id": "9ac4421638b0442eb9d1831eefc1afca",
+  "container_application_id": "a0f7a614e07a4267bbd10f0eca63374a",
+  "container_instance_name": "public-subset-v2",
+  "image": "registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-224v-demo@sha256:94890a3db8a766eab4234fe23a76b36caef88976df282f2430f9d1c6b0eda53e",
+  "base_revision": "e45a696",
+  "public_providers": 36,
+  "public_mandate_clauses": 246,
+  "verified": [
+    "13 existing tests passed",
+    "Cloudflare Worker build passed",
+    "Live health HTTP200, X-Demo-Revision2",
+    "Three live example flows passed",
+    "Desktop and390px mobile browser QA passed",
+    "Published evidence quotes and links verified",
+    "Browser JavaScript errors:0",
+    "Local run.deal count after matching:0"
+  ]
+}

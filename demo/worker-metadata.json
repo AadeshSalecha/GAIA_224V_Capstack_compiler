@@ -1,0 +1,33 @@
+{
+  "main_module": "worker.mjs",
+  "compatibility_date": "2026-11-17",
+  "bindings": [
+    {
+      "name": "DEMO",
+      "type": "durable_object_namespace",
+      "class_name": "DemoContainer"
+    }
+  ],
+  "exports": {
+    "DemoContainer": {
+      "type": "durable-object",
+      "storage": "sqlite",
+      "container": "gaia-224v-demo"
+    }
+  },
+  "containers": [
+    {
+      "name": "gaia-224v-demo",
+      "class_name": "DemoContainer",
+      "images": {
+        "base": "registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-224v-demo@sha256:94890a3db8a766eab4234fe23a76b36caef88976df282f2430f9d1c6b0eda53e"
+      }
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

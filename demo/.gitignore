@@ -1,0 +1,6 @@
+node_modules/
+.cloudflare/
+.cf/
+dist/
+assets.mjs
+.qa/
