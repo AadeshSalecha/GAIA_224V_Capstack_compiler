@@ -311,53 +311,24 @@ Snapshot 2026-11-12, taken 2026-11-12T09:12:54.012840+00:00. Written by scripts/
 - label_score rows: 90150; providers without exactly 25 scores (of those scored): 0
 - evidence rows: 5836 (skipped 26: institution not imported, or no url/quote)
 - dossiers: 924 (111 without a provider)
-- vocab terms: 73
+- vocab terms: 86
 - columns named contact* or warm* in the local database: 0
 
 ## deal history (scripts/load_deals.py)
 
 - a_total: 523
 - a_dropped_pre2000: 3
-- b_total: 1047
-- b_dropped_pre2000: 114
-- b_undated: 46
-- suspect: 5
-- b_client_resolved: 426
-- a_amount_parsed: 99
-- loaded: 1453
-- with_investor_id: 1342
-- with_instrument_term: 1225
-
-## deal history (scripts/load_deals.py)
-
-- a_total: 523
-- a_dropped_pre2000: 3
-- b_total: 1047
-- b_dropped_pre2000: 114
-- b_undated: 46
-- suspect: 5
-- b_client_resolved: 430
-- a_amount_parsed: 83
-- a_swapped: 230
-- a_not_a_financing: 201
-- a_swapped_unresolved: 83
-- loaded: 1252
-- with_investor_id: 1156
-- with_instrument_term: 1077
-
-## deal history (scripts/load_deals.py)
-
-- a_total: 523
-- a_dropped_pre2000: 3
-- b_total: 1047
-- b_dropped_pre2000: 114
-- b_undated: 46
-- suspect: 5
-- b_client_resolved: 430
+- b_total: 3888
+- b_dropped_pre2000: 289
+- b_undated: 192
+- suspect: 10
+- b_client_resolved: 511
 - a_amount_parsed: 83
 - a_swapped: 230
 - a_not_a_financing: 201
 - a_swapped_unresolved: 68
-- loaded: 1252
-- with_investor_id: 1171
-- with_instrument_term: 1077
+- c_extra_countries: 2841
+- c_other_dfi_skipped: 0
+- loaded: 3918
+- with_investor_id: 3837
+- with_instrument_term: 3362

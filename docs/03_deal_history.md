@@ -11,13 +11,17 @@ Read this when loading `gaia.deal_history`. Two sources share one table.
 - `deal_year` is a four-digit year in 199 rows.
 - `confidence` upstream is one constant value on every row, so it carries no information. Set `confidence = 'medium'`.
 - Both investor and counterparty carry a `canonical_id` in 162 rows.
+- The file names the dossier's subject as the investor even when the subject received the money. `data/curation/deal_direction.csv` (written by `scripts/classify_deal_direction.py`) says, per transaction, who provided the capital: 230 rows are swapped (the counterparty is the investor), 201 are not financings and are dropped. After that, 319 dossier deals from 64 investors remain.
 
 ## Source B: public DFI disclosures
 
-- File: `data/dfi_dashboard/dfi_transactions_tara.csv` on `main` of `AadeshSalecha/GAIA_TARA`. 1,047 rows, `source = 'dfi_dashboard'`.
+- Files, both in `data/snapshot/2026-11-12/extra/`, `source = 'dfi_dashboard'`:
+  - `dfi_transactions_tara.csv` (from `data/dfi_dashboard/` on `main` of `AadeshSalecha/GAIA_TARA`): 1,047 rows in six Asian markets. Loaded first.
+  - `dfi_unified_dataset_2026-07-12.csv` (GAIA_TARA `data/registry_raw/`): the full download, 15,792 deals from 14 DFIs worldwide. Only single-country deals in Hyfin's East African markets (Kenya, Tanzania, Uganda, Rwanda) and the rest of South, South-East and East Asia (India, Sri Lanka, Nepal, Bhutan, Maldives, Afghanistan, Cambodia, Myanmar, Malaysia, Singapore, Laos, Timor-Leste, China, Mongolia, South Korea, Hong Kong) are loaded, 2,841 rows, appended after the first file so earlier deal ids do not change. Multi-country deals (825), other regions, and IDB Invest and FinDev Canada (no provider row) are left out.
+- After the date floor: 3,599 DFI deals. The largest new countries are India 1,114, Kenya 345, China 341, Uganda 131, Tanzania 125, Cambodia 120 and Sri Lanka 104. All these countries are geography terms in the vocabulary (`scripts/load_vocab.py`), so their deals become geography evidence for the DFIs.
 - Origin: the Growth Firms Alliance DFI Transaction Dashboard, a third-party compilation of public disclosures from DFIs, downloaded 2026-07-12. It is someone else's database, so treat names as unresolved until matched.
-- Twelve DFIs appear: IFC 592, DFC 125, FMO 111, BII 42, Norfund 41, Proparco 33, DEG 29, BIO 20, Finnfund 18, Swedfund 18, IFU 12, SIFEM 6. All twelve exist in GAIA; resolve them with `data/curation/id_lookup.csv`.
-- Six markets: Indonesia 263, Bangladesh 201, Vietnam 201, Pakistan 179, Philippines 132, Thailand 71. No Japan.
+- Twelve DFIs appear in the loaded rows: IFC, DFC, FMO, BII, Norfund, Proparco, DEG, BIO, Finnfund, Swedfund, IFU, SIFEM. All twelve exist in GAIA; resolve them with `data/curation/id_lookup.csv`.
+- In the six Asian markets of the first file: Indonesia 263, Bangladesh 201, Vietnam 201, Pakistan 179, Philippines 132, Thailand 71. DFIs disclose nothing in Japan.
 - Clients are borrowers. Resolve `client_name` to `counterparty_id` where a provider matches ([02_merge_and_aliases.md](02_merge_and_aliases.md)); leave null otherwise.
 
 Column mapping:
@@ -44,11 +48,11 @@ Set `confidence = 'high'`: these are the DFIs' own disclosures.
 
 | Rule | Reason | Effect on the DFI file |
 |---|---|---|
-| Drop deals dated before 2000-01-01 | Mandates and instruments from the 1970s–1990s do not describe a DFI today | Removes about 117 rows |
-| Keep undated deals, with `deal_date` null | They still show instrument and market | 51 rows |
+| Drop deals dated before 2000-01-01 | Mandates and instruments from the 1970s–1990s do not describe a DFI today | Removes 289 rows (117 in the six-market file) |
+| Keep undated deals, with `deal_date` null | They still show instrument and market | 192 rows |
 | `amount_usd = 0` → null | A zero commitment is a missing value | few rows |
 | `amount_usd > 1,000,000,000` → set `amount_suspect = true` | A single commitment above USD 1 billion in these markets is implausible; the file has one at USD 7 billion for a trade-finance line | Row is kept; excluded from every ticket statistic |
-| `duplicate_flag = 'program_facility'` → `amount_suspect = true` | Programme-level totals double-count the deals under them | 5 rows |
+| `duplicate_flag = 'program_facility'` → `amount_suspect = true` | Programme-level totals double-count the deals under them | a few rows; 10 deals are flagged `amount_suspect` in all |
 
 The same date floor and cap apply to Source A.
 
