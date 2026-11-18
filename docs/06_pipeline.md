@@ -1,6 +1,6 @@
 # 06 — Online pipeline
 
-Read this when building intake, the solver step and the front end. Do not start it before phases 1–3 of [PLAN.md](../PLAN.md) are done.
+Read this when changing intake, the solver step or the front end, or adding a matching engine.
 
 > Built on 2026-11-12. The verdict tiers, ranking formula, baselines and flags as implemented are in [08_as_built.md](08_as_built.md).
 

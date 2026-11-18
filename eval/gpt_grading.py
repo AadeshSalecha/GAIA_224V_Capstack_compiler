@@ -2,7 +2,7 @@
 
 The systems under test use Claude, so a Claude grader may share their blind spots. This script removes Claude from the
 grading loop: it writes self-contained, blind grading tasks to data/private/grading/, an outside agent (see
-docs/CODEX_GRADING.md) writes one answer per task, and `score` turns the answers into the same metrics as before.
+docs/evaluation.md, Blind grading) writes one answer per task, and `score` turns the answers into the same metrics as before.
 
   .venv/bin/python eval/gpt_grading.py export     write the task files (re-run after new systems produce output)
   .venv/bin/python eval/gpt_grading.py score      read the answer files, write eval/results/gpt_*.csv, print a summary

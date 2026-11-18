@@ -1,5 +1,5 @@
 """Data-coverage analysis: how evenly is information spread across capital providers, and how much of each
-evaluation result tracks that spread? Feeds docs/10_data_coverage.md.
+evaluation result tracks that spread? (The course write-up of this analysis is docs/10_data_coverage.md on branch archive/cs224v.)
 
   .venv/bin/python -m eval.coverage
 
@@ -7,8 +7,8 @@ Reads the local database (SELECT only, read-only session) and its evaluation cop
 result CSVs in eval/results/. No API calls. The case-study part needs the GPT-graded file
 (eval/results/gpt_casestudy_grades.csv, from eval/gpt_grading.py score) and is skipped until it exists.
 Writes data/private/coverage/provider_coverage.csv (per-provider information profile),
-data/private/coverage/enrichment_targets.csv (a prioritised even-coverage target list), and docs/img/coverage_*.png.
-Prints the numbers quoted in docs/10_data_coverage.md.
+data/private/coverage/enrichment_targets.csv (a prioritised even-coverage target list), and eval/results/img/coverage_*.png.
+Prints the coverage numbers.
 
 Coverage measures (six solver fields: geography, instrument, sector, ticket, tenor, currency):
   n_fields_observed  fields with any observed clause (includes GAIA's home-market field and model tags, so
@@ -17,7 +17,7 @@ Coverage measures (six solver fields: geography, instrument, sector, ticket, ten
                      deal history, interviews or its own decks. Excludes GAIA fields, GAIA model tags, the generic
                      regulatory rule and category defaults. This is the main score; tiers are built on it.
   evidence_score     what the ranking rewards: sum over fields of field weight x best evidence weight, using the
-                     weights in docs/REPORT.md 5.4 (0 none, 0.15 imputed, 0.35/0.6/0.8 low/medium/high, 1 validated).
+                     weights of capstack/verdict.py (0 none, 0.15 imputed, 0.35/0.6/0.8 low/medium/high, 1 validated).
                      Maximum 7.5. It ignores whether the evidence matches a given deal, so it is a proxy.
 """
 import json, os
@@ -61,7 +61,7 @@ SRC_GROUPS = [  # (label, colour) in stacking order
     ("desk research (GAIA text)", AQUA), ("interviews and decks", ORANGE), ("regulatory rule", YELLOW),
     ("GAIA fields", GREY), ("GAIA model tags", LIGHTGREY)]
 SYSTEMS = ["full", "rules_only", "popularity_country"]
-NOT_FOUND = 999  # rank used for "not in the solver's top 300" / "not ranked", as in docs/09_evaluation.md
+NOT_FOUND = 999  # rank used for "not in the solver's top 300" / "not ranked", as in docs/evaluation.md
 
 
 def query(url, sql):

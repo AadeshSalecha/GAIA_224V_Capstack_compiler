@@ -1,13 +1,13 @@
-# Roadmap: beyond the CS224V scope
+# Roadmap
 
-These are known gaps left out on purpose. Each is Hyfin work on a scale of months.
+Known gaps, left out on purpose so far. Each is work on a scale of weeks to months. What is being done now is in [docs/status.md](docs/status.md).
 
 ## Data coverage
 
 - **Global DFI and catalytic layer.** About 1,100 global rows were out of scope for the TARA work that built GAIA: no sector scores, almost no text, and 452 still uncategorised (`REVIEW`). The rows are imported so the names are not lost, but apart from those with existing evidence, the 12 DFIs in the deal file and the interviewed institutions, they carry only category defaults until enriched.
 - **East Africa.** Kenya, Tanzania, Uganda and Rwanda have no dossiers and no interviews. Their only recorded deals are public DFI disclosures (loaded from the full DFI dashboard download), and the held-out test and case studies use Asian deals.
 - **Long tail.** About 7,380 rural banks, co-ops, SACCOs, MFIs, money lenders and digital lenders with no evidence and no signal are not imported. They remain in the `GAIA_TARA` repository and in the Supabase backup.
-- **Even enrichment.** Web research now covers 677 institutions: DFIs, development banks and guarantors, then the investors in the evaluation and the thinly documented focus providers. 294 focus providers with two or three evidenced fields are not researched (the tail of `data/private/coverage/enrich_ids.txt`), and the long tail outside the focus cohort has never been read ([docs/10_data_coverage.md](docs/10_data_coverage.md)).
+- **Even enrichment.** Web research now covers 677 institutions: DFIs, development banks and guarantors, then the investors in the evaluation and the thinly documented focus providers. 294 focus providers with two or three evidenced fields are not researched (the tail of `data/private/coverage/enrich_ids.txt`), and the long tail outside the focus cohort has never been read (`eval/coverage.py` measures the spread).
 - **Mandate terms beyond the focus cohort.** Ticket size, tenor, currency and exclusions are effectively empty in GAIA. The method on branch `claude/charming-pasteur-yr9qor` of `GAIA_TARA` (fact schema, quality gates, vendor prompts) is the starting point; its own report says the vendor run failed its fill gate, so it needs rework before scaling.
 - **Interviewed institutions missing from GAIA.** Monetary Authority of Singapore / FAST-P has no row (Green Guarantee Company was added as a new provider). Standard Chartered has only local subsidiary rows; FMO, GCF and PIDG exist only as country-tagged rows with no global parent.
 - **Remaining interviews.** About 25 targets in the tracker were never interviewed.
@@ -22,11 +22,11 @@ These are known gaps left out on purpose. Each is Hyfin work on a scale of month
 - **Per-field dates and confidence in GAIA itself.** Only sector tags and their evidence quotes carry them. Core institution fields have neither.
 - **Dossier transactions.** Amounts, currencies and instruments are free text; many cells say "not verified".
 - **Low-confidence duplicate groups** left unmerged (see `data/curation/README.md`).
-- **Sync back.** Validated mandates, merges and aliases live only in the local database. Writing them back to Supabase needs an audited path.
+- **Sync back.** Validated mandates, merges and aliases live only in the local database. The cut-over to Supabase is authorized and planned in [docs/07_sync_back.md](docs/07_sync_back.md).
 
 ## Matching quality
 
-- **No expert evaluation.** An automated evaluation exists ([docs/09_evaluation.md](docs/09_evaluation.md)), with its blind grading by a GPT model still to be run; the field weights are untuned and nothing is checked against expert shortlists or a human preference test.
+- **No expert evaluation.** An automated evaluation exists ([docs/evaluation.md](docs/evaluation.md)); the field weights are untuned and nothing is checked against expert shortlists or a human preference test.
 - **No validated restrictions.** An agent's audit found 16 of 60 solver-checkable restrictions right, 21 wrong (now quarantined) and 19 partly right. Until a person validates the right ones and corrects the partly-right ones (`scripts/review_restrictions.py`), the solver can only return eligible or inconclusive.
 - **Scope of a limit.** Most wrong restrictions are one product's or programme's terms read as the institution's. The clause model records which instrument a limit applies to, not which product, window or programme; extraction should ask, and the model should store it.
 - **Ranking for investors with little deal history.** With corrected deal data the pipeline ranks ahead of a country deal-count lookup and the LLM baselines on held-out deals, but for investors with one to three recorded deals it reaches the top 10 one time in ten. The ranking rewards documentation volume; capping evidence credit per field is one option.
@@ -39,10 +39,16 @@ These are known gaps left out on purpose. Each is Hyfin work on a scale of month
 
 - Sector vocabulary beyond the current climate-asset labels, if Hyfin's focus widens.
 - Enabling roles (arranger, rating agency, FX hedge provider, trustee) are thin in GAIA and not modelled.
-- Warm-intro data is deliberately excluded from this project.
+- Warm-intro data stays in Supabase and is never imported here; after the cut-over it joins the shortlist by `canonical_id` at query time ([docs/07_sync_back.md](docs/07_sync_back.md)).
 
 ## Engineering
 
 - Z3 solves are serialised by a lock (`capstack/verdict.py`), because Z3's default context is not thread-safe. Each solve takes milliseconds, so this costs little today. If parallel throughput matters (many users, or a batch of hundreds of deals), give each worker thread its own `z3.Context`, or run solves in a process pool.
 - `kb.mandate_clause.superseded_by` exists for versioning but no code sets it yet: every rebuild regenerates the clauses. When clauses are edited in place (refreshed web research, a corrected value), the new row should point the old one at itself, and the current-clause view should be served by a partial index on `superseded_by is null`.
-- Atom types the clause model lacks (see the report's discussion of the vocabulary): borrower type, project stage, minimum credit rating, percentage limits (stake, single-borrower, share of fund) and co-financing conditions such as needing a DFI anchor.
+- Atom types the clause model lacks: borrower type, project stage, minimum credit rating, percentage limits (stake, single-borrower, share of fund) and co-financing conditions such as needing a DFI anchor.
+
+## Infrastructure
+
+- **Hosting.** The pipeline runs locally (FastAPI and Postgres) or in a cloud session. Hyfin's other tools (warm-introductions explorer, portfolio monitor) run on Cloudflare Workers and R2; the compiler has no deployment yet. Once Supabase holds the knowledge layer, the intake, solver and engines can be served from there, and this repository can shrink to that code.
+- **More engines.** An LLM reranker over the solver's shortlist and trace, or a hybrid, changes only the backend: it reads `gaia`/`kb` and writes `run.*` under its own `system` name. Compare it on the held-out benchmark ([docs/evaluation.md](docs/evaluation.md)).
+- **Repository size.** `data/` is about 175 MB in git history. After the cut-over, the snapshot, dump and private working data can leave the repository; removing them from history needs a separate, deliberate rewrite.

@@ -1,6 +1,10 @@
 # 07 — Making the local database Hyfin's knowledge layer on Supabase
 
-Read this only after the local pipeline has been tested and the owner asks for the cut-over. It is not part of the CS224V build. Nothing here may be run without the owner's explicit go-ahead, step by step.
+The owner authorized the cut-over on 2026-11-18. Work through it in order and stop for the owner where a step says so.
+
+- `SUPABASE_DB_URL` (environment) can write. `scripts/sb.py` still opens read-only sessions, so every write is a deliberate SQL file or migration, never a side effect of an export.
+- The project's guard hook asks for confirmation before any write to Supabase, through `psql` or the Supabase connector. Prefer `psql "$SUPABASE_DB_URL"` for bulk work; it costs far fewer tokens than the connector.
+- Keep the knowledge layer engine-neutral: `gaia.*` and `kb.*` hold facts, evidence and provenance that any engine reads (the Z3 verdict, an LLM reranker, a hybrid). Engine output belongs in `run.*` under a `system` name. Do not add engine-specific columns to `gaia` or `kb`.
 
 ## Goal
 

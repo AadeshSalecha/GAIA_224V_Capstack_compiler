@@ -1,6 +1,6 @@
-# 08 — As built (updated 2026-11-16)
+# 08 — As built (updated 2026-11-18)
 
-What exists after the implementation pass, the web enrichment, the deal-direction correction and the evaluation, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
+What exists now, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
 
 ## How to run
 
@@ -50,7 +50,7 @@ Command line, without the web page:
 | `scripts/enrich_web.py` | Web enrichment: Claude Sonnet 5.5 with web search finds published eligibility rules (URL plus verbatim quote) for DFIs, development banks, guarantors and other priority providers; every quote is checked mechanically against the page text, then turned into clauses with the same extraction prompt. Costs API money (about USD 46 for 162 institutions); run by hand. Log: `data/snapshot/<date>/web_enrichment.jsonl`. |
 | `scripts/validations.py` | Keeps human validations across rebuilds in `data/curation/validations.csv`, keyed by what the clause says; `build_all.sh` re-applies them. |
 | `scripts/review_restrictions.py` | Review sheet for the restrictions the solver can check (`make`), and applying a review (`apply`): `wrong` quarantines a clause, `right` validates it when the reviewer is a person (`--no-validate` for an agent's audit, which only records it). Decisions are kept in `data/curation/restriction_decisions.csv` and re-applied on rebuild. |
-| `scripts/cloud_setup.sh`, `scripts/make_eval_db.sh` | Set up a machine without Docker from the database dump; rebuild the evaluation copy. |
+| `scripts/cloud_setup.sh`, `scripts/pg_up.sh`, `scripts/make_eval_db.sh` | Set up a machine without Docker from the database dump; start its Postgres; rebuild the evaluation copy. |
 | `scripts/list_restrictions.py` | Lists every restriction with its evidence for a person to validate; writes `data/private/restrictions_to_validate.csv`. |
 | `scripts/orphan_candidates.py` | Builds the orphan-name list for the check in [01_import.md](01_import.md). |
 | `scripts/make_screenshots.sh` | Saves one run of the example brief and takes the web-page screenshots in `docs/img/` with headless Chrome. Needs the web app running. |
@@ -60,7 +60,7 @@ Command line, without the web page:
 | `capstack/explain.py` | Template rationale for every result; LLM rationale for the top 8 per slot. |
 | `capstack/pipeline.py` | Orchestration, baselines, ablations, CLI. Writes `run.*`. |
 | `capstack/app.py`, `web/index.html` | Local web app. |
-| `eval/` | Evaluation scripts (`prepare_heldout.py`, `heldout.py`, `report_heldout.py`, `restrictions.py`, `consistency.py`, `casestudy.py`, shared helpers in `evaldb.py` and `llm.py`) and `charts.py`, which draws `docs/img/chart_*.png` from the result CSVs. Also the LLM baselines (`baselines.py`: RAG, web search, agent), the offline harness that runs every LLM stage without an API key (`offline.py`, `batch.py`, `sql_ro.py`), the GPT grading hand-off (`gpt_grading.py`) and the coverage analysis (`coverage.py`). Results: `eval/results/`; earlier, non-comparable runs in `eval/results_archive/`; see [09_evaluation.md](09_evaluation.md). Runs against a separate copy of the database (`gaia224v_eval`). |
+| `eval/` | Evaluation scripts (`prepare_heldout.py`, `heldout.py`, `report_heldout.py`, `restrictions.py`, `consistency.py`, `casestudy.py`, shared helpers in `evaldb.py` and `llm.py`) and `charts.py`, which draws `eval/results/img/chart_*.png` from the result CSVs. Also the LLM baselines (`baselines.py`: RAG, web search, agent), the offline harness that runs every LLM stage without an API key (`offline.py`, `batch.py`, `sql_ro.py`), the GPT grading hand-off (`gpt_grading.py`) and the coverage analysis (`coverage.py`). Results: `eval/results/`; see [evaluation.md](evaluation.md). Runs against a separate copy of the database (`gaia224v_eval`). |
 
 ## What is in the database
 
@@ -84,7 +84,7 @@ Observed clauses by source: GAIA fields 7,163; GAIA model tags 6,422; desk resea
 - A deal has whole-deal facts (country, sectors) and per-slot facts (instrument, ticket, tenor, currency). A fact the brief does not state is unresolved and constrains nothing.
 - **Shortlist (SQL).** A provider is removed only when a restriction that is `only`/`excludes`, `observed` and human-validated contradicts a stated deal fact. Everything else is kept and ranked.
 - **Verdict (Z3).** For the 300 best-ranked providers per slot: restrictions are hard constraints, deal facts are soft, and MaxSMT finds the fewest deal facts that must change. Result: `eligible`; `ineligible` (a validated restriction is violated); or `inconclusive` (only an unvalidated restriction is violated). The violated facts become the pivotal conditions, for example "fits if the geography were within ASEAN+3".
-- **Rank.** Eligible first, then by rank burden, then evidence strength. Burden: each stated deal field costs a weight (geography 2, instrument 2, sector 1.5, ticket 1, tenor 0.5, currency 0.5) times how unproven the fit is (1 for nothing known, 0.85 for a category default, 0.65 / 0.4 / 0.2 for low / medium / high confidence evidence, 0 for a validated clause), minus a deal-count bonus of 1.6 × log2(1 + the provider's recorded deals in the deal's country with a compatible instrument). The field weights are a first guess; the bonus weight was chosen on half of the held-out deals and tested once on the other half ([09_evaluation.md](09_evaluation.md), Test 1b). The bonus favours incumbents; the web page's "Past deals (bonus)" weight can be set to 0.
+- **Rank.** Eligible first, then by rank burden, then evidence strength. Burden: each stated deal field costs a weight (geography 2, instrument 2, sector 1.5, ticket 1, tenor 0.5, currency 0.5) times how unproven the fit is (1 for nothing known, 0.85 for a category default, 0.65 / 0.4 / 0.2 for low / medium / high confidence evidence, 0 for a validated clause), minus a deal-count bonus of 1.6 × log2(1 + the provider's recorded deals in the deal's country with a compatible instrument). The field weights are a first guess; the bonus weight was chosen on half of the held-out deals and tested once on the other half ([evaluation.md](evaluation.md)). The bonus favours incumbents; the web page's "Past deals (bonus)" weight can be set to 0.
 - **Several limits on one field.** When a provider has more than one `only` range on ticket or tenor (for example per product), the SQL pass and the solver both read them as alternatives: the deal has to fit one. The verdict lists this as an assumption.
 - **Free-text exclusions** cannot be checked by the solver. They are listed under "things to check" and never eliminate.
 - Since no restriction is validated yet, no provider can come out `ineligible` today. The web page has a "Mark as validated" button on each restriction; `POST /api/validate` does the same.
@@ -103,7 +103,7 @@ Observed clauses by source: GAIA fields 7,163; GAIA model tags 6,422; desk resea
 | `{"trust_unvalidated": true}` | Unvalidated restrictions eliminate too. |
 | `{"weights": {"tenor_years": 2}}` | Override ranking weights (fields: `geography`, `instrument`, `sector`, `ticket_usd`, `tenor_years`, `currency`, and `deal_count` for the bonus). The web page has a "Ranking weights" panel that does the same and re-ranks in the browser. |
 
-Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a deal without the LLM intake. Every run writes all shortlist survivors to `run.match_result` (`stage = 'shortlist'`) and upgrades the judged ones to `stage = 'verdict'`. The `llm_judge` baseline was run in the evaluation ([09_evaluation.md](09_evaluation.md)).
+Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a deal without the LLM intake. Every run writes all shortlist survivors to `run.match_result` (`stage = 'shortlist'`) and upgrades the judged ones to `stage = 'verdict'`. Engines and baselines are compared in [evaluation.md](evaluation.md).
 
 ## Where the build differs from the plan
 
@@ -121,7 +121,7 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 
 ## Not verified
 
-- Nothing has been checked against expert shortlists or by a person. The automated evaluation is in [09_evaluation.md](09_evaluation.md); its LLM baselines were run by subagents through an offline harness, and the blind grading by a GPT model is still to be done.
+- Nothing has been checked against expert shortlists or by a person. The automated evaluation is described in [evaluation.md](evaluation.md); in the course run its LLM baselines were answered by subagents through the offline harness.
 - Interview, LLM-extracted and web quotes were checked mechanically (LLM and web quotes must appear in the source or page text; interview quotes were only length-checked). No human has read them. An agent's audit of 60 checkable restrictions found 21 wrong and 19 only partly right, mostly one product's terms recorded as the institution's rule; the wrong ones are quarantined, the partly-right ones are listed in `data/curation/restriction_decisions.csv` for correction, and the 16 found right still need a person's validation.
 - The merge map, the review categories, the new providers and the orphan-name matches are subagent output without human review.
 - The Supabase connection string in `.env` logs in as `postgres`, which can write. The scripts open read-only sessions and run only `SELECT`, but a dedicated read-only role would be safer.

@@ -22,7 +22,7 @@ psql_pg -c "select count(pg_terminate_backend(pid)) from pg_stat_activity where 
 echo "2/5 dropping and creating $EVAL"
 psql_pg -c "drop database if exists $EVAL"
 psql_pg -c "create database $EVAL template template0"
-# JIT and parallel query off: the container crashed under load with them on (docs/09_evaluation.md, Engineering problems)
+# JIT and parallel query off: the container crashed under load with them on (see the course evaluation on branch archive/cs224v)
 psql_pg -c "alter database $EVAL set jit = off"
 psql_pg -c "alter database $EVAL set max_parallel_workers_per_gather = 0"
 echo "3/5 copying $MAIN into $EVAL (pg_dump | psql)"

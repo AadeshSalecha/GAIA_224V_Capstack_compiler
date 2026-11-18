@@ -1,7 +1,7 @@
-"""Charts for docs/09_evaluation.md and docs/REPORT.md, computed from the result CSVs (no database, no API calls).
+"""Evaluation charts, computed from the result CSVs (no database, no API calls). See docs/evaluation.md.
 
   .venv/bin/python eval/charts.py
-Reads eval/results/. Writes docs/img/chart_*.png. The case-study and grounding charts need the GPT-graded files
+Reads eval/results/. Writes eval/results/img/chart_*.png. The case-study and grounding charts need the GPT-graded files
 (eval/gpt_grading.py score); they are skipped until those exist.
 """
 import csv, hashlib, os
@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 R2 = os.path.join(ROOT, "eval", "results")
-OUT = os.path.join(ROOT, "docs", "img")
+OUT = os.path.join(ROOT, "eval", "results", "img")
 KS = [5, 10, 20, 50, 100]
 
 # Colour-blind-safe categorical slots (validated reference palette), fixed per system; line style and marker
@@ -31,7 +31,7 @@ STYLE = {
     "popularity_country":    dict(color="#7a7a75", ls="-.", marker="x", label="deal-count lookup"),
     "popularity_overall":    dict(color="#b0b0aa", ls=":", marker="+", label="overall deal-count lookup"),
 }
-plt.style.use("default")     # house style, as in eval/paper_figures.py and docs/FIGURE_STYLE.md
+plt.style.use("default")     # house style (the course paper's figure guide is docs/FIGURE_STYLE.md on branch archive/cs224v)
 plt.rcParams.update({"font.size": 10, "axes.spines.top": True, "axes.spines.right": True, "axes.grid": True,
                      "grid.linestyle": "--", "grid.color": "grey", "grid.alpha": 0.7, "grid.linewidth": 0.5,
                      "axes.axisbelow": True, "axes.edgecolor": "black", "axes.linewidth": 1.0,
@@ -61,6 +61,7 @@ def bar_labels(ax, bars, fmt="{:.0%}", size=8):
 
 
 def save(fig, name):
+    os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name)
     fig.savefig(p, facecolor="white")
     plt.close(fig)
