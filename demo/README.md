@@ -1,6 +1,10 @@
 # CS224V public demo
 
-Demo URL: https://gaia-224v-demo.seaceline-family-aadesh.workers.dev/
+Public submission demo: https://gaia-224v.pages.dev/
+
+Internal workspace: https://gaia-capital-stack.pages.dev/
+
+The original public workers.dev demo URL still works. `/internal` on the public Pages host redirects to the authenticated workspace. See [Pages and internal deployment](pages/README.md) for routing, authentication and private-image details.
 
 Suggested submission text: **Interactive demo — configure a climate-finance deal, explore ranked capital providers, and inspect the published evidence and assumptions behind each match.**
 
@@ -8,7 +12,7 @@ This branch starts at `e45a696` on `claude/trusting-hamilton-n8rqf1`, the latest
 
 ## What runs
 
-A Cloudflare Worker serves the public page and proxies the bounded matching API to one named, on-demand Cloudflare Container. The container runs the existing Python SQL/Z3 pipeline plus a local Postgres16 database. Postgres listens only on loopback; it is not publicly exposed. The `basic` container has 0.25 vCPU/1GiB memory and stops after two minutes of inactivity. Cloudflare usage is billable under the account's existing plan. No paid AI service is called.
+Cloudflare Pages forwards through a service binding to a Worker, which serves the public page and proxies the bounded matching API to one named, on-demand Cloudflare Container. The container runs the existing Python SQL/Z3 pipeline plus a local Postgres16 database. Postgres listens only on loopback; it is not publicly exposed. The `basic` container has 0.25 vCPU/1GiB memory and stops after two minutes of inactivity. Cloudflare usage is billable under the account's existing plan. No paid AI service is called.
 
 The image includes a database initialized at build time with **36 institutions and 246 clauses** extracted from published mandate sources. The Docker context is an allowlist: pipeline code, schema, demo app, public seed and UI only. No private repository folders, original database dump, contacts, interviews, deal histories or grading tasks are included. IDs are remapped to `DEMO-...`; descriptions and private registry notes are excluded. No human validations are imported or invented.
 

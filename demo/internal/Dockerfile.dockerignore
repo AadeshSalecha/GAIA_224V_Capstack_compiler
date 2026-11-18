@@ -1,0 +1,10 @@
+**
+!data/
+!data/db/
+!data/db/gaia224v.sql.gz
+!demo/
+!demo/app.py
+!demo/internal/
+!demo/internal/bootstrap.sh
+!demo/internal/start.sh
+!demo/internal/restore.py

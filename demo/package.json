@@ -2,12 +2,18 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0-rc.1",
     "cf": "^1.0.0-rc.1",
+    "esbuild": "^0.28.2",
     "vite": "^8.3.8"
   },
   "type": "module",
   "private": true,
   "scripts": {
     "build": "node build-assets.mjs && cf build",
-    "deploy": "node deploy.mjs"
+    "deploy": "node deploy.mjs",
+    "test:auth": "node --test internal/auth.test.mjs pages/pages.test.mjs",
+    "build:internal": "node build-assets.mjs && node internal/build-assets.mjs && esbuild internal/worker.mjs --bundle --minify --format=esm --platform=browser --target=es2022 --external:cloudflare:* --outfile=internal/dist/worker.mjs"
+  },
+  "dependencies": {
+    "jose": "^6.2.17"
   }
 }

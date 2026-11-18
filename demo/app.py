@@ -1,5 +1,5 @@
 """Public demo adapter. Real matching code; structured intake; rollback every request."""
-import json,threading
+import json,threading,os
 from pathlib import Path
 from fastapi import FastAPI,HTTPException,Request
 from fastapi.responses import FileResponse
@@ -11,6 +11,7 @@ P=Path(__file__).resolve().parent
 app=FastAPI(title='Capital-stack compiler demo',docs_url=None,redoc_url=None,openapi_url=None)
 app.mount('/static',StaticFiles(directory=P/'static'),name='static')
 lock=threading.Lock()
+INTERNAL=os.getenv('GAIA_INTERNAL')=='1'
 class Slot(BaseModel):
  model_config=ConfigDict(extra='forbid')
  instrument:str
@@ -39,7 +40,7 @@ def index():return FileResponse(P/'static/index.html')
 def health():
  with connect() as c:
   n,k=c.execute('select (select count(*) from gaia.provider),(select count(*) from kb.mandate_clause)').fetchone()
- return {'ok':True,'providers':n,'clauses':k,'mode':'public-evidence-subset','weights':verdict.field_weights()}
+ return {'ok':True,'providers':n,'clauses':k,'mode':'internal-evaluated-database' if INTERNAL else 'public-evidence-subset','weights':verdict.field_weights()}
 @app.get('/api/options')
 def options():
  with connect() as c:
@@ -49,8 +50,8 @@ def options():
 def match(req:Match):
  if not lock.acquire(blocking=False):raise HTTPException(429,'Another match is running. Try again in a moment.')
  try:
-  result=pipeline.run(deal=req.deal.model_dump(exclude_none=True),llm_explain=False,top_k=36,commit=False,config={'weights':req.weights} if req.weights else {})
-  result['demo_notice']='Live SQL/Z3 run on a public-evidence subset. Unknown fields remain assumptions. No human validations are applied.'
+  result=pipeline.run(deal=req.deal.model_dump(exclude_none=True),llm_explain=False,top_k=300 if INTERNAL else 36,commit=False,config={'weights':req.weights} if req.weights else {})
+  result['demo_notice']=('Internal live SQL/Z3 run on the evaluated provider database. Requests are rolled back; validation and editing are disabled.' if INTERNAL else 'Live SQL/Z3 run on a public-evidence subset. Unknown fields remain assumptions. No human validations are applied.')
   return json.loads(json.dumps(result,default=str))
  except ValueError as e:raise HTTPException(400,str(e))
  finally:lock.release()

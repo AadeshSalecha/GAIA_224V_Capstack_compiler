@@ -1,0 +1,44 @@
+{
+  "main_module": "worker.mjs",
+  "compatibility_date": "2026-11-18",
+  "bindings": [
+    {
+      "name": "INTERNAL",
+      "type": "durable_object_namespace",
+      "class_name": "InternalContainer"
+    },
+    {
+      "name": "TEAM_DOMAIN",
+      "type": "plain_text",
+      "text": "bitter-paper-e746.cloudflareaccess.com"
+    },
+    {
+      "name": "POLICY_AUD",
+      "type": "plain_text",
+      "text": "ed5d6dddcf1df2743f697b75311a5aafa8aeebb9bd534d03f17dfcd1e61df935"
+    }
+  ],
+  "exports": {
+    "InternalContainer": {
+      "type": "durable-object",
+      "storage": "sqlite",
+      "container": "gaia-capital-stack-internal"
+    }
+  },
+  "containers": [
+    {
+      "name": "gaia-capital-stack-internal",
+      "class_name": "InternalContainer",
+      "images": {
+        "base": "registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-capital-stack-internal@sha256:603683329a69bc71ef61263a4811388a0f4335edb815e2e5d7c45916d9f5fa86"
+      }
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

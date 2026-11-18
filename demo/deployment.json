@@ -1,5 +1,5 @@
 {
-  "url": "https://gaia-224v-demo.seaceline-family-aadesh.workers.dev/",
+  "url": "https://gaia-224v.pages.dev/",
   "account_id": "901763c0a6f9e041084fd13ce3dacf69",
   "worker": "gaia-224v-demo",
   "worker_deployment_id": "9ac4421638b0442eb9d1831eefc1afca",
@@ -17,6 +17,38 @@
     "Desktop and390px mobile browser QA passed",
     "Published evidence quotes and links verified",
     "Browser JavaScript errors:0",
-    "Local run.deal count after matching:0"
-  ]
+    "Local run.deal count after matching:0",
+    "Public Pages API and three desktop/mobile example flows passed",
+    "Internal Pages host,API,assets and deployment alias require Access",
+    "18 JWT and Pages guard tests passed",
+    "Private image build: full-data300-provider match and rollback check passed"
+  ],
+  "legacy_public_worker_url": "https://gaia-224v-demo.seaceline-family-aadesh.workers.dev/",
+  "pages": {
+    "public": {
+      "project": "gaia-224v",
+      "id": "26adb544-9b61-4189-8816-fb39f7db70fd",
+      "deployment": "444ac183-ce2f-472c-b438-04c607cd98ff"
+    },
+    "internal": {
+      "url": "https://gaia-capital-stack.pages.dev/",
+      "project": "gaia-capital-stack",
+      "id": "dde213d6-a8a3-46bc-a4e1-4289e1fb751c",
+      "deployment": "1654a09c-886e-4167-b2e0-6c2579695c93"
+    }
+  },
+  "internal": {
+    "worker": "gaia-capital-stack-internal",
+    "worker_deployment_id": "274f2eec26e640a68fb0ff9c0780a7de",
+    "container_application_id": "deba4a303bf94519ae1f21f7b9ea8449",
+    "instance_name": "internal-evaluated-v3",
+    "image": "registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-capital-stack-internal@sha256:603683329a69bc71ef61263a4811388a0f4335edb815e2e5d7c45916d9f5fa86",
+    "access_application_id": "632a4e85-62ed-4138-bbcf-8ec5174d155c",
+    "provider_records": 4668,
+    "clause_rows": 31410,
+    "worker_public_url": false,
+    "worker_preview_urls": false,
+    "build_smoke": "300 matching results;0 stored requests",
+    "interactive_sign_in_tested": false
+  }
 }

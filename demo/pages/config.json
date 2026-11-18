@@ -1,0 +1,21 @@
+{
+  "account_id": "901763c0a6f9e041084fd13ce3dacf69",
+  "production_branch": "codex-demo",
+  "public": {
+    "project": "gaia-224v",
+    "project_id": "26adb544-9b61-4189-8816-fb39f7db70fd",
+    "service": "gaia-224v-demo",
+    "url": "https://gaia-224v.pages.dev/"
+  },
+  "internal": {
+    "project": "gaia-capital-stack",
+    "project_id": "dde213d6-a8a3-46bc-a4e1-4289e1fb751c",
+    "service": "gaia-capital-stack-internal",
+    "url": "https://gaia-capital-stack.pages.dev/",
+    "access_application_id": "632a4e85-62ed-4138-bbcf-8ec5174d155c",
+    "access_audience": "ed5d6dddcf1df2743f697b75311a5aafa8aeebb9bd534d03f17dfcd1e61df935",
+    "team_domain": "bitter-paper-e746.cloudflareaccess.com",
+    "hyfin_policy_id": "ca60c625-1e9b-47d8-9a44-ae318d89e996",
+    "owner_policy_id": "6bd4fc58-d921-482b-80fd-3717e02db443"
+  }
+}
