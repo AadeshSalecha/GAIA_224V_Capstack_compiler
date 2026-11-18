@@ -1,9 +1,0 @@
-split,system,n_deals,recall@5,recall@10,recall@20,recall@50,recall@100,MRR
-dev,popularity_country,161,0.174,0.23,0.273,0.298,0.298,0.084
-dev,rules_only,161,0.075,0.149,0.28,0.478,0.559,0.066
-dev,full,161,0.062,0.124,0.273,0.534,0.696,0.052
-dev,full_dealcount_1.6,161,0.112,0.236,0.323,0.565,0.72,0.073
-test,popularity_country,168,0.149,0.214,0.256,0.274,0.274,0.091
-test,rules_only,168,0.095,0.167,0.256,0.435,0.536,0.069
-test,full,168,0.095,0.137,0.25,0.506,0.72,0.074
-test,full_dealcount_1.6,168,0.137,0.22,0.268,0.488,0.72,0.081
