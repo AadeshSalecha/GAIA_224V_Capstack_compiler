@@ -7,4 +7,6 @@ z3-solver
 fastapi
 uvicorn
 pytest
+openpyxl               # scripts/review_restrictions.py
+matplotlib             # eval/coverage.py, eval/charts.py
 sentence-transformers   # eval/baselines.py (RAG baseline embeddings); pulls in torch

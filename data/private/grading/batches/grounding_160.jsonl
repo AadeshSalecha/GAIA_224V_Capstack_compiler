@@ -1,0 +1,20 @@
+{"task_id":"gr-00681","n_claims":2,"n_supported":2,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00712","n_claims":4,"n_supported":2,"n_contradicted":0,"unsupported_examples":["specialises in small asset-backed facilities repaid from receivables","matching a USD 1.2M, 2-year amortising battery-lease loan"]}
+{"task_id":"gr-00462","n_claims":6,"n_supported":4,"n_contradicted":0,"unsupported_examples":["BIO invests in Asian emerging markets","but nothing excludes this fund"]}
+{"task_id":"gr-00466","n_claims":4,"n_supported":3,"n_contradicted":0,"unsupported_examples":["TA is a minor share of its activity relative to debt and equity"]}
+{"task_id":"gr-00463","n_claims":5,"n_supported":3,"n_contradicted":0,"unsupported_examples":["EUR is not among its recorded currencies","equity tickets are capped at $10 million, which may limit the commitment size"]}
+{"task_id":"gr-00689","n_claims":1,"n_supported":1,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00799","n_claims":4,"n_supported":3,"n_contradicted":0,"unsupported_examples":["a USD 5-25M ticket range that brackets USD 8M"]}
+{"task_id":"gr-00790","n_claims":3,"n_supported":2,"n_contradicted":0,"unsupported_examples":["GuarantCo backed Verdant Energy's C&I solar bond"]}
+{"task_id":"gr-00533","n_claims":4,"n_supported":4,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00782","n_claims":1,"n_supported":1,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00640","n_claims":4,"n_supported":4,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00572","n_claims":5,"n_supported":5,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00587","n_claims":5,"n_supported":4,"n_contradicted":0,"unsupported_examples":["though its Indonesia focus comes only from a model tag"]}
+{"task_id":"gr-00669","n_claims":5,"n_supported":5,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00761","n_claims":3,"n_supported":1,"n_contradicted":1,"unsupported_examples":["growth-equity tickets of this size"]}
+{"task_id":"gr-00598","n_claims":1,"n_supported":0,"n_contradicted":0,"unsupported_examples":["Lends to e-mobility and vehicle-finance companies in Indonesia and Southeast Asia (from general knowledge)."]}
+{"task_id":"gr-00742","n_claims":4,"n_supported":4,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00728","n_claims":6,"n_supported":6,"n_contradicted":0,"unsupported_examples":[]}
+{"task_id":"gr-00608","n_claims":3,"n_supported":2,"n_contradicted":0,"unsupported_examples":["suits asset-backed e-bike and battery facility"]}
+{"task_id":"gr-00400","n_claims":5,"n_supported":5,"n_contradicted":0,"unsupported_examples":[]}

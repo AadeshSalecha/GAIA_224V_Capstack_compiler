@@ -1,0 +1,20 @@
+{"task_id": "gr-00494", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00394", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00459", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00628", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["specialises in asset-backed facilities of USD 5-10M against receivables"]}
+{"task_id": "gr-00749", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00755", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Commercial bank"]}
+{"task_id": "gr-00585", "n_claims": 10, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["has backed battery swapping (Tiger New Energy)", "e-scooters (Selex)", "Indonesian EV logistics (Blitz)"]}
+{"task_id": "gr-00391", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Temasek invests in Singapore-managed Asian climate platforms"]}
+{"task_id": "gr-00388", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["could anchor DRE vehicle"]}
+{"task_id": "gr-00510", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00461", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00594", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00787", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["HCMC-headquartered", "strong SME franchise"]}
+{"task_id": "gr-00789", "n_claims": 8, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["C&I solar", "USD 10M investment in Nami Distributed Energy (Vietnam C&I rooftop solar, 2024)"]}
+{"task_id": "gr-00702", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00552", "n_claims": 6, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["web shows it co-invested with FMO in Hydrobox's small-hydro mini-grids in Kenya", "it does convertible/junior tickets of this size"]}
+{"task_id": "gr-00502", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00500", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00390", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["concessional capital"]}
+{"task_id": "gr-00440", "n_claims": 9, "n_supported": 9, "n_contradicted": 0, "unsupported_examples": []}

@@ -190,7 +190,8 @@ def score():
         for sname in sorted({m["system"] for m in metrics}, key=lambda s: -sum(m["ndcg@10"] for m in metrics if m["system"] == s)):
             ms = [m for m in metrics if m["system"] == sname]
             print(f"{sname:<24}{len(ms):>6}{sum(m['mean_grade'] for m in ms)/len(ms):>7.2f}{sum(m['precision@10'] for m in ms)/len(ms):>7.2f}{sum(m['ndcg@10'] for m in ms)/len(ms):>9.2f}")
-        claude = {(r["dataroom"], r["slot"], r["canonical_id"]): int(r["grade"]) for r in csv.DictReader(open(os.path.join(RESULTS, "casestudy_grades.csv")))}
+        cg = os.path.join(RESULTS, "casestudy_grades.csv")       # only present if a Claude grader was also run
+        claude = {(r["dataroom"], r["slot"], r["canonical_id"]): int(r["grade"]) for r in csv.DictReader(open(cg))} if os.path.exists(cg) else {}
         both = [(claude[k], v) for k, v in g.items() if k in claude]
         if both:
             print(f"agreement with the Claude grader on {len(both)} shared pairs: exact {sum(a == b for a, b in both)/len(both):.0%}, "

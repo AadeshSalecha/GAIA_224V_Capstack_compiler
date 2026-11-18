@@ -5,6 +5,10 @@
   apply --by <initials>     read the sheet back: 'right' marks the clause validated, 'wrong' quarantines it (it stops
                             counting), 'partly' and 'unsure' change nothing. Decisions are kept in
                             data/curation/restriction_decisions.csv (no quotes) so a rebuild re-applies them.
+  apply --by <name> --sheet <file> --no-validate
+                            the same for a review that was not done by a person (an audit agent): 'wrong' still
+                            quarantines, but 'right' is only recorded, because a restriction may eliminate providers
+                            only after a person has validated it
   reapply                   re-apply the saved 'wrong' decisions (build_all.sh runs this; validations.py handles 'right')
 The sheet is under data/private because some quotes come from interviews.
 """
@@ -53,6 +57,13 @@ def rows(conn):
     return [dict(zip(cols, r)) for r in cur.fetchall()]
 
 
+def earlier():
+    """Saved decisions, keyed by what the clause says."""
+    if not os.path.exists(DECISIONS):
+        return {}
+    return {tuple(r[k] for k in KEY): r for r in csv.DictReader(open(DECISIONS))}
+
+
 def make():
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -61,19 +72,22 @@ def make():
         rs = rows(c)
     wb = Workbook(); ws = wb.active; ws.title = "Restrictions"
     head = ["clause_id", "Provider", "Type", "What the system believes", "Quote it is based on", "Source", "Link", "As of",
-            "Your verdict", "If wrong or partly: what is true", "Other limits recorded for this provider on the same field"]
+            "Your verdict", "If wrong or partly: what is true", "Other limits recorded for this provider on the same field", "Earlier review (not yet a person's validation)"]
     ws.append(head)
+    prev = earlier()
     for r in rs:
         same = [belief(x) for x in rs if x["canonical_id"] == r["canonical_id"] and x["field"] == r["field"] and x["clause_id"] != r["clause_id"]]
         done = "right" if r["validated_by"] else "wrong" if r["state"] == "quarantined" else ""
+        d = prev.get(tuple("" if r[k] is None else str(r[k]) for k in KEY))
+        before = f"{d['reviewed_by']}: {d['verdict']}. {d['note']}".strip() if d and not (done and d["verdict"] == done and not d["note"]) else ""
         ws.append([r["clause_id"], r["name"], r["category"], belief(r), r["evidence_quote"],
                    f"{SOURCE.get(r['source_kind'], r['source_kind'])} ({r['confidence']} confidence)", r["evidence_url"],
-                   str(r["as_of"] or ""), done, "", " | ".join(same)])
+                   str(r["as_of"] or ""), done, "", " | ".join(same), before])
         if r["evidence_url"]:
             cell = ws.cell(row=ws.max_row, column=7); cell.hyperlink = r["evidence_url"]; cell.font = Font(color="0563C1", underline="single")
     dv = DataValidation(type="list", formula1='"right,wrong,partly,unsure"', allow_blank=True)
     ws.add_data_validation(dv); dv.add(f"I2:I{ws.max_row}")
-    for col, w in zip("ABCDEFGHIJK", (9, 30, 22, 44, 60, 26, 30, 11, 13, 40, 44)):
+    for col, w in zip("ABCDEFGHIJKL", (9, 30, 22, 44, 60, 26, 30, 11, 13, 40, 44, 60)):
         ws.column_dimensions[col].width = w
     for row in ws.iter_rows():
         for cell in row:
@@ -99,9 +113,9 @@ def make():
     print(f"{len(rs)} restrictions written to {SHEET}")
 
 
-def apply(by):
+def apply(by, sheet=SHEET, validate=True):
     from openpyxl import load_workbook
-    ws = load_workbook(SHEET)["Restrictions"]
+    ws = load_workbook(sheet)["Restrictions"]
     counts, decisions = {}, []
     with local() as c:
         for row in ws.iter_rows(min_row=2, values_only=True):
@@ -113,14 +127,17 @@ def apply(by):
             if key is None:
                 continue
             decisions.append(list(key) + [verdict, by, note])
-            if verdict == "right":
+            if verdict == "right" and validate:
                 c.execute("update kb.mandate_clause set state = 'observed', validated_by = %s, validated_at = coalesce(validated_at, now()) where clause_id = %s",
                           ("human:" + by, cid))
             elif verdict == "wrong":
                 c.execute("update kb.mandate_clause set state = 'quarantined', validated_by = null, validated_at = null where clause_id = %s", (cid,))
         validations.save(c)
+    new = {tuple("" if v is None else str(v) for v in d[:len(KEY)]) for d in decisions}
+    kept = [[r[k] for k in KEY] + [r["verdict"], r["reviewed_by"], r["note"]] for r in earlier().values()
+            if tuple(r[k] for k in KEY) not in new]
     with open(DECISIONS, "w", newline="") as f:
-        w = csv.writer(f); w.writerow(KEY + ["verdict", "reviewed_by", "note"]); w.writerows(decisions)
+        w = csv.writer(f); w.writerow(KEY + ["verdict", "reviewed_by", "note"]); w.writerows(kept + decisions)
     n = sum(counts.values())
     print(f"reviewed {n}: {counts}")
     if counts.get("right", 0) + counts.get("wrong", 0):
@@ -144,12 +161,13 @@ def reapply():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["make", "apply", "reapply"]); ap.add_argument("--by")
+    ap.add_argument("--sheet"); ap.add_argument("--no-validate", action="store_true")
     a = ap.parse_args()
     if a.cmd == "make":
         make()
     elif a.cmd == "apply":
         if not a.by:
             sys.exit("give your initials: --by XY")
-        apply(a.by)
+        apply(a.by, a.sheet or SHEET, not a.no_validate)
     else:
         reapply()

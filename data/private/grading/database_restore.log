@@ -1,0 +1,50 @@
+ set_config 
+------------
+ 
+(1 row)
+
+ setval 
+--------
+   1252
+(1 row)
+
+ setval 
+--------
+   5836
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+     54
+(1 row)
+
+ setval 
+--------
+ 155635
+(1 row)
+
+ setval 
+--------
+     97
+(1 row)
+
+ setval 
+--------
+    366
+(1 row)
+
+ setval 
+--------
+   3366
+(1 row)
+
+ setval 
+--------
+    366
+(1 row)
+

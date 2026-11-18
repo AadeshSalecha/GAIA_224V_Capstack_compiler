@@ -1,10 +1,10 @@
-# 08 — As built (updated 2026-11-13)
+# 08 — As built (updated 2026-11-16)
 
-What exists after the implementation pass, the web enrichment and two evaluation runs, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
+What exists after the implementation pass, the web enrichment, the deal-direction correction and the evaluation, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
 
 ## How to run
 
-Day to day: `./scripts/run.sh` (starts Docker and the database if needed, then the web app; rebuilds nothing). The block below is first-time setup.
+Day to day: `./scripts/run.sh` (starts Docker and the database if needed, then the web app; rebuilds nothing). On a machine without Docker (a cloud session): `./scripts/cloud_setup.sh` installs Postgres, restores `data/db/gaia224v.sql.gz` on 127.0.0.1:5433, installs the Python packages, runs the tests and rebuilds the evaluation copy. The block below is first-time setup.
 
 ```bash
 docker compose up -d
@@ -49,6 +49,8 @@ Command line, without the web page:
 | `scripts/llm_clauses_io.py` | Save and restore LLM clauses (including web clauses) so a rebuild does not pay again. |
 | `scripts/enrich_web.py` | Web enrichment: Claude Sonnet 5.5 with web search finds published eligibility rules (URL plus verbatim quote) for DFIs, development banks, guarantors and other priority providers; every quote is checked mechanically against the page text, then turned into clauses with the same extraction prompt. Costs API money (about USD 46 for 162 institutions); run by hand. Log: `data/snapshot/<date>/web_enrichment.jsonl`. |
 | `scripts/validations.py` | Keeps human validations across rebuilds in `data/curation/validations.csv`, keyed by what the clause says; `build_all.sh` re-applies them. |
+| `scripts/review_restrictions.py` | Review sheet for the restrictions the solver can check (`make`), and applying a review (`apply`): `wrong` quarantines a clause, `right` validates it when the reviewer is a person (`--no-validate` for an agent's audit, which only records it). Decisions are kept in `data/curation/restriction_decisions.csv` and re-applied on rebuild. |
+| `scripts/cloud_setup.sh`, `scripts/make_eval_db.sh` | Set up a machine without Docker from the database dump; rebuild the evaluation copy. |
 | `scripts/list_restrictions.py` | Lists every restriction with its evidence for a person to validate; writes `data/private/restrictions_to_validate.csv`. |
 | `scripts/orphan_candidates.py` | Builds the orphan-name list for the check in [01_import.md](01_import.md). |
 | `scripts/make_screenshots.sh` | Saves one run of the example brief and takes the web-page screenshots in `docs/img/` with headless Chrome. Needs the web app running. |
@@ -58,7 +60,7 @@ Command line, without the web page:
 | `capstack/explain.py` | Template rationale for every result; LLM rationale for the top 8 per slot. |
 | `capstack/pipeline.py` | Orchestration, baselines, ablations, CLI. Writes `run.*`. |
 | `capstack/app.py`, `web/index.html` | Local web app. |
-| `eval/` | Evaluation scripts (`prepare_heldout.py`, `heldout.py`, `report_heldout.py`, `restrictions.py`, `consistency.py`, `casestudy.py`, shared helpers in `evaldb.py` and `llm.py`) and `charts.py`, which draws `docs/img/chart_*.png` from the result CSVs. Results: `eval/results/` (second run) and `eval/results_v1_before_enrichment/` (first run); see [09_evaluation.md](09_evaluation.md). Runs against a separate copy of the database (`gaia224v_eval`). |
+| `eval/` | Evaluation scripts (`prepare_heldout.py`, `heldout.py`, `report_heldout.py`, `restrictions.py`, `consistency.py`, `casestudy.py`, shared helpers in `evaldb.py` and `llm.py`) and `charts.py`, which draws `docs/img/chart_*.png` from the result CSVs. Also the LLM baselines (`baselines.py`: RAG, web search, agent), the offline harness that runs every LLM stage without an API key (`offline.py`, `batch.py`, `sql_ro.py`), the GPT grading hand-off (`gpt_grading.py`) and the coverage analysis (`coverage.py`). Results: `eval/results/`; earlier, non-comparable runs in `eval/results_archive/`; see [09_evaluation.md](09_evaluation.md). Runs against a separate copy of the database (`gaia224v_eval`). |
 
 ## What is in the database
 
@@ -68,13 +70,13 @@ Command line, without the web page:
 | Focus cohort | 942 |
 | Merged duplicate groups | 93; 82 more ids that GAIA had merged upstream also resolve through `gaia.provider_id_map` |
 | Aliases | 1,156 |
-| Deal history | 1,453 deals (117 dated before 2000 dropped; 9 flagged `amount_suspect`) |
-| Mandate clauses, current | 30,864: 11,606 imputed category defaults; 19,258 observed (30,383 before the web enrichment) |
-| Web-enriched clauses | 670 for 127 institutions (283 from the provider's own site, `stated_mandate`, high confidence; 387 from other sites, `desk_research`, medium) |
-| Providers with at least one observed clause | 4,488 |
-| Restrictions (`only` / `excludes`, observed) | 154 (48 before the web enrichment): 60 on fields the solver checks, at 39 providers (19 before), and 94 free-text exclusions; none validated yet |
+| Deal history | 1,252 deals from 68 investors: 933 DFI disclosures and 319 dossier deals, after the direction of dossier deals was corrected (`data/curation/deal_direction.csv`); 7 flagged `amount_suspect` |
+| Mandate clauses, current | 31,381: 11,522 imputed category defaults; 19,859 observed |
+| Web-enriched clauses | 1,582 for 382 institutions, of 677 researched (690 from the provider's own site, `stated_mandate`, high confidence; 892 from other sites, `desk_research`, medium) |
+| Providers with at least one observed clause | 4,491 |
+| Restrictions (`only` / `excludes`, observed) | 227: 57 on fields the solver checks, at 40 providers, and 170 free-text exclusions; none validated by a person. 29 are quarantined, 21 of them by the restriction audit (`data/curation/restriction_decisions.csv`) |
 
-Observed clauses by source: GAIA fields 7,164; GAIA model tags 6,422; desk research (dossier and research text read by the LLM, web pages not on the provider's own site, and a few interview files that are really desk research) 2,859; regulatory rule 1,821; deal history 598; stated mandate (the provider's own website) 283; interviews 76; providers' own decks 35. By extractor: import 26,646; LLM extraction from GAIA text 3,418; web enrichment 670; interview subagents 130.
+Observed clauses by source: GAIA fields 7,161; GAIA model tags 6,422; desk research (dossier and research text read by the LLM, web pages not on the provider's own site, and a few interview files that are really desk research) 3,363; regulatory rule 1,821; stated mandate (the provider's own website) 690; deal history 292; interviews 75; providers' own decks 35. By extractor: import 14,734; LLM extraction from GAIA text 3,414; web enrichment 1,582; interview subagents 129.
 
 ## How the verdict works
 
@@ -117,7 +119,7 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 
 ## Not verified
 
-- Nothing has been checked against expert shortlists or by a person. Two automated evaluation runs are in [09_evaluation.md](09_evaluation.md); they find the ranking of the top 5 to 10 is the weak part, and that the web enrichment, by documenting only the largest institutions, lowered held-out recall.
-- Interview, LLM-extracted and web quotes were checked mechanically (LLM and web quotes must appear in the source or page text; interview quotes were only length-checked). No human has read them. Some web restrictions are visibly over-broad (a one-year tenor from a trade-finance product, a USD 10M minimum from one JICA country office's page) and need validation before they are trusted.
+- Nothing has been checked against expert shortlists or by a person. The automated evaluation is in [09_evaluation.md](09_evaluation.md); its LLM baselines were run by subagents through an offline harness, and the blind grading by a GPT model is still to be done.
+- Interview, LLM-extracted and web quotes were checked mechanically (LLM and web quotes must appear in the source or page text; interview quotes were only length-checked). No human has read them. An agent's audit of 60 checkable restrictions found 21 wrong and 19 only partly right, mostly one product's terms recorded as the institution's rule; the wrong ones are quarantined, the partly-right ones are listed in `data/curation/restriction_decisions.csv` for correction, and the 16 found right still need a person's validation.
 - The merge map, the review categories, the new providers and the orphan-name matches are subagent output without human review.
 - The Supabase connection string in `.env` logs in as `postgres`, which can write. The scripts open read-only sessions and run only `SELECT`, but a dedicated read-only role would be safer.

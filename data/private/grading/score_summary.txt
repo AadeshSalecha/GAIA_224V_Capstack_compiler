@@ -1,0 +1,32 @@
+
+Case studies, GPT grader (360 graded pairs)
+system                   slots   mean   P@10  nDCG@10
+agent                       11   2.15   0.81     0.68
+llm_judge                   11   2.06   0.77     0.67
+abl_trust_unvalidated       11   1.90   0.67     0.60
+abl_no_shortlist            11   1.90   0.67     0.60
+full                        11   1.90   0.67     0.60
+abl_no_missing_policy       11   1.90   0.67     0.60
+llm_web                     11   1.95   0.75     0.59
+rules_only                  11   1.83   0.63     0.55
+rag                         11   1.60   0.52     0.47
+
+Grounding, GPT grader
+system                   rationales  claims  supported contradicted fully supp.
+agent                            88     371   254 (68.5%)       5          25
+full                             88     624   586 (93.9%)       0          57
+llm_judge                        88     494   401 (81.2%)       9          30
+llm_web                          88     226   118 (52.2%)       3          28
+rag                              88     265   213 (80.4%)       3          52
+
+Held-out deals, graded relevance of the top 10 (GPT grader, 835 graded pairs)
+sanity check: the true historical investor got grade >= 2 in 23/24 cases
+system                   deals   mean   P@10  nDCG@10
+full_dealcount_1.6          30   2.29   0.85     0.71
+full                        30   2.29   0.85     0.71
+rules_only                  30   2.18   0.82     0.69
+popularity_country          29   2.20   0.80     0.68
+rag                         30   2.10   0.79     0.65
+llm_judge                   20   2.32   0.86     0.73
+agent                       15   2.36   0.90     0.76
+llm_web                     15   2.31   0.89     0.70

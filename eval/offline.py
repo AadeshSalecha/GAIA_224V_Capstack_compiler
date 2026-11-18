@@ -503,9 +503,9 @@ def consume_heldout(stage, a):
             skipped.append(f"{did} (not in heldout_deals.csv: the held-out set changed since emit)"); continue
         if stage == "heldout_judge":
             res, missing = judge_slot(st["slots"][0], valid)
-            if missing and not a.partial:
-                skipped.append(did); continue
             results = res["results"]
+            if (missing and not a.partial) or not results:     # no answer at all for a deal is not a miss: leave it out
+                skipped.append(did); continue
             hit = next((r for r in results if r["canonical_id"] == d["investor_id"]), None)
             rows.append([did, system, hit["rank"] if hit else "", len(results), (hit or {}).get("verdict") or "", 0])
             tops.append({"deal_history_id": did, "system": system, "rank": rows[-1][2], "offline": True,

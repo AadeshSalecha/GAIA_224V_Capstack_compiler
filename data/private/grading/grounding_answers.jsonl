@@ -1,0 +1,440 @@
+{"task_id": "gr-00431", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00579", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00726", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["The analyst should confirm minimum ticket and tenor."]}
+{"task_id": "gr-00760", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Co-led the Series A of a Vietnamese SME/residential rooftop solar platform"]}
+{"task_id": "gr-00427", "n_claims": 2, "n_supported": 1, "n_contradicted": 1, "unsupported_examples": []}
+{"task_id": "gr-00680", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00735", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["The analyst should confirm sector, ticket size and its exclusion list."]}
+{"task_id": "gr-00701", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00549", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["smaller tickets likely"]}
+{"task_id": "gr-00560", "n_claims": 9, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": ["a 3-year term all need confirming"]}
+{"task_id": "gr-00551", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00362", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["The analyst should confirm ticket size and check the Harmonized EDFI Exclusion List by hand."]}
+{"task_id": "gr-00691", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["hard currency"]}
+{"task_id": "gr-00370", "n_claims": 8, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["explicitly backs mini-grids, captive power and C&I solar (BECIS)"]}
+{"task_id": "gr-00788", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00715", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Bangladeshi commercial bank; web search shows a September 2025 partnership pairing its green SME lending with PAYG lithium batteries for electric three-wheelers."]}
+{"task_id": "gr-00738", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["$3M falls inside its $1-50M ticket range"]}
+{"task_id": "gr-00416", "n_claims": 3, "n_supported": 0, "n_contradicted": 2, "unsupported_examples": ["its first e-mobility investment", "the natural lead or follow-on for a Series B"]}
+{"task_id": "gr-00366", "n_claims": 8, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["Currency fit is a category default rather than a fact about Proparco", "The analyst should confirm US dollar capacity, the $30M size and its exclusion list."]}
+{"task_id": "gr-00515", "n_claims": 4, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["active in 12 Asian countries", "observed grant/TA"]}
+{"task_id": "gr-00526", "n_claims": 8, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["There is no evidence on US dollar (recorded: local currency) or on a $5M ticket", "examples point to large projects rather than mini-grids"]}
+{"task_id": "gr-00577", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["The only friction is a desk-research note of 7+ year typical tenors, which is longer than the 3-year slot but not a stated restriction"]}
+{"task_id": "gr-00363", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["DEG is eligible"]}
+{"task_id": "gr-00659", "n_claims": 6, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["IFC makes direct equity investments (observed $2.8-50M) in Bangladesh, where it has 111 recorded deals, and its scope covers distributed renewables, energy efficiency and EV fleets.", "A $3.5M USD equity ticket sits within its observed range."]}
+{"task_id": "gr-00364", "n_claims": 8, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["Sector fit comes from desk research describing renewable energy financing in general, not the deal's specific sub-sectors.", "check the emerging-markets-only restriction and the EDFI and fossil exclusions by hand"]}
+{"task_id": "gr-00569", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["a thin and dated record"]}
+{"task_id": "gr-00612", "n_claims": 4, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Indonesian-focused impact fund offering debt; plausible for pilot tranche."]}
+{"task_id": "gr-00750", "n_claims": 6, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["BII provides direct equity to energy businesses, invests in Southeast Asia with recent Vietnam deals, and has backed distributed solar and storage elsewhere.", "Its observed equity tickets start around $10M"]}
+{"task_id": "gr-00479", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Invests in distributed renewable energy funds and platforms in South and Southeast Asia; Bangladesh and Nepal are within its markets."]}
+{"task_id": "gr-00519", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Observed grant/TA and C&I solar clauses with Bangladesh geography; German financial cooperation funds TA facilities for renewable energy funds."]}
+{"task_id": "gr-00379", "n_claims": 2, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["French DFI named as an investor in SEACEF II alongside Norfund, Swedfund and FMO."]}
+{"task_id": "gr-00423", "n_claims": 4, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Norwegian DFI with a Nairobi office and direct equity mandate in clean energy and climate in East Africa; plausible Series B co-investor (no deal found in search)."]}
+{"task_id": "gr-00562", "n_claims": 7, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["There is no evidence on US dollar (recorded: local currency)"]}
+{"task_id": "gr-00457", "n_claims": 8, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["tenors up to 15 years"]}
+{"task_id": "gr-00620", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Mitsubishi CVC investing in mobility and energy startups; Indonesia covered."]}
+{"task_id": "gr-00684", "n_claims": 4, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["EU-funded impact facility that lends USD 0.5-10M to early-stage energy-access and e-mobility companies in emerging markets; ticket and 2-year asset-backed profile fit."]}
+{"task_id": "gr-00685", "n_claims": 4, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Results show ADB Ventures funded a Bangladeshi three-wheeler battery-swapping company (about USD 1M); invests small tickets in South Asian e-mobility."]}
+{"task_id": "gr-00678", "n_claims": 4, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Put USD 20M equity into a battery-swapping company; InfraCo Asia develops and takes equity in Bangladesh energy projects."]}
+{"task_id": "gr-00420", "n_claims": 4, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Existing Series A shareholder and co-lead of ARC Ride's 2026 round; East Africa-focused venture investor."]}
+{"task_id": "gr-00434", "n_claims": 5, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["East African venture fund in the database; web shows it led the USD 4.3M seed round and joined the later rounds, so likely to follow on, though for a smaller ticket than USD 20M."]}
+{"task_id": "gr-00651", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00546", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["where Gridless operates"]}
+{"task_id": "gr-00717", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["Impact manager"]}
+{"task_id": "gr-00593", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00485", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["for renewable energy in the garment sector"]}
+{"task_id": "gr-00425", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["mobility platforms"]}
+{"task_id": "gr-00670", "n_claims": 6, "n_supported": 2, "n_contradicted": 3, "unsupported_examples": ["40 recorded Bangladesh deals", "lends in USD or local currency"]}
+{"task_id": "gr-00772", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00518", "n_claims": 4, "n_supported": 2, "n_contradicted": 2, "unsupported_examples": ["deal history shows a USD 42.2M grant in Bangladesh (2021)", "grant alongside guarantees for distributed solar"]}
+{"task_id": "gr-00599", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Southeast Asia climate finance mandate", "including Indonesia", "invests in two-/three-wheeler battery swapping in Asia"]}
+{"task_id": "gr-00559", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["Mirova SunFunder energy-access debt funds, based in Nairobi"]}
+{"task_id": "gr-00633", "n_claims": 6, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Observed clauses allow equity in ASEAN for e2w and battery swapping with tickets up to about USD 4M", "deal history shows it backed Selex Motors (Vietnam e2w battery swapping)", "a battery-swap company in Bangladesh"]}
+{"task_id": "gr-00482", "n_claims": 4, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["DFIs investing in Nepal/Bangladesh funds typically bring attached TA grants", "FMO anchored Nepal impact funds", "manages Dutch government TA and development funds"]}
+{"task_id": "gr-00409", "n_claims": 6, "n_supported": 1, "n_contradicted": 2, "unsupported_examples": ["has e-bus fleet and EV platform deals in its recorded mandate", "an example $20M quasi-equity e-mobility commitment"]}
+{"task_id": "gr-00597", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["State bank active in electric two-wheeler loans to riders and small businesses"]}
+{"task_id": "gr-00410", "n_claims": 5, "n_supported": 2, "n_contradicted": 2, "unsupported_examples": ["stated mandate covers frontier markets in Africa", "lists equity among its instruments in hard currency"]}
+{"task_id": "gr-00765", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["ADB's venture arm invests equity in Asian clean-energy and climate-tech companies at Series A/B"]}
+{"task_id": "gr-00590", "n_claims": 6, "n_supported": 3, "n_contradicted": 1, "unsupported_examples": ["stated mandate allows equity", "names Indonesia and south-east Asia"]}
+{"task_id": "gr-00399", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["recorded fund investments in Southeast Asia in USD"]}
+{"task_id": "gr-00725", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00471", "n_claims": 7, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["Its grants have typically gone to large renewable projects", "often alongside government counterparts", "a TA grant for a private C&I solar vehicle in Asia is plausible but not a demonstrated pattern"]}
+{"task_id": "gr-00435", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["web shows it already lent USD 7.5M to the company for Rwanda"]}
+{"task_id": "gr-00570", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["confirm it covers battery swapping for two-wheelers"]}
+{"task_id": "gr-00675", "n_claims": 4, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Led a USD 65M Series B in a South Asian battery-swapping network for three-wheeler drivers", "larger tickets but exact sector fit"]}
+{"task_id": "gr-00365", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["though it is an observed range"]}
+{"task_id": "gr-00541", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Provided a USD 7M debt facility to a mesh-grid/mini-grid company in rural Nigeria", "lends to distributed power in Africa at this size"]}
+{"task_id": "gr-00454", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["India is flagged as excluded"]}
+{"task_id": "gr-00610", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Venture debt 1-12M fits size", "revenue-based lending to growth companies"]}
+{"task_id": "gr-00446", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["euro fit is a category default"]}
+{"task_id": "gr-00451", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["The C&I solar support is a model tag based on a Sub-Saharan Africa distributed solar operator"]}
+{"task_id": "gr-00732", "n_claims": 9, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": ["Sector evidence is missing; its record shows mini-grids, solar home systems and utility renewables rather than C&I solar or storage"]}
+{"task_id": "gr-00781", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Strategic renewables equity in Vietnam C&I solar"]}
+{"task_id": "gr-00477", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Its Climate Investor One made a USD 50 million equity investment in Asian C&I rooftop developer Cleantech Solar", "could co-invest at ESCO level rather than as LP"]}
+{"task_id": "gr-00403", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["another equity investment in a mobility service"]}
+{"task_id": "gr-00798", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["invests in small distributed solar-plus-storage companies"]}
+{"task_id": "gr-00480", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Co-funded the same fund-linked technical assistance facility for a climate finance portfolio with a South and Southeast Asia focus"]}
+{"task_id": "gr-00642", "n_claims": 9, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": ["The sector support is weak: the quoted text is about a Climate Investment Fund investment in an Indian renewable company, and it does not address three-wheelers or charging"]}
+{"task_id": "gr-00648", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["There is no evidence on tenor"]}
+{"task_id": "gr-00709", "n_claims": 5, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["EDFI-managed clean-energy facility", "takes small equity/quasi-equity tickets in distributed energy and e-mobility companies"]}
+{"task_id": "gr-00661", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["backs C&I solar and distributed energy"]}
+{"task_id": "gr-00422", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["AFC itself invests equity in transport infrastructure platforms"]}
+{"task_id": "gr-00679", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00524", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["its recorded range of $9M to $37.4M is above $5M"]}
+{"task_id": "gr-00641", "n_claims": 8, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00607", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00520", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00604", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00369", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["$30M is near the top of its range but plausible"]}
+{"task_id": "gr-00723", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00387", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["catalytic"]}
+{"task_id": "gr-00361", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00703", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["usually via larger programmes"]}
+{"task_id": "gr-00578", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["backed Battery Smart"]}
+{"task_id": "gr-00688", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00631", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["early-stage climate tech financing"]}
+{"task_id": "gr-00637", "n_claims": 5, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["at seed to growth stage", "including EV and climate plays"]}
+{"task_id": "gr-00768", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00432", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["a follow-on at about USD 20M is the most natural fit"]}
+{"task_id": "gr-00499", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00716", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00555", "n_claims": 5, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Manager of REPP", "lends to small-scale hydro", "at USD 1-10M tickets"]}
+{"task_id": "gr-00558", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["takes early-stage risk", "at USD 1-10M"]}
+{"task_id": "gr-00697", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00603", "n_claims": 3, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Singapore investor", "publishes on and invests in affordable EV transition in emerging Asia", "pre-IPO capable"]}
+{"task_id": "gr-00654", "n_claims": 8, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00695", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00657", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["via its trust-fund debt/equity model"]}
+{"task_id": "gr-00745", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00773", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["somewhat large"]}
+{"task_id": "gr-00557", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["web: lent USD 15M to REPP 2"]}
+{"task_id": "gr-00473", "n_claims": 4, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["has funded C&I rooftop solar platforms in South Asia (Fourth Partner Energy)", "Bangladesh and Nepal are core markets"]}
+{"task_id": "gr-00474", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["proposed up to USD 15 million into South Asia Growth Fund II covering Bangladesh", "also backs IDCOL rooftop solar in Bangladesh"]}
+{"task_id": "gr-00507", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["Nepal is a Swiss priority country and SIFEM takes small first-time-fund tickets"]}
+{"task_id": "gr-00428", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["possible minority co-investor, smaller ticket"]}
+{"task_id": "gr-00573", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00600", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00384", "n_claims": 4, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["clean-energy mandate", "ticket fits"]}
+{"task_id": "gr-00609", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["expansion size"]}
+{"task_id": "gr-00783", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["usually larger"]}
+{"task_id": "gr-00751", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["$8M is unremarkable for FMO"]}
+{"task_id": "gr-00556", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00625", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Bank DBS Indonesia was parallel lender with ADB in a USD 15M green financing for electric motorcycles and swap stations in Indonesia."]}
+{"task_id": "gr-00470", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["so the TA would most likely come alongside its own development equity rather than as a standalone grant."]}
+{"task_id": "gr-00662", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["e-mobility is not recorded but is not excluded."]}
+{"task_id": "gr-00656", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00731", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00589", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["An electric two-wheeler battery-swapping business fits its stated fields and its geography."]}
+{"task_id": "gr-00759", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Emerging-market renewable energy fund provides long-tenor senior project debt to small C&I solar portfolios in Asia."]}
+{"task_id": "gr-00478", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["LP in South East Asia Clean Energy Fund II"]}
+{"task_id": "gr-00426", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Toyota Tsusho active in East Africa mobility"]}
+{"task_id": "gr-00554", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00421", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["manages climate and sustainable infrastructure equity funds active in African e-mobility."]}
+{"task_id": "gr-00606", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Invested USD 20M equity in a battery-swapping company"]}
+{"task_id": "gr-00506", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00408", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["Its observed equity tickets of roughly $10M-$99M cover a $20M US dollar stake."]}
+{"task_id": "gr-00753", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00508", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["small EUR fund tickets fit its size."]}
+{"task_id": "gr-00719", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["usual ticket is larger than USD 1.2M."]}
+{"task_id": "gr-00490", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00563", "n_claims": 11, "n_supported": 11, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00602", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Asian Development Bank's venture arm, investing equity in battery-swapping start-ups in Asia."]}
+{"task_id": "gr-00774", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00447", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["Euro fit is only a category default"]}
+{"task_id": "gr-00491", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["concessional capital"]}
+{"task_id": "gr-00705", "n_claims": 5, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Utility corporate venture arm", "observed equity clause and a USD 1M-10M check range that brackets USD 3.5M", "invests in distributed solar, storage and energy-access technology companies in emerging markets"]}
+{"task_id": "gr-00383", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00405", "n_claims": 7, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["Geography rests on a medium-confidence desk-research line about co-developing projects across Africa and south and southeast Asia.", "Currency is a category default"]}
+{"task_id": "gr-00617", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00776", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00527", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00601", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00676", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["via its climate strategy"]}
+{"task_id": "gr-00516", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["euro fund's TA window"]}
+{"task_id": "gr-00632", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["web search shows Clime Capital's SEACEF committed about US$1 million of early equity to an Indonesian electric-motorbike battery-swap scheme."]}
+{"task_id": "gr-00645", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00721", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["check the real estate, financial sector and China exclusions"]}
+{"task_id": "gr-00615", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00424", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00460", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["nothing in the mandate excludes a EUR LP commitment to an Asian solar fund"]}
+{"task_id": "gr-00584", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00681", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00712", "n_claims": 4, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["specialises in small asset-backed facilities repaid from receivables", "matching a USD 1.2M, 2-year amortising battery-lease loan"]}
+{"task_id": "gr-00462", "n_claims": 6, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["BIO invests in Asian emerging markets", "but nothing excludes this fund"]}
+{"task_id": "gr-00466", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["TA is a minor share of its activity relative to debt and equity"]}
+{"task_id": "gr-00463", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["EUR is not among its recorded currencies", "equity tickets are capped at $10 million, which may limit the commitment size"]}
+{"task_id": "gr-00689", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00799", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["a USD 5-25M ticket range that brackets USD 8M"]}
+{"task_id": "gr-00790", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["GuarantCo backed Verdant Energy's C&I solar bond"]}
+{"task_id": "gr-00533", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00782", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00640", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00572", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00587", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["though its Indonesia focus comes only from a model tag"]}
+{"task_id": "gr-00669", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00761", "n_claims": 3, "n_supported": 1, "n_contradicted": 1, "unsupported_examples": ["growth-equity tickets of this size"]}
+{"task_id": "gr-00598", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Lends to e-mobility and vehicle-finance companies in Indonesia and Southeast Asia (from general knowledge)."]}
+{"task_id": "gr-00742", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00728", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00608", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["suits asset-backed e-bike and battery facility"]}
+{"task_id": "gr-00400", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00686", "n_claims": 2, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Climate and energy-access debt funds lend to distributed solar and PAYG companies in Asia", "small senior loans with 2-5 year tenors are within mandate"]}
+{"task_id": "gr-00444", "n_claims": 8, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00489", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["incl. Bangladesh"]}
+{"task_id": "gr-00623", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00583", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["so a 3-year USD loan is a partial fit"]}
+{"task_id": "gr-00389", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["possible anchor"]}
+{"task_id": "gr-00611", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00525", "n_claims": 9, "n_supported": 9, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00521", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00476", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["takes small fund stakes"]}
+{"task_id": "gr-00630", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["early-stage tickets fit the pilot and scale tranches"]}
+{"task_id": "gr-00374", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00627", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00706", "n_claims": 6, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["power/storage sectors", "electric-mobility investments elsewhere in Asia"]}
+{"task_id": "gr-00568", "n_claims": 9, "n_supported": 9, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00613", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00505", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["its ticket size matches a EUR 20M fund"]}
+{"task_id": "gr-00708", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["a local co-investor for a USD 3.5M round"]}
+{"task_id": "gr-00381", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00754", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00672", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Invested USD 1M equity in a Bangladeshi battery-swapping start-up for electric three-wheelers."]}
+{"task_id": "gr-00382", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Australian government impact vehicle listed among SEACEF II LPs; mandate covers Southeast Asia climate funds."]}
+{"task_id": "gr-00652", "n_claims": 8, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00690", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00605", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Led a USD 65M Series B in an Asian battery-swapping network for commercial two- and three-wheelers."]}
+{"task_id": "gr-00655", "n_claims": 8, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00453", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00621", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00658", "n_claims": 9, "n_supported": 9, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00487", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Grant and concessional climate financier that co-funds ADB energy programmes in Asia (general fit; no South Asia TA facility found in search).", "no South Asia TA facility found in search"]}
+{"task_id": "gr-00767", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Finnish DFI providing equity to renewable energy developers in Southeast Asia, including Vietnam."]}
+{"task_id": "gr-00548", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Builds, owns and finances distributed energy and digital infrastructure"]}
+{"task_id": "gr-00778", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00501", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00704", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00443", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00430", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00566", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00438", "n_claims": 4, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["East Africa is a core region with a Nairobi office", "clean energy and mobility growth equity fit a USD 20M slot"]}
+{"task_id": "gr-00464", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["Its access-to-energy orientation makes C&I solar a reasonable but not core fit"]}
+{"task_id": "gr-00494", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00394", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00459", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00628", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["specialises in asset-backed facilities of USD 5-10M against receivables"]}
+{"task_id": "gr-00749", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00755", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Commercial bank"]}
+{"task_id": "gr-00585", "n_claims": 10, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["has backed battery swapping (Tiger New Energy)", "e-scooters (Selex)", "Indonesian EV logistics (Blitz)"]}
+{"task_id": "gr-00391", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Temasek invests in Singapore-managed Asian climate platforms"]}
+{"task_id": "gr-00388", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["could anchor DRE vehicle"]}
+{"task_id": "gr-00510", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00461", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00594", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00787", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["HCMC-headquartered", "strong SME franchise"]}
+{"task_id": "gr-00789", "n_claims": 8, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["C&I solar", "USD 10M investment in Nami Distributed Energy (Vietnam C&I rooftop solar, 2024)"]}
+{"task_id": "gr-00702", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00552", "n_claims": 6, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["web shows it co-invested with FMO in Hydrobox's small-hydro mini-grids in Kenya", "it does convertible/junior tickets of this size"]}
+{"task_id": "gr-00502", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00500", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00390", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["concessional capital"]}
+{"task_id": "gr-00440", "n_claims": 9, "n_supported": 9, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00415", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["It typically deploys concessional capital alongside MDBs", "a standalone $20M direct equity role is plausible but less typical"]}
+{"task_id": "gr-00512", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00576", "n_claims": 7, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["which matches a $5-10M, 3-year USD loan in Indonesia", "direct corporate e-mobility lending is plausible but not explicitly recorded"]}
+{"task_id": "gr-00371", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00639", "n_claims": 4, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["a growth-equity impact investor suited to an operating, pre-IPO company"]}
+{"task_id": "gr-00720", "n_claims": 10, "n_supported": 10, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00758", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00671", "n_claims": 6, "n_supported": 5, "n_contradicted": 1, "unsupported_examples": ["Its observed tickets ($5-50M) are larger than $1.2M"]}
+{"task_id": "gr-00770", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00441", "n_claims": 9, "n_supported": 9, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00682", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00644", "n_claims": 9, "n_supported": 9, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00486", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["for industrial energy projects in Bangladesh"]}
+{"task_id": "gr-00748", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["though its startup/tech orientation makes an asset-heavy solar and storage platform a less typical fit"]}
+{"task_id": "gr-00380", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["regular LP in Asian climate and infrastructure funds at the USD 10-30 million ticket size"]}
+{"task_id": "gr-00458", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00622", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Honda mobility CVC", "strategic two-wheeler fit"]}
+{"task_id": "gr-00786", "n_claims": 5, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["HCMC-based bank", "IFC-backed green loan programme on-lends to solar plants and rooftop projects", "it lends in VND at this ticket size"]}
+{"task_id": "gr-00448", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["CIDF is eligible on its stated mandate"]}
+{"task_id": "gr-00407", "n_claims": 8, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00619", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00793", "n_claims": 4, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["it joined the March 2025 Series A of Stride", "a Vietnamese rooftop solar platform for homes and small businesses", "alongside Clime Capital and Touchstone Partners"]}
+{"task_id": "gr-00667", "n_claims": 7, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["A $1.2M early-stage loan for C&I solar and EV charging fits its risk-capital model", "e-mobility is less central to its energy-access focus"]}
+{"task_id": "gr-00414", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["which includes Kenya"]}
+{"task_id": "gr-00707", "n_claims": 5, "n_supported": 4, "n_contradicted": 1, "unsupported_examples": []}
+{"task_id": "gr-00739", "n_claims": 6, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["mainly an early-stage equity investor", "senior debt for 8 years is plausible but less proven"]}
+{"task_id": "gr-00595", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["potential local financing partner/lender"]}
+{"task_id": "gr-00564", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00433", "n_claims": 5, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["its venture arm Mobility 54 led an earlier USD 6.6M round", "its affiliate CFAO Kenya", "making it a strategic follow-on investor in Kenyan electric buses"]}
+{"task_id": "gr-00406", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00588", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["no recorded e-mobility deal", "nothing in its mandate excludes a battery-swapping e2W company"]}
+{"task_id": "gr-00730", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["Vietnam fits its emerging-markets-only restriction"]}
+{"task_id": "gr-00643", "n_claims": 10, "n_supported": 10, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00392", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["FMO anchors Southeast Asian energy-transition funds (SUSI Asia Energy Transition Fund, with BII a combined USD 120M co-investment vehicle)"]}
+{"task_id": "gr-00692", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00550", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00693", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["smaller tickets likely"]}
+{"task_id": "gr-00418", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00534", "n_claims": 9, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": ["its global developing-country mandate implies both"]}
+{"task_id": "gr-00567", "n_claims": 10, "n_supported": 10, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00756", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["can enhance VND debt for this borrower"]}
+{"task_id": "gr-00694", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00456", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00367", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00437", "n_claims": 6, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["routinely writes USD 10-30M growth-equity tickets in USD"]}
+{"task_id": "gr-00757", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00700", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00467", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Its grants usually accompany German-funded programmes, often with public counterparts"]}
+{"task_id": "gr-00442", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00368", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00795", "n_claims": 4, "n_supported": 2, "n_contradicted": 1, "unsupported_examples": ["web shows a proposed USD 8.2M equity investment in Indefol Solar (Vietnam C&I)"]}
+{"task_id": "gr-00591", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00402", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00727", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00780", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00536", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00439", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00711", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00417", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00481", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["in South Asia"]}
+{"task_id": "gr-00664", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00540", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["typical ticket around USD 5M"]}
+{"task_id": "gr-00724", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00514", "n_claims": 4, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Observed grant/TA clause", "PIDG's TA arm funds grants alongside private infrastructure funds"]}
+{"task_id": "gr-00375", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["all OECD-eligible"]}
+{"task_id": "gr-00683", "n_claims": 4, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Large Bangladeshi SME bank", "access to Bangladesh Bank refinance schemes", "fits a small BDT-revenue asset loan"]}
+{"task_id": "gr-00503", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["no grant instrument"]}
+{"task_id": "gr-00565", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00769", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00653", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00475", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["active in Bangladesh energy"]}
+{"task_id": "gr-00784", "n_claims": 7, "n_supported": 1, "n_contradicted": 1, "unsupported_examples": ["an observed dedicated corporate rooftop-solar project financing package (up to 70% of investment, up to 7 years, the solar system accepted as collateral)", "matches the 70%-of-capex"]}
+{"task_id": "gr-00744", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00710", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00581", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["Its e-2W lending is mostly retail"]}
+{"task_id": "gr-00668", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00498", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00542", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["also anchor investor in FEI"]}
+{"task_id": "gr-00523", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00647", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00488", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00452", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00530", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["so a $5M USD loan fits the mandate"]}
+{"task_id": "gr-00398", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00673", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Listed with Bangladesh clean-energy exposure"]}
+{"task_id": "gr-00378", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00626", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["Indonesia climate lending at USD 5-10M tickets"]}
+{"task_id": "gr-00629", "n_claims": 4, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Singapore sustainable-infrastructure debt platform active in Indonesia", "lends USD to marginally bankable green assets"]}
+{"task_id": "gr-00396", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00465", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["The grant/TA would most naturally be packaged alongside an ADB loan or investment in the vehicle"]}
+{"task_id": "gr-00796", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00445", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00511", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00522", "n_claims": 8, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00484", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00385", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["ticket range fits"]}
+{"task_id": "gr-00722", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00737", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00538", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["that joined a convertible note round for a DRC mini-grid company"]}
+{"task_id": "gr-00528", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00531", "n_claims": 7, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["which covers Africa", "so a $5M USD loan is within the mandate"]}
+{"task_id": "gr-00666", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["A $1.2M, 2-year loan to a local C&I solar and EV company fits its scale and product range"]}
+{"task_id": "gr-00513", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["observed grant/TA and power clauses"]}
+{"task_id": "gr-00469", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["so it could fill a modest TA slot for a C&I solar vehicle"]}
+{"task_id": "gr-00517", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Observed grant/TA clause (BII Plus TA)", "Bangladesh and Nepal are core BII markets"]}
+{"task_id": "gr-00492", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00404", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["recorded: local currency"]}
+{"task_id": "gr-00377", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["co-funded BECIS C&I solar"]}
+{"task_id": "gr-00411", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00766", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00649", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00743", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["$3M is a normal corporate ticket"]}
+{"task_id": "gr-00561", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00529", "n_claims": 6, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["which includes a $5M debt ticket", "USD capability is only a category default", "it is standard for a European DFI"]}
+{"task_id": "gr-00539", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00698", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["ticket slightly small"]}
+{"task_id": "gr-00775", "n_claims": 2, "n_supported": 1, "n_contradicted": 1, "unsupported_examples": ["up to 5M"]}
+{"task_id": "gr-00687", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00763", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00636", "n_claims": 2, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Sinar Mas Land's corporate venture arm in Indonesia", "web search names it as a participant in an Indonesian battery-swap pre-Series A equity round"]}
+{"task_id": "gr-00729", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00736", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["a $3M deal is small for direct ADB lending"]}
+{"task_id": "gr-00674", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Direct equity in South Asian battery-swapping (USD 3.0M and USD 5.96M tickets)", "Bangladesh is a core market"]}
+{"task_id": "gr-00777", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00696", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["PAYG asset finance", "fits short receivables-backed tenor"]}
+{"task_id": "gr-00771", "n_claims": 3, "n_supported": 2, "n_contradicted": 1, "unsupported_examples": ["ticket 5-20M slightly large"]}
+{"task_id": "gr-00665", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["no tenor or exclusion rule blocks a 2-year loan"]}
+{"task_id": "gr-00699", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00395", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["an LP in the SEACEF II clean-energy fund per deal history"]}
+{"task_id": "gr-00741", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["No tenor constraint is recorded, so an 8-year loan is plausible"]}
+{"task_id": "gr-00714", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["web search shows it signed an agreement to finance smart lithium batteries for electric three-wheelers in Bangladesh"]}
+{"task_id": "gr-00509", "n_claims": 7, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["22 recorded deals in Bangladesh/Nepal", "Usually invests in USD/GBP, so currency is a weaker match."]}
+{"task_id": "gr-00543", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Has made convertible debt investments in Kenyan distributed energy companies (small tickets)."]}
+{"task_id": "gr-00663", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["which fits the C&I solar component"]}
+{"task_id": "gr-00733", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00504", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["40 recorded deals in Bangladesh/Nepal"]}
+{"task_id": "gr-00493", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00746", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["An $8M equity slot in Vietnamese C&I solar and storage falls within its mandate"]}
+{"task_id": "gr-00747", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00532", "n_claims": 6, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["Mini-grids sit at the core of energy-access finance", "the record has nothing against a $5M USD loan"]}
+{"task_id": "gr-00677", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Co-investor in a South Asian three-wheeler battery-swapping Series B."]}
+{"task_id": "gr-00571", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00713", "n_claims": 5, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["a record of lending to energy companies of this size"]}
+{"task_id": "gr-00762", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00650", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00580", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00635", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00483", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Operates BII Plus technical assistance alongside its fund investments in Nepal and Bangladesh (general fit)."]}
+{"task_id": "gr-00397", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00436", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["so it knows the credit and can add equity"]}
+{"task_id": "gr-00535", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00740", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["$3M is small for its typical transactions"]}
+{"task_id": "gr-00791", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00752", "n_claims": 3, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Most active senior lender to Vietnamese C&I rooftop solar"]}
+{"task_id": "gr-00797", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00373", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00660", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00616", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00455", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00496", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00386", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00450", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["PIDG is eligible on its stated mandate"]}
+{"task_id": "gr-00429", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00785", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["web shows its climate fund signed a USD 20M long-term senior secured loan to CME Solar (Vietnam C&I rooftop)"]}
+{"task_id": "gr-00497", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00638", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["fits a pre-IPO round of this size"]}
+{"task_id": "gr-00372", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["though past fund commitments have been smaller (under about $15M)"]}
+{"task_id": "gr-00360", "n_claims": 8, "n_supported": 8, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00545", "n_claims": 5, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["distributed energy", "investor", "owns and finances power assets in East Africa"]}
+{"task_id": "gr-00634", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00646", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00624", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00412", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00718", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00544", "n_claims": 4, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": ["Catalytic debt provider", "flexible instruments suit early asset ownership"]}
+{"task_id": "gr-00401", "n_claims": 8, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": ["PIDG is eligible on its stated mandate"]}
+{"task_id": "gr-00376", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["most active DFI fund investor in ASEAN renewables"]}
+{"task_id": "gr-00792", "n_claims": 5, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00449", "n_claims": 7, "n_supported": 7, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00419", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["makes direct growth equity investments of this size in Kenya"]}
+{"task_id": "gr-00537", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00734", "n_claims": 6, "n_supported": 5, "n_contradicted": 0, "unsupported_examples": ["SEACEF is the most directly targeted fit"]}
+{"task_id": "gr-00468", "n_claims": 4, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["which covers C&I solar in Asian emerging markets", "Access is typically channelled through MDB partners and country investment plans", "the TA would need an MDB sponsor"]}
+{"task_id": "gr-00495", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00586", "n_claims": 4, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00779", "n_claims": 1, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00547", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00764", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["also makes direct growth-equity investments in Vietnam"]}
+{"task_id": "gr-00618", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["SEA growth VC", "Indonesia active."]}
+{"task_id": "gr-00575", "n_claims": 7, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": ["though they are unlikely to bite on e-mobility."]}
+{"task_id": "gr-00794", "n_claims": 3, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["Vietnam-based venture investor", "a close analogue to an SME rooftop subscription model in Ho Chi Minh City"]}
+{"task_id": "gr-00596", "n_claims": 1, "n_supported": 0, "n_contradicted": 0, "unsupported_examples": ["Largest state-owned bank with green financing and EV credit lines in Indonesia (from general knowledge)."]}
+{"task_id": "gr-00614", "n_claims": 2, "n_supported": 2, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00553", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["web: FMO financed Hydrobox small hydro mini-grids in Kenya."]}
+{"task_id": "gr-00574", "n_claims": 6, "n_supported": 6, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00582", "n_claims": 2, "n_supported": 1, "n_contradicted": 0, "unsupported_examples": ["rather than e-mobility"]}
+{"task_id": "gr-00592", "n_claims": 3, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": []}
+{"task_id": "gr-00472", "n_claims": 5, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["commits in euros", "the most proven LP for a small Nepal/Bangladesh fund"]}
+{"task_id": "gr-00393", "n_claims": 6, "n_supported": 4, "n_contradicted": 0, "unsupported_examples": ["BII committed USD 13.5M to Southeast Asia Clean Energy Fund II", "backs C&I rooftop platform BECIS"]}
+{"task_id": "gr-00413", "n_claims": 4, "n_supported": 3, "n_contradicted": 0, "unsupported_examples": ["$20M is large for a corporate venture arm"]}

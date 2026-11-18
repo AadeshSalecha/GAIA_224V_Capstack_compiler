@@ -14,7 +14,8 @@ fi
 PGBIN=$(dirname "$(ls /usr/lib/postgresql/*/bin/initdb 2>/dev/null | sort -V | tail -1)")
 [ -n "$PGBIN" ] || PGBIN=$(dirname "$(command -v initdb)")
 export PATH="$PGBIN:$PATH"
-PGDATA_DIR="${PGDATA_DIR:-$HOME/pgdata_gaia}"
+# as root the server runs as the postgres user, which cannot enter /root
+if [ "$(id -u)" = 0 ]; then PGDATA_DIR="${PGDATA_DIR:-/var/lib/postgresql/pgdata_gaia}"; else PGDATA_DIR="${PGDATA_DIR:-$HOME/pgdata_gaia}"; fi
 run_pg() { if [ "$(id -u)" = 0 ]; then su postgres -c "PATH=$PGBIN:\$PATH $*"; else eval "$*"; fi; }
 if [ ! -f "$PGDATA_DIR/PG_VERSION" ]; then
   mkdir -p "$PGDATA_DIR"

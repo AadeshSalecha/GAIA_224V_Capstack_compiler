@@ -4,7 +4,8 @@ evaluation result tracks that spread? Feeds docs/10_data_coverage.md.
   .venv/bin/python -m eval.coverage
 
 Reads the local database (SELECT only, read-only session) and its evaluation copy, the web-enrichment log and the
-result CSVs in eval/results/ and eval/results_v1_before_enrichment/. No API calls.
+result CSVs in eval/results/. No API calls. The case-study part needs the GPT-graded file
+(eval/results/gpt_casestudy_grades.csv, from eval/gpt_grading.py score) and is skipped until it exists.
 Writes data/private/coverage/provider_coverage.csv (per-provider information profile),
 data/private/coverage/enrichment_targets.csv (a prioritised even-coverage target list), and docs/img/coverage_*.png.
 Prints the numbers quoted in docs/10_data_coverage.md.
@@ -28,7 +29,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-from eval.charts import STYLE, BLUE, ORANGE, AQUA, VIOLET, YELLOW, GREY, LIGHTGREY, bar_labels, save, ROOT, R1, R2
+from eval.charts import STYLE, BLUE, ORANGE, AQUA, VIOLET, YELLOW, GREY, LIGHTGREY, bar_labels, save, ROOT, R2
 
 DB = os.environ.get("LOCAL_DB_URL_RO", "postgresql://gaia:gaia_local@127.0.0.1:5433/gaia224v")
 EVAL_DB = DB.rsplit("/", 1)[0] + "/gaia224v_eval"
@@ -308,18 +309,16 @@ def heldout_frame():
     ids = sorted(deals.investor_id.unique())
     # coverage as the pipeline saw it: the evaluation copy, which has the held-out deals removed
     after = clause_profile(EVAL_DB, ids)
-    before = clause_profile(EVAL_DB, ids, exclude_web=True)  # first run = same copy minus the web clauses
+    before = clause_profile(EVAL_DB, ids, exclude_web=True)  # what the same providers would have without the web clauses
     left = query(EVAL_DB, "select investor_id, count(*) as n_deals_left from gaia.deal_history group by 1").set_index("investor_id")
     d = deals.set_index("investor_id").join(after[["n_fields_direct", "evidence_score", "n_clauses_observed"]]) \
         .join(before[["n_fields_direct", "evidence_score"]].add_suffix("_before")).join(left).reset_index()
     d["n_deals_left"] = d.n_deals_left.fillna(0).astype(int)
     log = [json.loads(l) for l in open(ENRICH_LOG)]
     d["enriched"] = d.investor_id.isin({r["canonical_id"] for r in log if r.get("clauses_kept", 0) > 0})
-    for tag, path in (("", R2), ("_before", R1)):
-        r = pd.read_csv(os.path.join(path, "heldout_ranks.csv"))
-        r = r[r.system.isin(SYSTEMS)].pivot(index="deal_history_id", columns="system", values="rank")
-        d = d.join(r.fillna(NOT_FOUND).add_suffix(tag), on="deal_history_id")
-    return d
+    r = pd.read_csv(os.path.join(R2, "heldout_ranks.csv"))
+    r = r[r.system.isin(SYSTEMS)].pivot(index="deal_history_id", columns="system", values="rank")
+    return d.join(r.fillna(NOT_FOUND), on="deal_history_id")
 
 
 def chart_heldout(d):
@@ -360,48 +359,41 @@ def chart_heldout(d):
            title="full, recall@50, split by deal history left")
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     ax.legend(fontsize=7.5, loc="upper left")
-    fig.suptitle("Held-out deals (second run, n = 329, no deal-count bonus) by the true investor's coverage", y=1.02)
+    fig.suptitle(f"Held-out deals (n = {len(d)}) by the true investor's coverage", y=1.02)
     save(fig, "coverage_heldout_recall.png")
     return pd.DataFrame(rows, columns=["k", "system", "bucket", "recall"])
 
 
 def chart_enrichment(d):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    """Held-out recall@50 by whether the true investor was web-researched (one state, no before/after)."""
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
     out = {}
-    for ax, s in zip(axes, ("full", "rules_only")):
-        groups = [("enriched", d.enriched), ("not enriched,\n2+ direct fields", ~d.enriched & (d.n_fields_direct_before >= 2)),
-                  ("not enriched,\n0-1 direct fields", ~d.enriched & (d.n_fields_direct_before <= 1))]
+    groups = [("web-researched", d.enriched), ("not researched,\n2+ direct fields", ~d.enriched & (d.n_fields_direct >= 2)),
+              ("not researched,\n0-1 direct fields", ~d.enriched & (d.n_fields_direct <= 1))]
+    for j, s in enumerate(("full", "rules_only")):
         for i, (lab, m) in enumerate(groups):
-            b, a = d.loc[m, s + "_before"], d.loc[m, s]
-            for j, (v, alpha) in enumerate(((b, 0.45), (a, 1.0))):
-                y = (v <= 50).mean()
-                ax.bar(i + (j - 0.5) * 0.36, y, 0.34, color=STYLE[s]["color"], alpha=alpha,
-                       label=("first run (before)" if j == 0 else "second run (after)") if i == 0 else None, edgecolor="white")
-                ax.annotate(f"{y:.0%}", (i + (j - 0.5) * 0.36, y), ha="center", va="bottom", fontsize=8,
-                            xytext=(0, 2), textcoords="offset points")
-            worse, better = (a > b).sum(), (a < b).sum()
-            ax.text(i, -0.2, f"n={m.sum()} deals / {d.loc[m, 'investor_id'].nunique()} inv.\n"
-                             f"median rank {b.median():.0f} -> {a.median():.0f}\n{better} better, {worse} worse",
-                    ha="center", va="top", fontsize=7.2, transform=ax.get_xaxis_transform())
-            out[(s, lab.replace("\n", " "))] = dict(n=int(m.sum()), med_before=b.median(), med_after=a.median(), better=int(better),
-                                                     worse=int(worse), r50_before=round((b <= 50).mean(), 3),
-                                                     r50_after=round((a <= 50).mean(), 3))
-        ax.set(xticks=range(3), xticklabels=[g[0] for g in groups], ylim=(0, 1), title=STYLE[s]["label"])
-        ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
-        ax.legend(fontsize=8, loc="upper right")
-    axes[0].set_ylabel("held-out recall@50")
-    fig.suptitle("Web enrichment and held-out recall@50, by whether the true investor was enriched and its prior coverage\n"
-                 "(same 329 deals, no deal-count bonus; ranks beyond 300 counted as 999 for the median)", y=1.04)
-    fig.subplots_adjust(bottom=0.28)
+            v = d.loc[m, s]
+            y = (v <= 50).mean() if m.sum() else 0
+            ax.bar(i + (j - 0.5) * 0.36, y, 0.34, color=STYLE[s]["color"], label=STYLE[s]["label"] if i == 0 else None, edgecolor="white")
+            ax.annotate(f"{y:.0%}", (i + (j - 0.5) * 0.36, y), ha="center", va="bottom", fontsize=8, xytext=(0, 2), textcoords="offset points")
+            out[(s, lab.replace("\n", " "))] = dict(n=int(m.sum()), investors=int(d.loc[m, "investor_id"].nunique()),
+                                                    median_rank=float(v.median()) if m.sum() else None, r50=round(float(y), 3))
+    ax.set(xticks=range(3), ylim=(0, 1.05), ylabel="held-out recall@50",
+           xticklabels=[f"{g[0]}\n{int(g[1].sum())} deals / {d.loc[g[1], 'investor_id'].nunique()} inv." for g in groups],
+           title="Held-out recall@50 by whether the true investor was web-researched")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.legend(fontsize=8, loc="upper right")
     save(fig, "coverage_enrichment_effect.png")
     return out
 
 
 def casestudy_frame(p):
-    g = pd.read_csv(os.path.join(R2, "casestudy_grades.csv"))
-    g = g.join(p[["n_fields_direct", "evidence_score", "n_deals", "web_enriched", "cat"]], on="canonical_id")
-    g1 = pd.read_csv(os.path.join(R1, "casestudy_grades.csv"))
-    return g, g1
+    path = os.path.join(R2, "gpt_casestudy_grades.csv")
+    if not os.path.exists(path):
+        return None
+    g = pd.read_csv(path).rename(columns={"provider_key": "canonical_id"})
+    g = g[g.canonical_id.isin(p.index)]          # providers a web baseline named that are not in the database have no profile
+    return g.join(p[["n_fields_direct", "evidence_score", "n_deals", "web_enriched", "cat"]], on="canonical_id")
 
 
 def chart_casestudy(g, p):
@@ -417,10 +409,10 @@ def chart_casestudy(g, p):
             a.annotate(f"{mu:.2f}\nn={n}", (bb.get_x() + bb.get_width() / 2, 0.05), ha="center", va="bottom",
                        fontsize=7.5, color="white")
     a.set(xticks=range(len(labs)), xticklabels=labs, ylim=(0, 3), xlabel="provider's fields with direct evidence",
-          ylabel="mean blind grade (0-3), +/- 1 s.e.", title="Case-study grade by provider coverage\n(192 graded slot x provider pairs, second run)")
+          ylabel="mean blind grade (0-3), +/- 1 s.e.", title=f"Case-study grade by provider coverage\n({len(g)} graded slot x provider pairs in the database)")
     # right: coverage of what each system proposes
     rows = []
-    for s in ["llm_judge", "full", "rules_only", "abl_no_missing_policy"]:
+    for s in ["llm_judge", "full", "rules_only", "abl_no_missing_policy", "rag", "agent"]:
         sub = g[g.proposed_by.str.split("|").apply(lambda x: s in x)]
         rows.append((s, sub.n_fields_direct.mean(), sub.web_enriched.mean(), sub.grade.mean(), len(sub)))
     r = pd.DataFrame(rows, columns=["system", "fields", "enriched", "grade", "n"])
@@ -472,7 +464,7 @@ def targets(p, d, g):
     3  focus-cohort providers, not researched, with 2-3 fields (fill sector / ticket / tenor / currency)
     4  outside the focus cohort, with a description or mandate text the LLM extraction never read
     """
-    eval_ids = set(d.investor_id) | set(g.canonical_id)
+    eval_ids = set(d.investor_id) | (set(g.canonical_id) if g is not None else set())
     t = p[~p.web_researched].copy()
     t["in_eval"] = t.index.isin(eval_ids)
     t["missing_fields"] = t.apply(lambda r: ",".join(SHORT[f] for f in SIX if r[f"{SHORT[f]}_status"] != "direct"), axis=1)
@@ -507,8 +499,8 @@ def main():
     p.drop(columns=["cat"]).to_csv(os.path.join(OUT_CSV, "provider_coverage.csv"))
     print(os.path.join(OUT_CSV, "provider_coverage.csv"), len(p))
     d = heldout_frame()
-    g, g1 = casestudy_frame(p)
-    eval_ids = set(d.investor_id) | set(g.canonical_id)
+    g = casestudy_frame(p)
+    eval_ids = set(d.investor_id) | (set(g.canonical_id) if g is not None else set())
 
     chart_distribution(p)
     chart_fields(p, eval_ids)
@@ -517,7 +509,7 @@ def main():
     conc = chart_concentration(p)
     rec = chart_heldout(d)
     enr = chart_enrichment(d)
-    cs, cs_sys = chart_casestudy(g, p)
+    cs, cs_sys = chart_casestudy(g, p) if g is not None else (None, None)
     t = targets(p, d, g)
 
     pd.set_option("display.width", 200, "display.max_columns", 30)
@@ -563,13 +555,16 @@ def main():
     print("  recall@50 full by bucket without leaks", nl.groupby("b", observed=False).full.apply(lambda v: round((v <= 50).mean(), 3)).to_dict(),
           nl.groupby("b", observed=False).size().to_dict())
     print("\n== enrichment effect"); [print(k, v) for k, v in enr.items()]
-    print("\n== case study grade by coverage"); print(cs.round(2))
-    print(cs_sys.round(2))
-    print("spearman(grade, direct fields)", round(spearman(g.n_fields_direct, g.grade), 2), "n", len(g),
-          "| enriched mean grade", g.groupby("web_enriched").grade.agg(["mean", "size"]).round(2).to_dict())
-    gr = pd.read_csv(os.path.join(R2, "grounding.csv")).join(p[["n_fields_direct"]], on="canonical_id")
-    gr["share"] = gr.n_supported / gr.n_claims
-    print("\n== grounding share by coverage"); print(gr.groupby([bucket(gr.n_fields_direct), "system"], observed=False).share.agg(["mean", "size"]).round(3))
+    if g is None:
+        print("\n== case studies and grounding by coverage: skipped (no GPT-graded files yet)")
+    else:
+        print("\n== case study grade by coverage"); print(cs.round(2))
+        print(cs_sys.round(2))
+        print("spearman(grade, direct fields)", round(spearman(g.n_fields_direct, g.grade), 2), "n", len(g),
+              "| enriched mean grade", g.groupby("web_enriched").grade.agg(["mean", "size"]).round(2).to_dict())
+        gr = pd.read_csv(os.path.join(R2, "gpt_grounding.csv")).rename(columns={"provider_key": "canonical_id"}).join(p[["n_fields_direct"]], on="canonical_id")
+        gr["share"] = gr.n_supported / gr.n_claims
+        print("\n== grounding share by coverage"); print(gr.groupby([bucket(gr.n_fields_direct), "system"], observed=False).share.agg(["mean", "size"]).round(3))
     rr = pd.read_csv(os.path.join(R2, "restriction_results.csv"))
     rp = p.loc[p.index.isin(rr.canonical_id)]
     print("\n== restriction-test providers", len(rp), "mean direct fields", rp.n_fields_direct.mean().round(2),
