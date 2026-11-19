@@ -4,7 +4,7 @@ Read this when building the export and load scripts. Table shapes are in [db/sch
 
 ## Source
 
-- Supabase project `mpraefffesshegofgfbr` ("GAIA"), schema `public`. It is the source of truth.
+- Supabase project `mpraefffesshegofgfbr` ("GAIA"), schema `public`, as it was before the 2026-11-18 cut-over. Supabase now serves the output of this build ([07_sync_back.md](07_sync_back.md)), so this export describes the original import and no longer runs against it; the snapshot in `data/snapshot/` stays the input to rebuilds.
 - Read-only. Never run DDL or writes against it, and never replay the migrations in `GAIA_TARA` (`db/` on branch `retain-gaia-db`); migration 008 clears the audit log.
 - Connect with a read-only connection string in `.env` as `SUPABASE_DB_URL`. Export to CSV under `data/snapshot/<YYYY-MM-DD>/` (git-ignored), then load from the CSVs so a build is repeatable without the network.
 - Record one `gaia.snapshot` row per export. Every `captured_at` in `gaia.*` is that snapshot time.

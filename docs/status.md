@@ -6,7 +6,6 @@ Read this to pick up the work. It says what is true now and what comes next, in 
 
 - `main` is the living line: the code, the current database and the evaluation harness.
 - `archive/cs224v` is the CS224V course project as submitted: both reports, the full five-test evaluation on the database at `1f0c669` (1,252 deals), the blind GPT grading and the paper figures. Nothing on it is maintained.
-- `gaia/dfi-deals-and-research-log` is merged into `main`.
 
 ## What is true now
 
@@ -26,25 +25,28 @@ Read this to pick up the work. It says what is true now and what comes next, in 
   - **Cloud session:** the environment's setup script runs `scripts/cloud_setup.sh`, and the SessionStart hook restarts Postgres on resume.
   - **Laptop:** `./scripts/run.sh`.
   - **API key:** the cloud environment has no `ANTHROPIC_API_KEY`, so LLM steps go through the offline harness.
-- **Supabase.** `SUPABASE_DB_URL` can write. The owner authorized the cut-over on 2026-11-18.
+- **Supabase** ([07_sync_back.md](07_sync_back.md)).
+  - Cut over on 2026-11-18. It serves `gaia` and `kb` as loaded from this database. The old GAIA tables and views are gone, and three read-only compatibility views keep the warm-intro app running unchanged.
+  - A full backup of the state before the cut-over is on the owner's laptop and Drive.
+  - `run.*` stays local.
 
 ## Next, in order
 
-1. **Supabase cut-over** ([07_sync_back.md](07_sync_back.md)), in this order:
-   1. back up and test-restore;
-   2. load the new schemas on a Supabase branch;
-   3. check the drift since the 2026-11-12 snapshot;
-   4. map the warm-intro institutions;
-   5. swap the tables in and archive the old ones;
-   6. repoint readers.
-2. **Re-evaluate the repository's shape with the owner.** Once Supabase serves the knowledge layer, decide what leaves this repository (snapshot, dump, private working data) and where intake, solver and engines are hosted. Hyfin's other tools use Cloudflare Workers and R2.
-3. **A person reviews the restrictions.**
+1. **Warm-intro mapping pass** ([07_sync_back.md](07_sync_back.md#warm-introductions-the-mapping-pass-next)).
+   1. Map every warm institution onto `gaia.provider`.
+   2. The owner reviews the result.
+   3. Write the `canonical_id` values.
+   4. Repoint the warm functions to `gaia.*`.
+   5. Drop the compatibility views.
+2. **Re-sync script** for pushing a newer local database to Supabase without dropping `gaia`/`kb`.
+3. **Re-evaluate the repository's shape with the owner.** Once Supabase serves the knowledge layer, decide what leaves this repository (snapshot, dump, private working data) and where intake, solver and engines are hosted. Hyfin's other tools use Cloudflare Workers and R2.
+4. **A person reviews the restrictions.**
    1. Open `data/private/restriction_review.xlsx`.
    2. Confirm or overrule the agent's verdicts.
    3. Run `scripts/review_restrictions.py apply --by <initials>`.
 
    The 19 partly-right restrictions need corrected values.
-4. **Later** ([ROADMAP.md](../ROADMAP.md)):
+5. **Later** ([ROADMAP.md](../ROADMAP.md)):
    - an LLM reranking engine, which changes only the backend;
    - the Convergence deal database;
    - wider enrichment.

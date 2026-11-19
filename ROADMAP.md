@@ -22,7 +22,7 @@ Known gaps, left out on purpose so far. Each is work on a scale of weeks to mont
 - **Per-field dates and confidence in GAIA itself.** Only sector tags and their evidence quotes carry them. Core institution fields have neither.
 - **Dossier transactions.** Amounts, currencies and instruments are free text; many cells say "not verified".
 - **Low-confidence duplicate groups** left unmerged (see `data/curation/README.md`).
-- **Sync back.** Validated mandates, merges and aliases live only in the local database. The cut-over to Supabase is authorized and planned in [docs/07_sync_back.md](docs/07_sync_back.md).
+- **Sync back.** Supabase serves `gaia` and `kb` since the 2026-11-18 cut-over ([docs/07_sync_back.md](docs/07_sync_back.md)); a re-sync script for later pushes is still to write.
 
 ## Matching quality
 

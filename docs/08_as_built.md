@@ -40,7 +40,8 @@ Command line, without the web page:
 
 | Path | What it does |
 |---|---|
-| `scripts/export_snapshot.py`, `scripts/sb.py` | Read-only export from Supabase. Every connection sets `default_transaction_read_only=on`. Contact and decision-maker columns are never selected. |
+| `scripts/export_snapshot.py`, `scripts/sb.py` | Read-only export from Supabase. Every connection sets `default_transaction_read_only=on`. Contact and decision-maker columns are never selected. The export reads the pre-cut-over tables and no longer runs ([07_sync_back.md](07_sync_back.md)). |
+| `scripts/supabase_cutover.sh`, `db/supabase_cutover.sql` | The one-time 2026-11-18 cut-over: loads `gaia` and `kb` into Supabase and replaces the old GAIA tables. |
 | `scripts/load_gaia.py` | Scope, review categories, backfill, merges, aliases, new providers, labels, evidence, dossiers, vocabulary. Writes `data/snapshot/<date>/import_log.md`. |
 | `scripts/load_deals.py` | `gaia.deal_history` from dossier transactions and the DFI file, with the date floor and the sanity cap. |
 | `scripts/build_clauses.py` | Clauses from the regulatory map, deal history, GAIA fields and tags; then category priors. |
