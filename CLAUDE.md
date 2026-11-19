@@ -10,5 +10,5 @@
 - **Skills** (`.claude/skills/`):
   - `local-db`: start, query, restore, rebuild or re-dump the local database.
   - `evaluate`: run the benchmark when changing ranking or adding an engine.
-- **Supabase.** Prefer `psql "$SUPABASE_DB_URL"` for bulk reads and planned writes; it is far cheaper in tokens than the Supabase connector. Use the connector for branches, advisors and logs.
+- **Supabase.** It serves what the local build produces; the build never imports from it. To read the knowledge layer or the warm tables there, or for planned writes, prefer `psql "$SUPABASE_DB_URL"` (or `scripts/sb.py` for read-only queries); it is far cheaper in tokens than the Supabase connector. Use the connector for branches, advisors and logs.
 - **Cloudflare.** The Cloudflare connector reaches Hyfin's Workers and R2. Nothing of this project is deployed there yet.

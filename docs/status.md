@@ -1,4 +1,4 @@
-# Status and next steps (2026-11-18)
+# Status and next steps (2026-11-19)
 
 Read this to pick up the work. It says what is true now and what comes next, in order. Update it in the same change as the work it describes.
 
@@ -22,24 +22,26 @@ Read this to pick up the work. It says what is true now and what comes next, in 
   - The held-out benchmark (Test 1) was re-run on this database for the systems that need no model ([evaluation.md](evaluation.md)).
   - The LLM baselines and Tests 2 to 5 were not re-run.
 - **Machines.**
-  - **Cloud session:** the environment's setup script runs `scripts/cloud_setup.sh`, and the SessionStart hook restarts Postgres on resume.
-  - **Laptop:** `./scripts/run.sh`.
+  - **Cloud session:** the environment's setup script runs `scripts/cloud_setup.sh`, which restores the database and builds the evaluation copy, and the SessionStart hook restarts Postgres on resume.
+  - **Laptop:** keeps no database; it restores one on demand. `./scripts/run.sh` restores `gaia224v` from the dump on first start (empty `pgdata/`), then starts the web app. Build the evaluation copy with `./scripts/make_eval_db.sh` when the benchmark is needed.
   - **API key:** the cloud environment has no `ANTHROPIC_API_KEY`, so LLM steps go through the offline harness.
 - **Supabase** ([07_sync_back.md](07_sync_back.md)).
-  - Cut over on 2026-11-18. It serves `gaia` and `kb` as loaded from this database. The old GAIA tables and views are gone, and three read-only compatibility views keep the warm-intro app running unchanged.
+  - Cut over on 2026-11-18. It serves `gaia` and `kb` as loaded from this database, downstream of the local build; the build still imports from the committed snapshot `data/snapshot/2026-11-12/`. The old GAIA tables and views are gone, and three read-only compatibility views keep the warm-intro app running unchanged.
+  - How the warm-intro app depends on the shared objects, and the target layout for unifying the schema: [warm_unification.md](warm_unification.md). `scripts/warm_probe.py` is its smoke test.
   - A full backup of the state before the cut-over is on the owner's laptop and Drive.
   - `run.*` stays local.
+- **Archive.** One-off scripts that no longer run (the snapshot export, the cut-over, the deal-direction pass, the orphan check) are in [`archive/`](../archive/README.md).
 
 ## Next, in order
 
-1. **Warm-intro mapping pass** ([07_sync_back.md](07_sync_back.md#warm-introductions-the-mapping-pass-next)).
+1. **Warm mapping pass and warm-app unification** ([07_sync_back.md](07_sync_back.md#warm-introductions-the-mapping-pass-next), [warm_unification.md](warm_unification.md)).
    1. Map every warm institution onto `gaia.provider`.
    2. The owner reviews the result.
    3. Write the `canonical_id` values.
-   4. Repoint the warm functions to `gaia.*`.
-   5. Drop the compatibility views.
+   4. Move the warm tables into `warm_private` and repoint the warm functions to `gaia.*`.
+   5. Drop `public.runs`, `public.audit_log` and the compatibility views.
 2. **Re-sync script** for pushing a newer local database to Supabase without dropping `gaia`/`kb`.
-3. **Re-evaluate the repository's shape with the owner.** Once Supabase serves the knowledge layer, decide what leaves this repository (snapshot, dump, private working data) and where intake, solver and engines are hosted. Hyfin's other tools use Cloudflare Workers and R2.
+3. **Re-evaluate the repository's shape with the owner.** Now that Supabase serves the knowledge layer, decide what leaves this repository (snapshot, dump, private working data) and where intake, solver and engines are hosted. Hyfin's other tools use Cloudflare Workers and R2.
 4. **A person reviews the restrictions.**
    1. Open `data/private/restriction_review.xlsx`.
    2. Confirm or overrule the agent's verdicts.
@@ -50,3 +52,7 @@ Read this to pick up the work. It says what is true now and what comes next, in 
    - an LLM reranking engine, which changes only the backend;
    - the Convergence deal database;
    - wider enrichment.
+
+## Decision for the owner
+
+- **Supabase plan: stay on Pro or move to Free.** The org is on Pro. The project's database is 193 MB: 140 MB of warm-app data (72 MB of it `warm_private.audit_log`) and 34 MB of `gaia` and `kb`, within the Free plan's 500 MB. Moving to Free means no automatic backups (take a `pg_dump` yourself), a pause after a week of inactivity, and shared CPU with 500 MB RAM.

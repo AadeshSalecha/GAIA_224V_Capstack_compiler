@@ -23,7 +23,7 @@ create type kb.source_kind as enum (
   'category_prior'    -- default for the provider's category (kb.category_prior)
 );
 
--- gaia: snapshot of Supabase, scoped and merged ------------------------------
+-- gaia: the GAIA snapshot (data/snapshot/), scoped and merged -----------------
 
 create table gaia.snapshot (
   snapshot_id   int generated always as identity primary key,

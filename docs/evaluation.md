@@ -44,6 +44,7 @@ Test 1 is the main benchmark: 161 deals from 64 investors (at most 5 per investo
 .venv/bin/python eval/consistency.py
 ```
 
+- `gaia224v_eval` is not in the dump. On a machine that has just restored the main database (a laptop's first `./scripts/run.sh`), rebuild it with `./scripts/make_eval_db.sh` before running anything else here.
 - The first two lines and `report_heldout.py` need no model.
 - The LLM lines call the Anthropic API (the full set cost about USD 130 on the course run).
 - Without an API key, the same stages run through the offline harness: `eval/offline.py emit <stage>`, workers answer the task files (rules in `data/private/llm_tasks/WORKER.md`, `eval/batch.py`), then `eval/offline.py consume <stage>`. `eval/offline.py status` shows progress.

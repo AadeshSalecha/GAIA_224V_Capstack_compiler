@@ -1,32 +1,28 @@
-# 08 — As built (updated 2026-11-18)
+# 08 — As built (updated 2026-11-19)
 
 What exists now, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
 
 ## How to run
 
-Day to day: `./scripts/run.sh` (starts Docker and the database if needed, then the web app; rebuilds nothing). On a machine without Docker (a cloud session): `./scripts/cloud_setup.sh` installs Postgres, restores `data/db/gaia224v.sql.gz` on 127.0.0.1:5433, installs the Python packages, runs the tests and rebuilds the evaluation copy. The block below is first-time setup.
+Day to day: `./scripts/run.sh` (starts Docker and the database if needed, restores `data/db/gaia224v.sql.gz` on first start, when `pgdata/` is empty, then starts the web app; rebuilds nothing). On a machine without Docker (a cloud session): `./scripts/cloud_setup.sh` installs Postgres, restores `data/db/gaia224v.sql.gz` on 127.0.0.1:5433, installs the Python packages, runs the tests and rebuilds the evaluation copy. The block below is first-time setup on a laptop.
 
 ```bash
-docker compose up -d
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp -n .env.example .env
-.venv/bin/python scripts/export_snapshot.py
-./scripts/build_all.sh
-.venv/bin/python -m uvicorn capstack.app:app --port 8000
+./scripts/run.sh
+./scripts/make_eval_db.sh
 ```
 
 What each line does (kept out of the block so it can be pasted into zsh, which does not treat `#` as a comment):
 
-1. Starts Postgres 16 on `127.0.0.1:5433`.
-2. Creates the Python environment.
-3. Creates `.env` from the template only if there is none (`-n` never overwrites). Fill in `SUPABASE_DB_URL` and `ANTHROPIC_API_KEY`.
-4. Read-only export from Supabase into `data/snapshot/<date>/`. Only needed for a new snapshot.
-5. Rebuilds the local database from the latest snapshot. Only needed after a new snapshot or a curation change.
-6. Starts the web app; open http://localhost:8000. If the data is already loaded, lines 1 and 6 are all you need.
+1. Creates the Python environment.
+2. Creates `.env` from the template only if there is none (`-n` never overwrites). Fill in `ANTHROPIC_API_KEY`, and `SUPABASE_DB_URL` if you will query Supabase.
+3. Starts Postgres 16 on `127.0.0.1:5433`, restores the database from the dump the first time, and starts the web app; open http://localhost:8000.
+4. Builds the evaluation copy `gaia224v_eval` from the main database. Only needed for the benchmark ([evaluation.md](evaluation.md)).
 
-A fresh database needs `db/schema.sql` applied once (`docker exec -i gaia224v-db psql -U gaia -d gaia224v < db/schema.sql`). `build_all.sh` truncates and reloads everything, so it is safe to re-run. It makes no API calls: LLM-extracted clauses are restored from `data/snapshot/<date>/llm_clauses.csv`.
+`./scripts/build_all.sh` rebuilds the local database from the committed snapshot; it is only needed after a curation change or a load-script change. On an empty database, apply `db/schema.sql` once first (`docker exec -i gaia224v-db psql -U gaia -d gaia224v < db/schema.sql`). `build_all.sh` truncates and reloads everything, so it is safe to re-run. It makes no API calls: LLM-extracted clauses are restored from `data/snapshot/<date>/llm_clauses.csv`.
 
-Two inputs are not fetched by `export_snapshot.py` and must be copied into `data/snapshot/<date>/extra/` from the private `GAIA_TARA` repository: `dfi_transactions_tara.csv` (branch `main`, `data/dfi_dashboard/`) and `category_priors.csv`, `regulatory_mandate_map.csv` (branch `claude/charming-pasteur-yr9qor`, `data/enrichment/`).
+The snapshot's `extra/` folder holds the inputs that came from the private `GAIA_TARA` repository rather than from Supabase: `dfi_transactions_tara.csv` (branch `main`, `data/dfi_dashboard/`), `dfi_unified_dataset_2026-07-12.csv` (`data/registry_raw/`), and `category_priors.csv`, `regulatory_mandate_map.csv` (branch `claude/charming-pasteur-yr9qor`, `data/enrichment/`). They are committed with the snapshot; nothing needs copying.
 
 Command line, without the web page:
 
@@ -40,8 +36,8 @@ Command line, without the web page:
 
 | Path | What it does |
 |---|---|
-| `scripts/export_snapshot.py`, `scripts/sb.py` | Read-only export from Supabase. Every connection sets `default_transaction_read_only=on`. Contact and decision-maker columns are never selected. The export reads the pre-cut-over tables and no longer runs ([07_sync_back.md](07_sync_back.md)). |
-| `scripts/supabase_cutover.sh`, `db/supabase_cutover.sql` | The one-time 2026-11-18 cut-over: loads `gaia` and `kb` into Supabase and replaces the old GAIA tables. |
+| `scripts/sb.py` | Read-only Supabase query helper (`sb.py "<select ...>"`) for the knowledge layer and the warm tables. Every connection sets `default_transaction_read_only=on`. |
+| `scripts/warm_probe.py` | Smoke test for the warm-intro app's functions in Supabase or a restored copy: calls them in rolled-back transactions and saves only a fingerprint of each result ([warm_unification.md](warm_unification.md)). |
 | `scripts/load_gaia.py` | Scope, review categories, backfill, merges, aliases, new providers, labels, evidence, dossiers, vocabulary. Writes `data/snapshot/<date>/import_log.md`. |
 | `scripts/load_deals.py` | `gaia.deal_history` from dossier transactions and the DFI file, with the date floor and the sanity cap. |
 | `scripts/build_clauses.py` | Clauses from the regulatory map, deal history, GAIA fields and tags; then category priors. |
@@ -53,8 +49,7 @@ Command line, without the web page:
 | `scripts/review_restrictions.py` | Review sheet for the restrictions the solver can check (`make`), and applying a review (`apply`): `wrong` quarantines a clause, `right` validates it when the reviewer is a person (`--no-validate` for an agent's audit, which only records it). Decisions are kept in `data/curation/restriction_decisions.csv` and re-applied on rebuild. |
 | `scripts/cloud_setup.sh`, `scripts/pg_up.sh`, `scripts/make_eval_db.sh` | Set up a machine without Docker from the database dump; start its Postgres; rebuild the evaluation copy. |
 | `scripts/list_restrictions.py` | Lists every restriction with its evidence for a person to validate; writes `data/private/restrictions_to_validate.csv`. |
-| `scripts/orphan_candidates.py` | Builds the orphan-name list for the check in [01_import.md](01_import.md). |
-| `scripts/make_screenshots.sh` | Saves one run of the example brief and takes the web-page screenshots in `docs/img/` with headless Chrome. Needs the web app running. |
+| `archive/` | One-off scripts that no longer run: the snapshot export, the 2026-11-18 cut-over ([07_sync_back.md](07_sync_back.md)), the deal-direction pass and the orphan check ([archive/README.md](../archive/README.md)). |
 | `capstack/intake.py` | Brief → deal facts (LLM, structured output, every fact needs a span of the brief). |
 | `capstack/shortlist.py` | The SQL pass: eliminate only on validated restrictions, rank the rest. |
 | `capstack/verdict.py` | Z3 MaxSMT per provider and slot: verdict, assumptions, pivotal conditions, ranking. |
@@ -125,4 +120,4 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 - Nothing has been checked against expert shortlists or by a person. The automated evaluation is described in [evaluation.md](evaluation.md); in the course run its LLM baselines were answered by subagents through the offline harness.
 - Interview, LLM-extracted and web quotes were checked mechanically (LLM and web quotes must appear in the source or page text; interview quotes were only length-checked). No human has read them. An agent's audit of 60 checkable restrictions found 21 wrong and 19 only partly right, mostly one product's terms recorded as the institution's rule; the wrong ones are quarantined, the partly-right ones are listed in `data/curation/restriction_decisions.csv` for correction, and the 16 found right still need a person's validation.
 - The merge map, the review categories, the new providers and the orphan-name matches are subagent output without human review.
-- The Supabase connection string in `.env` logs in as `postgres`, which can write. The scripts open read-only sessions and run only `SELECT`, but a dedicated read-only role would be safer.
+- The Supabase connection string in `.env` logs in as `postgres`, which can write. `scripts/sb.py` opens read-only sessions, and writes are planned changes ([07_sync_back.md](07_sync_back.md)), but a dedicated read-only role for reads would be safer.

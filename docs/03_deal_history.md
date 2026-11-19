@@ -4,14 +4,14 @@ Read this when loading `gaia.deal_history`. Two sources share one table.
 
 ## Source A: GAIA dossier transactions
 
-- Supabase `public.transactions`, 523 rows, `source = 'gaia_dossier'`.
+- GAIA's `public.transactions` on Supabase, exported to `data/snapshot/2026-11-12/transactions.csv` before the table was dropped at the cut-over: 523 rows, `source = 'gaia_dossier'`.
 - Six markets (Vietnam, Philippines, Thailand, Bangladesh, Pakistan, Japan).
 - `amount`, `currency`, `deal_year` and `instrument` are free text, and many cells literally say `not verified`. Treat that string as null.
 - Only 68 amounts are purely numeric, with mixed units (for example `USD_M`, `BDT_Cr`). Convert only when the unit is unambiguous; otherwise leave `amount_usd` null and keep `amount_raw`.
 - `deal_year` is a four-digit year in 199 rows.
 - `confidence` upstream is one constant value on every row, so it carries no information. Set `confidence = 'medium'`.
 - Both investor and counterparty carry a `canonical_id` in 162 rows.
-- The file names the dossier's subject as the investor even when the subject received the money. `data/curation/deal_direction.csv` (written by `scripts/classify_deal_direction.py`) says, per transaction, who provided the capital: 230 rows are swapped (the counterparty is the investor), 201 are not financings and are dropped. After that, 319 dossier deals from 64 investors remain.
+- The file names the dossier's subject as the investor even when the subject received the money. `data/curation/deal_direction.csv` (written once by `archive/classify_deal_direction.py`) says, per transaction, who provided the capital: 230 rows are swapped (the counterparty is the investor), 201 are not financings and are dropped. After that, 319 dossier deals from 64 investors remain.
 
 ## Source B: public DFI disclosures
 

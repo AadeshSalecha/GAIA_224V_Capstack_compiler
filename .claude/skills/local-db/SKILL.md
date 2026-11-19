@@ -5,18 +5,21 @@ description: Start, query, restore, rebuild or re-dump the local Postgres databa
 
 # Local database
 
-Postgres 16 on `127.0.0.1:5433`, database `gaia224v`, user `gaia`, password `gaia_local` (`LOCAL_DB_URL` in `.env`). With Docker (a laptop) it runs in container `gaia224v-db`; in a cloud session it runs directly, started by the SessionStart hook.
+Postgres 16 on `127.0.0.1:5433`, database `gaia224v`, user `gaia`, password `gaia_local` (`LOCAL_DB_URL` in `.env`). With Docker (a laptop) it runs in container `gaia224v-db`, with its data in `pgdata/`; in a cloud session it runs directly, started by the SessionStart hook. A laptop need not keep the database: `./scripts/run.sh` restores `gaia224v` from the dump on first start (empty `pgdata/`), then starts the web app. The evaluation copy is not restored; build it with `./scripts/make_eval_db.sh`.
 
 | Task | Command |
 |---|---|
+| Start it (laptop; restores on first start) | `./scripts/run.sh` |
 | Start it (cloud) | `./scripts/pg_up.sh` |
 | Query | `PGPASSWORD=gaia_local psql -h 127.0.0.1 -p 5433 -U gaia -d gaia224v` |
-| Restore from the committed dump | drop both databases (below), then `./scripts/cloud_setup.sh` |
+| Remove the local copy (laptop) | `docker compose down`, then delete `pgdata/` |
+| Restore from the committed dump (laptop) | remove the local copy, then `./scripts/run.sh` |
+| Restore from the committed dump (cloud) | drop both databases (below), then `./scripts/cloud_setup.sh` |
 | Rebuild from the CSV snapshot (no API calls) | `./scripts/build_all.sh` |
 | Rebuild the evaluation copy | `./scripts/make_eval_db.sh` |
 | Re-dump after a change you will commit | `PGPASSWORD=gaia_local pg_dump -h 127.0.0.1 -p 5433 -U gaia -d gaia224v \| gzip -9 > data/db/gaia224v.sql.gz` |
 
-Drop both databases before a restore:
+Drop both databases before a restore in a cloud session:
 
 ```bash
 PGPASSWORD=gaia_local psql -h 127.0.0.1 -p 5433 -U gaia -d postgres -c "drop database if exists gaia224v_eval" -c "drop database if exists gaia224v"

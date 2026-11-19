@@ -88,7 +88,7 @@ def main():
 
         # Source A
         # The dossier file names the dossier's subject as the investor even when it was the borrower.
-        # data/curation/deal_direction.csv (scripts/classify_deal_direction.py) says who provided the capital.
+        # data/curation/deal_direction.csv (archive/classify_deal_direction.py) says who provided the capital.
         dpath = os.path.join(CUR, "deal_direction.csv")
         direction = dict(pd.read_csv(dpath, dtype=str)[["txn_key", "provider"]].values) if os.path.exists(dpath) else {}
         stats.update(a_swapped=0, a_not_a_financing=0, a_swapped_unresolved=0)

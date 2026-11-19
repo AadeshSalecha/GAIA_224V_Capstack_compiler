@@ -1,13 +1,13 @@
-# 01 — Import from Supabase
+# 01 — Import from GAIA
 
-Read this when building the export and load scripts. Table shapes are in [db/schema.sql](../db/schema.sql).
+Read this when changing the load scripts (`scripts/load_gaia.py`). It records how the committed snapshot was exported from GAIA on Supabase and how it is loaded. Table shapes are in [db/schema.sql](../db/schema.sql).
 
 ## Source
 
-- Supabase project `mpraefffesshegofgfbr` ("GAIA"), schema `public`, as it was before the 2026-11-18 cut-over. Supabase now serves the output of this build ([07_sync_back.md](07_sync_back.md)), so this export describes the original import and no longer runs against it; the snapshot in `data/snapshot/` stays the input to rebuilds.
-- Read-only. Never run DDL or writes against it, and never replay the migrations in `GAIA_TARA` (`db/` on branch `retain-gaia-db`); migration 008 clears the audit log.
-- Connect with a read-only connection string in `.env` as `SUPABASE_DB_URL`. Export to CSV under `data/snapshot/<YYYY-MM-DD>/` (git-ignored), then load from the CSVs so a build is repeatable without the network.
-- Record one `gaia.snapshot` row per export. Every `captured_at` in `gaia.*` is that snapshot time.
+- Supabase project `mpraefffesshegofgfbr` ("GAIA"), schema `public`, as it was before the 2026-11-18 cut-over. The tables and views named on this page were dropped at the cut-over, and Supabase now serves the output of this build ([07_sync_back.md](07_sync_back.md)). The export script (`archive/export_snapshot.py`) therefore no longer runs; the committed snapshot `data/snapshot/2026-11-12/` stays the input to every rebuild.
+- The export was read-only (`SUPABASE_DB_URL`, read-only sessions) and wrote CSVs under `data/snapshot/<YYYY-MM-DD>/`, which are committed. The build loads from the CSVs, so it is repeatable without the network.
+- Never replay the migrations in `GAIA_TARA` (`db/` on branch `retain-gaia-db`) against Supabase; migration 008 clears the audit log.
+- One `gaia.snapshot` row per snapshot. Every `captured_at` in `gaia.*` is that snapshot time.
 
 ## Rules the source imposes
 
@@ -19,7 +19,7 @@ Read this when building the export and load scripts. Table shapes are in [db/sch
 
 ## Scope: which institutions are imported
 
-The local database is meant to replace GAIA on Supabase as Hyfin's knowledge layer later ([07_sync_back.md](07_sync_back.md)), so the scope favours recall: a name left out here is a name lost.
+The output of this build is Hyfin's knowledge layer on Supabase ([07_sync_back.md](07_sync_back.md)), so the scope favours recall: a name left out here is a name lost.
 
 Start from active rows of `v_institutions` (12,164). Define:
 
@@ -80,10 +80,10 @@ After selecting rows, apply the merge map before loading: [02_merge_and_aliases.
 
 ## Backfill and orphan check (uses `source_records`, which is otherwise not imported)
 
-`source_records` holds the raw per-source rows behind each institution, with the same fields in `row_json`.
+`source_records` (in the snapshot as `source_records.csv`) holds the raw per-source rows behind each institution, with the same fields in `row_json`.
 
 1. **Backfill.** For an imported institution with more than one source row, if a text field (`description`, `mandate_text`, `preference_notes`, `track_record`, `website`) is empty on the institution and filled on a source row, take the source value. Measured: this fills about 51 descriptions, 92 websites, 54 preference notes, 27 mandates and 30 track records. Do not replace a filled field.
-2. **Orphan check.** 169 `canonical_id`s exist in `source_records` but not in `institutions`. Trigram matching finds a near-identical name for 74 and a likely variant for 43; 52 have no match. Most are leftovers of upstream de-duplication, but some may be real institutions that were lost (the unmatched names include large banks). Have a subagent judge the 95 non-exact names against `gaia.provider`: add the name as an alias where it is a variant; list genuine misses in the import log for the owner. Do not create providers from them without the owner's approval.
+2. **Orphan check.** 169 `canonical_id`s exist in `source_records` but not in `institutions`. Trigram matching finds a near-identical name for 74 and a likely variant for 43; 52 have no match. Most are leftovers of upstream de-duplication, but some may be real institutions that were lost (the unmatched names include large banks). Have a subagent judge the 95 non-exact names against `gaia.provider`: add the name as an alias where it is a variant; list genuine misses in the import log for the owner. Do not create providers from them without the owner's approval. The candidate list is `data/curation/orphan_candidates.csv`, written once by `archive/orphan_candidates.py`; the verdicts are in `orphan_resolution.csv` ([data/curation/README.md](../data/curation/README.md)).
 
 ## `REVIEW` rows
 

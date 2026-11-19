@@ -27,7 +27,7 @@ On a laptop, with Docker:
 ./scripts/run.sh
 ```
 
-This starts the database and the web app at <http://localhost:8000>. Load the example brief and press "Find providers".
+This starts the database, restoring it from `data/db/gaia224v.sql.gz` on first start, and the web app at <http://localhost:8000>. Load the example brief and press "Find providers".
 
 In a cloud session, without Docker:
 
@@ -76,9 +76,11 @@ Tests: `.venv/bin/python -m pytest -q tests`.
 | [docs/status.md](docs/status.md) | Picking up the work: what is true now, what is next |
 | [docs/08_as_built.md](docs/08_as_built.md) | Changing code: how it runs, code map, database contents, ranking |
 | [docs/evaluation.md](docs/evaluation.md) | Changing ranking or adding an engine: the benchmark |
-| [docs/07_sync_back.md](docs/07_sync_back.md) | Moving the knowledge layer into Supabase |
+| [docs/07_sync_back.md](docs/07_sync_back.md) | Anything that touches Supabase: what it serves, the cut-over, the warm-intro mapping pass |
+| [docs/warm_unification.md](docs/warm_unification.md) | Reworking the warm-intro app in Supabase |
 | [docs/01](docs/01_import.md)–[06](docs/06_pipeline.md) | One stage each: import, merges, deal history, mandate layer, interviews, pipeline design |
 | [ROADMAP.md](ROADMAP.md) | Known gaps, left out on purpose |
+| [archive/README.md](archive/README.md) | One-off scripts that no longer run (snapshot export, cut-over) |
 | [AGENTS.md](AGENTS.md) | Rules and commands for coding agents |
 
 ## Data rules
@@ -109,7 +111,7 @@ These change what the data says, so they are stated here as well as in the docs.
 
 ## Sources
 
-- **GAIA on Supabase.** Project `mpraefffesshegofgfbr`.
-- **`AadeshSalecha/GAIA_TARA`.** The DFI deal files, the GAIA schema notes, the regulatory mandate map and the category priors.
+- **GAIA on Supabase.** Project `mpraefffesshegofgfbr`. Its original tables were exported read-only into `data/snapshot/2026-11-12/`, the input to every rebuild. Supabase now serves this project's `gaia` and `kb` schemas instead ([docs/07_sync_back.md](docs/07_sync_back.md)).
+- **`AadeshSalecha/GAIA_TARA`.** The DFI deal files, the regulatory mandate map and the category priors (committed in the snapshot's `extra/` folder), and the GAIA schema notes.
 - **Investor interviews.** In Hyfin's Drive.
 - **Method.** SatIR (<https://arxiv.org/abs/2604.08849>) and VERDICT (<https://arxiv.org/abs/2609.03366>).

@@ -8,7 +8,7 @@ Read this before anything that touches Supabase (project `mpraefffesshegofgfbr`,
 
 ## What Supabase holds
 
-The cut-over ran on 2026-11-18 (`scripts/supabase_cutover.sh`, which runs [db/supabase_cutover.sql](../db/supabase_cutover.sql)).
+The cut-over ran on 2026-11-18 (`archive/supabase_cutover.sh`, which runs [archive/supabase_cutover.sql](../archive/supabase_cutover.sql)).
 
 | Schema | Contents | Owner |
 |---|---|---|
@@ -37,7 +37,7 @@ On production: all 17 `gaia`/`kb` tables match the local row counts, the cron jo
 
 - **Ids outside the focused set.** Of the GAIA ids the warm data points at, 4 (7 active contacts) and 3 `warm_intro_institutions` ids are no longer in `gaia.provider` or `gaia.provider_id_map`; those rows show no institution details. The mapping pass below resolves them.
 - **Re-sync.** `supabase_cutover.sh` assumes the old tables and runs once. Pushing a newer local database needs a re-sync script that replaces `gaia`/`kb` contents in place (truncate and reload inside one transaction) without dropping the schemas, because the compatibility views and the warm views depend on them.
-- **Import.** `scripts/export_snapshot.py` reads the old `v_institutions` view and no longer works against Supabase. Supabase is now downstream of the local database; new data enters through the local build.
+- **Import.** `archive/export_snapshot.py` reads the old `v_institutions` view and no longer works against Supabase. Supabase is now downstream of the local database; new data enters through the local build.
 
 ## Warm introductions: the mapping pass (next)
 

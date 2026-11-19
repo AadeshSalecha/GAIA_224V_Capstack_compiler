@@ -2,6 +2,8 @@
 
 Capstack compiler: match a climate-finance deal brief to capital providers, per capital-stack slot, with evidence for every answer. Private repository; its data is committed on purpose (`data/snapshot/`, `data/db/`, `data/private/`). Never make it public or copy that data elsewhere.
 
+Supabase (project `mpraefffesshegofgfbr`) serves the `gaia` and `kb` schemas as Hyfin's knowledge layer. It is downstream of the local build, which imports from the committed snapshot `data/snapshot/2026-11-12/`.
+
 ## Read only what the task needs
 
 | Task | Read |
@@ -10,8 +12,10 @@ Capstack compiler: match a climate-finance deal brief to capital providers, per 
 | Changing code or the database | [docs/08_as_built.md](docs/08_as_built.md), [db/schema.sql](db/schema.sql) |
 | Ranking, solver, intake, or a new engine | [docs/evaluation.md](docs/evaluation.md), [docs/06_pipeline.md](docs/06_pipeline.md) |
 | Anything that touches Supabase | [docs/07_sync_back.md](docs/07_sync_back.md) |
+| The warm-intro app in Supabase | [docs/07_sync_back.md](docs/07_sync_back.md), then [docs/warm_unification.md](docs/warm_unification.md) |
 | Import, merges, deals, mandate clauses, interviews | [docs/01](docs/01_import.md)–[05](docs/05_interviews.md), one stage each |
 | Curated inputs | [data/curation/README.md](data/curation/README.md) |
+| Old one-off scripts (snapshot export, cut-over) | [archive/README.md](archive/README.md) |
 
 ## Commands
 
@@ -20,16 +24,16 @@ Run from the repository root.
 | Task | Command |
 |---|---|
 | Set up a machine without Docker | `./scripts/cloud_setup.sh` |
-| Start Postgres (127.0.0.1:5433) | `./scripts/pg_up.sh` (laptop: `./scripts/run.sh`) |
+| Start Postgres (127.0.0.1:5433) | `./scripts/pg_up.sh` (laptop: `./scripts/run.sh`, which restores the database on first start, then starts the web app) |
 | Tests | `.venv/bin/python -m pytest -q tests` |
 | Run one deal | `.venv/bin/python -m capstack.pipeline --deal-json examples/deal_pakistan_solar.json --no-llm-explain` |
 | Web app | `.venv/bin/python -m uvicorn capstack.app:app --port 8000` |
 | Rebuild database from snapshot (no API calls) | `./scripts/build_all.sh` |
-| Rebuild evaluation copy | `./scripts/make_eval_db.sh` |
+| Rebuild evaluation copy (needs the main database) | `./scripts/make_eval_db.sh` |
 
 ## Rules
 
-- **Supabase is production.** Write to it only as a step of the approved plan in `docs/07_sync_back.md`, after a backup, and say what you are about to change.
+- **Supabase is production.** Write to it only as a planned change described in `docs/07_sync_back.md` or `docs/warm_unification.md`, after a backup, and say what you are about to change.
 - **Never invent a mandate value.** Unknown is a valid state (`unresolved`, or a category default marked `imputed`), never `observed`.
 - **Restrictions eliminate only after a person validates them.** An agent records a verdict with `scripts/review_restrictions.py apply --no-validate`; it never validates.
 - **Quotes are verbatim.** A clause whose quote is not found in its source text is dropped, not repaired.

@@ -10,7 +10,7 @@ SUPABASE = re.compile(r"SUPABASE_DB_URL|supabase\.(co|com)\b", re.I)
 RISKY_MCP = ("apply_migration", "merge_branch", "delete_branch", "reset_branch", "rebase_branch", "restore_project",
              "pause_project", "create_project", "deploy_edge_function", "create_edge_function_secret")
 PROTECTED = [
-    (re.compile(r"(^|/)data/snapshot/"), "Raw GAIA snapshots are kept verbatim. Export a new dated snapshot with scripts/export_snapshot.py instead."),
+    (re.compile(r"(^|/)data/snapshot/"), "Raw GAIA snapshots are kept verbatim; the script that exported them is archived (archive/export_snapshot.py)."),
     (re.compile(r"(^|/)data/db/"), "The database dump is written by pg_dump (see the local-db skill), never edited by hand."),
     (re.compile(r"(^|/)eval/results/heldout_deals\.csv$"), "The held-out test set is frozen; changing it breaks comparison across engines. Ask the owner."),
     (re.compile(r"(^|/)\.env$"), "Secrets live in .env and the environment's settings; do not edit them. Ask the owner."),
