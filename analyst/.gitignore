@@ -1,0 +1,6 @@
+edge/assets.mjs
+dist/
+.qa/
+.env*
+!*.example
+video/output/

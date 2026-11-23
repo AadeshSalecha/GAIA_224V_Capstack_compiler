@@ -1,0 +1,354 @@
+{
+  "geography": [
+    {
+      "value": "geo:afghanistan",
+      "label": "Afghanistan"
+    },
+    {
+      "value": "geo:africa",
+      "label": "Africa"
+    },
+    {
+      "value": "geo:asean",
+      "label": "ASEAN"
+    },
+    {
+      "value": "geo:asean_plus_3",
+      "label": "ASEAN+3"
+    },
+    {
+      "value": "geo:asia",
+      "label": "Asia"
+    },
+    {
+      "value": "geo:bangladesh",
+      "label": "Bangladesh"
+    },
+    {
+      "value": "geo:bhutan",
+      "label": "Bhutan"
+    },
+    {
+      "value": "geo:cambodia",
+      "label": "Cambodia"
+    },
+    {
+      "value": "geo:china",
+      "label": "China"
+    },
+    {
+      "value": "geo:east_africa",
+      "label": "East Africa"
+    },
+    {
+      "value": "geo:emerging_markets",
+      "label": "Emerging markets"
+    },
+    {
+      "value": "geo:global",
+      "label": "Global"
+    },
+    {
+      "value": "geo:hong_kong",
+      "label": "Hong Kong"
+    },
+    {
+      "value": "geo:india",
+      "label": "India"
+    },
+    {
+      "value": "geo:indonesia",
+      "label": "Indonesia"
+    },
+    {
+      "value": "geo:japan",
+      "label": "Japan"
+    },
+    {
+      "value": "geo:kenya",
+      "label": "Kenya"
+    },
+    {
+      "value": "geo:laos",
+      "label": "Laos"
+    },
+    {
+      "value": "geo:malaysia",
+      "label": "Malaysia"
+    },
+    {
+      "value": "geo:maldives",
+      "label": "Maldives"
+    },
+    {
+      "value": "geo:mongolia",
+      "label": "Mongolia"
+    },
+    {
+      "value": "geo:myanmar",
+      "label": "Myanmar"
+    },
+    {
+      "value": "geo:nepal",
+      "label": "Nepal"
+    },
+    {
+      "value": "geo:pakistan",
+      "label": "Pakistan"
+    },
+    {
+      "value": "geo:philippines",
+      "label": "Philippines"
+    },
+    {
+      "value": "geo:rwanda",
+      "label": "Rwanda"
+    },
+    {
+      "value": "geo:singapore",
+      "label": "Singapore"
+    },
+    {
+      "value": "geo:south_asia",
+      "label": "South Asia"
+    },
+    {
+      "value": "geo:south_korea",
+      "label": "South Korea"
+    },
+    {
+      "value": "geo:sri_lanka",
+      "label": "Sri Lanka"
+    },
+    {
+      "value": "geo:tanzania",
+      "label": "Tanzania"
+    },
+    {
+      "value": "geo:thailand",
+      "label": "Thailand"
+    },
+    {
+      "value": "geo:timor-leste",
+      "label": "Timor-Leste"
+    },
+    {
+      "value": "geo:uganda",
+      "label": "Uganda"
+    },
+    {
+      "value": "geo:vietnam",
+      "label": "Vietnam"
+    }
+  ],
+  "sector": [
+    {
+      "value": "sector:adjacent",
+      "label": "Adjacent climate assets"
+    },
+    {
+      "value": "sector:asset_finance",
+      "label": "Asset finance capability"
+    },
+    {
+      "value": "sector:mob_battery_swap",
+      "label": "Battery swapping"
+    },
+    {
+      "value": "sector:power_btm_storage",
+      "label": "Behind-the-meter storage"
+    },
+    {
+      "value": "sector:adj_clean_cooking",
+      "label": "Clean cooking"
+    },
+    {
+      "value": "sector:climate_assets",
+      "label": "Climate assets"
+    },
+    {
+      "value": "sector:adj_agri",
+      "label": "Climate-smart agriculture"
+    },
+    {
+      "value": "sector:power_ci_solar",
+      "label": "Commercial and industrial solar"
+    },
+    {
+      "value": "sector:cap_consumer_durable_finance",
+      "label": "Consumer durable finance"
+    },
+    {
+      "value": "sector:power",
+      "label": "Distributed and utility power"
+    },
+    {
+      "value": "sector:mob_ebus",
+      "label": "Electric buses"
+    },
+    {
+      "value": "sector:mob_ev_cars_fleets",
+      "label": "Electric cars and fleets"
+    },
+    {
+      "value": "sector:mobility",
+      "label": "Electric mobility"
+    },
+    {
+      "value": "sector:mob_e3w",
+      "label": "Electric three-wheelers"
+    },
+    {
+      "value": "sector:mob_e2w",
+      "label": "Electric two-wheelers"
+    },
+    {
+      "value": "sector:power_energy_efficiency",
+      "label": "Energy efficiency"
+    },
+    {
+      "value": "sector:mob_charging",
+      "label": "EV charging"
+    },
+    {
+      "value": "sector:adj_green_buildings",
+      "label": "Green buildings"
+    },
+    {
+      "value": "sector:power_minigrid",
+      "label": "Mini-grids"
+    },
+    {
+      "value": "sector:cap_ice_moto_finance",
+      "label": "Motorcycle finance (any drivetrain)"
+    },
+    {
+      "value": "sector:cap_msme_equipment_finance",
+      "label": "MSME equipment finance"
+    },
+    {
+      "value": "sector:power_rooftop_residential",
+      "label": "Residential rooftop solar"
+    },
+    {
+      "value": "sector:power_shs_offgrid_paygo",
+      "label": "Solar home systems / pay-as-you-go"
+    },
+    {
+      "value": "sector:power_solar_irrigation_pue",
+      "label": "Solar irrigation / productive use"
+    },
+    {
+      "value": "sector:power_utility_scale_re",
+      "label": "Utility-scale renewables"
+    }
+  ],
+  "instrument": [
+    {
+      "value": "instr:debt",
+      "label": "Debt"
+    },
+    {
+      "value": "instr:equity",
+      "label": "Equity (direct)"
+    },
+    {
+      "value": "instr:fund_equity",
+      "label": "Fund investment (LP commitment)"
+    },
+    {
+      "value": "instr:grant_ta",
+      "label": "Grant / technical assistance"
+    },
+    {
+      "value": "instr:guarantee",
+      "label": "Guarantee / credit enhancement"
+    },
+    {
+      "value": "instr:insurance",
+      "label": "Insurance / reinsurance"
+    },
+    {
+      "value": "instr:senior_debt",
+      "label": "Senior debt"
+    },
+    {
+      "value": "instr:subordinated_debt",
+      "label": "Subordinated / mezzanine debt"
+    }
+  ],
+  "currency": [
+    {
+      "value": "ccy:bdt",
+      "label": "Bangladesh local currency (BDT)"
+    },
+    {
+      "value": "ccy:khr",
+      "label": "Cambodia local currency (KHR)"
+    },
+    {
+      "value": "ccy:eur",
+      "label": "Euro"
+    },
+    {
+      "value": "ccy:hard",
+      "label": "Hard currency"
+    },
+    {
+      "value": "ccy:inr",
+      "label": "India local currency (INR)"
+    },
+    {
+      "value": "ccy:idr",
+      "label": "Indonesia local currency (IDR)"
+    },
+    {
+      "value": "ccy:jpy",
+      "label": "Japan local currency (JPY)"
+    },
+    {
+      "value": "ccy:kes",
+      "label": "Kenya local currency (KES)"
+    },
+    {
+      "value": "ccy:local",
+      "label": "Local currency"
+    },
+    {
+      "value": "ccy:pkr",
+      "label": "Pakistan local currency (PKR)"
+    },
+    {
+      "value": "ccy:php",
+      "label": "Philippines local currency (PHP)"
+    },
+    {
+      "value": "ccy:rwf",
+      "label": "Rwanda local currency (RWF)"
+    },
+    {
+      "value": "ccy:sgd",
+      "label": "Singapore local currency (SGD)"
+    },
+    {
+      "value": "ccy:tzs",
+      "label": "Tanzania local currency (TZS)"
+    },
+    {
+      "value": "ccy:thb",
+      "label": "Thailand local currency (THB)"
+    },
+    {
+      "value": "ccy:ugx",
+      "label": "Uganda local currency (UGX)"
+    },
+    {
+      "value": "ccy:usd",
+      "label": "US dollar"
+    },
+    {
+      "value": "ccy:vnd",
+      "label": "Vietnam local currency (VND)"
+    }
+  ]
+}

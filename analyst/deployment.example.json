@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "account_id": "901763c0a6f9e041084fd13ce3dacf69",
+  "worker": "gaia-capital-stack-internal",
+  "namespace_id": "deba4a303bf94519ae1f21f7b9ea8449",
+  "image": "registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-capital-stack-internal@sha256:REPLACE_WITH_PUSHED_ANALYST_IMAGE_DIGEST",
+  "resources": {
+    "bucket_name": "gaia-capital-stack-analyst-files",
+    "database_name": "gaia-capital-stack-analyst-state",
+    "database_id": "",
+    "queue_name": "gaia-capital-stack-analyst-jobs",
+    "queue_id": ""
+  },
+  "llm": {
+    "provider": "anthropic",
+    "model": "SET_EXACT_MODEL"
+  }
+}

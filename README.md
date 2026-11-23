@@ -12,6 +12,8 @@ The default engine checks each provider's mandate by constraint solving (SatIR s
 
 Started as a CS224V project (Stanford, Fall 2026). The course report and its evaluation are on branch `archive/cs224v`. Current state and next steps: [docs/status.md](docs/status.md).
 
+The internal analyst application lives in [analyst/](analyst/README.md). It adds private document uploads, cited LLM intake, analyst clarification and confirmation, saved versions, and provider evidence drawers. Its matching adapter reads live Supabase knowledge into disposable local Postgres and runs the existing SQL/Z3 engine without writing back. Deployment and the recorded walkthrough require the runtime model credential, a dedicated read-only Supabase connection, and an authenticated Cloudflare connection; see its README for the current verification status.
+
 **Private repository.** The data is committed on purpose:
 - the GAIA snapshot (`data/snapshot/`);
 - the database dump (`data/db/`);
@@ -82,6 +84,7 @@ Tests: `.venv/bin/python -m pytest -q tests`.
 | [ROADMAP.md](ROADMAP.md) | Known gaps, left out on purpose |
 | [archive/README.md](archive/README.md) | One-off scripts that no longer run (snapshot export, cut-over) |
 | [AGENTS.md](AGENTS.md) | Rules and commands for coding agents |
+| [analyst/README.md](analyst/README.md) | Internal analyst application, deployment, credentials, tests and walkthrough |
 
 ## Data rules
 

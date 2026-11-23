@@ -1,0 +1,29 @@
+Internal analyst workspace
+This is the internal capital-matching workflow. I will start from an opportunity data room, review the model's intake, and inspect the reasoning behind two actual provider matches.
+
+Add the source documents
+I am uploading the XSolar data room supplied for this demonstration. The app keeps the original files private and extracts source text with document locations. Extraction notices matter: a spreadsheet cell, a PDF page, and an image with unavailable OCR should not be treated as interchangeable evidence.
+
+Synthesize the opportunity
+The intake model summarizes the opportunity and proposes a financing structure. It can ask focused questions, but it does not decide a provider's mandate. Every proposed fact still needs a source passage or an explicit analyst confirmation.
+
+Clarify the financing scope
+The summary describes an overall need of about nineteen million US dollars across debt and equity, with the amounts open. It separately prioritizes a near-term debt draw of up to about three million dollars. For this screen I am choosing that near-term facility. I am not inventing a split of the full raise.
+
+Keep unknown terms visible
+The source says debt, without specifying seniority. It also does not settle the proposed debt tenor or its required denomination. Those fields can remain unknown. A customer contract term is not automatically a borrowing tenor, and reporting a summary in dollars does not by itself commit a loan currency.
+
+Review before matching
+Here I can open the cited passage behind a field, change an intake value, or retain a gap. The confirmed version is the input to matching. The provenance distinguishes document-supported facts from the analyst's screening decisions.
+
+Run the matching pipeline
+The app reads the provider knowledge through a read-only Supabase connection and records the data snapshot used for this run. SQL screens the recorded evidence, then Z3 checks compatibility and surfaces assumptions and pivotal conditions. The analyst's opportunity does not change the canonical provider database.
+
+Inspect the first provider
+This is an actual returned provider. The overview is compact, and the evidence panel lets me inspect the exact source excerpt, date and confidence. I can distinguish support for the instrument, geography and ticket from fields that are still unproven. An eligible verdict does not mean every requested term is proven.
+
+Inspect the second provider
+A second returned provider makes the tradeoffs visible. I can review the remaining assumptions, the conditions that could change the verdict, and the full trace when I need it. These are mandate-based candidates for further diligence, not statements of current appetite or financing commitments.
+
+Revisit the decision
+The source documents, analyst confirmations, intake version and matching trace stay connected. The team can refine the opportunity and compare another run while preserving how the earlier decision was reached.

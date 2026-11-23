@@ -1,0 +1,16 @@
+**
+!analyst
+!analyst/*.py
+!analyst/requirements.txt
+!analyst/start.sh
+!analyst/vocabulary.json
+!capstack
+!capstack/**
+capstack/**/__pycache__
+!db
+!db/schema.sql
+pgdata/
+.venv/
+.git/
+data/
+demo/

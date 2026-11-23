@@ -1,4 +1,4 @@
-# 08 — As built (updated 2026-11-19)
+# 08 — As built (updated 2026-11-23)
 
 What exists now, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
 
@@ -121,3 +121,10 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 - Interview, LLM-extracted and web quotes were checked mechanically (LLM and web quotes must appear in the source or page text; interview quotes were only length-checked). No human has read them. An agent's audit of 60 checkable restrictions found 21 wrong and 19 only partly right, mostly one product's terms recorded as the institution's rule; the wrong ones are quarantined, the partly-right ones are listed in `data/curation/restriction_decisions.csv` for correction, and the 16 found right still need a person's validation.
 - The merge map, the review categories, the new providers and the orphan-name matches are subagent output without human review.
 - The Supabase connection string in `.env` logs in as `postgres`, which can write. `scripts/sb.py` opens read-only sessions, and writes are planned changes ([07_sync_back.md](07_sync_back.md)), but a dedicated read-only role for reads would be safer.
+## Internal analyst application
+
+The private analyst interface is implemented separately in [`analyst/`](../analyst/README.md). It keeps the compiler's ranking and solver unchanged. Cloudflare Access authenticates the existing internal Pages front door, and the backend independently verifies its JWT. Private R2 holds source files, extracted text, intake versions and results; D1 holds the opportunity/job index, and Queues runs extraction, model synthesis and matching jobs. The compute container requires a shared service token.
+
+At match time the application reads an allowlisted, consistent Supabase knowledge snapshot with a dedicated read-only database role. It hydrates only a separate loopback `*_analyst_scratch` Postgres database, calls the existing pipeline, attaches provider evidence and snapshot provenance, and rolls back the transaction. It does not sync knowledge or persist `run.*` to Supabase. Uploaded documents remain untrusted evidence; model output is validated against verbatim source spans before analyst confirmation.
+
+Deployment and the live walkthrough are not yet verified: the current branch needs Cloudflare reauthentication, a runtime intake-model configuration and a dedicated read-only Supabase credential. See the application README for operator instructions and the precise verification record.
