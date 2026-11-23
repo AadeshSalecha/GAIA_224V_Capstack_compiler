@@ -271,7 +271,7 @@ ASSUME_W = {"geography": 2.0, "instrument": 2.0, "sector": 1.5, "ticket_usd": 1.
 
 
 # Bonus for evidence volume: each doubling of the provider's recorded deals in the deal's country with a compatible
-# instrument takes this much off its unproven-fit score. Set from the held-out test (docs/09_evaluation.md).
+# instrument takes this much off its unproven-fit score. Chosen on the dev half of the held-out test (docs/evaluation.md).
 DEAL_COUNT_W = 1.6
 
 

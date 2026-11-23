@@ -1,32 +1,28 @@
-# 08 — As built (updated 2026-11-16)
+# 08 — As built (updated 2026-11-19)
 
-What exists after the implementation pass, the web enrichment, the deal-direction correction and the evaluation, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
+What exists now, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
 
 ## How to run
 
-Day to day: `./scripts/run.sh` (starts Docker and the database if needed, then the web app; rebuilds nothing). On a machine without Docker (a cloud session): `./scripts/cloud_setup.sh` installs Postgres, restores `data/db/gaia224v.sql.gz` on 127.0.0.1:5433, installs the Python packages, runs the tests and rebuilds the evaluation copy. The block below is first-time setup.
+Day to day: `./scripts/run.sh` (starts Docker and the database if needed, restores `data/db/gaia224v.sql.gz` on first start, when `pgdata/` is empty, then starts the web app; rebuilds nothing). On a machine without Docker (a cloud session): `./scripts/cloud_setup.sh` installs Postgres, restores `data/db/gaia224v.sql.gz` on 127.0.0.1:5433, installs the Python packages, runs the tests and rebuilds the evaluation copy. The block below is first-time setup on a laptop.
 
 ```bash
-docker compose up -d
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp -n .env.example .env
-.venv/bin/python scripts/export_snapshot.py
-./scripts/build_all.sh
-.venv/bin/python -m uvicorn capstack.app:app --port 8000
+./scripts/run.sh
+./scripts/make_eval_db.sh
 ```
 
 What each line does (kept out of the block so it can be pasted into zsh, which does not treat `#` as a comment):
 
-1. Starts Postgres 16 on `127.0.0.1:5433`.
-2. Creates the Python environment.
-3. Creates `.env` from the template only if there is none (`-n` never overwrites). Fill in `SUPABASE_DB_URL` and `ANTHROPIC_API_KEY`.
-4. Read-only export from Supabase into `data/snapshot/<date>/`. Only needed for a new snapshot.
-5. Rebuilds the local database from the latest snapshot. Only needed after a new snapshot or a curation change.
-6. Starts the web app; open http://localhost:8000. If the data is already loaded, lines 1 and 6 are all you need.
+1. Creates the Python environment.
+2. Creates `.env` from the template only if there is none (`-n` never overwrites). Fill in `ANTHROPIC_API_KEY`, and `SUPABASE_DB_URL` if you will query Supabase.
+3. Starts Postgres 16 on `127.0.0.1:5433`, restores the database from the dump the first time, and starts the web app; open http://localhost:8000.
+4. Builds the evaluation copy `gaia224v_eval` from the main database. Only needed for the benchmark ([evaluation.md](evaluation.md)).
 
-A fresh database needs `db/schema.sql` applied once (`docker exec -i gaia224v-db psql -U gaia -d gaia224v < db/schema.sql`). `build_all.sh` truncates and reloads everything, so it is safe to re-run. It makes no API calls: LLM-extracted clauses are restored from `data/snapshot/<date>/llm_clauses.csv`.
+`./scripts/build_all.sh` rebuilds the local database from the committed snapshot; it is only needed after a curation change or a load-script change. On an empty database, apply `db/schema.sql` once first (`docker exec -i gaia224v-db psql -U gaia -d gaia224v < db/schema.sql`). `build_all.sh` truncates and reloads everything, so it is safe to re-run. It makes no API calls: LLM-extracted clauses are restored from `data/snapshot/<date>/llm_clauses.csv`.
 
-Two inputs are not fetched by `export_snapshot.py` and must be copied into `data/snapshot/<date>/extra/` from the private `GAIA_TARA` repository: `dfi_transactions_tara.csv` (branch `main`, `data/dfi_dashboard/`) and `category_priors.csv`, `regulatory_mandate_map.csv` (branch `claude/charming-pasteur-yr9qor`, `data/enrichment/`).
+The snapshot's `extra/` folder holds the inputs that came from the private `GAIA_TARA` repository rather than from Supabase: `dfi_transactions_tara.csv` (branch `main`, `data/dfi_dashboard/`), `dfi_unified_dataset_2026-07-12.csv` (`data/registry_raw/`), and `category_priors.csv`, `regulatory_mandate_map.csv` (branch `claude/charming-pasteur-yr9qor`, `data/enrichment/`). They are committed with the snapshot; nothing needs copying.
 
 Command line, without the web page:
 
@@ -40,7 +36,8 @@ Command line, without the web page:
 
 | Path | What it does |
 |---|---|
-| `scripts/export_snapshot.py`, `scripts/sb.py` | Read-only export from Supabase. Every connection sets `default_transaction_read_only=on`. Contact and decision-maker columns are never selected. |
+| `scripts/sb.py` | Read-only Supabase query helper (`sb.py "<select ...>"`) for the knowledge layer and the warm tables. Every connection sets `default_transaction_read_only=on`. |
+| `scripts/warm_probe.py` | Smoke test for the warm-intro app's functions in Supabase or a restored copy: calls them in rolled-back transactions and saves only a fingerprint of each result ([warm_unification.md](warm_unification.md)). |
 | `scripts/load_gaia.py` | Scope, review categories, backfill, merges, aliases, new providers, labels, evidence, dossiers, vocabulary. Writes `data/snapshot/<date>/import_log.md`. |
 | `scripts/load_deals.py` | `gaia.deal_history` from dossier transactions and the DFI file, with the date floor and the sanity cap. |
 | `scripts/build_clauses.py` | Clauses from the regulatory map, deal history, GAIA fields and tags; then category priors. |
@@ -50,17 +47,16 @@ Command line, without the web page:
 | `scripts/enrich_web.py` | Web enrichment: Claude Sonnet 5.5 with web search finds published eligibility rules (URL plus verbatim quote) for DFIs, development banks, guarantors and other priority providers; every quote is checked mechanically against the page text, then turned into clauses with the same extraction prompt. Costs API money (about USD 46 for 162 institutions); run by hand. Log: `data/snapshot/<date>/web_enrichment.jsonl`. |
 | `scripts/validations.py` | Keeps human validations across rebuilds in `data/curation/validations.csv`, keyed by what the clause says; `build_all.sh` re-applies them. |
 | `scripts/review_restrictions.py` | Review sheet for the restrictions the solver can check (`make`), and applying a review (`apply`): `wrong` quarantines a clause, `right` validates it when the reviewer is a person (`--no-validate` for an agent's audit, which only records it). Decisions are kept in `data/curation/restriction_decisions.csv` and re-applied on rebuild. |
-| `scripts/cloud_setup.sh`, `scripts/make_eval_db.sh` | Set up a machine without Docker from the database dump; rebuild the evaluation copy. |
+| `scripts/cloud_setup.sh`, `scripts/pg_up.sh`, `scripts/make_eval_db.sh` | Set up a machine without Docker from the database dump; start its Postgres; rebuild the evaluation copy. |
 | `scripts/list_restrictions.py` | Lists every restriction with its evidence for a person to validate; writes `data/private/restrictions_to_validate.csv`. |
-| `scripts/orphan_candidates.py` | Builds the orphan-name list for the check in [01_import.md](01_import.md). |
-| `scripts/make_screenshots.sh` | Saves one run of the example brief and takes the web-page screenshots in `docs/img/` with headless Chrome. Needs the web app running. |
+| `archive/` | One-off scripts that no longer run: the snapshot export, the 2026-11-18 cut-over ([07_sync_back.md](07_sync_back.md)), the deal-direction pass and the orphan check ([archive/README.md](../archive/README.md)). |
 | `capstack/intake.py` | Brief → deal facts (LLM, structured output, every fact needs a span of the brief). |
 | `capstack/shortlist.py` | The SQL pass: eliminate only on validated restrictions, rank the rest. |
 | `capstack/verdict.py` | Z3 MaxSMT per provider and slot: verdict, assumptions, pivotal conditions, ranking. |
 | `capstack/explain.py` | Template rationale for every result; LLM rationale for the top 8 per slot. |
 | `capstack/pipeline.py` | Orchestration, baselines, ablations, CLI. Writes `run.*`. |
 | `capstack/app.py`, `web/index.html` | Local web app. |
-| `eval/` | Evaluation scripts (`prepare_heldout.py`, `heldout.py`, `report_heldout.py`, `restrictions.py`, `consistency.py`, `casestudy.py`, shared helpers in `evaldb.py` and `llm.py`) and `charts.py`, which draws `docs/img/chart_*.png` from the result CSVs. Also the LLM baselines (`baselines.py`: RAG, web search, agent), the offline harness that runs every LLM stage without an API key (`offline.py`, `batch.py`, `sql_ro.py`), the GPT grading hand-off (`gpt_grading.py`) and the coverage analysis (`coverage.py`). Results: `eval/results/`; earlier, non-comparable runs in `eval/results_archive/`; see [09_evaluation.md](09_evaluation.md). Runs against a separate copy of the database (`gaia224v_eval`). |
+| `eval/` | Evaluation scripts (`prepare_heldout.py`, `heldout.py`, `report_heldout.py`, `restrictions.py`, `consistency.py`, `casestudy.py`, shared helpers in `evaldb.py` and `llm.py`) and `charts.py`, which draws `eval/results/img/chart_*.png` from the result CSVs. Also the LLM baselines (`baselines.py`: RAG, web search, agent), the offline harness that runs every LLM stage without an API key (`offline.py`, `batch.py`, `sql_ro.py`), the GPT grading hand-off (`gpt_grading.py`) and the coverage analysis (`coverage.py`). Results: `eval/results/`; see [evaluation.md](evaluation.md). Runs against a separate copy of the database (`gaia224v_eval`). |
 
 ## What is in the database
 
@@ -70,20 +66,21 @@ Command line, without the web page:
 | Focus cohort | 942 |
 | Merged duplicate groups | 93; 82 more ids that GAIA had merged upstream also resolve through `gaia.provider_id_map` |
 | Aliases | 1,156 |
-| Deal history | 1,252 deals from 68 investors: 933 DFI disclosures and 319 dossier deals, after the direction of dossier deals was corrected (`data/curation/deal_direction.csv`); 7 flagged `amount_suspect` |
-| Mandate clauses, current | 31,381: 11,522 imputed category defaults; 19,859 observed |
-| Web-enriched clauses | 1,582 for 382 institutions, of 677 researched (690 from the provider's own site, `stated_mandate`, high confidence; 892 from other sites, `desk_research`, medium) |
+| Deal history | 3,918 deals from 68 investors: 319 dossier deals after the direction of dossier deals was corrected (`data/curation/deal_direction.csv`), and 3,599 DFI disclosures in 26 countries (the six Asian markets, East Africa and the rest of South, South-East and East Asia; [03_deal_history.md](03_deal_history.md)); 12 flagged `amount_suspect` |
+| Mandate clauses, current | 31,735: 11,505 imputed category defaults; 20,230 observed |
+| Web-enriched clauses | 1,804 for 448 institutions, of 677 researched (787 from the provider's own site, `stated_mandate`, high confidence; 1,017 from other sites, `desk_research`, medium) |
 | Providers with at least one observed clause | 4,491 |
-| Restrictions (`only` / `excludes`, observed) | 227: 57 on fields the solver checks, at 40 providers, and 170 free-text exclusions; none validated by a person. 29 are quarantined, 21 of them by the restriction audit (`data/curation/restriction_decisions.csv`) |
+| Restrictions (`only` / `excludes`, observed) | 245: 59 on fields the solver checks, at 42 providers, and 186 free-text exclusions; none validated by a person. 29 are quarantined, 21 of them by the restriction audit (`data/curation/restriction_decisions.csv`) |
+| Research attempts (`kb.extraction_log`) | 1,756: 939 LLM extractions over GAIA text and 817 web-research attempts; 586 kept nothing |
 
-Observed clauses by source: GAIA fields 7,161; GAIA model tags 6,422; desk research (dossier and research text read by the LLM, web pages not on the provider's own site, and a few interview files that are really desk research) 3,363; regulatory rule 1,821; stated mandate (the provider's own website) 690; deal history 292; interviews 75; providers' own decks 35. By extractor: import 14,734; LLM extraction from GAIA text 3,414; web enrichment 1,582; interview subagents 129.
+Observed clauses by source: GAIA fields 7,163; GAIA model tags 6,422; desk research (dossier and research text read by the LLM, web pages not on the provider's own site, and a few interview files that are really desk research) 3,488; regulatory rule 1,821; stated mandate (the provider's own website) 787; deal history 439; interviews 75; providers' own decks 35. By extractor: import 14,883; LLM extraction from GAIA text 3,414; web research 1,804; interview subagents 129.
 
 ## How the verdict works
 
 - A deal has whole-deal facts (country, sectors) and per-slot facts (instrument, ticket, tenor, currency). A fact the brief does not state is unresolved and constrains nothing.
 - **Shortlist (SQL).** A provider is removed only when a restriction that is `only`/`excludes`, `observed` and human-validated contradicts a stated deal fact. Everything else is kept and ranked.
 - **Verdict (Z3).** For the 300 best-ranked providers per slot: restrictions are hard constraints, deal facts are soft, and MaxSMT finds the fewest deal facts that must change. Result: `eligible`; `ineligible` (a validated restriction is violated); or `inconclusive` (only an unvalidated restriction is violated). The violated facts become the pivotal conditions, for example "fits if the geography were within ASEAN+3".
-- **Rank.** Eligible first, then by rank burden, then evidence strength. Burden: each stated deal field costs a weight (geography 2, instrument 2, sector 1.5, ticket 1, tenor 0.5, currency 0.5) times how unproven the fit is (1 for nothing known, 0.85 for a category default, 0.65 / 0.4 / 0.2 for low / medium / high confidence evidence, 0 for a validated clause), minus a deal-count bonus of 1.6 × log2(1 + the provider's recorded deals in the deal's country with a compatible instrument). The field weights are a first guess; the bonus weight was chosen on half of the held-out deals and tested once on the other half ([09_evaluation.md](09_evaluation.md), Test 1b). The bonus favours incumbents; the web page's "Past deals (bonus)" weight can be set to 0.
+- **Rank.** Eligible first, then by rank burden, then evidence strength. Burden: each stated deal field costs a weight (geography 2, instrument 2, sector 1.5, ticket 1, tenor 0.5, currency 0.5) times how unproven the fit is (1 for nothing known, 0.85 for a category default, 0.65 / 0.4 / 0.2 for low / medium / high confidence evidence, 0 for a validated clause), minus a deal-count bonus of 1.6 × log2(1 + the provider's recorded deals in the deal's country with a compatible instrument). The field weights are a first guess; the bonus weight was chosen on half of the held-out deals and tested once on the other half ([evaluation.md](evaluation.md)). The bonus favours incumbents; the web page's "Past deals (bonus)" weight can be set to 0.
 - **Several limits on one field.** When a provider has more than one `only` range on ticket or tenor (for example per product), the SQL pass and the solver both read them as alternatives: the deal has to fit one. The verdict lists this as an assumption.
 - **Free-text exclusions** cannot be checked by the solver. They are listed under "things to check" and never eliminate.
 - Since no restriction is validated yet, no provider can come out `ineligible` today. The web page has a "Mark as validated" button on each restriction; `POST /api/validate` does the same.
@@ -102,7 +99,7 @@ Observed clauses by source: GAIA fields 7,161; GAIA model tags 6,422; desk resea
 | `{"trust_unvalidated": true}` | Unvalidated restrictions eliminate too. |
 | `{"weights": {"tenor_years": 2}}` | Override ranking weights (fields: `geography`, `instrument`, `sector`, `ticket_usd`, `tenor_years`, `currency`, and `deal_count` for the bonus). The web page has a "Ranking weights" panel that does the same and re-ranks in the browser. |
 
-Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a deal without the LLM intake. Every run writes all shortlist survivors to `run.match_result` (`stage = 'shortlist'`) and upgrades the judged ones to `stage = 'verdict'`. The `llm_judge` baseline was run in the evaluation ([09_evaluation.md](09_evaluation.md)).
+Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a deal without the LLM intake. Every run writes all shortlist survivors to `run.match_result` (`stage = 'shortlist'`) and upgrades the judged ones to `stage = 'verdict'`. Engines and baselines are compared in [evaluation.md](evaluation.md).
 
 ## Where the build differs from the plan
 
@@ -114,12 +111,13 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 - **Upstream merges.** Ids that GAIA itself had merged away are also written to `gaia.provider_id_map` (`merge_cause = 'gaia_upstream'`), so old ids in the warm-intro tables will resolve.
 - **Orphan names.** Of the six institutions GAIA's de-duplication may have lost, the owner kept one as a thin provider (MBK Guarantee, `G224-00042`, unverified) and three as aliases on the same bank's other Vietnam branch; two ambiguous Japanese names were left out.
 - **Validations survive rebuilds.** Marking a restriction as validated also writes `data/curation/validations.csv`; `build_all.sh` re-applies it at the end (`scripts/validations.py`).
-- **`kb.extraction_log`** was added to `db/schema.sql`.
+- **`kb.extraction_log`** records every attempt to read mandate facts for a provider, one row per attempt: the LLM extraction over GAIA text and each web-research attempt, including those that found nothing (`n_kept = 0`, `note` = 'nothing found' or 'findings, none usable'). `fields_found` lists the fields an attempt produced clauses for, so "searched for ticket size and found none" is `n_kept` known and `'ticket_usd'` absent. Web attempts are rebuilt from `data/snapshot/<date>/web_enrichment.jsonl` on every rebuild. Check it before researching a provider again.
+- **Build order.** `build_all.sh` loads interviews before deals, because interviews add aliases ("AIIB", "BRAC Bank") that deal-name resolution needs.
 - **A country beats global** on merge, as planned, so some international DFIs carry a `home_market` (BII is filed under Vietnam). This only affects the low-confidence "GAIA files this institution under X" clause.
 
 ## Not verified
 
-- Nothing has been checked against expert shortlists or by a person. The automated evaluation is in [09_evaluation.md](09_evaluation.md); its LLM baselines were run by subagents through an offline harness, and the blind grading by a GPT model is still to be done.
+- Nothing has been checked against expert shortlists or by a person. The automated evaluation is described in [evaluation.md](evaluation.md); in the course run its LLM baselines were answered by subagents through the offline harness.
 - Interview, LLM-extracted and web quotes were checked mechanically (LLM and web quotes must appear in the source or page text; interview quotes were only length-checked). No human has read them. An agent's audit of 60 checkable restrictions found 21 wrong and 19 only partly right, mostly one product's terms recorded as the institution's rule; the wrong ones are quarantined, the partly-right ones are listed in `data/curation/restriction_decisions.csv` for correction, and the 16 found right still need a person's validation.
 - The merge map, the review categories, the new providers and the orphan-name matches are subagent output without human review.
-- The Supabase connection string in `.env` logs in as `postgres`, which can write. The scripts open read-only sessions and run only `SELECT`, but a dedicated read-only role would be safer.
+- The Supabase connection string in `.env` logs in as `postgres`, which can write. `scripts/sb.py` opens read-only sessions, and writes are planned changes ([07_sync_back.md](07_sync_back.md)), but a dedicated read-only role for reads would be safer.

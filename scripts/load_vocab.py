@@ -22,9 +22,15 @@ GEO_COUNTRIES = [  # (name, parent, extra ancestors)
     ("Bangladesh", "geo:south_asia", []), ("Pakistan", "geo:south_asia", []), ("India", "geo:south_asia", []),
     ("Kenya", "geo:east_africa", []), ("Tanzania", "geo:east_africa", []),
     ("Uganda", "geo:east_africa", []), ("Rwanda", "geo:east_africa", []),
+    # Other Asian countries, so deals there (DFI disclosures) count as geography evidence. Not Hyfin markets.
+    ("Malaysia", "geo:asean", []), ("Myanmar", "geo:asean", []), ("Laos", "geo:asean", []),
+    ("Timor-Leste", "geo:asean", []), ("China", "geo:asean_plus_3", []), ("South Korea", "geo:asean_plus_3", []),
+    ("Hong Kong", "geo:asean_plus_3", []), ("Mongolia", "geo:asia", []),
+    ("Sri Lanka", "geo:south_asia", []), ("Nepal", "geo:south_asia", []), ("Bhutan", "geo:south_asia", []),
+    ("Maldives", "geo:south_asia", []), ("Afghanistan", "geo:south_asia", []),
 ]
-# Japan and Singapore are high-income: they sit under Asia but are not emerging markets.
-NOT_EMERGING = {"geo:japan", "geo:singapore"}
+# High-income: they sit under Asia but are not emerging markets.
+NOT_EMERGING = {"geo:japan", "geo:singapore", "geo:south_korea", "geo:hong_kong"}
 
 INSTRUMENTS = [
     ("instr:debt", "Debt", None, None),

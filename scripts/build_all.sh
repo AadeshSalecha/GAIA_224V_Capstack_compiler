@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rebuild the local database from the latest CSV snapshot. Safe to re-run: every step truncates and reloads.
-# Does not touch Supabase. To take a new snapshot first: .venv/bin/python scripts/export_snapshot.py
+# Does not touch Supabase. The snapshot (data/snapshot/2026-11-12/) is committed; the script that exported it is archived.
 set -e
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python

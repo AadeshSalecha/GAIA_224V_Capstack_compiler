@@ -166,14 +166,6 @@ function rerank() {
 fetch("/api/health").then(r => r.json()).then(h => {
   $("#status").textContent = `${h.providers.toLocaleString()} providers, ${h.clauses.toLocaleString()} mandate clauses` + (h.llm ? "" : " (no API key: the brief cannot be read)");
   loadWeights(h.weights);
-  const q = new URLSearchParams(location.search);
-  if (q.get("demo")) fetch("/api/demo").then(r => r.json()).then(j => {      // saved run, for screenshots
-    $("#brief").value = j.brief || ""; data = j; active = +(q.get("slot") || 0); rerank(); render();
-    if (q.get("weights")) document.querySelector("details.weights").open = true;
-    if (q.get("open") != null) { const e = $("#d" + q.get("open")); if (e) e.hidden = false; }
-    if (q.get("results") || q.get("open") != null) document.querySelector("main > .panel").style.display = "none";
-    if (q.get("tip") != null) { const c = document.querySelectorAll(".chip[data-tip]")[+q.get("tip")]; if (c) c.classList.add("tipon"); }
-  });
 }).catch(() => { $("#status").textContent = "Database not reachable"; });
 
 $("#example").onclick = () => { $("#brief").value =

@@ -1,0 +1,21 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  solver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # The solver tests need only Z3: no database, no API key, none of the heavy evaluation packages.
+      - run: pip install z3-solver pytest
+      - run: python -m pytest -q tests
+      - name: Hook scripts parse
+        run: |
+          python -m py_compile .claude/hooks/guard.py
+          bash -n .claude/hooks/session-start.sh scripts/pg_up.sh scripts/cloud_setup.sh
