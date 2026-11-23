@@ -13,7 +13,7 @@ Read this to pick up the work. It says what is true now and what comes next, in 
   - Implemented private document extraction (PDF, DOCX, XLSX, text, ZIP and image OCR), evidence-validated model intake, analyst clarification and confirmation, intake versions, and provider evidence drawers.
   - Uses the existing Pages/Access internal front door. Application state is designed for separate private R2/D1 resources and background Queues; SQL/Z3 runs in a service-authenticated container with a disposable local Postgres database.
   - Live knowledge uses a dedicated SELECT-only connection to Supabase `gaia`/`kb`, a bounded five-minute snapshot cache, recorded provenance, and rollback of all local matching writes. No production database change has been made for this application.
-  - Local verification includes the actual XSolar ZIP extraction and Postgres/Z3 rollback tests. Live deployment, model/Supabase end-to-end verification and the final walkthrough recording remain pending Cloudflare reauthentication and runtime credentials. The public CS224V demo is unchanged.
+  - Local verification includes the actual XSolar ZIP extraction and Postgres/Z3 rollback tests. Cloudflare authentication and the existing Access/Pages gate are verified; private R2, D1 and a paused Queue are provisioned ([verification record](../analyst/VERIFICATION.md)). Live deployment, model/Supabase end-to-end verification and the final walkthrough recording remain pending runtime credentials. The public CS224V demo is unchanged.
 
 - **Database** (`data/db/gaia224v.sql.gz`):
   - 4,668 providers, 4,667 of them capital providers;

@@ -173,9 +173,16 @@ if(mode==='--provision'){
   const queues=await listAll('/queues');
   let queue=queues.find(x=>x.queue_name===r.queue_name);
   if(r.queue_id)requireValue(queue?.queue_id===r.queue_id,'Queue config ID does not match the named app queue.');
-  if(!queue){queue=await api('/queues',{method:'POST',body:{queue_name:r.queue_name,settings:{delivery_paused:true,message_retention_period:86400}}});console.log('Created paused analyst Queue.');}
+  // Queue creation accepts only name/jurisdiction. Configure delivery through
+  // PATCH after creation, while no producer or consumer has been attached.
+  if(!queue){queue=await api('/queues',{method:'POST',body:{queue_name:r.queue_name}});console.log('Created analyst Queue.');}
   r.queue_id=queue.queue_id;
   requireValue(/^[a-f0-9]{32}$/.test(r.queue_id||''),'Queue creation did not return a valid ID.');
+  const beforeConsumers=await api('/queues/'+r.queue_id+'/consumers');
+  requireValue(Array.isArray(beforeConsumers)&&beforeConsumers.length===0,'Provisioning will not change an analyst Queue with an attached consumer. Use --preflight and --deploy for an existing installation.');
+  await api('/queues/'+r.queue_id,{method:'PATCH',body:{settings:{delivery_paused:true,message_retention_period:86400}}});
+  const [pausedQueue,afterConsumers]=await Promise.all([api('/queues/'+r.queue_id),api('/queues/'+r.queue_id+'/consumers')]);
+  requireValue(pausedQueue.queue_name===r.queue_name&&pausedQueue.settings?.delivery_paused===true&&pausedQueue.settings?.message_retention_period===86400&&Array.isArray(afterConsumers)&&afterConsumers.length===0,'Provisioned Queue must be paused, retain messages for one day, and have no consumer before deployment.');
   await fs.writeFile(configPath,JSON.stringify(config,null,2)+'\n',{mode:0o600});
   console.log('Provisioning complete. Resource identifiers saved in the supplied config; no Worker deployment performed.');
   process.exit(0);

@@ -2,6 +2,16 @@
 
 Status: implemented and locally verified on `codex-analyst-workspace`. The new internal application has **not** been deployed or exercised with a real intake-model credential and runtime Supabase connection. The final user walkthrough has **not** been recorded.
 
+Cloudflare authentication is working again. The existing Access/Pages/Worker guards were checked against the live account, and the private application resources below are provisioned. They are empty and are not yet bound to the deployed Worker.
+
+| Resource | Identifier | Verified state |
+|---|---|---|
+| R2 | `gaia-capital-stack-analyst-files` | Public r2.dev access disabled; no custom domains |
+| D1 | `c7c2ec31-6b54-465d-9d16-cd257952920c` (`gaia-capital-stack-analyst-state`) | Current application schema applied successfully |
+| Queue | `545b556a9f674d9482a02a3c0d94fee2` (`gaia-capital-stack-analyst-jobs`) | Delivery paused; 86,400-second retention; no consumer |
+
+The internal Worker still has no runtime secrets or model configuration. Its existing deployment and the public demo have not been replaced.
+
 ## Completed checks
 
 | Check | Result and scope |
@@ -40,8 +50,8 @@ UI previews and their fixture-only verification metadata are outside Git at `/wo
 
 ## Pending release checks
 
-Cloudflare connection reauthentication is required before provisioning the private R2/D1/Queue resources or replacing the internal Worker. The runtime needs a dedicated SELECT-only `SUPABASE_READONLY_DB_URL`, plus an explicit intake model/provider and its required credential or Workers AI binding. Supply secrets through the environment or Worker secret configuration, never chat, a deployment JSON file or Git.
+The runtime needs a dedicated SELECT-only `SUPABASE_READONLY_DB_URL`, plus an explicit intake model/provider and its required credential or Workers AI binding. Supply secrets through the environment or Worker secret configuration, never chat, a deployment JSON file or Git.
 
-After those connections are available, provision and preflight using `deploy.mjs`, push and prepare the immutable private image, deploy only the internal Worker, and verify normal team login and unauthorized access. Run the actual XSolar upload → model synthesis → analyst clarifications → confirmed version → live Supabase match. Inspect one or two actual providers and their evidence, then verify source downloads, refresh/resume and deletion. Record that actual workflow with the recorder, review the resulting MP4, and publish it only to private R2 `help/walkthrough.mp4` behind the same Access gate.
+After those connections are available, adopt the existing resources and preflight using `deploy.mjs`, push and prepare the immutable private image, deploy only the internal Worker, and verify normal team login and unauthorized access. Run the actual XSolar upload → model synthesis → analyst clarifications → confirmed version → live Supabase match. Inspect one or two actual providers and their evidence, then verify source downloads, refresh/resume and deletion. Record that actual workflow with the recorder, review the resulting MP4, and publish it only to private R2 `help/walkthrough.mp4` behind the same Access gate.
 
 Update this record with actual deployment identifiers, the exact model/settings and live verification results when completed. A passing fixture test, prepared recorder or local image is not evidence of deployment or a completed walkthrough.
