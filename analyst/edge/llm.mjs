@@ -34,6 +34,14 @@ function textSetting(value, maxLength = 200) {
     : null;
 }
 
+function providerSecret(env, provider) {
+  const canonical = textSetting(env[SECRET_NAMES[provider]], 20_000);
+  if (canonical) return canonical;
+  return provider === "anthropic"
+    ? textSetting(env.CLAUDE_API_KEY, 20_000)
+    : null;
+}
+
 export function llmStatus(env = {}) {
   const selected = textSetting(env.LLM_PROVIDER)?.toLowerCase();
   const provider = PROVIDERS.has(selected) ? selected : null;
@@ -43,8 +51,12 @@ export function llmStatus(env = {}) {
   if (!model) missing.push("LLM_MODEL");
   if (provider === "workers-ai") {
     if (typeof env.AI?.run !== "function") missing.push("AI binding");
-  } else if (provider && !textSetting(env[SECRET_NAMES[provider]], 20_000)) {
-    missing.push(SECRET_NAMES[provider]);
+  } else if (provider && !providerSecret(env, provider)) {
+    missing.push(
+      provider === "anthropic"
+        ? "ANTHROPIC_API_KEY or CLAUDE_API_KEY"
+        : SECRET_NAMES[provider],
+    );
   }
   return { configured: missing.length === 0, provider, model, missing };
 }
@@ -124,7 +136,7 @@ export function parseModelObject(value) {
 }
 
 // Claude's wire schema subset omits bounds that the Python validator still enforces.
-function anthropicSchema(value) {
+function anthropicSchema(value, propertyName) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
   const bounds = new Set([
     "minimum",
@@ -172,7 +184,7 @@ function anthropicSchema(value) {
       result[key] = Object.fromEntries(
         Object.entries(item).map(([name, child]) => [
           name,
-          anthropicSchema(child),
+          anthropicSchema(child, key === "properties" ? name : undefined),
         ]),
       );
     } else if (schemaArrays.has(key) && Array.isArray(item))
@@ -182,21 +194,94 @@ function anthropicSchema(value) {
   }
   if (hints.length)
     result.description = `${result.description || ""}${result.description ? " " : ""}Validation constraints: ${hints.join(", ")}.`;
+  // IntakeField.value is Any in Pydantic. Anthropic's grammar requires an
+  // explicit type, and these are the only field values the intake accepts.
+  if (
+    propertyName === "value" &&
+    !["type", "$ref", "anyOf", "oneOf", "allOf", "enum", "const"].some((key) =>
+      Object.hasOwn(result, key),
+    )
+  ) {
+    result.anyOf = [
+      { type: "string" },
+      { type: "number" },
+      { type: "array", items: { type: "string" } },
+      { type: "null" },
+    ];
+  }
+  // The full intake schema exceeds Anthropic's optional-property budget.
+  // Require wire keys (nullable/default values remain valid) without changing
+  // the original Python schema or its authoritative semantic validation.
+  if (result.type === "object" && result.properties) {
+    result.required = Object.keys(result.properties);
+    result.additionalProperties = false;
+  }
   return result;
 }
 
+function compactAnthropicIntake(schema) {
+  const definitions = schema.$defs;
+  if (
+    schema.title !== "Intake" ||
+    !definitions?.IntakeField ||
+    !definitions?.Evidence ||
+    !["fields", "questions", "conflicts", "warnings"].every(
+      (key) => schema.properties?.[key],
+    )
+  )
+    return null;
+  const object = (properties) => ({
+    type: "object",
+    properties,
+    required: Object.keys(properties),
+    additionalProperties: false,
+  });
+  const array = (items) => ({ type: "array", items });
+  const string = { type: "string" };
+  const evidence = object({
+    document_id: string,
+    page: { type: "integer" },
+    quote: string,
+  });
+  return object({
+    fields: array(
+      object({
+        path: string,
+        value: anthropicSchema(
+          definitions.IntakeField.properties.value,
+          "value",
+        ),
+        evidence: array(evidence),
+      }),
+    ),
+    questions: array(object({ path: string, question: string })),
+    conflicts: array(
+      object({ path: string, description: string, evidence: array(evidence) }),
+    ),
+    warnings: array(string),
+  });
+}
+
+const ANTHROPIC_INTAKE_WIRE_INSTRUCTIONS =
+  "For this native structured-output request, the wire projection is authoritative: return ONLY fields, questions, conflicts and warnings. The full required_output_schema in the context describes the server-validated final intake; do not emit its derived summary, deal or question_batch on the wire. Each field has path, value and evidence; each document citation has document_id, the actual integer page/logical-block number, and a VERBATIM quote. Use null for unknown field values and empty evidence arrays when unsupported. Put every cross-source disagreement in conflicts with its citations. Questions have path and question; conflicts have path, description and evidence. Keep every substantive grounding, unknown-state, source-instruction, financing-slot identity and analyst-confirmation rule from the preceding instructions. The server independently checks quotes and vocabulary, applies explicit analyst confirmations, and reconstructs labels, states, confidence, provenance, the deal, summary, question IDs and question_batch. Omitted derived metadata is never permission to invent a fact.";
+
 function providerBody(provider, model, messages, schema, maxOutputTokens) {
   if (provider === "anthropic") {
+    const compact = compactAnthropicIntake(schema);
     return {
       model,
       max_tokens: maxOutputTokens,
       system: messages
         .filter((m) => m.role === "system")
         .map((m) => m.content)
+        .concat(compact ? [ANTHROPIC_INTAKE_WIRE_INSTRUCTIONS] : [])
         .join("\n\n"),
       messages: messages.filter((m) => m.role !== "system"),
       output_config: {
-        format: { type: "json_schema", schema: anthropicSchema(schema) },
+        format: {
+          type: "json_schema",
+          schema: compact || anthropicSchema(schema),
+        },
       },
     };
   }
@@ -264,6 +349,49 @@ async function responseJson(response) {
       "The model service returned an unreadable response.",
     );
   }
+}
+
+async function safeProviderClassification(response) {
+  let detail;
+  try {
+    const body = await responseJson(response);
+    detail = body?.error?.message;
+  } catch {
+    return null;
+  }
+  if (typeof detail !== "string") return null;
+  // Inspect bounded provider text only in memory. Never return it, its body,
+  // headers, or interpolated fragments to the application or logs.
+  detail = detail.slice(0, 20_000);
+  const categories = [
+    [
+      /\b(?:credits?|balance|billing|spend(?:ing)?[ _-]?limit|insufficient[ _-]funds)\b/i,
+      "LLM_CREDITS_REQUIRED",
+      "The model account has insufficient credits or has reached a billing limit. Add credits or adjust its spending limit, then retry.",
+    ],
+    [
+      /\b(?:schemas?|output_config|structured(?:[ _-]outputs?)?|compiled[ _-]grammar|strict[ _-]tools)\b/i,
+      "LLM_SCHEMA_REJECTED",
+      "The model provider rejected the intake response schema. Check structured-output support and the schema configuration.",
+    ],
+    [
+      /\b(?:context(?:[ _-](?:length|window))?|token[ _-](?:length|limit)|too[ _-]many[ _-]tokens|max_tokens)\b|(?:tokens?|prompt).{0,40}(?:exceed|too[ _-](?:long|large)|maximum|limit)/i,
+      "LLM_CONTEXT_TOO_LARGE",
+      "The model provider rejected the request's context or token length. Use fewer documents or a model with a larger supported context.",
+    ],
+    [
+      /\b(?:invalid|unknown|unsupported|unavailable)[ _-]model\b|\bmodel\b.{0,120}\b(?:invalid|unknown|unsupported|unavailable|not[ _-](?:found|available)|does not exist)\b/i,
+      "LLM_MODEL_UNAVAILABLE",
+      "The selected model is unavailable for this provider or account. Check the configured model ID and access.",
+    ],
+  ];
+  for (const [pattern, code, message] of categories) {
+    if (pattern.test(detail)) return { code, message };
+  }
+  if (response.status === 404 && /\bmodel\b/i.test(detail)) {
+    return { code: "LLM_MODEL_UNAVAILABLE", message: categories[3][2] };
+  }
+  return null;
 }
 
 function responseObject(provider, body) {
@@ -429,7 +557,7 @@ export async function callLlm(
     } else {
       const signal = AbortSignal.timeout(timeoutMs);
       try {
-        const secret = textSetting(env[SECRET_NAMES[config.provider]], 20_000);
+        const secret = providerSecret(env, config.provider);
         const headers = { "Content-Type": "application/json" };
         if (config.provider === "anthropic") {
           headers["x-api-key"] = secret;
@@ -439,17 +567,32 @@ export async function callLlm(
           method: "POST",
           headers,
           body: JSON.stringify(body),
-          redirect: "error",
+          redirect: "manual",
           signal,
         });
-        if (!response.ok) {
+        if (response.status >= 300 && response.status < 400) {
           await response.body?.cancel();
+          throw new LlmError(
+            "LLM_PROVIDER_REDIRECT",
+            "The model service returned a redirect, which is not allowed. Check the provider configuration.",
+            { status: response.status },
+          );
+        }
+        if (!response.ok) {
+          const authenticationFailure =
+            response.status === 401 || response.status === 403;
+          if (authenticationFailure) await response.body?.cancel();
+          const classified = authenticationFailure
+            ? null
+            : await safeProviderClassification(response);
+          if (classified)
+            throw new LlmError(classified.code, classified.message, {
+              status: response.status,
+            });
           const retryable = response.status === 429 || response.status >= 500;
           throw new LlmError(
-            response.status === 401 || response.status === 403
-              ? "LLM_AUTH_FAILED"
-              : "LLM_PROVIDER_ERROR",
-            response.status === 401 || response.status === 403
+            authenticationFailure ? "LLM_AUTH_FAILED" : "LLM_PROVIDER_ERROR",
+            authenticationFailure
               ? "The model credential was rejected. Update the internal backend credential."
               : `The model service returned HTTP ${response.status}. Check the selected model and provider configuration.`,
             { status: response.status, retryable },

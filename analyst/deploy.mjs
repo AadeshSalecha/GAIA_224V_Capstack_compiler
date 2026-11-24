@@ -34,7 +34,11 @@ const EXPECTED={
   pages:'gaia-capital-stack',
   policies:['ca60c625-1e9b-47d8-9a44-ae318d89e996','6bd4fc58-d921-482b-80fd-3717e02db443'],
 };
-const MODEL_SECRETS={anthropic:'ANTHROPIC_API_KEY',openai:'OPENAI_API_KEY',openrouter:'OPENROUTER_API_KEY'};
+// Names are ordered exactly as the runtime resolves them. Existing secrets are
+// discovered by name only; the API never reveals their values. Plain-text DB
+// variables do not satisfy this check and must first be migrated to a secret.
+const DB_SECRETS=['SUPABASE_READONLY_DB_URL','SUPABASE_DB_URL'];
+const MODEL_SECRETS={anthropic:['ANTHROPIC_API_KEY','CLAUDE_API_KEY'],openai:['OPENAI_API_KEY'],openrouter:['OPENROUTER_API_KEY']};
 // Delivery retries also cover a crashed consumer's still-live D1 lease. They
 // must not exhaust before that lease expires. Actual processing attempts are
 // capped separately by the application; retries do not multiply model calls.
@@ -145,14 +149,19 @@ function safeDbUrl(value){
 async function credentials(){
   const listed=await api('/workers/scripts/'+EXPECTED.worker+'/secrets');
   requireValue(Array.isArray(listed),'Unexpected Worker secret listing.');
-  const existing=new Set(listed.map(x=>x.name)),needed=['SUPABASE_READONLY_DB_URL'];
-  if(MODEL_SECRETS[config.llm.provider])needed.push(MODEL_SECRETS[config.llm.provider]);
+  const existing=new Set(listed.filter(x=>x.type==='secret_text').map(x=>x.name));
   const set={};
-  for(const name of needed){const value=process.env[name];if(value){requireValue(value.length>=8&&value.length<20000,'Invalid runtime credential length.');if(name==='SUPABASE_READONLY_DB_URL')safeDbUrl(value);set[name]=value;}else requireValue(existing.has(name),'Set '+name+' as a Worker secret or process environment variable before deployment.');}
+  for(const names of credentialGroups()){
+    const name=names.find(candidate=>process.env[candidate]||existing.has(candidate));
+    requireValue(name,'Set '+names.join(' or ')+' as a Worker secret or process environment variable before deployment.');
+    const value=process.env[name];
+    if(value){requireValue(value.length>=8&&value.length<20000,'Invalid runtime credential length.');if(DB_SECRETS.includes(name))safeDbUrl(value);set[name]=value;}
+  }
   if(process.env.COMPUTE_SHARED_TOKEN){requireValue(process.env.COMPUTE_SHARED_TOKEN.length>=32,'COMPUTE_SHARED_TOKEN must contain at least 32 characters.');set.COMPUTE_SHARED_TOKEN=process.env.COMPUTE_SHARED_TOKEN;}
   else if(!existing.has('COMPUTE_SHARED_TOKEN'))set.COMPUTE_SHARED_TOKEN=randomBytes(32).toString('hex');
   return set;
 }
+function credentialGroups(){return [DB_SECRETS,...(MODEL_SECRETS[config.llm.provider]?[MODEL_SECRETS[config.llm.provider]]:[])];}
 
 await frontDoor();
 if(mode==='--provision'){
@@ -231,7 +240,7 @@ await api('/queues/'+r.queue_id,{method:'PATCH',body:{settings:{delivery_paused:
 const finalSettings=await frontDoor();await resources({deployed:true});
 for(const binding of bindings){const actual=finalSettings.bindings?.find(x=>x.name===binding.name);requireValue(actual&&actual.type===binding.type,'A deployed binding is missing or has the wrong type.');}
 const finalSecrets=await api('/workers/scripts/'+EXPECTED.worker+'/secrets');
-for(const name of ['SUPABASE_READONLY_DB_URL','COMPUTE_SHARED_TOKEN',...(MODEL_SECRETS[config.llm.provider]?[MODEL_SECRETS[config.llm.provider]]:[])])requireValue(finalSecrets.some(x=>x.name===name),'A required runtime secret was not retained by the upload.');
+for(const names of [...credentialGroups(),['COMPUTE_SHARED_TOKEN']])requireValue(finalSecrets.some(x=>x.type==='secret_text'&&names.includes(x.name)),'A required runtime secret was not retained by the upload.');
 console.log(JSON.stringify({deployed:true,worker:EXPECTED.worker,deployment_id:uploaded.deployment_id,url:'https://'+EXPECTED.hostname+'/',image:config.image,model:config.llm,workers_dev:false,previews:false,retention_cron_utc:CRON,queue:QUEUE_SETTINGS,walkthrough:'https://'+EXPECTED.hostname+'/help/walkthrough',next:'Run authenticated live end-to-end verification and publish its private video before marking the rollout verified.'},null,2));
 
 // Worker push consumers do not accept visibility_timeout_ms (that setting is

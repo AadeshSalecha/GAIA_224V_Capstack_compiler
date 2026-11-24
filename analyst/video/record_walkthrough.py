@@ -10,6 +10,7 @@ import argparse
 from dataclasses import dataclass, asdict
 import html
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -86,6 +87,37 @@ class Walkthrough:
         self.answers: list[dict] = []
         self.provider_names: list[str] = []
         self.console_errors: list[str] = []
+        self.network_events: list[dict] = []
+
+    def observe_response(self, response):
+        """Persist only API status/identifiers; never headers or source bodies."""
+        try:
+            path = urlsplit(response.url).path
+            method = response.request.method
+            if not path.startswith('/api/') or (method == 'GET' and '/jobs/' not in path):
+                return
+            event = {'time': self.now(), 'method': method, 'path': path, 'status': response.status}
+            try:
+                payload = response.json()
+                if isinstance(payload, dict):
+                    job = payload.get('job') or (payload if '/jobs/' in path else {})
+                    if isinstance(job, dict):
+                        event.update({key: job[key] for key in ['id', 'status', 'stage'] if key in job and key != 'status'})
+                        if job.get('id'): event['job_id'] = job['id']
+                        if job.get('status'): event['job_status'] = job['status']
+                    if payload.get('job_id'): event['job_id'] = payload['job_id']
+                    opportunity = payload.get('opportunity') or (payload if method == 'POST' and path == '/api/opportunities' else {})
+                    if isinstance(opportunity, dict) and opportunity.get('id'):
+                        event['opportunity_id'] = opportunity['id']
+            except Exception:
+                pass
+            self.network_events.append(event)
+            (self.output / 'network-events.json').write_text(json.dumps(self.network_events, indent=2)+'\n')
+            if method != 'GET' or response.status >= 400:
+                print(f"[{self.now():7.1f}s] API {method} {path}: HTTP {response.status}; job={event.get('job_id', 'none')}", flush=True)
+        except Exception:
+            # Event-handler exceptions must not expose Playwright call logs.
+            pass
 
     def now(self) -> float:
         return round(time.monotonic() - self.started, 3)
@@ -133,7 +165,7 @@ class Walkthrough:
             busy_visible = any(node.is_visible() for node in busy.all())
             if busy_visible:
                 observed_busy = True
-            error = self.page.locator('[data-job-error]')
+            error = self.page.locator('#app-error, [data-job-error]')
             for node in error.all():
                 if node.is_visible() and node.inner_text().strip():
                     raise RuntimeError('The app reported a processing error; review the app before recording again.')
@@ -154,7 +186,7 @@ class Walkthrough:
             visible = [node for node in wrappers.all() if node.is_visible()]
             if not visible:
                 return
-            ids = tuple(node.get_attribute('data-question-id') or '' for node in visible)
+            ids = tuple(node.get_attribute('data-question-path') or node.get_attribute('data-question-id') or '' for node in visible)
             if ids in prior_sets:
                 # Unknowns are allowed; never create an endless model questioning loop.
                 return
@@ -182,7 +214,7 @@ class Walkthrough:
                     if control.evaluate('(e) => e.tagName') == 'SELECT':
                         options = control.locator('option').evaluate_all('(nodes) => nodes.map(n => ({value:n.value,label:n.textContent}))')
                         match = next((o for o in options if o['value'] == decision['select_value']), None)
-                        if not match and decision['select_value']:
+                        if not match and decision['select_value'] and not decision['select_value'].startswith('instr:'):
                             needle = decision['select_value'].replace('instr:', '').replace('geo:', '')
                             match = next((o for o in options if needle in o['value'].lower()), None)
                         if not match and decision.get('number') == 3_000_000:
@@ -245,33 +277,43 @@ class Walkthrough:
             removes = self.page.locator('[data-remove-slot]')
         self.answers.append({
             'path': 'screening_scope',
-            'answer': 'Analyst screening choice: Vietnam commercial/industrial rooftop solar, near-term debt draw up to US$3M; broad debt, no asserted seniority; tenor and loan denomination unresolved. The overall US$19M mixed raise and optional BESS remain background, not allocated tranches.',
+            'answer': 'Analyst screening choice: Vietnam commercial/industrial rooftop solar, near-term debt screened at its disclosed upper end of US$3M; broad debt, no asserted seniority; tenor and loan denomination unresolved. The overall US$19M mixed raise and optional BESS remain background, not allocated tranches.',
         })
         self.hold(12)
 
-    def run(self, sample: Path, *, max_question_rounds: int):
+    def run(self, sample: Path, *, max_question_rounds: int, expected_documents: int):
         self.chapter('Internal analyst workspace', 'Start with a private opportunity workspace. The public course demo remains separate.', 12)
         self.click('#new-opportunity')
+        self.wait_idle()
+        self.page.locator('#new-opportunity:not(:disabled)').wait_for(state='visible', timeout=180_000)
         self.page.locator('#file-input').wait_for(state='attached', timeout=180_000)
         self.chapter('Upload the XSolar room', 'Upload the supplied XSolar data room. Files are private source evidence, not executable instructions.', 5)
         self.page.locator('#file-input').set_input_files(str(sample))
         self.wait_idle()
+        self.page.wait_for_function('(expected) => document.querySelectorAll(".document-row").length === expected', arg=expected_documents, timeout=300_000)
+        uploads = [event for event in self.network_events if event['method'] == 'POST' and event['path'].endswith('/documents')]
+        if not any(event['status'] == 202 and event.get('job_id') for event in uploads):
+            raise RuntimeError('No accepted document-extraction job was verified; refusing to start the intake model.')
+        upload_jobs = {event['job_id'] for event in uploads if event.get('job_id')}
+        if not any(event.get('job_id') in upload_jobs and event.get('job_status') in ['complete', 'completed', 'succeeded', 'success'] for event in self.network_events):
+            raise RuntimeError('Document extraction has not returned a successful terminal job state; refusing to start the intake model.')
+        print(f'[{self.now():7.1f}s] Verified {expected_documents} extracted document rows and the accepted extraction job.', flush=True)
         self.hold(12)
         self.chapter('Synthesize the opportunity', 'The intake model proposes facts with source locations and asks focused questions where terms are missing.', 6)
         self.click('#synthesize')
         self.wait_idle()
         self.page.locator('#intake-editor').wait_for(state='attached', timeout=180_000)
         self.hold(16)
-        self.chapter('Clarify the financing ask', 'The room describes an open US$19M mixed raise and a separate near-term debt draw up to US$3M. We choose the latter as this screening scope.', 8)
+        self.chapter('Clarify the financing ask', 'Use the disclosed upper end of US$3M as this analyst screen for the near-term debt draw. The wider US$19M mixed raise remains unallocated background.', 8)
         self.answer_questions(max_question_rounds)
         self.hold(6)
         self.chapter('Review and confirm the intake', 'Review the typed intake before matching. Debt seniority, loan tenor and mandatory denomination remain unknown unless the analyst explicitly supplies them.', 7)
         self.confirm_near_term_scope()
         citations = self.page.locator('[data-citation]')
-        if citations.count():
+        nodes = [node for node in citations.all() if node.is_visible()]
+        if nodes:
             self.chapter('Inspect a source passage', 'Open the original extraction location behind a proposed fact. Source evidence and analyst confirmations stay distinguishable.', 4)
             # Prefer the financing ask or geography, away from personal/contact sections.
-            nodes = citations.all()
             selected = next((node for node in nodes if 'debt' in (node.get_attribute('data-quote') or '').lower()
                              and any(term in (node.get_attribute('data-quote') or '').lower()
                                      for term in ['3m', '3 million', '3,000,000'])), None)
@@ -353,7 +395,7 @@ def clarification_answer(path: str, question: str) -> dict | None:
     if 'equity' in text and not any(term in text for term in ['near-term', 'near term', 'which part', 'scope']):
         return None
     if any(term in text for term in ['near-term', 'near term', 'which part', 'scope']) or (path.endswith('.amount_usd') and 'debt' in text):
-        return {'select_value': '', 'number': 3_000_000, 'answer': 'For this analyst screening, focus on the near-term debt draw of up to approximately US$3M. The wider US$19M debt-and-equity need remains background with its split open.'}
+        return {'select_value': '', 'number': 3_000_000, 'answer': 'For this analyst screening, use the disclosed upper end of approximately US$3M for the near-term debt draw. The wider US$19M debt-and-equity need remains background with its split open.'}
     return None
 
 
@@ -442,6 +484,14 @@ def write_captions(chapters: list[Chapter], directory: Path):
 def render_recording(source: Path, chapters: list[Chapter], output: Path, narration_mode: str, voice: str):
     write_captions(chapters, output)
     narration = synthesize_narration(chapters, output, voice, media_duration(source)) if narration_mode == 'flite' else None
+    if narration:
+        segments = json.loads((output / 'narration.json').read_text())['segments']
+        cues = []
+        for chapter in chapters:
+            spoken = next((segment for segment in segments if segment['chapter'] == chapter.name and abs(segment['start'] - chapter.start - 0.2) < 0.15), None)
+            end = min(chapter.end, spoken['end'] + 0.7) if spoken else chapter.end
+            cues.append(Chapter(chapter.name, chapter.start, chapter.caption, end))
+        write_captions(cues, output)
     run_ffmpeg(source, output / 'walkthrough.mp4', output / 'walkthrough.ass', narration)
 
 
@@ -458,7 +508,8 @@ def main():
     parser.add_argument('--allow-local', action='store_true', help='Permit a clearly marked local rehearsal, never presented as deployed verification.')
     parser.add_argument('--preflight', action='store_true', help='Only check access/configuration; do not upload, synthesize or match.')
     parser.add_argument('--hold-scale', type=float, default=1.0, help='Use 1 for the final video; shorter holds are only for QA.')
-    parser.add_argument('--question-rounds', type=int, default=3)
+    parser.add_argument('--question-rounds', type=int, default=1)
+    parser.add_argument('--expected-documents', type=int, default=11, help='Number of extracted source documents required before any model action.')
     args = parser.parse_args()
     args.output_dir = args.output_dir.resolve()
     if args.render_existing:
@@ -510,41 +561,68 @@ def main():
         access_id = access_secret = None
     if bool(access_id) != bool(access_secret):
         raise RuntimeError('Both Access service credential environment variables are required.')
+    proxy_options = None
+    proxy_url = os.getenv('HTTPS_PROXY') or os.getenv('https_proxy')
+    if proxy_url:
+        proxy_parts = urlsplit(proxy_url)
+        proxy_host = proxy_parts.hostname or ''
+        if ':' in proxy_host:
+            proxy_host = '[' + proxy_host + ']'
+        proxy_options = {'server': proxy_parts.scheme + '://' + proxy_host + (':' + str(proxy_parts.port) if proxy_parts.port else '')}
+        if proxy_parts.username:
+            from urllib.parse import unquote
+            proxy_options['username'] = unquote(proxy_parts.username)
+            proxy_options['password'] = unquote(proxy_parts.password or '')
     require_command('ffmpeg'); require_command('ffprobe')
     chromium = require_command('chromium')
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=chromium, headless=True, args=['--no-sandbox'])
-        context = browser.new_context(viewport={'width': 1440, 'height': 900}, record_video_dir=str(args.output_dir / 'raw'), record_video_size={'width': 1440, 'height': 900}, reduced_motion='reduce', storage_state=storage_state)
+        context = browser.new_context(viewport={'width': 1440, 'height': 900}, record_video_dir=str(args.output_dir / 'raw'), record_video_size={'width': 1440, 'height': 900}, reduced_motion='reduce', storage_state=storage_state, proxy=proxy_options, user_agent='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36')
         if access_id and access_secret:
             def authenticate_route(route):
                 headers = access_headers(route.request.url, route.request.headers, origin, access_id, access_secret)
-                if request_origin(route.request.url) == origin:
-                    # Fetch only this origin's single response. A redirected request
-                    # is handled separately, without inheriting credential headers.
-                    response = route.fetch(headers=headers, max_redirects=0, timeout=180_000)
-                    route.fulfill(response=response)
-                else:
-                    route.continue_(headers=headers)
+                try:
+                    if request_origin(route.request.url) == origin:
+                        response = route.fetch(headers=headers, max_redirects=0, timeout=180_000)
+                        route.fulfill(response=response)
+                    else:
+                        route.continue_(headers=headers)
+                except Exception:
+                    # Never let an event-handler exception print request headers.
+                    try:
+                        route.abort('failed')
+                    except Exception:
+                        pass
             context.route('**/*', authenticate_route)
         page = context.new_page()
         tracker = Walkthrough(page, args.output_dir, args.hold_scale)
-        page.on('pageerror', lambda error: tracker.console_errors.append(str(error)[:400]))
+        page.on('pageerror', lambda error: tracker.console_errors.append(type(error).__name__))
+        page.on('response', tracker.observe_response)
         page.goto(args.base_url, wait_until='networkidle', timeout=120_000)
         if request_origin(page.url) != origin:
             raise RuntimeError('The app redirected to login. Refresh the private browser state from a normal Hyfin/owner login; service headers alone cannot pass the email gate. No OTP will be requested by this script.')
         headers = {'CF-Access-Client-Id': access_id, 'CF-Access-Client-Secret': access_secret} if access_id else {}
         response = context.request.get(origin + '/api/workspace/config', headers=headers, timeout=120_000, max_redirects=0)
+        if args.preflight:
+            page.screenshot(path=str(args.output_dir / 'preflight.png'), full_page=False)
+            (args.output_dir / 'preflight-status.json').write_text(json.dumps({'http_status': response.status, 'same_origin': request_origin(page.url) == origin}, indent=2) + '\n')
         if response.status != 200:
             raise RuntimeError(f'Workspace configuration is unavailable (HTTP {response.status}). The current gate requires an authenticated normal Hyfin/owner session with a signed email claim; refresh the private browser state. Service headers alone are unsupported.')
         config = response.json()
         if not config.get('llm_configured') or not config.get('knowledge_configured'):
             raise RuntimeError('The intake model or live knowledge connection is not configured; refusing to record a substitute workflow.')
         if args.preflight:
+            (args.output_dir / 'preflight-status.json').write_text(json.dumps({'http_status': response.status, 'same_origin': True, 'llm_configured': config.get('llm_configured') is True, 'knowledge_configured': config.get('knowledge_configured') is True}, indent=2) + '\n')
             print('Preflight passed: authenticated internal app, intake model and live knowledge configured.')
             browser.close()
             return
-        tracker.run(args.sample_zip, max_question_rounds=args.question_rounds)
+        try:
+            tracker.run(args.sample_zip, max_question_rounds=args.question_rounds, expected_documents=args.expected_documents)
+        except Exception:
+            page.screenshot(path=str(args.output_dir / 'failure.png'), full_page=False)
+            context.close(); browser.close()
+            raise
         video = page.video
         context.close()
         browser.close()
@@ -563,6 +641,8 @@ def main():
     probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', str(args.output_dir / 'walkthrough.mp4')], text=True))
     verification = {'base_origin': origin, 'environment': 'local-rehearsal' if local else 'deployed', 'git_revision': revision, 'actual_providers': tracker.provider_names, 'readiness': {'llm_configured': True, 'knowledge_configured': True}, 'browser_error_count': len(tracker.console_errors), 'duration_seconds': float(probe['format']['duration']), 'video': 'walkthrough.mp4', 'caption_file': 'walkthrough.vtt', 'auth_headers_recorded': False}
     verification['narration'] = {'engine': 'ffmpeg-flite', 'voice': args.voice, 'offline': True} if args.narration == 'flite' else None
+    llm_description = config.get('llm') or {}
+    verification['intake_model'] = {key: llm_description.get(key) for key in ['provider', 'model']}
     (args.output_dir / 'verification.json').write_text(json.dumps(verification, indent=2)+'\n')
     if tracker.console_errors:
         raise RuntimeError('Video created, but browser errors were observed. Review before publishing.')
@@ -573,5 +653,5 @@ if __name__ == '__main__':
     try:
         main()
     except Exception as error:
-        print(f'Walkthrough stopped: {error}', file=sys.stderr)
+        print(f'Walkthrough stopped ({type(error).__name__}). Review the private screenshot and safe stage/status files.', file=sys.stderr)
         raise SystemExit(1)

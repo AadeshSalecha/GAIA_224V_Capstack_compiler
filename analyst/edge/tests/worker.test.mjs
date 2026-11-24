@@ -495,3 +495,109 @@ test("required compute authentication cannot start a container without its servi
   );
   assert.equal(starts, 0);
 });
+
+test("container maps the database alias to the canonical server-only environment with canonical precedence", async () => {
+  for (const [credentials, expected] of [
+    [
+      {
+        SUPABASE_DB_URL:
+          "postgresql://readonly:alias-example@db.invalid/postgres",
+      },
+      "postgresql://readonly:alias-example@db.invalid/postgres",
+    ],
+    [
+      {
+        SUPABASE_READONLY_DB_URL:
+          "postgresql://readonly:canonical-example@db.invalid/postgres",
+      },
+      "postgresql://readonly:canonical-example@db.invalid/postgres",
+    ],
+    [
+      {
+        SUPABASE_READONLY_DB_URL:
+          "postgresql://readonly:canonical-example@db.invalid/postgres",
+        SUPABASE_DB_URL:
+          "postgresql://readonly:alias-example@db.invalid/postgres",
+      },
+      "postgresql://readonly:canonical-example@db.invalid/postgres",
+    ],
+  ]) {
+    let started;
+    const container = {
+      running: false,
+      images: { base: "test-image" },
+      async start(options) {
+        started = options;
+        this.running = true;
+      },
+      async setInactivityTimeout() {},
+      monitor() {
+        return new Promise(() => {});
+      },
+      getTcpPort() {
+        return {
+          async fetch() {
+            return Response.json({ ready: true });
+          },
+        };
+      },
+    };
+    const ctx = {
+      container,
+      waitUntil() {},
+      blockConcurrencyWhile(run) {
+        return run();
+      },
+    };
+    const bridge = new edge.InternalContainer(ctx, {
+      ...credentials,
+      COMPUTE_SHARED_TOKEN: "service-example",
+      ANALYST_REQUIRE_COMPUTE_AUTH: "1",
+      LOCAL_SCRATCH_DB_URL: "postgresql://scratch/local_analyst_scratch",
+      CLAUDE_API_KEY: "model-alias-example",
+      ANTHROPIC_API_KEY: "model-canonical-example",
+      OTHER_SETTING: "not-container-config",
+    });
+    await bridge.ready();
+    assert.equal(started.env.SUPABASE_READONLY_DB_URL, expected);
+    assert.equal(started.env.SUPABASE_DB_URL, undefined);
+    assert.equal(started.env.CLAUDE_API_KEY, undefined);
+    assert.equal(started.env.ANTHROPIC_API_KEY, undefined);
+    assert.equal(started.env.OTHER_SETTING, undefined);
+    assert.equal(started.env.COMPUTE_SHARED_TOKEN, "service-example");
+    assert.equal(started.env.ANALYST_REQUIRE_COMPUTE_AUTH, "1");
+    assert.equal(
+      started.env.LOCAL_SCRATCH_DB_URL,
+      "postgresql://scratch/local_analyst_scratch",
+    );
+  }
+});
+
+test("full walkthrough requests remain HTTP200 even when native R2 includes full-object range metadata", async () => {
+  const env = makeEnv();
+  await env.ANALYST_FILES.put("help/walkthrough.mp4", "0123456789");
+  const originalGet = env.ANALYST_FILES.get.bind(env.ANALYST_FILES);
+  const optionsSeen = [];
+  env.ANALYST_FILES.get = async (key, options) => {
+    optionsSeen.push(options);
+    const object = await originalGet(key, options);
+    if (object && !options?.range)
+      object.range = { offset: 0, length: object.size };
+    return object;
+  };
+  const full = await handler(request("/api/walkthrough/video"), env);
+  assert.equal(full.status, 200);
+  assert.equal(full.headers.get("Content-Length"), "10");
+  assert.equal(full.headers.get("Content-Range"), null);
+  assert.equal(await full.text(), "0123456789");
+  assert.equal(optionsSeen[0], undefined);
+  const partial = await handler(
+    request("/api/walkthrough/video", undefined, "GET", { Range: "bytes=2-5" }),
+    env,
+  );
+  assert.equal(partial.status, 206);
+  assert.equal(partial.headers.get("Content-Range"), "bytes 2-5/10");
+  assert.equal(partial.headers.get("Content-Length"), "4");
+  assert.equal(await partial.text(), "2345");
+  assert.equal(optionsSeen[1].range.get("Range"), "bytes=2-5");
+});

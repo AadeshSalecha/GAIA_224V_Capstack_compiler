@@ -8,7 +8,7 @@ Synthesize the opportunity
 The intake model summarizes the opportunity and proposes a financing structure. It can ask focused questions, but it does not decide a provider's mandate. Every proposed fact still needs a source passage or an explicit analyst confirmation.
 
 Clarify the financing scope
-The summary describes an overall need of about nineteen million US dollars across debt and equity, with the amounts open. It separately prioritizes a near-term debt draw of up to about three million dollars. For this screen I am choosing that near-term facility. I am not inventing a split of the full raise.
+The summary describes an overall need of about nineteen million US dollars across debt and equity, with the amounts open. It separately prioritizes a near-term debt draw of up to about three million dollars. For this screen I choose that disclosed upper end as the analyst's screening amount. I am not inventing a split of the full raise.
 
 Keep unknown terms visible
 The source says debt, without specifying seniority. It also does not settle the proposed debt tenor or its required denomination. Those fields can remain unknown. A customer contract term is not automatically a borrowing tenor, and reporting a summary in dollars does not by itself commit a loan currency.

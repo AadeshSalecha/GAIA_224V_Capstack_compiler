@@ -1,6 +1,8 @@
 # GAIA internal analyst workspace
 
-This is the private analyst application for turning an opportunity data room into a reviewed financing intake and running the existing SQL/Z3 capital-provider matching engine against live GAIA knowledge. It is separate from the public 224V demonstration in `demo/`. The source and automated checks are not a claim that the deployment, model credential, or production database connection has been verified. Record those checks and the actual release URL in the repository status document when completed.
+The private analyst application is deployed at <https://gaia-capital-stack.pages.dev/> and its live workflow is verified. It turns an opportunity data room into a reviewed financing intake and uses the existing SQL/Z3 capital-provider engine with live GAIA knowledge. It is separate from the public 224V demonstration at <https://gaia-224v.pages.dev/> in `demo/`.
+
+The actual 11-document XSolar room passed hosted extraction, genuine Anthropic synthesis, clarification, source-quote review, analyst confirmation and live Supabase/SQL/Z3 matching. The initial intake contained 11 fields, six evidence-backed fields, five clarification questions and two proposed financing slots. The analyst selected the source's near-term US$3M debt need for Vietnam C&I solar as the screening scope, with currency and financing tenor unresolved; the room's overall mixed raise remains US$19M. The live run returned 300 shortlisted providers: 296 eligible and four inconclusive. The approved [6m29s walkthrough](https://gaia-capital-stack.pages.dev/help/walkthrough), including FMO and IFC, passed HTTP/hash round trips and browser playback. Normal authentication is restored and temporary recording access is revoked; normal human login awaits the user's manual check.
 
 The current check results and remaining release dependencies are recorded in [VERIFICATION.md](VERIFICATION.md).
 
@@ -13,6 +15,8 @@ The current check results and remaining release dependencies are recorded in [VE
 5. Run the match and start with the shortlist. Open a provider for the underlying mandate clauses, source quotations, historical financing evidence, score components and unresolved assumptions. A match is a screening result, not a provider commitment.
 
 Changing intake facts invalidates the current result until the analyst confirms and matches a new version. Historical versions retain their own provenance. Weight controls adjust evidence ranking; they do not turn unknown terms into facts or validate a restriction.
+
+Provider cards label the imported `home_market` value as **Dataset market**. It identifies the dataset's market/cohort; inspect Sources for mandate geography. It does not establish the provider's legal domicile.
 
 ## Architecture and private data
 
@@ -39,6 +43,8 @@ The Container has no persistent opportunity store. It accepts only the compute s
 
 Authentication reuses `demo/internal/auth.mjs`, adapted from Portfolio Monitor. It verifies the Cloudflare Access JWT signature, issuer, audience, expiry and identity claims. The application permits `@hyfin.earth` identities and the configured owner identity already present in that module. Configure a matching Access policy on the whole internal hostname, including API, source-download and video routes. Missing configuration or invalid tokens fail closed. This is a team workspace; it does not implement separate per-analyst opportunity permissions.
 
+Operator verification/recording used an app-scoped signed service identity with bounded expiry. Its policy and token are deleted; recording bindings and temporary upload/diagnostic code are removed, and the original human-only authentication is restored. Any future recording exception needs the same bounded scope and explicit cleanup, followed by normal-user and unsigned-route checks. Do not publish its identifiers or credentials. The committed recorder's normal-user replay contract and the private operator path are documented separately in `video/README.md`.
+
 ## Configuration
 
 Configure these on the internal Worker or its private Container; never put their values in source control, frontend assets, screenshots or a recording.
@@ -51,16 +57,21 @@ Configure these on the internal Worker or its private Container; never put their
 | `ANALYST_FILES` | Private R2 bucket for workspace objects |
 | `ANALYST_JOBS` | Queue producer and consumer for background jobs |
 | `INTERNAL` | Durable Object/Container namespace for private compute |
-| `ANALYST_INSTANCE` | Optional compute instance name; defaults to `analyst-compute-v1` |
+| `ANALYST_INSTANCE` | Deployment-specific compute instance name, changed when the image or server credentials change |
 | `COMPUTE_SHARED_TOKEN` | Server-only Worker-to-Container service secret |
 | `ANALYST_REQUIRE_COMPUTE_AUTH=1` | Require the service secret; enabled by the Container image |
 | `SUPABASE_READONLY_DB_URL` | TLS Postgres connection for a dedicated SELECT-only GAIA role |
+| `SUPABASE_DB_URL` | Accepted server-secret alias only when the canonical read-only binding is absent |
 | `LOCAL_SCRATCH_DB_URL` | Container-local PostgreSQL URL ending in `_analyst_scratch` |
 | `LLM_PROVIDER`, `LLM_MODEL` | Explicit real intake provider and model; no implicit default |
 
-The model adapter supports `anthropic`, `openai`, `openrouter` and `workers-ai`. Configure the matching `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, or `AI` binding. Only the selected provider is called. There is no silent model fallback, browser-side key or fabricated intake when configuration is missing. The adapter uses controlled endpoints, bounded input/output, a timeout and one transient retry; Python still validates the returned facts and quotations. Extracted source text is sent to the configured model provider during synthesis, so choose an account and model approved for the team's internal documents.
+The model adapter supports `anthropic`, `openai`, `openrouter` and `workers-ai`. Configure the matching `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, or `AI` binding. Anthropic also accepts the `CLAUDE_API_KEY` secret alias, with `ANTHROPIC_API_KEY` taking precedence. The current deployment selects `anthropic` / `claude-sonnet-5-5` and uses that alias. Only the selected provider is called. There is no silent model fallback, browser-side key or fabricated intake when configuration is missing. The adapter uses controlled endpoints, bounded input/output, a timeout and one transient retry; Python still validates the returned facts and quotations. Extracted source text is sent to the configured model provider during synthesis, so choose an account and model approved for the team's internal documents.
 
-Supabase grants are listed in `knowledge.MINIMUM_GRANTS` and the exact column/table allowlist in `knowledge.QUERY_SPECS`. Have the database operator provision that role through the existing production-change workflow in `../docs/07_sync_back.md`. A developer's connector session or broad Supabase service credential is not a runtime credential. Do not weaken the privilege checks to make a deployment pass.
+The successful Anthropic request uses a compact native JSON contract containing `fields`, `questions`, `conflicts` and `warnings`. Including the complete derived UI intake in the provider's grammar exceeded its compiled-grammar budget. The server still applies the authoritative Python evidence validator and reconstructs the derived deal, summary and provenance; reducing the wire contract does not relax quote or fact validation.
+
+Supabase grants are listed in `knowledge.MINIMUM_GRANTS` and the exact column/table allowlist in `knowledge.QUERY_SPECS`. The dedicated `gaia_analyst_ro` role and nine role-scoped SELECT policies are provisioned through the access-only change described in `../docs/07_sync_back.md` and `bootstrap_reader.sql`. The view's existing `security_invoker` setting also requires SELECT on its underlying mandate table; no view or existing policy was changed. The baseline remains 4,668 providers and 31,735 current clauses. Direct IPv6 connectivity from hosted compute and an actual matching job succeeded with this reader; no pooler switch was needed.
+
+The prerequisite backup captured role memberships, ACLs and RLS configuration outside Git. It is an access-configuration backup, not a new full database dump or data-restore test. A developer's connector session or broad Supabase service credential is not a runtime credential. Do not weaken the privilege checks to make a deployment pass. Both accepted database binding names must hold encrypted Worker secrets, never plain variables, and the Worker forwards only the selected connection as the Container's canonical read-only setting.
 
 The health route reports configuration, not proof that a live match succeeded. Missing model, storage, queue, compute or read-only knowledge configuration produces an actionable unavailable state. Record actual connection and model checks independently before describing the application as live.
 
@@ -90,22 +101,23 @@ The private compute API requires `X-Compute-Token` when authentication is config
 
 `Dockerfile` and `start.sh` package Python, local PostgreSQL and Tesseract into the private compute image. Run `bash analyst/build-image.sh -t gaia-capital-stack-internal:analyst-v1` from the repository root. The helper stages only the allowlisted code and schema, avoiding private data, `.venv` and the local Postgres volume. The image uses a pinned base image in the owner's Cloudflare registry; an authenticated builder must be able to read it. `start.sh` binds PostgreSQL to loopback, starts one Uvicorn worker, and exits if either process fails. This image contains code and an empty scratch database, not private sample documents or the committed knowledge snapshot.
 
-Deployment requires the Worker bindings, D1 schema, Queue consumer, Container image, Access application/policy and scheduled retention handler. The prepared deployment helper targets the existing internal Worker/Pages service binding and preserves the existing Pages, Access, DNS and Durable Object front door. It does not deploy the public demo. Copy `deployment.example.json` outside git, set the immutable digest of the pushed private analyst image and an exact approved model, then run:
+Deployment requires the Worker bindings, D1 schema, Queue consumer, Container image, Access application/policy and scheduled retention handler. These are installed on the internal service; exact resource IDs and the current immutable image are in [VERIFICATION.md](VERIFICATION.md). The helper targets the existing internal Worker/Pages service binding and preserves the existing Pages, DNS and Durable Object front door. It does not deploy the public demo. Copy `deployment.example.json` outside Git and set the pushed private image digest, exact model and existing resource IDs before validating:
 
 ```sh
 cp analyst/deployment.example.json /tmp/analyst-deployment.json
-# Edit the external config: image digest and exact LLM provider/model.
+# Edit the external config: image, exact model and current resource IDs.
 node analyst/deploy.mjs --config /tmp/analyst-deployment.json --validate
-node analyst/deploy.mjs --config /tmp/analyst-deployment.json --provision
 node analyst/deploy.mjs --config /tmp/analyst-deployment.json --preflight
 node analyst/deploy.mjs --config /tmp/analyst-deployment.json --deploy
 ```
 
-`--validate` checks only the local config. `--provision` creates/adopts only app-named private R2/D1/Queue resources, applies the D1 schema, and saves their IDs to that external config; a new Queue starts paused. `--preflight` reads Cloudflare state and the D1 schema without deploying. `--deploy` rebuilds assets, prepares the immutable image, sets server secrets, uploads the internal Worker, attaches the Queue consumer and configures daily retention at 02:19 UTC. It refuses changed Access policies, public bucket domains, active workers.dev/preview URLs or unexpected service bindings. See `deploy.mjs` for the precise target identifiers and checks, and `edge/README.md` for the orchestration contract.
+`--validate` checks only the local config. For a fresh installation, run `--provision` separately before preflight: it creates/adopts only app-named private R2/D1/Queue resources, applies the D1 schema and saves their IDs. Queue creation accepts the name; a separate PATCH pauses delivery and sets one-day retention, verified with no consumer attached. Do not rerun provisioning against the installed Queue after its consumer is attached; use its recorded IDs.
 
-Cloudflare operations require a reconnected authorized Cloudflare app or `CLOUDFLARE_API_TOKEN` supplied privately to the deployment process. Runtime Supabase and model credentials must come from environment secrets or existing Worker secrets; the helper generates a compute service key if none exists. These runtime credentials and the actual model/connection/deployment verification remain operator prerequisites in this handoff. Do not put credentials in the config file. Queue delivery retry settings must permit a crashed 15-minute job lease to expire; actual processing attempts remain separately bounded by application state.
+`--preflight` reads Cloudflare state and the D1 schema without deploying. `--deploy` rebuilds assets, prepares the immutable image, preserves runtime secrets, uploads the internal Worker, attaches the Queue consumer and configures daily retention at 02:19 UTC. It refuses changed Access policies, public bucket domains, active workers.dev/preview URLs or unexpected service bindings. The temporary recording policy must be removed before the helper's strict final policy check. See `deploy.mjs` for the precise target identifiers and checks, and `edge/README.md` for the orchestration contract.
 
-Creating a build artifact or passing preflight is not deployment. Before a release, test unauthorized access, an authorized team login, upload → model → clarification → confirmation → live match, source downloads, provider deep dives, deletion and a refresh/resume of an in-flight job. Do not publish a preview containing private data with an authentication bypass.
+Cloudflare operations require a connected authorized Cloudflare app or `CLOUDFLARE_API_TOKEN` supplied privately to the deployment process. Runtime Supabase and model credentials come from environment secrets or existing Worker secrets; the helper discovers accepted aliases by name and generates a compute service key if none exists. Do not put credentials in the config file. The active push consumer uses batch size 1, concurrency 1, 40 delivery retries and a 30-second retry delay. Actual processing is separately capped at three claimed attempts; an active 900-second lease delays its next delivery until that lease can expire. Push consumers do not accept the HTTP-pull visibility setting.
+
+Hosted extraction → real model intake → clarification → confirmation → live match is verified, including FMO/IFC deep dives, original-source downloads, same-job refresh/resume and separate-case deletion/purge. The reviewed sharing video is published behind Access and passed browser playback. Normal deployment and recording-access cleanup are complete: unsigned UI/API/source/guide/video requests redirect to Access and the revoked recording identity receives HTTP 401. Normal Google/owner-OTP login remains the user's manual check. Do not publish a preview containing private data with an authentication bypass.
 
 ## API contracts
 

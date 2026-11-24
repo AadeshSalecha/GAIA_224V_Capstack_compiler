@@ -1,4 +1,4 @@
-# Status and next steps (2026-11-23)
+# Status and next steps (2026-11-24)
 
 Read this to pick up the work. It says what is true now and what comes next, in order. Update it in the same change as the work it describes.
 
@@ -11,9 +11,10 @@ Read this to pick up the work. It says what is true now and what comes next, in 
 
 - **Internal analyst application** ([analyst/README.md](../analyst/README.md), branch `codex-analyst-workspace`).
   - Implemented private document extraction (PDF, DOCX, XLSX, text, ZIP and image OCR), evidence-validated model intake, analyst clarification and confirmation, intake versions, and provider evidence drawers.
-  - Uses the existing Pages/Access internal front door. Application state is designed for separate private R2/D1 resources and background Queues; SQL/Z3 runs in a service-authenticated container with a disposable local Postgres database.
-  - Live knowledge uses a dedicated SELECT-only connection to Supabase `gaia`/`kb`, a bounded five-minute snapshot cache, recorded provenance, and rollback of all local matching writes. No production database change has been made for this application.
-  - Local verification includes the actual XSolar ZIP extraction and Postgres/Z3 rollback tests. Cloudflare authentication and the existing Access/Pages gate are verified; private R2, D1 and a paused Queue are provisioned ([verification record](../analyst/VERIFICATION.md)). Live deployment, model/Supabase end-to-end verification and the final walkthrough recording remain pending runtime credentials. The public CS224V demo is unchanged.
+  - Deployed at <https://gaia-capital-stack.pages.dev/> through the existing Pages/Access front door. Private R2/D1 and the active background Queue are bound to the internal Worker; service-authenticated compute runs with disposable local Postgres. Unsigned requests redirect to Access. The public CS224V demo remains unchanged and returns HTTP 200.
+  - Production access provisioning created the dedicated `gaia_analyst_ro` reader and nine role-scoped SELECT policies. The runtime allowlist, five-minute snapshot cache, provenance and local rollback boundary are implemented. Provider and current-clause baselines remain 4,668 and 31,735; no investor facts, mandates or human validations were changed. Hosted compute connected directly over IPv6 and completed a real Supabase/SQL/Z3 job on its first attempt: 300 shortlisted providers, 296 eligible and four inconclusive. Actual snapshot hash/fetch time/freshness are in the verification record. Rollback has been checked by local integration tests; independent hosted scratch-state inspection is not claimed.
+  - The actual XSolar room passed hosted extraction, genuine Anthropic intake, clarification, source-quote review and analyst confirmation: 11 documents; initial intake of 11 fields including six with evidence, five questions and two proposed slots. The confirmed match screens US$3M of debt for Vietnam C&I solar, leaving currency and financing tenor unknown. Anthropic uses `claude-sonnet-5-5` and the `CLAUDE_API_KEY` secret alias with a compact native contract; Python rebuilds and validates the derived intake. FMO/IFC deep dives, original-archive hash/size, cross-origin protection, same-job resume and separate-case deletion/purge passed with zero browser JavaScript errors. The approved [6m29s walkthrough](https://gaia-capital-stack.pages.dev/help/walkthrough) passed full/range HTTP, hash and actual browser-playback checks. The final normal deployment is `17d7218a4cdd4a42be7c40d9d5d29d50`. [Verification record](../analyst/VERIFICATION.md) separates local fixtures from hosted evidence.
+  - Temporary recording policy/token and local credentials are deleted; recording bindings and temporary upload/diagnostic code are gone. Original human-only authentication and the two existing human Access policies are restored. Final unsigned UI/API/source/guide/video requests return Access redirects (302); the revoked recording identity receives 401, and the public demo still returns 200. Normal human Google/owner-OTP login awaits the user's manual check.
 
 - **Database** (`data/db/gaia224v.sql.gz`):
   - 4,668 providers, 4,667 of them capital providers;
@@ -30,15 +31,17 @@ Read this to pick up the work. It says what is true now and what comes next, in 
 - **Machines.**
   - **Cloud session:** the environment's setup script runs `scripts/cloud_setup.sh`, which restores the database and builds the evaluation copy, and the SessionStart hook restarts Postgres on resume.
   - **Laptop:** keeps no database; it restores one on demand. `./scripts/run.sh` restores `gaia224v` from the dump on first start (empty `pgdata/`), then starts the web app. Build the evaluation copy with `./scripts/make_eval_db.sh` when the benchmark is needed.
-  - **API key:** the cloud environment has no `ANTHROPIC_API_KEY`, so LLM steps go through the offline harness.
+  - **API key:** the local cloud environment has no `ANTHROPIC_API_KEY`, so local evaluation steps use the offline harness. The deployed internal Worker separately uses an Anthropic secret alias; its actual intake call is verified above.
 - **Supabase** ([07_sync_back.md](07_sync_back.md)).
   - Cut over on 2026-11-18. It serves `gaia` and `kb` as loaded from this database, downstream of the local build; the build still imports from the committed snapshot `data/snapshot/2026-11-12/`. The old GAIA tables and views are gone, and three read-only compatibility views keep the warm-intro app running unchanged.
   - How the warm-intro app depends on the shared objects, and the target layout for unifying the schema: [warm_unification.md](warm_unification.md). `scripts/warm_probe.py` is its smoke test.
-  - A full backup of the state before the cut-over is on the owner's laptop and Drive.
+  - Historical cut-over backup details remain in [07_sync_back.md](07_sync_back.md). This analyst access change captured role, ACL and RLS configuration outside Git; that capture is not a new full database backup.
   - `run.*` stays local.
 - **Archive.** One-off scripts that no longer run (the snapshot export, the cut-over, the deal-direction pass, the orphan check) are in [`archive/`](../archive/README.md).
 
 ## Next, in order
+
+The remaining app check is the user's manual Google/owner-OTP login. Normal deployment, recording-access revocation and post-cleanup gate probes are complete. The live workflow, provider deep dives, published video, source/resume/delete checks, 96 unique Python checks and 73 normal Node checks have passed.
 
 1. **Warm mapping pass and warm-app unification** ([07_sync_back.md](07_sync_back.md#warm-introductions-the-mapping-pass-next), [warm_unification.md](warm_unification.md)).
    1. Map every warm institution onto `gaia.provider`.
@@ -47,7 +50,7 @@ Read this to pick up the work. It says what is true now and what comes next, in 
    4. Move the warm tables into `warm_private` and repoint the warm functions to `gaia.*`.
    5. Drop `public.runs`, `public.audit_log` and the compatibility views.
 2. **Re-sync script** for pushing a newer local database to Supabase without dropping `gaia`/`kb`.
-3. **Re-evaluate the repository's shape with the owner.** Now that Supabase serves the knowledge layer, decide what leaves this repository (snapshot, dump, private working data) and where intake, solver and engines are hosted. Hyfin's other tools use Cloudflare Workers and R2.
+3. **Re-evaluate the repository's shape with the owner.** Now that Supabase serves the knowledge layer and the internal application is hosted on Cloudflare, decide what leaves this repository (snapshot, dump and private working data). The local build remains the curation source; application state belongs to private R2/D1.
 4. **A person reviews the restrictions.**
    1. Open `data/private/restriction_review.xlsx`.
    2. Confirm or overrule the agent's verdicts.

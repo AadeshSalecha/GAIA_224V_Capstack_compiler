@@ -13,6 +13,6 @@
   },
   "llm": {
     "provider": "anthropic",
-    "model": "SET_EXACT_MODEL"
+    "model": "claude-sonnet-5-5"
   }
 }

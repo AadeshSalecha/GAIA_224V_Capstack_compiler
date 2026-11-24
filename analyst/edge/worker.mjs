@@ -497,9 +497,15 @@ export async function handleApi(request, env) {
   throw new AppError("Not found.", 404, "not_found");
 }
 async function video(request, env) {
-  const object = await env.ANALYST_FILES?.get("help/walkthrough.mp4", {
-    range: request.headers,
-  });
+  const rangeRequested = request.headers.has("Range");
+  const object = await env.ANALYST_FILES?.get(
+    "help/walkthrough.mp4",
+    rangeRequested
+      ? {
+          range: request.headers,
+        }
+      : undefined,
+  );
   if (!object)
     throw new AppError(
       "The walkthrough has not been published yet.",
@@ -512,7 +518,7 @@ async function video(request, env) {
     "Accept-Ranges": "bytes",
   });
   headers.set("ETag", object.httpEtag);
-  if (object.range) {
+  if (rangeRequested && object.range) {
     const start = object.range.offset || 0,
       end = start + (object.range.length || object.size) - 1;
     headers.set("Content-Range", `bytes ${start}-${end}/${object.size}`);
@@ -615,12 +621,14 @@ export class InternalContainer extends DurableObject {
     if (!container.running) {
       const values = {};
       for (const key of [
-        "SUPABASE_READONLY_DB_URL",
         "COMPUTE_SHARED_TOKEN",
         "ANALYST_REQUIRE_COMPUTE_AUTH",
         "LOCAL_SCRATCH_DB_URL",
       ])
         if (this.env[key]) values[key] = this.env[key];
+      const databaseUrl =
+        this.env.SUPABASE_READONLY_DB_URL || this.env.SUPABASE_DB_URL;
+      if (databaseUrl) values.SUPABASE_READONLY_DB_URL = databaseUrl;
       await container.start({
         image: container.images.base,
         instance: "basic",

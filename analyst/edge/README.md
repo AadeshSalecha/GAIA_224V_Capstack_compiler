@@ -24,12 +24,14 @@ address. Do not add a browser authentication bypass or a public R2 bucket.
 | `INTERNAL`                     | Durable Object namespace for exported `InternalContainer`     |
 | `ANALYST_INSTANCE`             | Optional compute instance name; default `analyst-compute-v1`  |
 | `SUPABASE_READONLY_DB_URL`     | Secret dedicated read-only Postgres connection                |
+| `SUPABASE_DB_URL`              | Server-only connection alias; canonical read-only URL wins    |
 | `LOCAL_SCRATCH_DB_URL`         | Container-local scratch database connection                   |
 | `COMPUTE_SHARED_TOKEN`         | Secret used only for Worker-to-container authentication       |
 | `ANALYST_REQUIRE_COMPUTE_AUTH` | Set to `1` in production                                      |
 | `LLM_PROVIDER`                 | Explicit `anthropic`, `openai`, `openrouter`, or `workers-ai` |
 | `LLM_MODEL`                    | Explicit model ID supported by the selected provider          |
 | `ANTHROPIC_API_KEY`            | Secret required for the Anthropic provider                    |
+| `CLAUDE_API_KEY`               | Anthropic secret alias; `ANTHROPIC_API_KEY` takes precedence  |
 | `OPENAI_API_KEY`               | Secret required for the OpenAI provider                       |
 | `OPENROUTER_API_KEY`           | Secret required for the OpenRouter provider                   |
 | `AI`                           | Workers AI binding, required only for `workers-ai`            |
@@ -42,6 +44,15 @@ scratch database, and compute-auth variables above enter the container. Model AP
 credentials remain on the Worker. Change `ANALYST_INSTANCE` when rotating the
 compute token or database connection to start a fresh container with the new
 environment. Compute sleeps after five minutes of inactivity.
+
+Store both model and database credentials as Cloudflare secrets, including the
+accepted aliases. The Worker maps `SUPABASE_DB_URL` to the container's canonical
+`SUPABASE_READONLY_DB_URL` only when the canonical Worker binding is absent; it
+does not pass the alias through. The Python service applies the same dedicated
+read-only role and project checks to either supplied value. Anthropic accepts
+`CLAUDE_API_KEY` when a valid `ANTHROPIC_API_KEY` is absent. Alias support does not
+select a provider or model: set `LLM_PROVIDER=anthropic` and an explicit supported
+`LLM_MODEL` separately.
 
 Generate `assets.mjs` from `analyst/web` using the repository's analyst build
 script before bundling this Worker. The asset map is `{path: [body, mimeType]}`;
@@ -88,6 +99,27 @@ The Python service builds controlled model instructions and validates citations,
 vocabulary, explicit analyst choices, and the model's proposed intake before
 anything is shown as a source-supported field. The edge supplies no model tools,
 web search, synthetic fallback, or default paid model.
+
+HTTP model requests use Workers-supported `redirect: "manual"`. Any 3xx response
+is a permanent `LLM_PROVIDER_REDIRECT` failure: the adapter cancels its body,
+never follows the destination, and never forwards credentials to a redirect URL.
+Other HTTP failures use bounded, in-memory classification into fixed billing,
+schema, context-limit or unavailable-model messages. Raw provider error text,
+response bodies and headers are never returned or logged. Credential failures
+remain generic and their response bodies are not parsed.
+
+Anthropic receives a compact native structured-output projection of the intake:
+`fields`, `questions`, `conflicts` and `warnings`. Fields carry path, typed value
+and document/page/verbatim-quote evidence; unknowns remain null. The trusted
+system instruction explicitly distinguishes this wire projection from the full
+final intake schema. Python independently validates citations and explicit
+analyst choices, then reconstructs the deal, summary, labels, states, provenance
+and question metadata. This avoids repeated nullable unions and derived objects
+that exceed the provider's compiled-grammar budget. All wire properties are
+required and the value union supports string/number/string-array/null. Other
+providers retain their full schema, and the original Python schema and evidence
+validation are unchanged. Structured output, provider and model are never
+silently replaced.
 
 ## HTTP contract
 

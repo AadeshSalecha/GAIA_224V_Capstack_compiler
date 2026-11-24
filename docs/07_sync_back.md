@@ -8,6 +8,8 @@ Read this before anything that touches Supabase (project `mpraefffesshegofgfbr`,
 
 ## What Supabase holds
 
+The internal analyst application's access-only provisioning step, `analyst/bootstrap_reader.sql`, was applied on 2026-11-24. Before applying it, the operator captured the affected schema/relation ACLs, policies, role configuration and memberships outside Git (`/workspace/private-backups/gaia-analyst/privileges-before-reader-2026-11-24.json`, SHA-256 `d13429ac4124bc2f1dadc1d078cf80de6f278fbc629d308fb229199e58ef41c7`). This is a backup of access configuration, not a database data dump. The change created `gaia_analyst_ro`, granted only the nine fixed runtime knowledge relations and their existing invoker-view base, and added nine SELECT policies scoped solely to that role. No investor facts, existing policies or warm-intro objects changed; counts remained 4,668 providers and 31,735 current mandate clauses. The role has no superuser, BYPASSRLS, create, table-write or inherited-role privileges. Login and a random credential were configured privately and transferred to the encrypted Worker secret `SUPABASE_READONLY_DB_URL`; the administrator-only one-time credential helper was then dropped. No literal password is recorded in migration SQL or Git. Live runtime connectivity is tracked in `analyst/VERIFICATION.md`; configuration and privilege checks alone do not prove a successful matching run. The SQL includes explicit policy/grant rollback instructions.
+
 The cut-over ran on 2026-11-18 (`archive/supabase_cutover.sh`, which runs [archive/supabase_cutover.sql](../archive/supabase_cutover.sql)).
 
 | Schema | Contents | Owner |
