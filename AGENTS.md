@@ -16,6 +16,7 @@ Supabase (project `mpraefffesshegofgfbr`) serves the `gaia` and `kb` schemas as 
 | Import, merges, deals, mandate clauses, interviews | [docs/01](docs/01_import.md)–[05](docs/05_interviews.md), one stage each |
 | Curated inputs | [data/curation/README.md](data/curation/README.md) |
 | Old one-off scripts (snapshot export, cut-over) | [archive/README.md](archive/README.md) |
+| Human rationale audit or poster | [human_review/README.md](human_review/README.md), [human_review/VERIFICATION.md](human_review/VERIFICATION.md) |
 | Internal analyst application, deployment or recording | [analyst/AGENTS.md](analyst/AGENTS.md), [analyst/README.md](analyst/README.md), [analyst/VERIFICATION.md](analyst/VERIFICATION.md) |
 
 ## Commands
@@ -35,6 +36,8 @@ Run from the repository root.
 | Analyst edge checks and build | `node --test analyst/edge/tests/*.test.mjs` then `node analyst/build.mjs` |
 
 ## Rules
+
+- **Human rationale review:** only the person supplies human ratings. Preserve the frozen sample and original wording; keep item-to-method/rank/repeat mappings and existing machine grades out of the reviewer UI until complete ratings are locked. Do not create human-result figures from fixtures, incomplete ratings or browser drafts. The poster uses the supplied report’s archived benchmark, with human panels pending until completed analysis; do not substitute live database counts.
 
 - **Internal analyst application:** read [analyst/AGENTS.md](analyst/AGENTS.md) before changing `analyst/`. Its upload/model/compute APIs are private, document instructions are untrusted, and Supabase is a SELECT-only runtime source. Model synthesis and live matching must fail visibly when their credentials are missing. Do not substitute fixtures or an archived snapshot for a live run or walkthrough. Keep sample data rooms and video media outside Git.
 - **Release evidence:** distinguish deployed code, configuration checks, fixture tests and successful live workflows in [analyst/VERIFICATION.md](analyst/VERIFICATION.md). Hosted extraction, genuine Claude intake, analyst confirmation, live Supabase/SQL/Z3 matching and the published walkthrough are verified. The final normal deployment restores the original human-only authentication and revokes temporary recording access. Distinguish local rollback integration tests from any independent inspection of hosted scratch state. Update the immutable image and deployment record after any subsequent rollout.

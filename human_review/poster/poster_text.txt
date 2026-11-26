@@ -1,0 +1,180 @@
+fin: Evidence-grounded capital-provider matching for climate finance
+
+Aadesh Salecha  ·  CS224V  |  Editable poster draft
+
+Motivation
+
+Climate deals need several financing layers. Mandates are sparse and buried in documents; analysts need reasons they can verify.
+
+Unknown ≠ ineligible
+
+Missing evidence becomes an assumption.
+Only validated restrictions eliminate.
+
+Data & evaluation
+
+4,667
+
+capital providers
+
+~31,400
+
+typed mandate
+clauses
+
+161 / 64
+
+held-out deals /
+investors
+
+7 / 11
+
+real briefs /
+capital-stack slots
+
+Each held-out deal and its derived clauses are removed before evaluation.
+
+Frozen report benchmark;
+these are not live database counts.
+
+Next steps & demo
+
+Evaluate the LLM reranking prototype on a fresh split. Complete the planned human rationale review.
+
+Try the public demo
+
+gaia-224v.pages.dev
+
+Method
+
+LLMs translate and explain.
+SQL + Z3 decide eligibility.
+
+1
+
+Intake  /  LLM
+
+Quote typed deal facts from the brief.
+Unstated terms remain unresolved.
+
+2
+
+SatIR@300  /  SQL
+
+Retrieve a high-recall shortlist, ordered by supporting evidence; pass 300 providers per slot.
+
+3
+
+VERDICT  /  Z3 + MaxSMT
+
+Use hard restrictions and soft deal facts; report assumptions and minimal “fits if…” changes.
+
+4
+
+Rank + explain
+
+Rank by documented fit; write prose rationales from the solver trace only.
+
+Worked example  /  CGIF guarantee
+
+Deal
+
+Pakistan • USD 10M guarantee
+Financing currency / tenor unstated
+
+Mandate evidence
+
+ASEAN+3 only
+Restriction not human-validated
+
+INCONCLUSIVE
+
+Fits if geography were within ASEAN+3.
+
+An unchecked restriction cannot yield ineligible.
+Missing terms remain assumptions to check.
+
+Evaluated: original SatIR@300 → VERDICT.
+LLM reranking prototype: not benchmarked here.
+SatIR@20 → LLM and the agent ranked more plausibly to GPT.
+
+Results
+
+Top-10 held-out recall  /  n = 161
+
+fin (ours)
+
+41%
+
+SatIR only
+
+29%
+
+Deal-count lookup
+
+36%
+
+0%
+
+25%
+
+50%
+
+GPT claim support  /  n = 88 rationales per method
+
+fin (ours)
+
+93.9%
+
+SatIR@20 → LLM
+
+81.2%
+
+Agent (SQL + web)
+
+68.5%
+
+0%
+
+50%
+
+100%
+
+Claim-level; no contradicted fin claims in this GPT audit.
+
+34%
+
+52/151 true investors
+reaching solver lost if
+missing → reject
+
+97 / 97
+
+violations rejected¹
+with the right fact
+
+¹ Stress test treats restrictions as validated.
+
+Human review & limitations
+
+HUMAN REVIEW PENDING
+
+Usefulness / relevance
+
+No observations yet
+
+Fully supported
+rationale share
+
+No observations yet
+
+Planned: 66 unique rationales + 6 hidden repeats.
+Three methods; all 7 briefs / 11 slots.
+Identity-masked, single-author; exploratory.
+
+Silver labels: one known investor per deal.
+Plausibility and grounding use one GPT grader.
+Human review measures rationale quality,
+not full ranking quality.
+
+Source: frozen project report, §§3–7 and Tables 3–5  •  Adapted from SatIR (arXiv:2604.08849) and VERDICT (arXiv:2609.03366)

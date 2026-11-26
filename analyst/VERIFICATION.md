@@ -10,8 +10,8 @@ The internal analyst application, including its separate post-verdict AI review,
 | Public course demo | <https://gaia-224v.pages.dev/> | HTTP 200; unchanged by this internal rollout |
 | Internal Worker | `gaia-capital-stack-internal` | Analyst UI/API and private storage/Queue bindings deployed; workers.dev and preview URLs disabled |
 | Immutable compute image | `registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-capital-stack-internal@sha256:c526779bd1a856df5b22c05def3ffd51f1b15d276c10bfc05708551e298493bf` | Private image prepared and used for hosted extraction; empty local matching scratch, no baked private knowledge dump |
-| Current Worker version | `f4e94ec6-390b-40f2-8d7b-04ffcef506b4` | AI review update deployed 2026-11-26 at 14:01 UTC; upload API identifier `f4e94ec6390b40f28d7b04ffcef506b4`. Existing compute instance/image, settings, resources, secrets and authentication preserved |
-| Current deployment event | `db5db8d4-d773-4908-a6be-e46a3be7ff00` | Native deployment list confirms 100% traffic on the Worker version above |
+| Current Worker version | `4cd57b97-822a-476c-a272-b4b6b1c836c7` | Human rationale review added 2026-11-26 at 16:49 UTC; compute instance/image, matching, resources, secrets and authentication preserved. [Review verification](../human_review/VERIFICATION.md) |
+| Current deployment event | `cc3c2d6d-fc09-4396-9ff0-68f1c4f1cb0b` | Native deployment list confirms 100% traffic on the Worker version above |
 | R2 | `gaia-capital-stack-analyst-files` | Private; public r2.dev access disabled; no custom domains; holds the verified sample extraction |
 | D1 | `c7c2ec31-6b54-465d-9d16-cd257952920c` (`gaia-capital-stack-analyst-state`) | Application schema, opportunity metadata, jobs and leases installed |
 | Queue | `545b556a9f674d9482a02a3c0d94fee2` (`gaia-capital-stack-analyst-jobs`) | Active; one-day message retention |
@@ -134,3 +134,8 @@ November 26 UI evidence is at `/workspace/artifacts/gaia-analyst-ui/loading-card
 | AI review release | Deployed with 35 high-level browser fixture checks and 10 actual-result local contract checks. Real read-only matching plus model review passed; QA-only purge verified zero objects/jobs, and current native/CURL gate checks passed |
 
 Supply runtime credentials only through encrypted Worker secrets or private process environments, never chat, deployment JSON or Git. A passing fixture test, configured credential, prepared recorder, partial recording or deployed image does not complete any pending live-workflow check.
+
+
+## 224V human rationale review
+
+The separate `/review` feature uses the unchanged internal authentication and private R2 storage. Its frozen sample, local test coverage, poster checks and hosted release are recorded in [human_review/VERIFICATION.md](../human_review/VERIFICATION.md). It makes no model/database calls and changes no matching behavior. Human outcomes remain pending until the actual reviewer completes and locks all ratings.

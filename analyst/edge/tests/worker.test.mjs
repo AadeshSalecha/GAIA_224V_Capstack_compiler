@@ -601,3 +601,21 @@ test("full walkthrough requests remain HTTP200 even when native R2 includes full
   assert.equal(await partial.text(), "2345");
   assert.equal(optionsSeen[1].range.get("Range"), "bytes=2-5");
 });
+
+test("human review assets, sources and exports stay behind authorization", async () => {
+  const gate = edge.createHandler({authorizeRequest: async () => false, assetMap: {'/review': ['Private audit', 'text/html']}});
+  const env = {ANALYST_FILES: {get() { throw Error('Must not read review storage before authorization'); }}};
+  for (const path of ['/review', '/static/review.js', '/static/review.css', '/api/review', '/api/review/export', '/api/review/results']) {
+    const result = await gate(request(path), env);
+    assert.equal(result.status, 401);
+    assert.equal(result.headers.get('Cache-Control'), 'no-store');
+  }
+});
+
+test("cross-origin human review mutations fail before private storage is read", async () => {
+  const env = {ANALYST_FILES: {get() { throw Error('Must not read review storage after rejected origin'); }}};
+  for (const [path, method] of [['/api/review', 'PUT'], ['/api/review/finalize', 'POST']]) {
+    const result = await handler(request(path, {revision: 0, ratings: {}}, method, {Origin: 'https://untrusted.example'}), env);
+    assert.equal(result.status, 403);
+  }
+});

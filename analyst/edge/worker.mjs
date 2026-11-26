@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { authorize } from "../../demo/internal/auth.mjs";
 import assets from "./assets.mjs";
+import { handleReview } from "./review.mjs";
 import {
   Store,
   AppError,
@@ -563,6 +564,8 @@ export function createHandler({
             },
           },
         );
+      if (path === "/api/review" || path.startsWith("/api/review/"))
+        return await handleReview(request, env);
       return await handleApi(request, env);
     } catch (error) {
       if (error instanceof AppError)

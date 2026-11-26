@@ -1,0 +1,33 @@
+{
+  "output": "fin_climate_finance_poster_draft.pptx",
+  "slides": 1,
+  "size_inches": [
+    36,
+    24
+  ],
+  "editable_shapes": 344,
+  "visible_word_count": 417,
+  "bounds_issues": [],
+  "chart_values": {
+    "top10_recall_percent": {
+      "fin": 41,
+      "SatIR only": 29,
+      "Deal-count lookup": 36
+    },
+    "gpt_claim_support_percent": {
+      "fin": 93.9,
+      "SatIR@20 \u2192 LLM": 81.2,
+      "Agent (SQL + web)": 68.5
+    }
+  },
+  "chart_notes": "Point estimates only. Recall percentages are rounded report values. No confidence intervals are fabricated.",
+  "missing_as_reject": {
+    "lost": 52,
+    "true_investors_reaching_solver": 151,
+    "reported_rounded_percent": 34
+  },
+  "grounding_units": "claim-level supported share; 88 rationales per method",
+  "human_results": "PENDING: no data marks, values, confidence intervals or numerical axes",
+  "qr_url": "https://gaia-224v.pages.dev/",
+  "qr_matrix_modules": 29
+}

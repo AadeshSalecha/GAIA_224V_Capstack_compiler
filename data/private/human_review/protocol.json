@@ -1,0 +1,162 @@
+{
+  "study_id": "human-rationale-224v-v1",
+  "protocol_version": "1.0",
+  "seed": 22420261126,
+  "source_commit": "e45a6969e3e10813f70de370c24af070f35fe1c4",
+  "source_hash": "70f846dd867c33f9f002bd3bb3be430876121392455f5d35e20c8a2cbb0c129a",
+  "source_files_sha256": {
+    "data/private/grading/grounding_tasks.jsonl": "ba23777c16f3f78c7417d398bb4602bdba88a89a6306c0003e04d48fb59287ea",
+    "data/private/eval_datarooms/casestudy_run_aetp.json": "2720049d861be758b03dd8ca7435ecb21295e741d9a22065ca24ee677eb0dde8",
+    "data/private/eval_datarooms/aetp_brief.txt": "d692339aed2ea2fb5bc503817cd59b766144a1a2aa915d1ec2274f09126b403f",
+    "data/private/eval_datarooms/casestudy_run_basigo.json": "943755526f6f5e2f8445d09321e7097fb781f6fa367a7984f8f19bc57ea67547",
+    "data/private/eval_datarooms/basigo_brief.txt": "47afb0473dc24678906cdc126340ccae75c8a1e07f7a911a8cef9c83dd95eeeb",
+    "data/private/eval_datarooms/casestudy_run_ci_solar_fund.json": "93a3f2faeee551c2b0782b2e9c90cf4a22e78c7948613d6640fcd11fe215a717",
+    "data/private/eval_datarooms/ci_solar_fund_brief.txt": "0930ecc6bc4204ddf2e384d3b016acf3f84f88bc936b4a992b11709a26475c92",
+    "data/private/eval_datarooms/casestudy_run_gridless.json": "ef0dcca773fb9227086fce0f674177afadf9f6c1dceab383dec0aa1792007f79",
+    "data/private/eval_datarooms/gridless_brief.txt": "c4a2d98455c1101d6767065536b2c19c85b38671bbcd556e269ed1583cf60b3d",
+    "data/private/eval_datarooms/casestudy_run_oyika.json": "3d94440e9899ef2f2c791aeb1b3b9227659b019eec8a746cc1aa070aedb2cf5c",
+    "data/private/eval_datarooms/oyika_brief.txt": "e83327172d67d4bfcb811d9f3513f4e0cc7037462c2d5c111ef1967d19536fd5",
+    "data/private/eval_datarooms/casestudy_run_solshare.json": "ac3164f36bce1589a2c729e15e1c126e6eb3b06602695a1ceb99b3fac3a9100b",
+    "data/private/eval_datarooms/solshare_brief.txt": "ede704e1642c7bc092ad8d6b3d4c8d119320447d2ae67cd905d6f2c9db980b97",
+    "data/private/eval_datarooms/casestudy_run_xsolar.json": "74ca11e44d677706425b65059b7bb694518f647b3a1efdfd4274ffcb4a699af6",
+    "data/private/eval_datarooms/xsolar_brief.txt": "800bfa0ac3f7c32f72626e469fb7c0b5cbebce758d7cd8e677a6544ca9fe6996"
+  },
+  "design": "Identity-masked, single-author rationale audit; not independent expert validation or a ranking preference test.",
+  "sampling": {
+    "brief_count": 7,
+    "slot_count": 11,
+    "rank_range": [
+      1,
+      8
+    ],
+    "draws_per_slot": 2,
+    "shared_rank_draws_across_methods": true,
+    "unique_items_per_method": 22,
+    "unique_items": 66,
+    "hidden_repeats_per_method": 2,
+    "total_displays": 72,
+    "rank_draws": [
+      {
+        "brief": "aetp",
+        "slot": "instr:fund_equity",
+        "ranks": [
+          1,
+          7
+        ]
+      },
+      {
+        "brief": "basigo",
+        "slot": "instr:equity",
+        "ranks": [
+          4,
+          5
+        ]
+      },
+      {
+        "brief": "ci_solar_fund",
+        "slot": "instr:fund_equity",
+        "ranks": [
+          2,
+          7
+        ]
+      },
+      {
+        "brief": "ci_solar_fund",
+        "slot": "instr:grant_ta",
+        "ranks": [
+          2,
+          3
+        ]
+      },
+      {
+        "brief": "gridless",
+        "slot": "instr:debt",
+        "ranks": [
+          2,
+          4
+        ]
+      },
+      {
+        "brief": "oyika",
+        "slot": "instr:debt",
+        "ranks": [
+          7,
+          8
+        ]
+      },
+      {
+        "brief": "oyika",
+        "slot": "instr:equity",
+        "ranks": [
+          1,
+          6
+        ]
+      },
+      {
+        "brief": "solshare",
+        "slot": "instr:equity",
+        "ranks": [
+          5,
+          7
+        ]
+      },
+      {
+        "brief": "solshare",
+        "slot": "instr:debt",
+        "ranks": [
+          4,
+          5
+        ]
+      },
+      {
+        "brief": "xsolar",
+        "slot": "instr:senior_debt",
+        "ranks": [
+          1,
+          7
+        ]
+      },
+      {
+        "brief": "xsolar",
+        "slot": "instr:equity",
+        "ranks": [
+          2,
+          8
+        ]
+      }
+    ]
+  },
+  "method_labels": {
+    "full": "SatIR@300 → VERDICT",
+    "llm_judge": "SatIR@20 → LLM",
+    "agent": "LLM agent (SQL + web)"
+  },
+  "rubric": {
+    "usefulness": {
+      "0": "Irrelevant",
+      "1": "Generic",
+      "2": "Relevant but incomplete",
+      "3": "Specific and actionable"
+    },
+    "fully_supported": {
+      "yes": "Every substantive factual claim is supported by the archived deal context and evidence supplied to the writer",
+      "no": "At least one substantive claim is unsupported or contradicted",
+      "not_assessable": "Supplied material is insufficient to assess"
+    },
+    "contradiction": {
+      "yes": "At least one substantive claim contradicts supplied evidence",
+      "no": "No explicit contradiction identified",
+      "not_assessable": "Cannot assess from supplied material"
+    },
+    "uncertainty": {
+      "clear": "Known, assumed and unknown are clearly separated; relevant checks are identified",
+      "partial": "Some relevant uncertainty is disclosed",
+      "poor": "Relevant unknowns are presented as facts",
+      "not_applicable": "No relevant uncertainty to assess"
+    }
+  },
+  "review_order": "Score usefulness against the full common brief before opening source evidence; then assess support, contradiction and uncertainty against the archived deal context and evidence the writer was given. The full brief must not retroactively expand that writer's evidence. Preserve original prose and provider names. Lock all ratings before revealing methods.",
+  "exclusions": "Exclude the six hidden repeat displays from primary performance summaries. Not-assessable support ratings are excluded from support denominator and counted explicitly. No exclusions based on rating outcomes.",
+  "analysis": "Average unique items within slot, slots within brief, then weight all seven briefs equally. Fully-supported share is rationale-level, not the old claim-level support fraction. Show seven paired brief-level values. Any bootstrap resamples entire briefs with all methods together; exploratory only. Repeat agreement is descriptive, not inter-rater reliability.",
+  "limits": "Reviewer may recognize method style; identity masking is imperfect. Different methods may recommend different providers at matched ranks. Source support is faithfulness to archived supplied material, not independent real-world verification. These scores do not measure full-list nDCG or isolate writing quality alone."
+}

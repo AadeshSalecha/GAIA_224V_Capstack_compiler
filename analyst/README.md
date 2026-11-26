@@ -6,6 +6,10 @@ The actual 11-document XSolar room passed hosted extraction, genuine Anthropic s
 
 Current checks and verification limits are recorded in [VERIFICATION.md](VERIFICATION.md).
 
+## 224V human rationale review
+
+The separate [human review](https://gaia-capital-stack.pages.dev/review) uses the same internal login and private R2 storage. The author rates 72 identity-masked displays (66 unique rationales plus six consistency repeats), saves and resumes, then locks the complete review before method identities and brief-weighted results are revealed. No model, live database or matching operation is involved. See [the frozen protocol, export and analysis instructions](../human_review/README.md); keep the method mapping and previous machine grades hidden during review.
+
 ## Analyst workflow
 
 1. Sign in through Cloudflare Access and create an opportunity. Upload a ZIP data room, individual PDF/DOCX/XLSX documents or images, or paste opportunity notes. Extraction runs as a background job; the browser can refresh and resume from saved state.
