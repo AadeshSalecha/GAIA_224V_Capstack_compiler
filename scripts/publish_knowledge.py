@@ -64,7 +64,7 @@ def publish(source_url, target_url, *, refresh_warm=True):
         source.execute("set transaction isolation level repeatable read")
         cur = target.cursor()
         cur.execute("set local lock_timeout='10s'")
-        cur.execute("select pg_advisory_xact_lock(782232610)")
+        cur.execute("select pg_advisory_xact_lock(hashtextextended('gaia.institution.writer',0))")
         cur.execute("lock table gaia.institution_source_identifier in share row exclusive mode")
         stages = {table: stage(source.cursor(), cur, table, i) for i, table in enumerate(SHARED + BASE + FACTS)}
         before = {r[0] for r in cur.execute("select canonical_id from gaia.institution")}

@@ -271,9 +271,11 @@ BEGIN
   IF known_id IS NOT NULL THEN RETURN known_id;END IF;
   RAISE EXCEPTION 'A generic label cannot register an institution: %',name USING ERRCODE='22023';
  END IF;
- -- Serialize only writers attempting the same exact spelling. Direct seed
- -- writes remain a reviewed deployment operation, separate from this API.
- PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('gaia.institution.alias:'||normalized,0));
+ -- One transaction-wide writer lock gives multirow imports a common order.
+ -- Per-spelling transaction locks deadlock when concurrent imports encounter
+ -- the same institutions in opposite orders, including already known names.
+ -- Reviewed seed/publisher operations have their own deployment transaction.
+ PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('gaia.institution.writer',0));
  SELECT array_agg(DISTINCT a.canonical_id ORDER BY a.canonical_id) INTO matched
   FROM gaia.institution_alias a WHERE a.alias_norm=normalized;
  IF known_id IS NOT NULL THEN

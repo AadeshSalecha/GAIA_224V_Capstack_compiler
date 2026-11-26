@@ -16,6 +16,8 @@ The `feature/partner-genesis-compiler` branch prepares the compiler side of the 
 
 The full snapshot rebuild and publication are rehearsed on isolated PostgreSQL 17 databases. Unit tests cover existing solver behavior, explicit scope isolation, Unicode identity handling, reviewed merges and the publisher's table allowlist. A second rebuild compares stable identity and derived facts; publisher checks retain an unrelated shared institution and call Warm after commit.
 
+CI installs the lightweight database client and environment loader needed to collect identity tests; PostgreSQL integration checks remain opt-in. Registry creation and publication share one transaction-wide writer lock so concurrent imports can encounter institutions in different orders without taking opposite per-name locks.
+
 ## Next
 
 1. Complete the coordinated registry/Warm deployment and publish after the full project backup and rehearsal checks. Validate the provider-to-institution FK after publication.

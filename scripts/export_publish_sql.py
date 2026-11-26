@@ -80,7 +80,7 @@ REVOKE ALL ON compiler_publish_stage.rows FROM PUBLIC,anon,authenticated;
             flush()
             manifest["tables"][table] = ordinal
 
-        lines = ["BEGIN;", "SET LOCAL lock_timeout='10s';", "SELECT pg_advisory_xact_lock(782232610);",
+        lines = ["BEGIN;", "SET LOCAL lock_timeout='10s';", "SELECT pg_advisory_xact_lock(hashtextextended('gaia.institution.writer',0));",
                  "LOCK TABLE gaia.institution_source_identifier IN SHARE ROW EXCLUSIVE MODE;",
                  "CREATE TEMP TABLE prior_institution_ids ON COMMIT DROP AS SELECT canonical_id FROM gaia.institution;"]
         data = genesis.load()
