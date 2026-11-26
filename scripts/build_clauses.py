@@ -88,9 +88,10 @@ def main():
         prov = prov[prov.is_cp.astype(bool)]
         rows = []   # dicts
         def add(cid, field, value_term=None, vmin=None, vmax=None, vtext=None, slot=None, polarity="allows",
-                state="observed", as_of=None, confidence="low", kind="gaia_field", doc=None, quote=None, url=None):
+                state="observed", as_of=None, confidence="low", kind="gaia_field", doc=None, quote=None, url=None,
+                source_scope_key=None,scope_type="institution",country_scope=None):
             rows.append((cid, field, polarity, value_term, vmin, vmax, vtext, slot, state, as_of, taken_at,
-                         confidence, kind, doc, quote, url, "import"))
+                         confidence, kind, doc, quote, url, "import",source_scope_key or cid,scope_type,country_scope))
 
         # --- category priors table -------------------------------------------------
         cp = pd.read_csv(os.path.join(SNAP, "extra", "category_priors.csv"), dtype=str, keep_default_na=False)
@@ -200,12 +201,15 @@ def main():
                 n_gaia += 1
 
         # dossier financing model
-        for cid, fm, verified in cur.execute("""select canonical_id, financing_model, coalesce(web_verified, false) from gaia.dossier
-                                               where canonical_id is not null and financing_model is not null""").fetchall():
+        for cid, fm, verified, source, scope, country in cur.execute("""select d.canonical_id,d.financing_model,
+                    coalesce(d.web_verified,false),d.source_canonical_id,coalesce(s.scope_type,'institution'),s.country_scope
+                    from gaia.dossier d left join gaia.provider_source_scope s on s.source_scope_key=d.source_canonical_id
+                    where d.canonical_id is not null and d.financing_model is not null""").fetchall():
             if cid not in set(prov.cid): continue
             for t in instruments_from_structure(fm):
                 add(cid, "instrument", t, confidence="medium" if verified else "low",
-                    quote=f"GAIA research dossier financing model: {fm[:200]}")
+                    quote=f"GAIA research dossier financing model: {fm[:200]}",source_scope_key=source,
+                    scope_type=scope,country_scope=country)
                 n_gaia += 1
 
         # sector labels and the risk-mitigator role
@@ -228,9 +232,12 @@ def main():
                 continue
             n_gaia += 1
 
+        # Set iteration and physical query order cannot change regenerated clause IDs.
+        rows.sort(key=lambda row: tuple("" if value is None else str(value) for value in row))
         cur.executemany("""insert into kb.mandate_clause (canonical_id, field, polarity, value_term, value_min, value_max, value_text,
-            slot, state, as_of, captured_at, confidence, source_kind, source_document_id, evidence_quote, evidence_url, extractor)
-            values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", rows)
+            slot, state, as_of, captured_at, confidence, source_kind, source_document_id, evidence_quote, evidence_url, extractor,
+            source_scope_key,scope_type,country_scope)
+            values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", rows)
 
         print(f"regulatory: {n_reg}, deal history: {n_deal}, GAIA fields and tags: {n_gaia}")
         apply_priors(cur, taken_at)
@@ -251,7 +258,8 @@ def apply_priors(cur, taken_at=None):
         where p.is_capital_provider
           and not exists (select 1 from kb.mandate_clause m
                           where m.canonical_id = p.canonical_id and m.field = cp.field and m.superseded_by is null
-                            and m.state = 'observed')""", (taken_at,))
+                            and m.state = 'observed' and m.scope_type='institution')
+        order by p.canonical_id,cp.category_prior_id""", (taken_at,))
     n = cur.rowcount
     print(f"category priors applied: {n} imputed clauses")
     return n

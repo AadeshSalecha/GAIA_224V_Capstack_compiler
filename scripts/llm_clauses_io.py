@@ -42,18 +42,24 @@ def load(snap):
         cur.execute(f"delete from kb.mandate_clause where {WHERE}")
         cur.execute("truncate kb.extraction_log")
         ids = {r[0] for r in cur.execute("select canonical_id from gaia.provider").fetchall()}
+        idmap = dict(cur.execute("select source_canonical_id,canonical_id from gaia.provider_id_map").fetchall())
         n = 0
         for r in csv.DictReader(open(path, newline="")):
+            source = r["canonical_id"]
+            r["canonical_id"] = idmap.get(source, source)
             if r["canonical_id"] not in ids: continue
-            cur.execute(f"insert into kb.mandate_clause ({', '.join(COLS)}) values ({', '.join(['%s'] * len(COLS))})",
-                        [r[k] if r[k] != "" else None for k in COLS]); n += 1
+            cur.execute(f"insert into kb.mandate_clause ({', '.join(COLS)},source_scope_key) values ({', '.join(['%s'] * (len(COLS)+1))})",
+                        [r[k] if r[k] != "" else None for k in COLS]+[source]); n += 1
+        cur.execute("""update kb.mandate_clause m set scope_type=s.scope_type,country_scope=s.country_scope
+                       from gaia.provider_source_scope s where m.source_scope_key=s.source_scope_key""")
         lp = os.path.join(snap, "llm_extraction_log.csv")
         if os.path.exists(lp):
             for r in csv.DictReader(open(lp, newline="")):
+                r["canonical_id"] = idmap.get(r["canonical_id"],r["canonical_id"])
                 if r["canonical_id"] in ids:
                     cur.execute(f"insert into kb.extraction_log ({', '.join(LOGCOLS)}) values ({', '.join(['%s'] * len(LOGCOLS))})",
                                 [r[k] if r[k] != "" else None for k in LOGCOLS])
-        nw = load_web_attempts(cur, snap, ids)
+        nw = load_web_attempts(cur, snap, ids, idmap)
         set_fields_found(cur)
         build_clauses.apply_priors(cur)
     print(f"restored {n} LLM clauses; {nw} web-research attempts logged")
@@ -68,7 +74,7 @@ def web_attempt_row(rec):
     return (rec["canonical_id"], ext, len(f), kept, sum(1 for x in f if not x.get("verified")), note, rec.get("ran_at"))
 
 
-def load_web_attempts(cur, snap, ids):
+def load_web_attempts(cur, snap, ids, idmap=None):
     path = os.path.join(snap, "web_enrichment.jsonl")
     if not os.path.exists(path):
         return 0
@@ -77,6 +83,7 @@ def load_web_attempts(cur, snap, ids):
         if not line.strip():
             continue
         rec = json.loads(line)
+        rec["canonical_id"] = (idmap or {}).get(rec["canonical_id"],rec["canonical_id"])
         if rec["canonical_id"] in ids:
             cur.execute("insert into kb.extraction_log (canonical_id, extractor, n_findings, n_kept, n_rejected, note, ran_at) "
                         "values (%s,%s,%s,%s,%s,%s,%s)", web_attempt_row(rec)); n += 1

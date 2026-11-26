@@ -1,0 +1,900 @@
+{
+  "schema_version": 1,
+  "source": "reviewed partner genesis 2026-11-26",
+  "same_entity_merges": [
+    {
+      "from_id": "TARA-06436",
+      "into_id": "TARA-01054"
+    },
+    {
+      "from_id": "warm-e6bd857588aa14ed01effb37d30e2928",
+      "into_id": "TARA-02174"
+    },
+    {
+      "from_id": "warm-ed7727cba1c6d0d2e93346533adf75ee",
+      "into_id": "TARA-02258"
+    },
+    {
+      "from_id": "TARA-02382",
+      "into_id": "TARA-02651"
+    },
+    {
+      "from_id": "TARA-02464",
+      "into_id": "TARA-06311"
+    },
+    {
+      "from_id": "warm-b9182d65c80f71e3b545266e4ff38a3c",
+      "into_id": "TARA-02378"
+    }
+  ],
+  "aliases": [
+    {
+      "canonical_id": "TARA-02649",
+      "alias": "ADIA",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06329",
+      "alias": "ADI",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01054",
+      "alias": "Agence Française de Développement",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01915",
+      "alias": "Alterra",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01915",
+      "alias": "Alterra",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01949",
+      "alias": "ADB",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01949",
+      "alias": "ADB",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01949",
+      "alias": "Asian Development Bank (ADB)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-00499",
+      "alias": "AIIB",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-00499",
+      "alias": "Asian Infrastructure Investment Bank",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-00499",
+      "alias": "Asian Infrastructure Investment Bank (AIIB)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01989",
+      "alias": "Bezos Earth Fund",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01997",
+      "alias": "Blackstone",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02000",
+      "alias": "Bloomberg Philanthropies",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-9b2319dac853fc76eb3fce66fdf9a8e8",
+      "alias": "Blue Haven Initiative",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02633",
+      "alias": "BCI",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02633",
+      "alias": "British Columbia Investment Management Corporation (BCI)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01056",
+      "alias": "BII",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01056",
+      "alias": "BII",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01056",
+      "alias": "British International Investment",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01056",
+      "alias": "British International Investment",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01056",
+      "alias": "British International Investment (BII)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02023",
+      "alias": "Brookfield",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02025",
+      "alias": "Builders Vision",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02629",
+      "alias": "CDPQ",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02049",
+      "alias": "CIFF",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02049",
+      "alias": "Children's Investment Fund Foundation (CIFF)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06459",
+      "alias": "Citi",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-5637f040d402af1e2a2cce7b962e200e",
+      "alias": "Clean Break Fund",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "billy-remaining-v1-org-16dd3d3b922dc471",
+      "alias": "Climate Finance Accelerator",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02063",
+      "alias": "Climate Investment Funds",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02066",
+      "alias": "ClimateWorks Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06409",
+      "alias": "Convergence Blended Finance",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01629",
+      "alias": "CGIF",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01629",
+      "alias": "Credit Guarantee and Investment Facility (CGIF)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02785",
+      "alias": "DBS",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02785",
+      "alias": "DBS Bank",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02087",
+      "alias": "DEG",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-06416233fe5ec4c5933122e4ab248af1",
+      "alias": "DLL",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "billy-remaining-v1-org-c9ca6d1b36cbd307",
+      "alias": "Drive Electric",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02174",
+      "alias": "FCDO",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02163",
+      "alias": "FinDev Canada",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01188",
+      "alias": "FMO",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01188",
+      "alias": "FMO (Dutch Entrepreneurial Development Bank)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01188",
+      "alias": "FMO (Dutch entrepreneurial development bank)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01188",
+      "alias": "FMO - Dutch entrepreneurial development bank",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02185",
+      "alias": "Galvanize",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02185",
+      "alias": "Galvanize",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06546",
+      "alias": "Gates Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02195",
+      "alias": "GenZero",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02199",
+      "alias": "GIC",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-861868dc5f0ad3fea5e6e8ab624e281e",
+      "alias": "Global Green Growth Institute",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02207",
+      "alias": "Goldman Sachs",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-917c7a472b13ddaafb32c557ab771b96",
+      "alias": "GoodFinch",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01189",
+      "alias": "GCF",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01189",
+      "alias": "Green Climate Fund",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01189",
+      "alias": "Green Climate Fund",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "G224-00005",
+      "alias": "Green Guarantee Company",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "G224-00005",
+      "alias": "Green Guarantee Company",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-55aef6a7633112db01afa9a988348a4d",
+      "alias": "High Tide Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02659",
+      "alias": "HSBC",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02659",
+      "alias": "HSBC",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06336",
+      "alias": "ICIEC",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02254",
+      "alias": "IFU",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06408",
+      "alias": "IKEA Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02258",
+      "alias": "ImpactAssets",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02271",
+      "alias": "IFC",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02271",
+      "alias": "IFC",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02271",
+      "alias": "IFC",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02271",
+      "alias": "International Finance Corporation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02276",
+      "alias": "Islamic Development Bank (IsDB)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-00392",
+      "alias": "JICA",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-00392",
+      "alias": "Japan International Cooperation Agency",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02291",
+      "alias": "KKR",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-b48c97598d09853d37992e9e98273e3d",
+      "alias": "Livelihood Impact Fund",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02320",
+      "alias": "MacArthur Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06510",
+      "alias": "Minderoo Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06384",
+      "alias": "Mirova",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06404",
+      "alias": "MIGA",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06404",
+      "alias": "MIGA",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02361",
+      "alias": "New Development Bank",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02361",
+      "alias": "New Development Bank",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02361",
+      "alias": "New Development Bank (NDB)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02651",
+      "alias": "NZ Super",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02369",
+      "alias": "Nordic Development Fund (NDF)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-4e3eae020479c8a56a63566c023c24d3",
+      "alias": "Octopus Energy",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02395",
+      "alias": "Ontario Teachers' Pension Plan",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06289",
+      "alias": "GuarantCo",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06524",
+      "alias": "PIDG",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06524",
+      "alias": "PIDG",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02444",
+      "alias": "Quadrature Climate Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02448",
+      "alias": "Rainier",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-06403",
+      "alias": "responsAbility",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02489",
+      "alias": "Sequoia Climate Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02490",
+      "alias": "Shell Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02764",
+      "alias": "Societe Generale",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02524",
+      "alias": "Sun Life",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-RW-SIDASWEDISHINTERNATIONALDEVELOPM",
+      "alias": "Swedish International Development Cooperation Agency",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-1595153c8325c82c6f3439d2fd13103c",
+      "alias": "Temasek Trust",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02561",
+      "alias": "Three Cairns Group",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-aaec6146a15a972bb91f1817be5c663d",
+      "alias": "Allied Climate Partners",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02570",
+      "alias": "TPG",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-08f676c1044413e2f4c6e4c96048ba32",
+      "alias": "UNDP Pakistan",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02787",
+      "alias": "UOB",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02787",
+      "alias": "UOB",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02594",
+      "alias": "DFC",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02594",
+      "alias": "U.S. International Development Finance Corporation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02594",
+      "alias": "U.S. International Development Finance Corporation (DFC)",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "warm-d01075df0b9b1e642e09073496bb70cb",
+      "alias": "Waverley Street Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02236",
+      "alias": "William and Flora Hewlett Foundation",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01949",
+      "alias": "ADB",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01056",
+      "alias": "BII",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-01056",
+      "alias": "CDC Group",
+      "kind": "genesis_existing"
+    },
+    {
+      "canonical_id": "TARA-02271",
+      "alias": "IFC",
+      "kind": "genesis_existing"
+    }
+  ],
+  "invalid_aliases": [
+    {
+      "canonical_id": "TARA-06380",
+      "alias": "Calvert Impact"
+    },
+    {
+      "canonical_id": "TARA-06380",
+      "alias": "Calvert"
+    },
+    {
+      "canonical_id": "TARA-02765",
+      "alias": "Crédit Agricole"
+    },
+    {
+      "canonical_id": "DHAMANA-UG-ISLAMICFORDEVELOPMENTPRIVATESECT",
+      "alias": "ICD"
+    },
+    {
+      "canonical_id": "TARA-02373",
+      "alias": "Norges Bank"
+    },
+    {
+      "canonical_id": "TARA-02444",
+      "alias": "Quadrature"
+    },
+    {
+      "canonical_id": "TARA-02489",
+      "alias": "Sequoia"
+    },
+    {
+      "canonical_id": "TARA-01241",
+      "alias": "Indonesia branch of Standard Chartered Bank"
+    },
+    {
+      "canonical_id": "TARA-02541",
+      "alias": "Tara Climate Foundation"
+    },
+    {
+      "canonical_id": "TARA-06541",
+      "alias": "Tara"
+    },
+    {
+      "canonical_id": "TARA-02561",
+      "alias": "Three Cairns Group / ACP"
+    },
+    {
+      "canonical_id": "TARA-06255",
+      "alias": "World Bank"
+    },
+    {
+      "canonical_id": "TARA-05972",
+      "alias": "Deutsche Bank (London)"
+    },
+    {
+      "canonical_id": "TARA-02202",
+      "alias": "Global Environment Facility"
+    },
+    {
+      "canonical_id": "TARA-02435",
+      "alias": "Progressive (Market Cap)"
+    },
+    {
+      "canonical_id": "TARA-02504",
+      "alias": "SED Fund"
+    },
+    {
+      "canonical_id": "TARA-02694",
+      "alias": "ICD"
+    },
+    {
+      "canonical_id": "TARA-02378",
+      "alias": "TIAA"
+    },
+    {
+      "canonical_id": "TARA-02378",
+      "alias": "Nuveen (TIAA)"
+    },
+    {
+      "canonical_id": "TARA-05971",
+      "alias": "Standard Chartered"
+    },
+    {
+      "canonical_id": "TARA-01905",
+      "alias": "Alliance Bernstein / Carval"
+    },
+    {
+      "canonical_id": "warm-2543c3649969401c31c4def9bab7ad51",
+      "alias": "CIF"
+    },
+    {
+      "canonical_id": "warm-f581d307ad8001c585cca06189d5a8ef",
+      "alias": "FCDO (UK) / DESNZ"
+    },
+    {
+      "canonical_id": "warm-dc17c83fa1da00bff6a8904e61229047",
+      "alias": "FCDO (UK Foreign, Commonwealth & Development Office) / DESNZ"
+    },
+    {
+      "canonical_id": "TARA-02218",
+      "alias": "Grassmeadow / Ocean Kind"
+    },
+    {
+      "canonical_id": "warm-a1098e8581206ab3f99941422f4011ee",
+      "alias": "MAS / FAST-P"
+    },
+    {
+      "canonical_id": "warm-1cf4762f0ab910c84d54d5cd8e115c6f",
+      "alias": "PIDG (Private Infrastructure Development Group) / GuarantCo"
+    },
+    {
+      "canonical_id": "TARA-02547",
+      "alias": "Tempest/Sea Change"
+    },
+    {
+      "canonical_id": "warm-8e498cacfb22dac8939e6033bdd4e809",
+      "alias": "Allied Climate Partners / Three Cairns Group"
+    },
+    {
+      "canonical_id": "warm-20d904c9d9a992a0979b7a2f42c0757e",
+      "alias": "TCP / Octave"
+    },
+    {
+      "canonical_id": "TARA-02063",
+      "alias": "CIF"
+    },
+    {
+      "canonical_id": "TARA-02202",
+      "alias": "GEF"
+    },
+    {
+      "canonical_id": "TARA-02654",
+      "alias_norm": "google"
+    },
+    {
+      "canonical_id": "TARA-06255",
+      "alias_norm": "world bank"
+    }
+  ],
+  "relations": [
+    {
+      "subject_id": "TARA-06380",
+      "relation_type": "subsidiary_of",
+      "object_id": "warm-255f1532cb7c8f93ac1914b8c5f40950"
+    },
+    {
+      "subject_id": "TARA-02652",
+      "relation_type": "sponsored_by",
+      "object_id": "warm-5f532a3fc4f1ea403f37070f59a7a53a"
+    },
+    {
+      "subject_id": "TARA-02765",
+      "relation_type": "subsidiary_of",
+      "object_id": "warm-fa6c3e40bb275bb516718849ab38d5f2"
+    },
+    {
+      "subject_id": "billy-remaining-v1-org-c9ca6d1b36cbd307",
+      "relation_type": "related_to",
+      "object_id": "TARA-02066"
+    },
+    {
+      "subject_id": "TARA-06336",
+      "relation_type": "related_to",
+      "object_id": "TARA-02276"
+    },
+    {
+      "subject_id": "DHAMANA-UG-ISLAMICFORDEVELOPMENTPRIVATESECT",
+      "relation_type": "related_to",
+      "object_id": "TARA-02276"
+    },
+    {
+      "subject_id": "TARA-06289",
+      "relation_type": "subsidiary_of",
+      "object_id": "TARA-06524"
+    },
+    {
+      "subject_id": "TARA-01063",
+      "relation_type": "subsidiary_of",
+      "object_id": "TARA-01054"
+    },
+    {
+      "subject_id": "TARA-02378",
+      "relation_type": "subsidiary_of",
+      "object_id": "TARA-02563"
+    }
+  ],
+  "metadata": [
+    {
+      "canonical_id": "TARA-01054",
+      "metadata": {
+        "canonical_name": "Agence Française de Développement"
+      }
+    },
+    {
+      "canonical_id": "billy-remaining-v1-org-16dd3d3b922dc471",
+      "metadata": {
+        "entity_type": "program"
+      }
+    },
+    {
+      "canonical_id": "TARA-02652",
+      "metadata": {
+        "entity_type": "fund"
+      }
+    },
+    {
+      "canonical_id": "billy-remaining-v1-org-c9ca6d1b36cbd307",
+      "metadata": {
+        "canonical_name": "Drive Electric Campaign",
+        "entity_type": "program"
+      }
+    },
+    {
+      "canonical_id": "TARA-06546",
+      "metadata": {
+        "canonical_name": "Gates Foundation"
+      }
+    },
+    {
+      "canonical_id": "TARA-02435",
+      "metadata": {
+        "canonical_name": "The Progressive Corporation"
+      }
+    },
+    {
+      "canonical_id": "warm-03676aee1c8ae8727d3980fe344a2fd7",
+      "metadata": {
+        "canonical_name": "The Executive Taskforce"
+      }
+    },
+    {
+      "canonical_id": "warm-46dec8ca7eb1b00eb976cf91b250fdb4",
+      "metadata": {
+        "canonical_name": "GuarantCo / Mirova SunFunder"
+      }
+    },
+    {
+      "canonical_id": "TARA-02063",
+      "metadata": {
+        "entity_type": "fund"
+      }
+    },
+    {
+      "canonical_id": "TARA-01629",
+      "metadata": {
+        "entity_type": "facility"
+      }
+    },
+    {
+      "canonical_id": "TARA-02182",
+      "metadata": {
+        "entity_type": "fund"
+      }
+    },
+    {
+      "canonical_id": "TARA-01189",
+      "metadata": {
+        "entity_type": "fund"
+      }
+    },
+    {
+      "canonical_id": "TARA-02651",
+      "metadata": {
+        "entity_type": "fund"
+      }
+    },
+    {
+      "canonical_id": "TARA-02369",
+      "metadata": {
+        "entity_type": "fund"
+      }
+    },
+    {
+      "canonical_id": "TARA-02395",
+      "metadata": {
+        "entity_type": "fund"
+      }
+    },
+    {
+      "canonical_id": "TARA-02396",
+      "metadata": {
+        "entity_type": "fund"
+      }
+    }
+  ],
+  "legacy_label_exclusions": [
+    {
+      "canonical_id": "TARA-00279",
+      "label_sha256": "5cf694eaf019864f4520eb650661e7a05cf1d274eb4c1974a177dfbe5bb39f5c"
+    },
+    {
+      "canonical_id": "warm-03676aee1c8ae8727d3980fe344a2fd7",
+      "label_sha256": "b4ed9d1a3c389c3cfd96094304b44bd80f9a03493424c968bea25e89d3e626fa"
+    },
+    {
+      "canonical_id": "warm-46dec8ca7eb1b00eb976cf91b250fdb4",
+      "label_sha256": "d8fcdf7a44e594503780e7f76f1105b2aa85268cfdd85add0d6201407bf17202"
+    }
+  ]
+}

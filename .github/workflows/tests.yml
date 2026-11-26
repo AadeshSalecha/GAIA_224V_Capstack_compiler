@@ -12,8 +12,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      # The solver tests need only Z3: no database, no API key, none of the heavy evaluation packages.
-      - run: pip install z3-solver pytest
+      # Solver and identity tests need these lightweight libraries. PostgreSQL
+      # integration tests remain opt-in; no server or API key is needed here.
+      - run: pip install z3-solver pytest "psycopg[binary]>=3.2" python-dotenv
       - run: python -m pytest -q tests
       - name: Hook scripts parse
         run: |

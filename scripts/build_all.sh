@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild the local database from the latest CSV snapshot. Safe to re-run: every step truncates and reloads.
+# Rebuild local compiler facts from the CSV snapshot; stable shared identity is upserted.
 # Does not touch Supabase. The snapshot (data/snapshot/2026-11-12/) is committed; the script that exported it is archived.
 set -e
 cd "$(dirname "$0")/.."

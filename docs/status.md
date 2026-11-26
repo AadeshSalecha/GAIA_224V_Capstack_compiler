@@ -1,58 +1,29 @@
-# Status and next steps (2026-11-19)
+# Status and next steps (2026-11-26)
 
-Read this to pick up the work. It says what is true now and what comes next, in order. Update it in the same change as the work it describes.
+## Shared institution genesis
 
-## Branches
+The shared identity cutover is deployed in Supabase migrations `20261126120540` and `20261126121428`. The live provider-to-institution FK is validated. The deployment redirected existing facts in place; it did not republish a rebuilt snapshot or change the committed snapshot/database dump.
 
-- `main` is the living line: the code, the current database and the evaluation harness.
-- `archive/cs224v` is the CS224V course project as submitted: both reports, the full five-test evaluation on the database at `1f0c669` (1,252 deals), the blind GPT grading and the paper figures. Nothing on it is maintained.
+- `gaia.institution` owns stable institution IDs, names and entity types. Shared alias, source identifier, relationship and priority membership tables belong to that registry. `gaia.provider` is a capital-provider profile referencing it.
+- `provider_alias`, `provider_id_map` and `provider_relation` are logical views over the shared stores. Rebuilds retain the master and upsert identity; they replace only compiler facts and profiles.
+- The institution-only `data/curation/partner_genesis.json` contains the six approved same-entity pairs, existing institution spellings, rejected associations, metadata corrections and typed relationships. Composite, ambiguous and related labels do not cause identity merges. The source's notes and people are excluded.
+- The rehearsed snapshot build has 4,665 profiles, 3,918 deals, 924 dossiers, 31,724 total clauses and 31,695 current clauses. The committed dump remains the previous build; its files are unchanged.
+- Clauses retain `source_scope_key`; only an explicit branch/programme/fund/facility classification narrows scope. A duplicate ID remap does not narrow institution-wide knowledge. Branch evidence applies only to its stated country. Programme/fund/facility evidence needs a selected scope and does not become a global eligibility rule.
+- The initial `db/genesis_current_data.sql` migration redirects current fact references while retaining their row IDs. `scripts/publish_knowledge.py` stages future planned publishes, upserts shared identities, reloads explicit fact tables without `CASCADE`, then invokes `warm_private.after_knowledge_sync(true)` in a separate transaction. See [07_sync_back.md](07_sync_back.md).
+- Import logs go to ignored `data/private/build/`, never raw snapshot files. No Warm tables or personal data enter the compiler.
+- The existing `gaia_analyst_ro` account retains provider-alias reads through the logical view. Backing-table RLS excludes institutions without a provider profile; no Warm, master, writer or helper privileges were added.
 
-## What is true now
+## Validation
 
-- **Database** (`data/db/gaia224v.sql.gz`):
-  - 4,668 providers, 4,667 of them capital providers;
-  - 3,918 deals: 319 from dossiers and 3,599 public DFI disclosures in 26 countries, covering the six Asian markets, East Africa and the rest of South, South-East and East Asia;
-  - 31,735 current mandate clauses, including 1,804 from web research on 448 of 677 researched institutions;
-  - 1,756 research attempts in `kb.extraction_log`, 586 of which kept nothing.
-- **Restrictions.**
-  - There are 245 observed restrictions; 59 are on fields the solver checks. No person has validated any of them, so no provider can come out `ineligible` yet.
-  - An agent's audit quarantined 21 that were wrong.
-  - The review sheet `data/private/restriction_review.xlsx` has 80 rows.
-- **Evaluation.**
-  - The held-out benchmark (Test 1) was re-run on this database for the systems that need no model ([evaluation.md](evaluation.md)).
-  - The LLM baselines and Tests 2 to 5 were not re-run.
-- **Machines.**
-  - **Cloud session:** the environment's setup script runs `scripts/cloud_setup.sh`, which restores the database and builds the evaluation copy, and the SessionStart hook restarts Postgres on resume.
-  - **Laptop:** keeps no database; it restores one on demand. `./scripts/run.sh` restores `gaia224v` from the dump on first start (empty `pgdata/`), then starts the web app. Build the evaluation copy with `./scripts/make_eval_db.sh` when the benchmark is needed.
-  - **API key:** the cloud environment has no `ANTHROPIC_API_KEY`, so LLM steps go through the offline harness.
-- **Supabase** ([07_sync_back.md](07_sync_back.md)).
-  - Cut over on 2026-11-18. It serves `gaia` and `kb` as loaded from this database, downstream of the local build; the build still imports from the committed snapshot `data/snapshot/2026-11-12/`. The old GAIA tables and views are gone, and three read-only compatibility views keep the warm-intro app running unchanged.
-  - How the warm-intro app depends on the shared objects, and the target layout for unifying the schema: [warm_unification.md](warm_unification.md). `scripts/warm_probe.py` is its smoke test.
-  - A full backup of the state before the cut-over is on the owner's laptop and Drive.
-  - `run.*` stays local.
-- **Archive.** One-off scripts that no longer run (the snapshot export, the cut-over, the deal-direction pass, the orphan check) are in [`archive/`](../archive/README.md).
+The full snapshot rebuild and publication are rehearsed on isolated PostgreSQL 17 databases. Unit tests cover existing solver behavior, explicit scope isolation, Unicode identity handling, reviewed merges and the publisher's table allowlist. A second rebuild compares stable identity and derived facts; publisher checks retain an unrelated shared institution and call Warm after commit.
 
-## Next, in order
+CI installs the lightweight database client and environment loader needed to collect identity tests; PostgreSQL integration checks remain opt-in. Registry creation and publication share one transaction-wide writer lock so concurrent imports can encounter institutions in different orders without taking opposite per-name locks.
 
-1. **Warm mapping pass and warm-app unification** ([07_sync_back.md](07_sync_back.md#warm-introductions-the-mapping-pass-next), [warm_unification.md](warm_unification.md)).
-   1. Map every warm institution onto `gaia.provider`.
-   2. The owner reviews the result.
-   3. Write the `canonical_id` values.
-   4. Move the warm tables into `warm_private` and repoint the warm functions to `gaia.*`.
-   5. Drop `public.runs`, `public.audit_log` and the compatibility views.
-2. **Re-sync script** for pushing a newer local database to Supabase without dropping `gaia`/`kb`.
-3. **Re-evaluate the repository's shape with the owner.** Now that Supabase serves the knowledge layer, decide what leaves this repository (snapshot, dump, private working data) and where intake, solver and engines are hosted. Hyfin's other tools use Cloudflare Workers and R2.
-4. **A person reviews the restrictions.**
-   1. Open `data/private/restriction_review.xlsx`.
-   2. Confirm or overrule the agent's verdicts.
-   3. Run `scripts/review_restrictions.py apply --by <initials>`.
+## Next
 
-   The 19 partly-right restrictions need corrected values.
-5. **Later** ([ROADMAP.md](../ROADMAP.md)):
-   - an LLM reranking engine, which changes only the backend;
-   - the Convergence deal database;
-   - wider enrichment.
+1. For a future reviewed fact refresh, rehearse and use the repeatable publisher after a fresh backup. Do not replay the one-time genesis SQL against the deployed database.
+2. Keep future identity curation in the shared registry. New compiler facts enter through the local build; production is downstream.
+3. A person reviews restrictions before any becomes an eligibility gate. Agents may quarantine an erroneous clause but never validate restrictions.
+4. Re-evaluate hosting and evaluation work with the owner. `run.*` and the frozen evaluation set remain local.
 
-## Decision for the owner
-
-- **Supabase plan: stay on Pro or move to Free.** The org is on Pro. The project's database is 193 MB: 140 MB of warm-app data (72 MB of it `warm_private.audit_log`) and 34 MB of `gaia` and `kb`, within the Free plan's 500 MB. Moving to Free means no automatic backups (take a `pg_dump` yourself), a pause after a week of inactivity, and shared CPU with 500 MB RAM.
+`main` is the living line. `archive/cs224v` remains the submitted course project. Run normal checks with `.venv/bin/python -m pytest -q tests`; the import build is `./scripts/build_all.sh` and makes no API calls.

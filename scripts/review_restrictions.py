@@ -150,9 +150,11 @@ def reapply():
         return
     n = 0
     with local() as c:
+        idmap = dict(c.execute("select source_canonical_id,canonical_id from gaia.provider_id_map").fetchall())
         for r in csv.DictReader(open(DECISIONS)):
             if r["verdict"] != "wrong":
                 continue
+            r["canonical_id"] = idmap.get(r["canonical_id"],r["canonical_id"])
             cond = " and ".join(f"{k} is not distinct from %s" for k in KEY)
             n += c.execute(f"update kb.mandate_clause set state = 'quarantined' where {cond} and superseded_by is null",
                            [r[k] if r[k] != "" else None for k in KEY]).rowcount

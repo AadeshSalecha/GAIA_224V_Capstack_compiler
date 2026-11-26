@@ -1,61 +1,62 @@
-# 07 — Supabase as Hyfin's knowledge layer
+# 07 — Publishing the shared knowledge layer
 
-Read this before anything that touches Supabase (project `mpraefffesshegofgfbr`, "GAIA").
+Supabase project `mpraefffesshegofgfbr` is production. The compiler builds locally from the committed snapshot; it never imports Warm data or reads production back into the source corpus. The current shared-registry deployment is coordinated with the Warm application. Rehearse the complete migration on a restored full project backup before applying it.
 
-- `SUPABASE_DB_URL` (in `.env`) logs in as `postgres` and can write. `scripts/sb.py` opens read-only sessions; every write is a deliberate SQL file run by a script, never a side effect of an export.
-- The guard hook asks before writes to Supabase that it recognises (through `psql` or the Supabase connector). Prefer `psql "$SUPABASE_DB_URL"` for bulk work; it costs far fewer tokens than the connector. `pg_dump`/`psql` must be version 17 or newer (macOS: `brew install libpq`, then `PATH=/opt/homebrew/opt/libpq/bin:$PATH`).
-- Keep the knowledge layer engine-neutral: `gaia.*` and `kb.*` hold facts, evidence and provenance that any engine reads. Engine output belongs in `run.*` under a `system` name. Do not add engine-specific columns to `gaia` or `kb`.
+## Ownership and dependency contract
 
-## What Supabase holds
+| Objects | Contract |
+|---|---|
+| `gaia.institution` | Durable shared institution identity, including institutions with no capital-provider profile. Never truncated by the compiler. |
+| `gaia.institution_alias`, `institution_source_identifier`, `institution_relation`, `institution_priority_membership` | The only physical stores for shared spellings, external identifiers, typed relationships and priority lists. The compiler publishes institution-only facts. |
+| `gaia.provider` | Compiler-owned provider profile, FK to the durable institution. A missing profile does not remove an institution or its Warm references. |
+| `gaia.provider_alias`, `provider_id_map`, `provider_relation` | `security_invoker` logical provider views over the shared stores. No duplicated alias or mapping tables. |
+| Other `gaia.*` and `kb.*` fact tables | Compiler-owned facts and provenance; reloaded in place. Existing table/view identities and grants remain. |
+| `warm_private.*`, public app RPCs | Owned by Warm. No Warm table is staged, read or copied by the publisher. |
+| `run.*` | Local engine output; never published. |
 
-The cut-over ran on 2026-11-18 (`archive/supabase_cutover.sh`, which runs [archive/supabase_cutover.sql](../archive/supabase_cutover.sql)).
+`gaia.institution_name_norm(text)` is the authoritative Unicode-preserving key. `resolve_institution_alias(name, context)` returns a unique exact match or NULL; `ensure_institution(name, preferred_id)` creates or reuses a durable institution. Ambiguous aliases remain ambiguous. The SQL registry rejects country-only, region-only and legal-fragment aliases. Python text comparison preserves non-Latin letters and marks but is not a second registry authority.
 
-| Schema | Contents | Owner |
-|---|---|---|
-| `gaia`, `kb` | The local schemas, loaded as they are: 4,668 providers, 3,918 deals, 31,735 current mandate clauses, vocabulary, research log. RLS on, `read_all` for `anon` and `authenticated` (parity with the old GAIA tables). Not exposed through the Data API. | This repository |
-| `public.institutions`, `institution_aliases`, `institution_facts` | Read-only `security_invoker` views with the old column names over `gaia.provider` (+ merged-away ids from `gaia.provider_id_map`, `status = 'merged'`), `gaia.provider_alias`, and `gaia.dossier` + `kb.mandate_clause_current`. Contact and decision-maker columns are always NULL. They exist only so the warm-intro app runs unchanged. | This repository |
-| `public.warm_intro_institutions`, `warm_intro_people`, `warm_private.*` | The warm-introductions app: tables, views, functions and a `pg_cron` job (`hyfin_warm_rank_refresh`, every 5 s). Untouched by the cut-over. | Warm-intro app |
-| `public.runs`, `public.audit_log`, `public.app_*`, `begin_run`, `rollback_run`, `audit_row_change`, `warm_billy_*` | Shared bookkeeping and the warm app's RPC wrappers. Kept; the old GAIA rows in `runs` and `audit_log` are history. | Shared |
+The existing `gaia_canonical_id` source namespace resolves snapshot IDs to surviving institutions. Warm-only institution IDs retain their existing keys. Parent, subsidiary, branch, fund and programme relationships do not imply a same-entity merge.
 
-`run.*` (match runs, about 390 MB) stays local.
+## Initial shared-registry upgrade
 
-Dropped: the old GAIA tables (`institutions` as a table, `institution_facts`, `evidence`, `source_records`, `transactions`, `sector_scores`, `cefr_*`, `crosswalk`, `labels`, `markets` and the rest), the `v_*` views (`v_focused`, `v_institutions`, …) and the GAIA curation functions (`shortlist_capital_providers`, `match_institution`, `merge_institutions`, …). Readers of those read `gaia.*` and `kb.*` now. The foreign keys from `warm_intro_institutions` and `warm_private.institution_registry` to the old `institutions` table were dropped with it.
+The initial cutover is complete in Supabase migrations `20261126120540` and
+`20261126121428`. The following sequence documents that one-time deployment;
+future refreshes use the repeatable publisher. Existing facts and evidence IDs
+were retained, and the provider-to-institution FK is validated.
 
-**Backup of the state before the cut-over:** `~/Documents/supabase_backups/hyfin_supabase_full_2026-11-18.dump` on the owner's laptop (`pg_dump -Fc`, all schemas, 19 MB), which the owner copies to Drive. A test restore of `public` and `warm_private` matched Supabase on all 53 tables (555,736 rows). It contains warm-intro personal data: never commit it or copy it into this repository.
+1. Take a complete PostgreSQL 17+ `pg_dump -Fc` backup outside this repository. It contains private Warm data and must stay outside compiler files.
+2. Restore and probe a scratch project. Deploy the shared registry module and reviewed institution genesis seed with the Warm migration.
+3. Repoint Warm functions/search to the shared registry. Remove the old public compatibility-view dependencies before [upgrade_shared_identity.sql](../db/upgrade_shared_identity.sql) checks reviewed source-ID coverage and replaces the old physical provider alias/mapping/relation tables with views. It never recopies legacy alias/relationship rows after the reviewed seed. The SQL uses no `CASCADE`; an unexpected dependency aborts.
+4. Apply the compiler upgrade, then [genesis_current_data.sql](../db/genesis_current_data.sql) in the coordinated transaction. The temporary reviewed redirect map has columns `source_key` and `canonical_id`. This initial change rewrites only canonical references, preserves every existing evidence/clause/deal ID, and collapses affected label-score collisions by the maximum recorded probability (web research breaks a tie). It retains source profile JSON and the original clause/dossier source IDs. The provider FK starts `NOT VALID` and is validated after merged-away profiles are removed. Future fact refreshes use the repeatable publisher below.
+5. Check Warm read probes, refresh fingerprints, coverage and cron on the completed state.
 
-## How the cut-over was checked
+[db/schema.sql](../db/schema.sql) creates an empty local database; it includes [institution_registry.sql](../db/institution_registry.sql). Use `psql -f db/schema.sql` so the include resolves relative to that file. Standard Supabase roles `anon`, `authenticated` and `service_role` must exist; a scratch bootstrap can create them. The shared module uses `extensions.unaccent`.
 
-Rehearsed first on a Postgres 17 container restored from the backup, with a stub `auth` schema and a synthetic signed-in member:
+## Repeatable publication
 
-- 23 calls to warm functions (search, lookup, coverage, graph, network, institution pages, summaries, evidence, company resolution) succeeded before and after; the 5-second cron function and `start_run` ran inside rolled-back transactions.
-- `warm_private.institutions` keeps all 1,984 rows; website coverage there rose from 104 to 119 and descriptions from 150 to 152. The warm classifier's institution list shrinks from about 12,000 to 4,851, as intended.
-- The SQL checks at the end abort the transaction if any warm table, view, function or row count changes.
+Set `LOCAL_DB_URL` to the rebuilt source and `SUPABASE_DB_URL` to the target without printing either connection string. Inspect the plan first:
 
-On production: all 17 `gaia`/`kb` tables match the local row counts, the cron job kept succeeding, and the database went from 502 MB to 193 MB.
+```bash
+.venv/bin/python scripts/publish_knowledge.py
+```
 
-## Known gaps after the cut-over
+After the full backup and restored-copy rehearsal, execute the reviewed change:
 
-- **Ids outside the focused set.** Of the GAIA ids the warm data points at, 4 (7 active contacts) and 3 `warm_intro_institutions` ids are no longer in `gaia.provider` or `gaia.provider_id_map`; those rows show no institution details. The mapping pass below resolves them.
-- **Re-sync.** `supabase_cutover.sh` assumes the old tables and runs once. Pushing a newer local database needs a re-sync script that replaces `gaia`/`kb` contents in place (truncate and reload inside one transaction) without dropping the schemas, because the compatibility views and the warm views depend on them.
-- **Import.** `archive/export_snapshot.py` reads the old `v_institutions` view and no longer works against Supabase. Supabase is now downstream of the local database; new data enters through the local build.
+```bash
+.venv/bin/python scripts/publish_knowledge.py --apply --backup-file /outside/repository/full-project.dump
+```
 
-## Warm introductions: the mapping pass (next)
+Use `--target-url-env REHEARSAL_DB_URL` for a scratch target. The command prints object counts, never credentials. Apply requires a nonempty backup outside the repository.
 
-The warm-intro data was not imported and stays in Supabase. Most warm institution rows have no `canonical_id`, because the data was seeded from team members' professional networks, which reach well beyond capital providers. So most unmatched rows are expected to be out of scope, not missed matches.
+The publisher stages only its explicit `gaia`/`kb` allowlist. It rejects unreviewed source identifier reassignment, adds missing stable identities, applies explicit reviewed metadata/alias corrections, upserts profiles/vocabulary, then reloads derived facts inside one locked transaction. It never truncates shared registry tables and never uses `TRUNCATE ... CASCADE`. An unrelated target institution, alias or priority membership survives. Unexpected dependencies abort rather than being deleted.
 
-Run a subagent pass that maps every warm institution row onto `gaia.provider`:
+The existing analyst account reads `gaia.provider_alias` through a provider-only
+RLS policy on the backing shared alias table. The upgrade preserves that scope
+without granting access to Warm-only aliases, other shared tables or writers.
 
-1. **Inputs.** Institution-level fields only: the warm key, institution name, country, type and aliases (`warm_private.institutions` exposes them). Never read or copy people, relationship owners, relationship notes or contact details.
-2. **Candidates.** Resolve each name through `gaia.provider_alias` and `gaia.provider.name` (normalised), then trigram similarity within the same country, then against global rows. Pass every hit through `gaia.provider_id_map`.
-3. **Judgement.** A subagent assigns one of:
-   - `match` — same institution; give the `canonical_id`.
-   - `related` — a subsidiary, parent or managed fund of a provider; give the id and the relation.
-   - `capital_provider_not_in_gaia` — looks like a capital provider that GAIA lacks; a candidate for adding.
-   - `not_a_capital_provider` — an employer, corporate, university and so on. Expected to be the majority.
-   - `ambiguous` — needs a human.
-4. **Existing ids.** For rows that already carry a `canonical_id`, check it is still a surviving id; repoint through `gaia.provider_id_map` if it was merged away, and flag any outside the focused set (see the gaps above).
-5. **Output.** `data/private/warm_mapping.csv`: warm table, warm key, institution name, verdict, `canonical_id`, relation, confidence, note. Git-ignored. Institution names only.
-6. **Apply.** After the owner reviews the `ambiguous` and `capital_provider_not_in_gaia` rows, write the `canonical_id` values into the warm tables as one audited change, and add new name variants to the alias table.
-7. **Repoint the warm app.** Once its functions read `gaia.*` directly, drop the three compatibility views.
+After that transaction commits, a new connection runs `select warm_private.after_knowledge_sync(true)`. Warm therefore refreshes against committed facts. If this step fails, the command reports that knowledge committed and instructs the operator to retry the refresh in a new transaction; it does not claim that publication rolled back.
 
-After that, the shortlist joins to warm-intro data inside Supabase by `canonical_id`, at query time. Relationship details never enter this repository or the local database.
+Institution identity and source scope are separate. `kb.mandate_clause.source_scope_key` preserves provenance. `scope_type` and `country_scope` constrain only explicitly curated branch/programme evidence; an ordinary same-entity ID remap does not change eligibility semantics. No relationship edge pools the related entities' mandates or capital.
+
+`scripts/sb.py` remains the read-only query helper. The archived one-time `supabase_cutover.sh` is historical and is not the repeat publisher.

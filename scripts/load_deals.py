@@ -7,7 +7,7 @@ the ids of the earlier deals do not change (the held-out evaluation refers to th
 """
 import os, re, sys, json
 import pandas as pd
-from common import ROOT, local, snapshot_dir, norm, clean
+from common import ROOT, local, snapshot_dir, norm, clean, build_log_path
 
 SNAP = snapshot_dir(sys.argv[1] if len(sys.argv) > 1 else None)
 CUR = os.path.join(ROOT, "data", "curation")
@@ -68,8 +68,8 @@ def main():
         by_norm = {}
         for cid, name, hm in cur.execute("select canonical_id, name, home_market from gaia.provider").fetchall():
             by_norm.setdefault(norm(name), set()).add((cid, hm))
-        for cid, an, hm in cur.execute("select a.canonical_id, a.alias_norm, p.home_market from gaia.provider_alias a join gaia.provider p using (canonical_id)").fetchall():
-            by_norm.setdefault(an, set()).add((cid, hm))
+        for cid, alias, hm in cur.execute("select a.canonical_id, a.alias, p.home_market from gaia.provider_alias a join gaia.provider p using (canonical_id)").fetchall():
+            by_norm.setdefault(norm(alias), set()).add((cid, hm))
         def resolve_name(name, country=None):
             hits = by_norm.get(norm(name), set())
             ids = {h[0] for h in hits}
@@ -104,7 +104,7 @@ def main():
             if how == "counterparty":
                 stats["a_swapped"] += 1
                 if not cp_id and cp_name:      # "GuarantCo (PIDG)", "Mirova / Mirova SunFunder": try the whole name, then its first part
-                    for cand in (cp_name, re.split(r"\s*[(/]", cp_name)[0]):
+                    for cand in (cp_name,):
                         cp_id = resolve_name(cand, nv(r.country)) or resolve_global(cand)
                         if cp_id:
                             break
@@ -185,7 +185,7 @@ def main():
         stats["with_investor_id"] = cur.execute("select count(*) from gaia.deal_history where investor_id is not null").fetchone()[0]
         stats["with_instrument_term"] = cur.execute("select count(*) from gaia.deal_history where instrument_term is not null").fetchone()[0]
         print(json.dumps(stats, indent=1))
-        with open(os.path.join(SNAP, "import_log.md"), "a") as f:
+        with open(build_log_path(), "a") as f:
             f.write("\n## deal history (scripts/load_deals.py)\n\n")
             for k, v in stats.items():
                 f.write(f"- {k}: {v}\n")

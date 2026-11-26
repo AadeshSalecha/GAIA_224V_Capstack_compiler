@@ -1,20 +1,23 @@
 """Load the scoped, merged GAIA snapshot into the local `gaia` schema.
 
 Follows docs/01_import.md and docs/02_merge_and_aliases.md. Reads only CSVs under
-data/snapshot/<date>/ and data/curation/. Rebuilds everything from scratch each run.
+data/snapshot/<date>/ and data/curation/. Reloads derived facts, preserving shared identity.
 
 Usage: .venv/bin/python scripts/load_gaia.py [YYYY-MM-DD]
-Writes an import log to data/snapshot/<date>/import_log.md.
+Writes an ignored import log to data/private/build/import_log.md.
 """
 import json, os, re, sys, datetime
 import pandas as pd
+from psycopg import sql as pgsql
 from psycopg.types.json import Jsonb
-from common import ROOT, local, snapshot_dir, norm, clean
+from common import ROOT, local, snapshot_dir, norm, clean, build_log_path
 import load_vocab
+import genesis
 
 SNAP = snapshot_dir(sys.argv[1] if len(sys.argv) > 1 else None)
 CUR = os.path.join(ROOT, "data", "curation")
 LOG = []
+GENESIS = genesis.load()
 
 
 def log(section, lines):
@@ -216,6 +219,11 @@ log("backfill from source_records", [f"{f}: {n} filled" for f, n in filled.items
 
 # --- 4. merge duplicates -----------------------------------------------------
 
+# Keep source identity/scope separate from the canonical profile. An approved
+# branch/programme merge can therefore retain its evidence without turning it
+# into a restriction on every operation of the parent.
+source_profiles = P.copy(deep=True)
+
 CONCAT = ["description", "mandate_text", "preference_notes", "track_record", "research_summary",
           "structure_raw", "sector_vertical_raw", "target_geography_raw", "min_check_raw",
           "max_check_raw", "aum_raw", "stage_raw"]
@@ -322,6 +330,36 @@ def resolve(cid):
     t = id_map.get(cid)
     return t[0] if t else None
 
+# The reviewed genesis overrides identity, never infers equivalence from names.
+for decision in GENESIS["same_entity_merges"]:
+    source, target = decision["from_id"], decision["into_id"]
+    source, target = resolve(source) or source, resolve(target) or target
+    if source == target or source not in P.index or target not in P.index:
+        continue
+    for field in CONCAT + FILL_ONLY:
+        value = P.at[source, field]
+        if value is None or (isinstance(value, float) and value != value):
+            continue
+        # Source-specific mandates stay in source_profiles, not the parent text.
+        if decision.get("scope_type", "institution") != "institution" and field in CONCAT:
+            continue
+        old = P.at[target, field]
+        if old is None or (isinstance(old, float) and old != old):
+            P.at[target, field] = value
+        elif field in CONCAT and norm(value) not in norm(old):
+            P.at[target, field] = f"{old} | [from {source}] {value}"
+    P.at[target, "merged_from"] += [source] + P.at[source, "merged_from"]
+    alias_rows.append((target, P.at[source, "name"], "merged_row_name"))
+    P = P.drop(index=source)
+id_map = genesis.resolve_map(id_map, GENESIS)
+for decision in GENESIS["same_entity_merges"]:
+    target = decision["into_id"]
+    if target in P.index and not decision["from_id"].startswith("warm-"):
+        id_map[decision["from_id"]] = (target, "merged", "partner_genesis", None)
+for row in GENESIS["metadata"]:
+    if row["canonical_id"] in P.index and row["metadata"].get("canonical_name"):
+        P.at[row["canonical_id"], "name"] = row["metadata"]["canonical_name"]
+
 # focus cohort
 entity_ids = {resolve(c) for c in idl.loc[idl.match_type == "entity", "canonical_id"]}
 P["in_focus_cohort"] = P.has_evidence.astype(bool) | P.canonical_id.isin(entity_ids)
@@ -366,8 +404,8 @@ with local() as c:
                    kb.mandate_clause, kb.category_prior, kb.confidence_rule, kb.source_document,
                    kb.vocab_ancestor, kb.vocab_term,
                    gaia.deal_history, gaia.dossier, gaia.evidence, gaia.label_score, gaia.label,
-                   gaia.provider_alias, gaia.provider_relation, gaia.provider_id_map, gaia.provider,
-                   gaia.snapshot restart identity cascade""")
+                   gaia.provider_source_scope, gaia.provider,
+                   gaia.snapshot restart identity""")
     snap_id = cur.execute("insert into gaia.snapshot (taken_at, source, notes) values (%s,%s,%s) returning snapshot_id",
                           (taken_at, meta["source"], f"CSV snapshot {os.path.basename(SNAP)}")).fetchone()[0]
 
@@ -405,10 +443,32 @@ with local() as c:
         id_map[r.new_id] = (r.new_id, "self", None, None)
         for a in filter(None, (none(x) for x in str(r.aliases).split("|"))):
             alias_rows.append((r.new_id, a, "gaia"))
+    cur.executemany("""insert into gaia.institution(canonical_id,canonical_name,country)
+                       values(%s,%s,%s) on conflict(canonical_id) do nothing""",
+                    [(row[0],row[1],row[5] or "") for row in data])
     cur.executemany(sql, data)
+    for row in GENESIS["metadata"]:
+        for field,value in row["metadata"].items():
+            cur.execute(pgsql.SQL("update gaia.institution set {}=%s where canonical_id=%s").format(pgsql.Identifier(field)),
+                        (value,row["canonical_id"]))
 
-    cur.executemany("insert into gaia.provider_id_map values (%s,%s,%s,%s,%s)",
-                    [(s, t[0], t[1], t[2], t[3]) for s, t in id_map.items()])
+    explicit_scopes = {r["from_id"]:r for r in GENESIS["same_entity_merges"]}
+    for source, row in source_profiles.iterrows():
+        target = resolve(source)
+        if not target:
+            continue
+        scope = explicit_scopes.get(source, {})
+        cur.execute("""insert into gaia.provider_source_scope
+                       (source_scope_key,canonical_id,scope_type,country_scope,profile)
+                       values(%s,%s,%s,%s,%s)""",
+                    (source,target,scope.get("scope_type","institution"),scope.get("country_scope"),
+                     Jsonb({k:n(row[k]) for k in ("name","home_market","mandate_text","structure_raw",
+                            "target_geography_raw","min_check_raw","max_check_raw","stage_raw")})))
+
+    cur.executemany("""insert into gaia.institution_source_identifier(source_system,source_id,canonical_id)
+                       values('gaia_canonical_id',%s,%s) on conflict(source_system,source_id)
+                       do update set canonical_id=excluded.canonical_id""",
+                    [(s,t[0]) for s,t in id_map.items()])
 
     # aliases: upstream first, then merge / curated ones
     al = read("aliases")
@@ -430,12 +490,18 @@ with local() as c:
     names = {cid: norm(nm) for cid, nm in cur.execute("select canonical_id, name from gaia.provider").fetchall()}
     seen, out = set(), []
     for cid, alias, kind in alias_rows:
+        cid = resolve(cid) or cid
+        if cid not in names:
+            continue
         an = norm(alias)
         if len(an) < 2 or an == names.get(cid) or (cid, an) in seen:
             continue
         seen.add((cid, an))
         out.append((cid, alias.strip(), an, kind))
-    cur.executemany("insert into gaia.provider_alias values (%s,%s,%s,%s)", out)
+    genesis.upsert_aliases(cur, [(cid,alias,kind) for cid,alias,_,kind in out])
+    genesis.upsert_aliases(cur, [(r["canonical_id"],r["alias"],r["kind"]) for r in GENESIS["aliases"]
+                               if r["canonical_id"] in set(P.index) | {r.new_id for r in new_rows}])
+    genesis.apply_rejections(cur, GENESIS)
 
     # relations: 'related' rows of the merge map point at their group's primary
     rel = []
@@ -450,7 +516,13 @@ with local() as c:
     for r in idl[idl.match_type.isin(["subsidiary", "fund_or_facility"])].itertuples():
         pass   # the lookup file does not name the parent's id in a column; relations for these are added in phase 3
     rel = list({(a, b, k): (a, b, k, note) for a, b, k, note in rel}.values())
-    cur.executemany("insert into gaia.provider_relation values (%s,%s,%s,%s)", rel)
+    cur.executemany("""insert into gaia.institution_relation(subject_id,object_id,relation_type)
+                       values(%s,%s,%s) on conflict do nothing""", [(a,b,k) for a,b,k,_ in rel])
+    for row in GENESIS["relations"]:
+        cur.execute("""insert into gaia.institution_relation(subject_id,relation_type,object_id)
+                       select %s,%s,%s where exists(select 1 from gaia.institution where canonical_id=%s)
+                       and exists(select 1 from gaia.institution where canonical_id=%s) on conflict do nothing""",
+                    (row["subject_id"],row["relation_type"],row["object_id"],row["subject_id"],row["object_id"]))
 
     # labels, scores, evidence
     lab = read("labels")
@@ -499,16 +571,16 @@ with local() as c:
         t = resolve(r.canonical_id) if r.canonical_id else None
         if r.canonical_id and not t:
             d_unlinked.append(f"{r.country}/{r.dossier_id} {r.name} ({r.canonical_id} not imported)")
-        drows.append((r.dossier_id, r.country, t, r.name, none(r.role_hint), none(r.financing_model),
+        drows.append((r.dossier_id, r.country, t, none(r.canonical_id), r.name, none(r.role_hint), none(r.financing_model),
                       none(r.summary), none(r.writeup), j(none(r.core_products)), j(none(r.funding_and_partners)),
                       none(r.funding_gap_evidence), j(none(r.citations)),
                       {"true": True, "false": False}.get(str(r.web_verified).lower()),
                       {"true": True, "false": False}.get(str(r.non_traditional).lower()),
                       none(r.exclude_reason), j(none(r.tara_outbound))))
-    cur.executemany("""insert into gaia.dossier (dossier_id, country, canonical_id, name, role_hint, financing_model,
+    cur.executemany("""insert into gaia.dossier (dossier_id, country, canonical_id, source_canonical_id, name, role_hint, financing_model,
                        summary, writeup, core_products, funding_and_partners, funding_gap_evidence, citations,
                        web_verified, non_traditional, exclude_reason, tara_outbound)
-                       values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", drows)
+                       values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", drows)
     log("dossiers whose institution was not imported (kept, unlinked)", d_unlinked)
 
     n_vocab = load_vocab.seed(c)
@@ -538,10 +610,10 @@ with local() as c:
     for line in checks:
         print("   ", line)
 
-with open(os.path.join(SNAP, "import_log.md"), "w") as f:
+with open(build_log_path(), "w") as f:
     f.write(f"# Import log\n\nSnapshot {os.path.basename(SNAP)}, taken {taken_at}. Written by scripts/load_gaia.py.\n")
     for section, lines in LOG:
         f.write(f"\n## {section}\n\n")
         for line in lines:
             f.write(f"- {line}\n")
-print("import log:", os.path.join(SNAP, "import_log.md"))
+print("import log:", build_log_path())
