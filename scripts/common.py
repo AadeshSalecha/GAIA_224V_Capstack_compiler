@@ -18,14 +18,24 @@ def snapshot_dir(day=None):
     return sorted(glob.glob(os.path.join(base, "20*")))[-1]
 
 def norm(name):
-    """Normalise a name for matching. The same function builds gaia.provider_alias.alias_norm."""
+    """Unicode-preserving local text comparison; SQL owns registry alias keys.
+
+    Strip Latin accents only: Thai vowel/tone marks and non-Latin letters carry
+    identity and must survive. This helper never decides an institution merge.
+    """
     if name is None:
         return ""
-    s = unicodedata.normalize("NFKD", str(name))
-    s = "".join(ch for ch in s if not unicodedata.combining(ch)).replace("đ", "d").replace("Đ", "D")
-    s = s.lower().replace("&", " and ")
-    s = re.sub(r"[^a-z0-9]+", " ", s)
+    s = unicodedata.normalize("NFKC", str(name))
+    s = "".join("".join(c for c in unicodedata.normalize("NFKD", ch) if not unicodedata.combining(c))
+                if unicodedata.name(ch, "").startswith("LATIN") else ch for ch in s)
+    s = s.casefold().replace("đ", "d").replace("&", " and ")
+    s = "".join(ch if ch.isalnum() or unicodedata.category(ch).startswith("M") else " " for ch in s)
     return re.sub(r"\s+", " ", s).strip()
+
+def build_log_path():
+    base = os.path.join(ROOT, "data", "private", "build")
+    os.makedirs(base, exist_ok=True)
+    return os.path.join(base, "import_log.md")
 
 EMPTY = {"", "nan", "none", "null", "n/a", "na", "-"}
 def clean(v):

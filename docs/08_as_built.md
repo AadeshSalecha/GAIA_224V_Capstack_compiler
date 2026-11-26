@@ -1,4 +1,4 @@
-# 08 — As built (updated 2026-11-19)
+# 08 — As built (updated 2026-11-26)
 
 What exists now, how to run it, where it differs from the plan, and what is not verified. Read this before changing code.
 
@@ -20,7 +20,7 @@ What each line does (kept out of the block so it can be pasted into zsh, which d
 3. Starts Postgres 16 on `127.0.0.1:5433`, restores the database from the dump the first time, and starts the web app; open http://localhost:8000.
 4. Builds the evaluation copy `gaia224v_eval` from the main database. Only needed for the benchmark ([evaluation.md](evaluation.md)).
 
-`./scripts/build_all.sh` rebuilds the local database from the committed snapshot; it is only needed after a curation change or a load-script change. On an empty database, apply `db/schema.sql` once first (`docker exec -i gaia224v-db psql -U gaia -d gaia224v < db/schema.sql`). `build_all.sh` truncates and reloads everything, so it is safe to re-run. It makes no API calls: LLM-extracted clauses are restored from `data/snapshot/<date>/llm_clauses.csv`.
+`./scripts/build_all.sh` rebuilds the local database from the committed snapshot; it is only needed after a curation change or a load-script change. On an empty database, apply `db/schema.sql` once first with `psql -f db/schema.sql` (its shared registry include is relative to that file). The standard Supabase roles and `extensions.unaccent` are required. `build_all.sh` upserts durable shared identity and replaces only compiler profiles/facts; it never truncates the registry or uses `CASCADE`. It makes no API calls: LLM-extracted clauses are restored from `data/snapshot/<date>/llm_clauses.csv`.
 
 The snapshot's `extra/` folder holds the inputs that came from the private `GAIA_TARA` repository rather than from Supabase: `dfi_transactions_tara.csv` (branch `main`, `data/dfi_dashboard/`), `dfi_unified_dataset_2026-07-12.csv` (`data/registry_raw/`), and `category_priors.csv`, `regulatory_mandate_map.csv` (branch `claude/charming-pasteur-yr9qor`, `data/enrichment/`). They are committed with the snapshot; nothing needs copying.
 
@@ -38,7 +38,9 @@ Command line, without the web page:
 |---|---|
 | `scripts/sb.py` | Read-only Supabase query helper (`sb.py "<select ...>"`) for the knowledge layer and the warm tables. Every connection sets `default_transaction_read_only=on`. |
 | `scripts/warm_probe.py` | Smoke test for the warm-intro app's functions in Supabase or a restored copy: calls them in rolled-back transactions and saves only a fingerprint of each result ([warm_unification.md](warm_unification.md)). |
-| `scripts/load_gaia.py` | Scope, review categories, backfill, merges, aliases, new providers, labels, evidence, dossiers, vocabulary. Writes `data/snapshot/<date>/import_log.md`. |
+| `scripts/load_gaia.py` | Scope, categories, reviewed identity merges, shared aliases, provider profiles, source scopes, labels, evidence, dossiers and vocabulary. Writes ignored `data/private/build/import_log.md`. |
+| `scripts/publish_knowledge.py` | Planned in-place publisher: preserve shared identity, reload explicit facts, commit, then refresh Warm in a new transaction. |
+| `db/institution_registry.sql`, `db/upgrade_shared_identity.sql`, `db/genesis_current_data.sql` | Shared identity module, legacy-store upgrade and minimal current-fact redirect that preserves evidence/clause IDs. |
 | `scripts/load_deals.py` | `gaia.deal_history` from dossier transactions and the DFI file, with the date floor and the sanity cap. |
 | `scripts/build_clauses.py` | Clauses from the regulatory map, deal history, GAIA fields and tags; then category priors. |
 | `scripts/load_interviews.py` | Interview clauses from `data/private/interviews/*.csv` (git-ignored). |
@@ -58,7 +60,9 @@ Command line, without the web page:
 | `capstack/app.py`, `web/index.html` | Local web app. |
 | `eval/` | Evaluation scripts (`prepare_heldout.py`, `heldout.py`, `report_heldout.py`, `restrictions.py`, `consistency.py`, `casestudy.py`, shared helpers in `evaldb.py` and `llm.py`) and `charts.py`, which draws `eval/results/img/chart_*.png` from the result CSVs. Also the LLM baselines (`baselines.py`: RAG, web search, agent), the offline harness that runs every LLM stage without an API key (`offline.py`, `batch.py`, `sql_ro.py`), the GPT grading hand-off (`gpt_grading.py`) and the coverage analysis (`coverage.py`). Results: `eval/results/`; see [evaluation.md](evaluation.md). Runs against a separate copy of the database (`gaia224v_eval`). |
 
-## What is in the database
+## What is in the committed database dump
+
+The raw dump remains unchanged by genesis. The rehearsed shared-registry rebuild has 4,665 profiles, 3,918 deals and 31,695 current clauses (31,724 including quarantined clauses). See [status.md](status.md).
 
 | Item | Count |
 |---|---|
@@ -108,6 +112,7 @@ Use `--deal-json` (shape in `capstack/pipeline.py: deal_from_json`) to run a dea
 - **Models.** Intake, explanation and the judge baseline use `claude-opus-5-5`. Bulk mandate extraction used `claude-sonnet-5-5` to keep cost down: 939 providers, 3,418 clauses kept, 48 rejected because the quote was not found in the source text, about USD 12. Web enrichment also used `claude-sonnet-5-5` (`ENRICH_MODEL`): 162 institutions, 1,110 findings, 1,040 with a mechanically verified quote, 670 clauses kept, about USD 46. Set `EXTRACT_MODEL`, `INTAKE_MODEL`, `EXPLAIN_MODEL` or `JUDGE_MODEL` to change them.
 - **Interviews.** All 29 files were read by subagents: 138 clauses for 22 institutions. Alterra's 8 clauses are loaded as `quarantined` because its GAIA row is name-only and unconfirmed. Standard Chartered's clauses sit on its Indonesia subsidiary. MAS / FAST-P and Ecofy have documents but no provider. Several files turned out to be tracker rows or decks, not interviews, and are typed `desk_research` or `pitchbook`.
 - **Review duplicates.** Six duplicate pairs flagged in `review_categories.csv` were appended to `merge_map.csv` at medium confidence (groups prefixed `RV-`, plus `Norfand` into the Norfund group).
+- **Shared identity.** `provider_alias`, `provider_id_map` and `provider_relation` are views over the durable shared registry. `source_scope_key` preserves clause provenance; only explicit `scope_type`/`country_scope` curation narrows a branch or programme mandate. Related entities keep separate capital/mandates.
 - **Upstream merges.** Ids that GAIA itself had merged away are also written to `gaia.provider_id_map` (`merge_cause = 'gaia_upstream'`), so old ids in the warm-intro tables will resolve.
 - **Orphan names.** Of the six institutions GAIA's de-duplication may have lost, the owner kept one as a thin provider (MBK Guarantee, `G224-00042`, unverified) and three as aliases on the same bank's other Vietnam branch; two ambiguous Japanese names were left out.
 - **Validations survive rebuilds.** Marking a restriction as validated also writes `data/curation/validations.csv`; `build_all.sh` re-applies it at the end (`scripts/validations.py`).

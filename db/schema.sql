@@ -1,10 +1,15 @@
--- GAIA 224V local schema. Postgres 16. Apply once on an empty database.
--- Three schemas: gaia (read-only snapshot), kb (mandate layer), run (pipeline outputs).
+-- GAIA compiler schema. PostgreSQL 17. Apply with psql -f on an empty database.
+-- gaia (shared identity and provider facts), kb (mandates), run (local engine output).
 -- Design notes live in docs/; this file is the single source of truth for table shapes.
 
 create schema gaia;
 create schema kb;
 create schema run;
+
+-- Shared stable identity module; never truncated by rebuild or publish.
+create schema if not exists extensions;
+create extension if not exists unaccent with schema extensions;
+\ir institution_registry.sql
 
 -- Shared enums ---------------------------------------------------------------
 
@@ -33,7 +38,7 @@ create table gaia.snapshot (
 );
 
 create table gaia.provider (
-  canonical_id          text primary key,   -- GAIA's id, or 'G224-nnnnn' for providers added by this project
+  canonical_id          text primary key references gaia.institution(canonical_id),
   name                  text not null,
   category              text not null,   -- v_institutions.investor_type_resolved (18 values incl. REVIEW), or 'Ecosystem Organisation'
   is_capital_provider   boolean not null default true,    -- false = kept for reference (e.g. a think tank); never returned by matching
@@ -79,32 +84,32 @@ create table gaia.provider (
 create index on gaia.provider (category);
 create index on gaia.provider (home_market);
 
+create table gaia.provider_source_scope (
+ source_scope_key text primary key,
+ canonical_id text not null references gaia.provider,
+ scope_type text not null default 'institution' check(scope_type in ('institution','branch','program','fund','facility')),
+ country_scope text,
+ profile jsonb not null
+);
+
 -- Every canonical_id seen in the snapshot scope, pointing at the surviving row.
-create table gaia.provider_id_map (
-  source_canonical_id text primary key,
-  canonical_id        text not null references gaia.provider,
-  relation            text not null check (relation in ('self', 'merged')),
-  merge_cause         text,
-  note                text
-);
+create view gaia.provider_id_map with (security_invoker=true) as
+ select x.source_id as source_canonical_id,x.canonical_id,
+        case when x.source_id=x.canonical_id then 'self' else 'merged' end as relation,
+        null::text as merge_cause,null::text as note
+ from gaia.institution_source_identifier x join gaia.provider p using(canonical_id)
+ where x.source_system='gaia_canonical_id';
 
--- Distinct institutions that are linked but must not be merged (subsidiary, managed fund).
-create table gaia.provider_relation (
-  canonical_id         text not null references gaia.provider,
-  related_canonical_id text not null references gaia.provider,
-  relation             text not null,   -- 'subsidiary_of', 'fund_managed_by', 'backed_by', ...
-  note                 text,
-  primary key (canonical_id, related_canonical_id, relation)
-);
+-- Logical provider subsets of the shared registry, never independent stores.
+create view gaia.provider_relation with (security_invoker=true) as
+ select r.subject_id as canonical_id,r.object_id as related_canonical_id,
+        r.relation_type as relation,null::text as note
+ from gaia.institution_relation r join gaia.provider p on p.canonical_id=r.subject_id;
 
-create table gaia.provider_alias (
-  canonical_id text not null references gaia.provider,
-  alias        text not null,
-  alias_norm   text not null,
-  kind         text not null,           -- 'gaia', 'acronym', 'former_name', 'merged_row_name', 'interview_name'
-  primary key (canonical_id, alias_norm)
-);
-create index on gaia.provider_alias (alias_norm);
+create view gaia.provider_alias with (security_invoker=true) as
+ select distinct a.canonical_id,a.alias,a.alias_norm,a.kind
+ from gaia.institution_alias a join gaia.provider p using(canonical_id)
+ where a.context='{}'::jsonb;
 
 create table gaia.label (
   label_id    text primary key,
@@ -138,6 +143,7 @@ create table gaia.dossier (
   dossier_id           text not null,
   country              text not null,
   canonical_id         text references gaia.provider,   -- 103 source rows have none
+  source_canonical_id  text,            -- unchanged source identity before canonicalisation
   name                 text not null,
   role_hint            text,
   financing_model      text,
@@ -237,6 +243,9 @@ create table kb.category_prior (
 create table kb.mandate_clause (
   clause_id    bigint generated always as identity primary key,
   canonical_id text not null references gaia.provider,
+  source_scope_key text,                -- provenance only; no scope inferred from an ID remap
+  scope_type text not null default 'institution' check(scope_type in ('institution','branch','program','fund','facility')),
+  country_scope text,                   -- explicit branch/programme geography only; NULL = institution-wide
   field        text not null check (field in
                  ('geography', 'sector', 'instrument', 'currency', 'ticket_usd', 'tenor_years', 'exclusion')),
   polarity     text not null check (polarity in ('allows', 'only', 'excludes')),
@@ -301,7 +310,7 @@ create view kb.provider_mandate_json as
              'polarity', polarity, 'slot', slot, 'state', state,
              'as_of', as_of, 'captured_at', captured_at,
              'confidence', confidence, 'source_kind', source_kind,
-             'quote', evidence_quote)) as clauses
+             'quote', evidence_quote,'source_scope_key',source_scope_key,'scope_type',scope_type,'country_scope',country_scope)) as clauses
     from kb.mandate_clause_current
     group by canonical_id, field
   ) t

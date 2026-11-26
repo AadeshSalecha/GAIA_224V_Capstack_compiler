@@ -13,9 +13,12 @@ with facts as (            -- observed/imputed deal facts for this slot, plus th
 ),
 cl as (                    -- current clauses that apply to this slot
   select m.* from kb.mandate_clause_current m
-   where m.slot is null
+   where (m.scope_type='institution' or (m.scope_type='branch' and exists (
+            select 1 from facts f join kb.vocab_term t on t.term_id=f.value_term
+            where f.field='geography' and lower(t.label)=lower(m.country_scope))))
+     and (m.slot is null
       or exists (select 1 from kb.vocab_ancestor a where a.term_id = %(slot)s and a.ancestor_id = m.slot)
-      or exists (select 1 from kb.vocab_ancestor a where a.term_id = m.slot and a.ancestor_id = %(slot)s)
+      or exists (select 1 from kb.vocab_ancestor a where a.term_id = m.slot and a.ancestor_id = %(slot)s))
 ),
 restrict as (select * from cl where polarity in ('only', 'excludes') and state = 'observed'),
 conflict as (

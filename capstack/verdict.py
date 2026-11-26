@@ -161,8 +161,20 @@ def decide(clauses, facts, slot, vocab, config=None):
     """clauses: this provider's current clauses (dicts). facts: deal facts for this slot, incl. the instrument fact.
     Returns verdict, score, assumptions, pivotal, per-field status and evidence."""
     config = config or {}
-    cls = [c for c in clauses if clause_applies(c, slot, vocab)]
+    def scope_applies(c):
+        scope_type = c.get("scope_type", "institution")
+        if scope_type == "institution":
+            return True
+        if scope_type != "branch" or not c.get("country_scope"):
+            return False
+        return any(f["field"] == "geography" and f.get("value_term") and
+                   vocab.name(f["value_term"]).casefold() == c["country_scope"].casefold()
+                   for f in facts)
+    cls = [c for c in clauses if clause_applies(c, slot, vocab) and scope_applies(c)]
     fields, assumptions, score_parts = {}, [], []
+    if any(not scope_applies(c) for c in clauses):
+        assumptions.append({"field":"scope","kind":"scoped_evidence",
+                            "text":"Additional mandate evidence belongs to a different branch, programme or facility; confirm that scope before applying it."})
     for field in FIELDS:
         ff = [f for f in facts if f["field"] == field]
         cf = [c for c in cls if c["field"] == field]

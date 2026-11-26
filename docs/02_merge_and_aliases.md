@@ -43,3 +43,10 @@ Any process that turns a name into a `canonical_id` (interview files, DFI deal i
 2. Look in `gaia.provider_alias`, then `gaia.provider.name`.
 3. Pass the result through `gaia.provider_id_map`, so an id that was merged away still resolves.
 4. Log names with zero or multiple matches; do not guess.
+
+
+## Shared registry genesis
+
+`partner_genesis.json` adds six reviewed same-entity decisions and explicit invalid-alias corrections. Only existing institution labels from that reviewed manifest are admitted; no raw CSV notes, parenthesis extraction, country/legal fragments or new web-discovered aliases are generated. SQL owns alias normalization and generic-label rejection. `provider_alias`, `provider_id_map` and `provider_relation` are logical views over the shared institution stores.
+
+Source IDs remain in `provider_source_scope` and dossier/clause provenance. Only explicit branch/programme `scope_type` and `country_scope` curation narrows evidence; ordinary duplicate-ID consolidation preserves institution-wide evidence. Typed related-entity links never merge provider identities or pool capital.

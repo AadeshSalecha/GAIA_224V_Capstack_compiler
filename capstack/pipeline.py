@@ -20,7 +20,8 @@ from . import intake as intake_mod, shortlist as shortlist_mod, verdict as verdi
 
 DEFAULT_SLOTS = ["instr:senior_debt", "instr:subordinated_debt", "instr:equity", "instr:guarantee"]
 CLAUSE_COLS = ["clause_id", "canonical_id", "field", "polarity", "value_term", "value_min", "value_max", "value_text",
-               "slot", "state", "as_of", "confidence", "source_kind", "evidence_quote", "evidence_url", "validated_at"]
+               "slot", "state", "as_of", "confidence", "source_kind", "evidence_quote", "evidence_url", "validated_at",
+               "source_scope_key", "scope_type", "country_scope"]
 
 
 def deal_from_json(d, vocab):

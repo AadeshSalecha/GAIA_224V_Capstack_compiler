@@ -46,6 +46,8 @@ Do not hard-code these counts; compute them from the scope query, the review fil
 
 `in_focus_cohort = true` when the row has evidence, or is listed in `data/curation/id_lookup.csv` with `match_type = 'entity'` (the DFIs in the deal file and the interviewed institutions). That is about 960 rows. Only the focus cohort gets extracted and validated mandates; every other row gets category-default clauses only ([04_mandate_layer.md](04_mandate_layer.md)). The owner plans an enrichment pass before final evaluation to even out information across institutions; it is not part of this build.
 
+Stable identities are upserted into `gaia.institution`; no rebuild truncates that master. The reviewed institution-only genesis projection is `data/curation/partner_genesis.json`. It applies explicit same-entity merges and alias corrections after legacy curation, while typed parent/programme/fund relationships stay separate. Raw CSV notes and private Warm data are excluded.
+
 After selecting rows, apply the merge map before loading: [02_merge_and_aliases.md](02_merge_and_aliases.md).
 
 ## Table mapping
@@ -53,7 +55,7 @@ After selecting rows, apply the merge map before loading: [02_merge_and_aliases.
 | Local table | Source | Notes |
 |---|---|---|
 | `gaia.provider` | `v_institutions` | Column mapping below. Backfill empty text fields from `source_records` (see "Backfill and orphan check"). Add `research_summary` from `sector_research.summary`. Add `cefr_role`, `cefr_role_confidence` and the seven `relevant_<market>_p` values from the `cefr_role_tags` row with the highest `role_confidence` per `canonical_id`. |
-| `gaia.provider_alias` | `institution_aliases` | `kind = 'gaia'`. Merge and interview aliases are added later. |
+| `gaia.institution_alias` | `institution_aliases` | Shared physical store; `provider_alias` is its logical provider view. SQL normalizes and rejects generic labels. Only reviewed existing source aliases are added. |
 | `gaia.label` | `labels` | All 25. |
 | `gaia.label_score` | `sector_scores` | Imported providers only. One run exists (`2026-10`). |
 | `gaia.evidence` | `evidence` | Parse `as_of` to a date when it is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; keep the original in `as_of_raw`. |

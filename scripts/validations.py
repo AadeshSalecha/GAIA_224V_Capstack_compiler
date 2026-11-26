@@ -24,11 +24,15 @@ def apply(conn):
     if not os.path.exists(PATH):
         return 0, 0
     n = miss = 0
+    idmap = dict(conn.execute("select source_canonical_id,canonical_id from gaia.provider_id_map").fetchall())
     for r in csv.DictReader(open(PATH)):
+        original_id = r["canonical_id"]
+        r["canonical_id"] = idmap.get(original_id,original_id)
         cond = " and ".join(f"{k} is not distinct from %s" for k in KEY)
         vals = [r[k] if r[k] != "" else None for k in KEY]
-        hit = conn.execute(f"update kb.mandate_clause set validated_by = %s, validated_at = %s where {cond} and superseded_by is null",
-                           [r["validated_by"], r["validated_at"]] + vals).rowcount
+        hit = conn.execute(f"update kb.mandate_clause set validated_by = %s, validated_at = %s where {cond} and superseded_by is null "
+                           "and (scope_type='institution' or source_scope_key=%s)",
+                           [r["validated_by"], r["validated_at"]] + vals+[original_id]).rowcount
         n += bool(hit); miss += not hit
     return n, miss
 

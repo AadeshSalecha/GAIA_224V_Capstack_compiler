@@ -41,6 +41,21 @@ def test_no_clauses_is_eligible_with_assumptions():
     assert r["verdict"] == "eligible" and r["n_assumptions"] == 3
 
 
+def test_branch_and_programme_mandates_do_not_become_global_restrictions():
+    c = clause("instrument","excludes","instr:guarantee",validated=True)
+    c.update(scope_type="branch",country_scope="geo:vietnam",source_scope_key="source-branch")
+    assert verdict.decide([c],facts("geo:pakistan"),"instr:guarantee",v)["verdict"] == "eligible"
+    assert verdict.decide([c],facts("geo:vietnam"),"instr:guarantee",v)["verdict"] == "ineligible"
+    c["scope_type"] = "program"
+    assert verdict.decide([c],facts("geo:vietnam"),"instr:guarantee",v)["verdict"] == "eligible"
+
+
+def test_same_entity_source_id_does_not_narrow_mandate_scope():
+    c = clause("geography","only","geo:asean_plus_3",validated=True)
+    c.update(scope_type="institution",source_scope_key="old-duplicate-id",country_scope=None)
+    assert verdict.decide([c],facts("geo:pakistan"),"instr:guarantee",v)["verdict"] == "ineligible"
+
+
 def test_only_clause_covers_descendant():
     r = verdict.decide([ONLY_ASEAN3], facts("geo:vietnam"), "instr:guarantee", v)
     assert r["verdict"] == "eligible" and r["fields"]["geography"]["status"] == "supported"
