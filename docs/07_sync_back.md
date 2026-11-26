@@ -60,3 +60,11 @@ After that transaction commits, a new connection runs `select warm_private.after
 Institution identity and source scope are separate. `kb.mandate_clause.source_scope_key` preserves provenance. `scope_type` and `country_scope` constrain only explicitly curated branch/programme evidence; an ordinary same-entity ID remap does not change eligibility semantics. No relationship edge pools the related entities' mandates or capital.
 
 `scripts/sb.py` remains the read-only query helper. The archived one-time `supabase_cutover.sh` is historical and is not the repeat publisher.
+
+## Local dump compatibility
+
+The committed local dump predates this deployment. Normal startup and `build_all.sh` automatically run the separate [local upgrader](../capstack/local_upgrade.py), also available as `.venv/bin/python scripts/upgrade_local.py`. It seeds only compiler institution fields and existing reviewed spellings, preserves facts and historical engine rows, and initializes an empty local schema when needed. It never invokes a Warm migration or refresh.
+
+This automatic path rejects non-loopback hosts/hostaddr values, multi-host connection strings, database `postgres`, and projects containing `auth` or `warm_private`. These checks also reject a Supabase connection passed through localhost. Production changes continue to use the reviewed publisher/deployment workflow above.
+
+Historical `run.match_result` rows retain their original institution IDs and primary keys. When an approved merge affects stored historical results, the upgrader detaches only their canonical-provider FK; the source-ID bridge still resolves those IDs. Rewriting those rows would collide with results already recorded for the surviving institution. Fresh schemas retain the FK, and the other historical result FKs remain enforced.

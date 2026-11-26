@@ -1,5 +1,5 @@
 """Shared helpers: local DB connection, snapshot path, name normalisation."""
-import os, re, unicodedata, json, glob
+import os, re, unicodedata, json, glob, sys
 import psycopg
 from dotenv import load_dotenv
 
@@ -8,7 +8,16 @@ load_dotenv(os.path.join(ROOT, ".env"))
 LOCAL_DB_URL = os.environ.get("LOCAL_DB_URL", "postgresql://gaia:gaia_local@127.0.0.1:5433/gaia224v")
 
 def local():
-    return psycopg.connect(LOCAL_DB_URL)
+    if ROOT not in sys.path:
+        sys.path.insert(0,ROOT)
+    from capstack.local_upgrade import ensure_local_schema
+    conn = psycopg.connect(LOCAL_DB_URL)
+    try:
+        ensure_local_schema(conn,strict_local=True)
+    except Exception:
+        conn.close()
+        raise
+    return conn
 
 def snapshot_dir(day=None):
     """Latest snapshot directory unless a date is given."""

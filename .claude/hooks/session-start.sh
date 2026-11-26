@@ -23,6 +23,7 @@ if ! sha256sum --check --status "$hashes" 2>/dev/null; then
   sha256sum .claude/hooks/session-start.sh requirements.txt > "$hashes"
 fi
 
+.venv/bin/python scripts/upgrade_local.py >>"$log" 2>&1
 n=$(psql -h 127.0.0.1 -p 5433 -U postgres -d gaia224v -qAt -c "select count(*) from gaia.provider")
 d=$(psql -h 127.0.0.1 -p 5433 -U postgres -d gaia224v -qAt -c "select count(*) from gaia.deal_history")
 echo "Local database gaia224v is up on 127.0.0.1:5433 ($n providers, $d deals). Setup log: $log"

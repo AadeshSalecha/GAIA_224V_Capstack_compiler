@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
+$PY scripts/upgrade_local.py
 $PY scripts/load_gaia.py "$@"
 # interviews before deals: they add provider aliases (e.g. "AIIB") that deal-name resolution needs
 [ -f scripts/load_interviews.py ] && $PY scripts/load_interviews.py

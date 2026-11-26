@@ -8,7 +8,14 @@ LOCAL_DB_URL = os.environ.get("LOCAL_DB_URL", "postgresql://gaia:gaia_local@127.
 
 
 def connect():
-    return psycopg.connect(LOCAL_DB_URL)
+    from .local_upgrade import ensure_local_schema
+    conn = psycopg.connect(LOCAL_DB_URL)
+    try:
+        ensure_local_schema(conn)
+    except Exception:
+        conn.close()
+        raise
+    return conn
 
 
 class Vocab:
