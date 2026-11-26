@@ -4,7 +4,7 @@ The private analyst application is deployed at <https://gaia-capital-stack.pages
 
 The actual 11-document XSolar room passed hosted extraction, genuine Anthropic synthesis, clarification, source-quote review, analyst confirmation and live Supabase/SQL/Z3 matching. The initial intake contained 11 fields, six evidence-backed fields, five clarification questions and two proposed financing slots. The analyst selected the source's near-term US$3M debt need for Vietnam C&I solar as the screening scope, with currency and financing tenor unresolved; the room's overall mixed raise remains US$19M. The live run returned 300 shortlisted providers: 296 eligible and four inconclusive. The approved [6m29s walkthrough](https://gaia-capital-stack.pages.dev/help/walkthrough), including FMO and IFC, passed HTTP/hash round trips and browser playback. Normal authentication is restored and temporary recording access is revoked. The user is using the authenticated workspace as of November 26; the agent has not separately retested the exact Google/owner-OTP sign-in method.
 
-The current check results and remaining release dependencies are recorded in [VERIFICATION.md](VERIFICATION.md).
+Current checks and verification limits are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 ## Analyst workflow
 
@@ -12,13 +12,23 @@ The current check results and remaining release dependencies are recorded in [VE
 2. Request intake synthesis. The configured real model proposes structured facts and a small batch of clarification questions. Each document-supported field must cite an existing source block and a verbatim quotation. Missing information stays unresolved, and conflicting sources require a decision.
 3. Answer questions and inspect the evidence. Free-text answers are source material; a structured field confirmation is an explicit analyst choice. The application distinguishes those choices from what the documents say. Existing financing slots are anchored by instrument across rounds so an answer to a debt question cannot move to an equity slot after model reordering.
 4. Review the editable structured intake and explicitly confirm a version. Unknown ticket, currency or tenor can remain blank. Matching uses the confirmed version, not an unreviewed model response.
-5. Run the match and start with the shortlist. Click anywhere on a provider card, or focus it and press Enter or Space, to open the underlying mandate clauses, source quotations, historical financing evidence, score components and unresolved assumptions. Selecting text or following an independent link keeps its own behavior. A match is a screening result, not a provider commitment.
+5. Run the match and start with the shortlist. When a saved AI review passes validation, that slot opens in AI order; switch to **Original order** to inspect the unchanged SQL/Z3 sequence. Click anywhere on a provider card, or focus it and press Enter or Space, to open the underlying mandate clauses, source quotations, historical financing evidence, score components and unresolved assumptions. Selecting text or following an independent link keeps its own behavior. A match is a screening result, not a provider commitment.
 
 While an action runs, a centered progress dialog blurs the workspace and blocks background interaction and scrolling. It shows the reported processing stage and actual upload-byte progress, without estimating completion. It closes when the action finishes or reports an error, then restores focus to the relevant action, workspace or visible error. Refreshing the browser resumes a saved background job. The November 26 UI changes passed desktop/mobile fixture checks; their release status is recorded in [VERIFICATION.md](VERIFICATION.md).
 
 Changing intake facts invalidates the current result until the analyst confirms and matches a new version. Historical versions retain their own provenance. Weight controls adjust evidence ranking; they do not turn unknown terms into facts or validate a restriction.
 
 Provider cards label the imported `home_market` value as **Dataset market**. It identifies the dataset's market/cohort; inspect Sources for mandate geography. It does not establish the provider's legal domicile.
+
+## AI review after the solver
+
+The Worker reviews the first 50 **eligible** providers per financing slot after the existing SQL/Z3 matcher returns. It uses the configured real model with the confirmed slot terms, bounded provider trace excerpts, assumptions and pivotal conditions. It does not send the raw data room, contact data or web tools to this stage. The original provider arrays, verdicts, ranks, scores and solver rationale are retained; AI advice is saved separately under `ai_ranking`. Deployment and live-verification status are recorded in [VERIFICATION.md](VERIFICATION.md).
+
+The response must contain an exact permutation of that eligible window, a reason of at most 20 words for each provider, and references to that provider's own packed evidence. Duplicate, unknown or missing providers, cross-provider citations and malformed responses reject the slot's AI order. A provider without packed evidence needs an explicit uncertainty note. These checks validate membership and citations; the generated reasons remain model judgments. Evidence and prompt omissions are counted and saved. Each candidate pack is bounded to 4,000 characters, and the serialized messages/schema to 240,000 characters.
+
+Each processed match attempt makes one logical batch request per slot, with at most one transient transport retry; windows containing fewer than two eligible providers skip the model. The request has an 8,192-token output budget, at most 90 seconds per transport attempt and a six-minute total review budget, reduced when earlier work uses the job's time allowance. Unavailable models, exhausted budgets or invalid output save a visible fallback and retain original order for that slot. A different slot's successful review remains usable. Model/provider, prompt version, timestamps, input hash, intake version, knowledge version, settings and bounded evidence references accompany the saved advice. If adding that evidence would exceed private result storage, the original core result is saved with an explicit `AI_RANKING_STORAGE_BUDGET` notice in opportunity metadata.
+
+The AI view reorders only that window, followed by the remaining eligible providers in original order. **Needs review** and **Excluded** providers stay visible in separate sections with their own pagination. Original order retains the core array sequence. Cards distinguish AI rank from original rank; the drawer separates generated advice and its cited excerpts from the original solver trace. Switching views or refreshing a saved result makes no model call. Legacy results without compatible AI metadata display original order with an explanation.
 
 ## Architecture and private data
 
@@ -37,7 +47,7 @@ Browser → Cloudflare Access → authenticated Worker/UI
                             └─ loopback disposable Postgres scratch
 ```
 
-The Worker owns browser authorization, opportunity state, background orchestration, model transport and authenticated downloads. D1 contains metadata, revisions, job state and leases. Private R2 holds original uploads, extracted text, analyst messages, intake versions, results and the optional walkthrough. R2 public access must stay disabled. Raw source bodies and credentials do not belong in application logs or public assets.
+The Worker owns browser authorization, opportunity state, background orchestration, model transport, post-verdict AI review and authenticated downloads. D1 contains metadata, revisions, job state and leases. Private R2 holds original uploads, extracted text, analyst messages, intake versions, results and the optional walkthrough. R2 public access must stay disabled. Raw source bodies and credentials do not belong in application logs or public assets.
 
 The Container has no persistent opportunity store. It accepts only the compute service token and fixed compute operations. Its local PostgreSQL database is disposable scratch, has an application ownership marker, and must have a loopback host and a database name ending in `_analyst_scratch`. Schema initialization is separate from matching; each knowledge hydration and engine run is rolled back. Neither source documents nor a baked knowledge dump are copied into scratch as application storage.
 
@@ -65,17 +75,17 @@ Configure these on the internal Worker or its private Container; never put their
 | `SUPABASE_READONLY_DB_URL` | TLS Postgres connection for a dedicated SELECT-only GAIA role |
 | `SUPABASE_DB_URL` | Accepted server-secret alias only when the canonical read-only binding is absent |
 | `LOCAL_SCRATCH_DB_URL` | Container-local PostgreSQL URL ending in `_analyst_scratch` |
-| `LLM_PROVIDER`, `LLM_MODEL` | Explicit real intake provider and model; no implicit default |
+| `LLM_PROVIDER`, `LLM_MODEL` | Explicit real provider/model shared by intake and post-verdict AI review; no implicit default |
 
 The model adapter supports `anthropic`, `openai`, `openrouter` and `workers-ai`. Configure the matching `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, or `AI` binding. Anthropic also accepts the `CLAUDE_API_KEY` secret alias, with `ANTHROPIC_API_KEY` taking precedence. The current deployment selects `anthropic` / `claude-sonnet-5-5` and uses that alias. Only the selected provider is called. There is no silent model fallback, browser-side key or fabricated intake when configuration is missing. The adapter uses controlled endpoints, bounded input/output, a timeout and one transient retry; Python still validates the returned facts and quotations. Extracted source text is sent to the configured model provider during synthesis, so choose an account and model approved for the team's internal documents.
 
 The successful Anthropic request uses a compact native JSON contract containing `fields`, `questions`, `conflicts` and `warnings`. Including the complete derived UI intake in the provider's grammar exceeded its compiled-grammar budget. The server still applies the authoritative Python evidence validator and reconstructs the derived deal, summary and provenance; reducing the wire contract does not relax quote or fact validation.
 
-Supabase grants are listed in `knowledge.MINIMUM_GRANTS` and the exact column/table allowlist in `knowledge.QUERY_SPECS`. The dedicated `gaia_analyst_ro` role and nine role-scoped SELECT policies are provisioned through the access-only change described in `../docs/07_sync_back.md` and `bootstrap_reader.sql`. The view's existing `security_invoker` setting also requires SELECT on its underlying mandate table; no view or existing policy was changed. The baseline remains 4,668 providers and 31,735 current clauses. Direct IPv6 connectivity from hosted compute and an actual matching job succeeded with this reader; no pooler switch was needed.
+Supabase grants are listed in `knowledge.MINIMUM_GRANTS` and the exact column/table allowlist in `knowledge.QUERY_SPECS`. The dedicated `gaia_analyst_ro` role and nine role-scoped SELECT policies are provisioned through the access-only change described in `../docs/07_sync_back.md` and `bootstrap_reader.sql`. The view's existing `security_invoker` setting also requires SELECT on its underlying mandate table; no view or existing policy was changed. The November 24 provisioning baseline was 4,668 providers and 31,735 current clauses; the fresh November 26 runtime QA snapshot read 4,665 provider rows and 31,735 current clauses. QA wrote no source knowledge. Direct IPv6 connectivity from hosted compute and actual matching jobs succeeded with this reader; no pooler switch was needed.
 
 The prerequisite backup captured role memberships, ACLs and RLS configuration outside Git. It is an access-configuration backup, not a new full database dump or data-restore test. A developer's connector session or broad Supabase service credential is not a runtime credential. Do not weaken the privilege checks to make a deployment pass. Both accepted database binding names must hold encrypted Worker secrets, never plain variables, and the Worker forwards only the selected connection as the Container's canonical read-only setting.
 
-The health route reports configuration, not proof that a live match succeeded. Missing model, storage, queue, compute or read-only knowledge configuration produces an actionable unavailable state. Record actual connection and model checks independently before describing the application as live.
+The health route reports configuration, not proof that a live match succeeded. Missing storage, queue, compute or read-only knowledge configuration produces an actionable unavailable state. A missing model disables intake synthesis and makes AI review fall back visibly to the original core order. Record actual connection and model checks independently before describing the application as live.
 
 ## Local development and checks
 
@@ -135,7 +145,7 @@ All browser routes require the Access gate. Mutations check same-origin requests
 | `POST /api/opportunities/{id}/text` | Add pasted notes as a source document |
 | `POST /api/opportunities/{id}/synthesize` | Enqueue model synthesis, optionally with clarification answers |
 | `POST /api/opportunities/{id}/confirm` | Validate an editable `deal` and save a confirmed version |
-| `POST /api/opportunities/{id}/match` | Enqueue matching for a confirmed `version_id`, optional `weights` and `force_refresh` |
+| `POST /api/opportunities/{id}/match` | Enqueue SQL/Z3 matching and separate AI review for a confirmed `version_id`, optional `weights` and `force_refresh` |
 | `GET /api/jobs/{id}` | Public-safe job status and progress stage |
 | `GET /api/opportunities/{id}/versions/{version_id}` | Exact immutable confirmed intake for a version in this opportunity |
 | `GET /api/opportunities/{id}/documents/{document_id}/text` | Extracted source blocks, locations and warnings |
@@ -173,3 +183,5 @@ USD amounts require explicit USD evidence attached to the amount, not an ambiguo
 An opportunity expires 30 days after creation. Expired records are hidden immediately by application reads; the scheduled handler purges opportunity-prefixed R2 objects and job records. Configure the scheduled event in deployment and monitor that it runs. Explicit Delete immediately tombstones metadata and purges that opportunity's uploads, documents, versions, messages and results. A failed purge remains `deletion_pending` for scheduled retry. A minimal deleted tombstone remains; deletion is not a claim about provider-level backups or a model vendor's independent retention policy. Leases and revision checks discard superseded background results.
 
 The owner-provided XSolar ZIP stays outside the repository. Never copy its originals, extracted proprietary text or real browser state into fixtures, generated frontend assets or a commit. The reproducible recorder, storyboard and artifact instructions are in `video/README.md`; generated MP4/captions/transcript/timeline/verification files go to a separate private artifact directory. Upload an approved walkthrough only to private R2 key `help/walkthrough.mp4`, served behind the same Access gate. Review source text, actual analyst assumptions and one or two real provider deep dives before sharing it internally. Do not substitute mocked responses or narrate an unverified deployment as live.
+
+The published November 24 walkthrough covers intake, confirmation, SQL/Z3 matching and provider evidence; it predates the separate AI review stage and its order toggle.

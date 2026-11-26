@@ -1,6 +1,7 @@
 /** Private R2 payloads and bounded D1 metadata. Never writes to Supabase. */
 export const RETENTION_DAYS = 30;
 export const LEASE_SECONDS = 900;
+export const MAX_STORED_JSON_BYTES = 12_000_000;
 export class AppError extends Error {
   constructor(message, status = 400, code = "invalid_request") {
     super(message);
@@ -186,7 +187,7 @@ export class Store {
   }
   async putJson(key, value) {
     const body = JSON.stringify(value);
-    if (new TextEncoder().encode(body).byteLength > 12000000)
+    if (new TextEncoder().encode(body).byteLength > MAX_STORED_JSON_BYTES)
       throw new AppError(
         "The generated payload is too large.",
         413,
@@ -206,7 +207,7 @@ export class Store {
         404,
         "missing_file",
       );
-    if (obj.size > 12000000)
+    if (obj.size > MAX_STORED_JSON_BYTES)
       throw new AppError("Stored payload exceeds the workspace limit.", 413);
     return obj.json();
   }

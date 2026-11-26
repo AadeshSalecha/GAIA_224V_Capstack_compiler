@@ -6,6 +6,7 @@ Read `../AGENTS.md`, `../docs/status.md` and this directory's `README.md` before
 
 - `web/`: progressive analyst UI. Keep the initial experience simple; detailed evidence, assumptions, weights and provider history are available on demand.
 - `edge/`: authenticated Worker, private R2/D1 state, background Queue, service-only Container bridge and real model transport.
+- `edge/rerank.mjs`: approved AI advice after the core verdict. Keep bounded eligible windows, exact-ID permutation checks, own-provider citations, saved provenance and visible original-order fallbacks; it must not mutate the core results.
 - `documents.py`, `intake.py`, `models.py`: bounded extraction, untrusted-source prompt, deterministic evidence validation and shared contracts.
 - `knowledge.py`, `matching.py`: allowlisted live Supabase snapshot and rollback-only local SQL/Z3 execution through the existing `capstack` engine.
 - `app.py`: private compute HTTP boundary. Do not expose it as a public browser API.
@@ -16,6 +17,8 @@ Read `../AGENTS.md`, `../docs/status.md` and this directory's `README.md` before
 Do not change the public `demo/` behavior or deploy it as a side effect of an internal change. The internal build shares installed Node dependencies and the existing Access verifier; this does not authorize changes to the public route. Edit `web/` and Worker source, then regenerate `edge/assets.mjs` and `dist/worker.mjs` with `node analyst/build.mjs`.
 
 Keep active-action progress in the centered native modal with a blurred, inert background. Use reported stages and upload bytes; do not invent completion percentages. Preserve scroll locking, focus recovery and the visible failure alert. Provider cards open by clicking the whole card or pressing Enter/Space; text selection and nested links/controls keep their own behavior. Check these interactions on desktop and mobile with synthetic transport before publishing a UI change.
+
+The AI/original toggle only changes presentation of saved advice. Keep inconclusive, unknown and excluded providers visible, preserve independent slot preferences, and reject AI metadata that does not match its candidate window, references, intake or knowledge version. Do not call a model when switching views or refreshing. An unavailable, malformed or oversized AI result must leave the valid core result accessible with an explicit fallback notice.
 
 ## Non-negotiable data and inference rules
 
@@ -37,7 +40,7 @@ Store payloads only in private R2 and bounded metadata in dedicated D1. Jobs use
 
 The Worker supplies a server-side compute service token. Compute accepts only fixed routes; client input cannot select SQL, source connection strings, snapshot transports or schemas. Runtime Supabase access must use a dedicated TLS SELECT-only credential for project `mpraefffesshegofgfbr`; superuser/BYPASSRLS/create/write privileges are rejected. Do not relax that check, reuse a developer connector as a secret, or use the repository dump as a live-data fallback.
 
-Matching can write only into an app-owned loopback database ending in `_analyst_scratch`; production, evaluation and public-demo databases are forbidden scratch targets. Hydration and pipeline work must roll back, including error paths. Preserve snapshot version/freshness metadata and the five-minute maximum cache; failed refreshes invalidate cached knowledge instead of silently serving stale results. Do not introduce model calls into provider matching or fetch private contact/warm-intro data.
+Matching can write only into an app-owned loopback database ending in `_analyst_scratch`; production, evaluation and public-demo databases are forbidden scratch targets. Hydration and pipeline work must roll back, including error paths. Preserve snapshot version/freshness metadata and the five-minute maximum cache; failed refreshes invalidate cached knowledge instead of silently serving stale results. Keep the core Python/SQL/Z3 matcher model-free. The approved Worker postprocessing stage may use the configured model to review at most 50 eligible providers per slot after the verdicts are returned; preserve the original result arrays, verdicts, ranking and source trace, and save validated AI advice separately with a visible fallback. Do not fetch private contact/warm-intro data.
 
 Preserve archive and aggregate output budgets, real-cell XLSX limits, OCR time/pixel limits and source-block context limits. Budget the full serialized prompt, including metadata, taxonomy, schema and analyst history; counting source text alone is insufficient for row-heavy spreadsheets. Keep whole-block selection, narrative-source priority, compact omission counts and the 330,000-character final guard. Preserve latest explicit analyst confirmations or reject oversized history clearly. Test the bound before returning a large JSON response to the edge Worker. Extraction warnings must remain visible so unread pages or omitted context cannot masquerade as reviewed evidence.
 

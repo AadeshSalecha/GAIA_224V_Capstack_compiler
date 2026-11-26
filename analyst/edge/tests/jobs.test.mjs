@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Store, prefix, AppError } from "../store.mjs";
+import { Store, prefix, AppError, MAX_STORED_JSON_BYTES } from "../store.mjs";
 import {
   processJob,
   enqueueJob,
@@ -364,4 +364,137 @@ test("three crashed processing attempts are finalized without an unbounded fourt
   assert.equal((await store.job(job.id)).attempts, 3);
   assert.equal((await store.job(job.id)).status, "failed");
   assert.equal((await store.get(op.id)).active_job, null);
+});
+
+function rankingRow(canonical_id, rank, verdict = "eligible") {
+  return {
+    canonical_id, rank, verdict, score: 0.6, assumption_weight: 1,
+    provider: { name: `Provider ${canonical_id}` },
+    fields: {
+      geography: {
+        status: "supported",
+        evidence: {
+          clause_id: `${canonical_id}-geography`, field: "geography",
+          value: "Vietnam", state: "observed", confidence: "high",
+          quote: "Provides solar financing in Vietnam.", validated: false,
+        },
+      },
+    },
+    assumptions: [], pivotal: [], restrictions: [],
+  };
+}
+async function rankingJobFixture() {
+  const env = {
+    ...makeEnv(), LLM_PROVIDER: "anthropic", LLM_MODEL: "test-reranker",
+    CLAUDE_API_KEY: "test-credential-only",
+  };
+  const store = new Store(env), op = await store.create("Ranking fixture");
+  const version = { id: crypto.randomUUID(), key: prefix(op.id) + "versions/confirmed.json", confirmed: true };
+  await store.putJson(version.key, { deal });
+  await store.update(op.id, (s) => ({ ...s, versions: [version] }));
+  const job = await store.createJob(op.id, "match", { version_id: version.id });
+  const computed = {
+    knowledge: { source: "supabase", version: "immutable-test-snapshot" },
+    slots: [{ slot: deal.slots[0].instrument, results: [
+      rankingRow("provider-a", 1), rankingRow("provider-b", 2),
+      rankingRow("review-only", 3, "inconclusive"),
+      rankingRow("excluded-only", 4, "ineligible"),
+    ] }],
+  };
+  return { env, store, op, version, job, computed, compute: async () => computed };
+}
+function reverseRanking(messages) {
+  const context = JSON.parse(messages.find((m) => m.role === "user").content);
+  return { ranking: [...context.candidates].reverse().map((candidate) => ({
+    canonical_id: candidate.canonical_id,
+    reason: "Recorded Vietnam financing supports the requested geography.",
+    evidence_refs: [Object.keys(candidate.evidence)[0]],
+  })) };
+}
+test("matching automatically persists separate cited AI order and never repeats a completed model batch", async () => {
+  const f = await rankingJobFixture(), original = structuredClone(f.computed.slots);
+  let calls = 0;
+  const llm = async (_env, messages) => {
+    calls++;
+    const context = JSON.parse(messages.find((m) => m.role === "user").content);
+    assert.deepEqual(context.candidates.map((c) => c.canonical_id), ["provider-a", "provider-b"]);
+    assert.equal(context.intake_version_id, f.version.id);
+    assert.equal(context.knowledge_version, "immutable-test-snapshot");
+    assert.equal((await f.store.job(f.job.id)).stage, "reranking_providers");
+    return reverseRanking(messages);
+  };
+  await processJob(f.env, f.job.id, { store: f.store, compute: f.compute, llm });
+  const result = (await f.store.full(f.op.id)).match;
+  assert.deepEqual(result.slots[0].results, original[0].results);
+  assert.equal(result.slots[0].ai_ranking.status, "complete");
+  assert.deepEqual(result.slots[0].ai_ranking.ranking.map((r) => r.canonical_id), ["provider-b", "provider-a"]);
+  assert.equal(result.slots[0].ai_ranking.intake_version_id, f.version.id);
+  assert.equal(result.ai_ranking.knowledge_version, result.knowledge.version);
+  assert.equal((await f.store.job(f.job.id)).status, "complete");
+  await processJob(f.env, f.job.id, { store: f.store, compute: f.compute, llm });
+  assert.equal(calls, 1);
+});
+test("an AI service failure completes the match with original results and a safe visible notice", async () => {
+  const f = await rankingJobFixture(), original = structuredClone(f.computed.slots[0].results);
+  await processJob(f.env, f.job.id, {
+    store: f.store, compute: f.compute,
+    llm: async () => { throw new Error("private-provider-body TEST_SENSITIVE_VALUE"); },
+  });
+  const result = (await f.store.full(f.op.id)).match;
+  assert.deepEqual(result.slots[0].results, original);
+  assert.equal(result.slots[0].ai_ranking.status, "failed");
+  assert.match(result.slots[0].ai_ranking.message, /original/i);
+  assert.ok(!JSON.stringify(result).includes("TEST_SENSITIVE_VALUE"));
+  assert.equal((await f.store.job(f.job.id)).status, "complete");
+  assert.equal((await f.store.get(f.op.id)).active_job, null);
+});
+test("deleting an opportunity during its model batch prevents every late AI result write", async () => {
+  const f = await rankingJobFixture();
+  await processJob(f.env, f.job.id, {
+    store: f.store, compute: f.compute,
+    llm: async (_env, messages) => {
+      const output = reverseRanking(messages);
+      await f.store.remove(f.op.id);
+      return output;
+    },
+  });
+  assert.equal((await f.env.ANALYST_FILES.list({ prefix: prefix(f.op.id) })).objects.length, 0);
+  assert.equal(f.env.ANALYST_DB.sqlite.prepare("SELECT count(*) AS n FROM analyst_jobs WHERE opportunity_id=?").get(f.op.id).n, 0);
+  await assert.rejects(() => f.store.get(f.op.id), (e) => e.code === "not_found");
+});
+test("a superseding task discards the old AI ordering without replacing current opportunity state", async () => {
+  const f = await rankingJobFixture(), replacementId = crypto.randomUUID();
+  await processJob(f.env, f.job.id, {
+    store: f.store, compute: f.compute,
+    llm: async (_env, messages) => {
+      const output = reverseRanking(messages);
+      await f.store.update(f.op.id, (s) => ({ ...s, active_job: replacementId, status: "matching" }));
+      return output;
+    },
+  });
+  const current = await f.store.get(f.op.id);
+  assert.equal(current.active_job, replacementId);
+  assert.equal(current.match_key, undefined);
+  assert.equal((await f.store.job(f.job.id)).status, "cancelled");
+});
+test("oversized AI context preserves a near-limit UTF-8 core result with a separate small failure notice", async () => {
+  const f = await rankingJobFixture();
+  const baseline = {
+    ...f.computed, intake_version_id: f.version.id,
+    completed_at: "2026-11-26T00:00:00.000Z", padding: "",
+  };
+  const overhead = new TextEncoder().encode(JSON.stringify(baseline)).byteLength;
+  f.computed.padding = "λ".repeat(Math.floor((MAX_STORED_JSON_BYTES - overhead - 300) / 2));
+  const originalRows = structuredClone(f.computed.slots[0].results);
+  await processJob(f.env, f.job.id, {
+    store: f.store, compute: f.compute,
+    llm: async (_env, messages) => reverseRanking(messages),
+  });
+  const current = await f.store.get(f.op.id), result = await f.store.getJson(current.match_key);
+  assert.equal((await f.store.job(f.job.id)).status, "complete");
+  assert.equal(current.ai_ranking_notice.code, "AI_RANKING_STORAGE_BUDGET");
+  assert.deepEqual(result.slots[0].results, originalRows);
+  assert.equal(result.padding, f.computed.padding);
+  assert.equal(result.ai_ranking, undefined);
+  assert.ok((await f.env.ANALYST_FILES.head(current.match_key)).size <= MAX_STORED_JSON_BYTES);
 });

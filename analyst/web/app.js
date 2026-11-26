@@ -10,7 +10,8 @@ const state = {
   config: null, opportunities: [], current: null, viewStep: 1,
   busy: false, uploadProgress: null, watchId: 0, sourceWatchId: 0,
   resultSlot: 0, visibleProviders: 5, providerQuery: '', providerTab: 'overview',
-  currentProvider: null, editedDeal: null, toastTimer: null, busyFocus: null,
+  currentProvider: null, currentProviderAI: null, editedDeal: null, toastTimer: null, busyFocus: null,
+  rankingModes: {}, groupLimits: {review:5,excluded:5},
 };
 
 // Keep backend paths in one place so the authenticated transport can evolve independently.
@@ -204,7 +205,7 @@ function replaceCurrent(payload, desiredStep) {
   if (!opportunity) return false;
   state.current = opportunity; state.editedDeal = null;
   state.viewStep = desiredStep || currentStep(opportunity);
-  state.resultSlot = 0; state.visibleProviders = 5; state.providerQuery = '';
+  state.resultSlot = 0; state.visibleProviders = 5; state.providerQuery = ''; state.rankingModes={}; state.groupLimits={review:5,excluded:5};
   const index = state.opportunities.findIndex(item => item.id === opportunity.id);
   const summary = {id:opportunity.id,title:opportunity.title || opportunity.intake?.deal?.name,status:opportunity.status,updated_at:opportunity.updated_at};
   if (index < 0) state.opportunities.unshift(summary); else state.opportunities[index] = {...state.opportunities[index],...summary};
@@ -242,7 +243,7 @@ async function ensureCurrent(title) {
 }
 function newOpportunity() {
   state.watchId++; closeDialogs(); state.current = null; state.editedDeal = null;
-  state.viewStep = 1; state.visibleProviders = 5; state.providerQuery = '';
+  state.viewStep = 1; state.visibleProviders = 5; state.providerQuery = ''; state.rankingModes={}; state.groupLimits={review:5,excluded:5};
   updateURL(null); clearError(); setBusy(false); render();
   if (window.innerWidth < 760) closeMobileMenu();
 }
@@ -470,24 +471,98 @@ function resultKnowledge(match) {
   return `${label}${retrieved?` · retrieved ${niceDate(retrieved,true)}`:''}${knowledge.version?` · ${String(knowledge.version).slice(0,16)}`:''}`;
 }
 function slotLabel(slot) { return vocabulary('instrument').find(item=>item.value===slot.slot)?.label || slot.label || termLabel(slot.slot); }
+function providerId(result) { return result.canonical_id || result.provider?.canonical_id; }
+function recordObject(value) { return value!==null && typeof value==='object' && !Array.isArray(value); }
+function rankingUnavailable(kind,message) { return {available:false,kind,message}; }
+function validatedAIRanking(slot,match=currentMatch()) {
+  const ai=slot.ai_ranking, results=slot.results || [];
+  if(!ai) {
+    const notice=state.current?.ai_ranking_notice;
+    if(notice?.code==='AI_RANKING_STORAGE_BUDGET') return rankingUnavailable('failed',`AI ranking unavailable. ${typeof notice.message==='string'?notice.message:'AI ranking evidence exceeded the storage limit; the original SQL/Z3 order is retained.'}`);
+    return rankingUnavailable('legacy','AI ranking was not run for this saved match. Run matching again to add it.');
+  }
+  if(ai.status==='failed') return rankingUnavailable('failed',`AI ranking unavailable. Showing the original ranking.${typeof ai.message==='string'?` ${ai.message}`:''}`);
+  if(ai.status==='skipped') return rankingUnavailable('skipped',`AI ranking was not run.${typeof ai.message==='string'?` ${ai.message}`:' There may be too few eligible providers to reorder.'} Showing the original ranking.`);
+  const invalid=()=>rankingUnavailable('invalid','AI ranking unavailable: the saved ranking metadata could not be validated. Showing the original ranking. Run matching again to generate a new result.');
+  if(ai.status!=='complete' || !Array.isArray(ai.candidate_ids) || !Array.isArray(ai.ranking) || !recordObject(ai.evidence)) return invalid();
+  const ids=results.map(providerId), eligible=results.filter(result=>result.verdict==='eligible'), expected=eligible.slice(0,50).map(providerId);
+  if(eligible.length<2 || ids.some(id=>typeof id!=='string'||!id) || new Set(ids).size!==ids.length) return invalid();
+  if(ai.eligible_count!==eligible.length || ai.candidate_count!==expected.length || ai.candidate_ids.length!==expected.length || ai.ranking.length!==expected.length) return invalid();
+  if(ai.candidate_ids.some((id,index)=>id!==expected[index])) return invalid();
+  if(['provider','model','prompt_version','knowledge_version','intake_version_id'].some(key=>typeof ai[key]!=='string'||!ai[key].trim()||ai[key].length>300)) return invalid();
+  if(typeof ai.generated_at!=='string'||!Number.isFinite(Date.parse(ai.generated_at)) || typeof ai.input_sha256!=='string'||!/^[a-f0-9]{64}$/i.test(ai.input_sha256)) return invalid();
+  if(typeof match?.knowledge?.version!=='string'||!match.knowledge.version||typeof match?.intake_version_id!=='string'||!match.intake_version_id) return invalid();
+  if(ai.knowledge_version!==match.knowledge.version || ai.intake_version_id!==match.intake_version_id) return invalid();
+  const candidateSet=new Set(expected), seen=new Set(), entries=new Map();
+  if(Object.keys(ai.evidence).some(id=>!candidateSet.has(id))) return invalid();
+  for(const [position,entry] of ai.ranking.entries()) {
+    if(!recordObject(entry)||Object.keys(entry).length!==3||!['canonical_id','reason','evidence_refs'].every(key=>Object.hasOwn(entry,key))||!candidateSet.has(entry.canonical_id)||seen.has(entry.canonical_id)) return invalid();
+    if(typeof entry.reason!=='string'||!entry.reason.trim()||entry.reason.trim().split(/\s+/u).length>20||entry.reason.length>240||/[\x00-\x1f\x7f]/u.test(entry.reason)) return invalid();
+    if(!Array.isArray(entry.evidence_refs)||entry.evidence_refs.length>8||new Set(entry.evidence_refs).size!==entry.evidence_refs.length) return invalid();
+    if(!Object.hasOwn(ai.evidence,entry.canonical_id)||!recordObject(ai.evidence[entry.canonical_id])) return invalid();
+    const sources=ai.evidence[entry.canonical_id];
+    if(Object.keys(sources).length ? !entry.evidence_refs.length : !/\b(?:missing|unknown|insufficient|uncertain|unavailable|no (?:recorded |packed |supporting )?evidence|evidence (?:is )?(?:limited|absent|not supplied))\b/iu.test(entry.reason)) return invalid();
+    for(const ref of entry.evidence_refs) {
+      if(typeof ref!=='string'||!/^e[1-8]$/.test(ref)||!Object.hasOwn(sources,ref)) return invalid();
+      const evidence=sources[ref];
+      if(!recordObject(evidence)||typeof evidence.field!=='string'||!evidence.field||typeof evidence.quote!=='string'||!evidence.quote.trim()||typeof evidence.state!=='string'||!evidence.state) return invalid();
+      if(evidence.confidence!==undefined&&evidence.confidence!==null&&typeof evidence.confidence!=='string'&&!(typeof evidence.confidence==='number'&&Number.isFinite(evidence.confidence))) return invalid();
+      if(evidence.value!==undefined&&evidence.value!==null&&typeof evidence.value!=='string'&&!(typeof evidence.value==='number'&&Number.isFinite(evidence.value))) return invalid();
+      if(evidence.url!==undefined&&evidence.url!==null&&typeof evidence.url!=='string' || evidence.validated!==undefined&&typeof evidence.validated!=='boolean') return invalid();
+    }
+    seen.add(entry.canonical_id);entries.set(entry.canonical_id,{...entry,position:position+1});
+  }
+  return {available:true,metadata:ai,entries,candidateSet};
+}
+function resultKind(result) { return result.verdict==='eligible'?'eligible':result.verdict==='ineligible'?'excluded':'review'; }
+function selectedRankingMode(info) { return info.available && state.rankingModes[state.resultSlot]!=='original'?'ai':'original'; }
+function orderedResultRows(slot,info,mode) {
+  const original=(slot.results || []).map((result,index)=>({result,index,id:providerId(result),kind:resultKind(result)}));
+  if(mode!=='ai' || !info.available) return original;
+  const byId=new Map(original.map(row=>[row.id,row]));
+  return [...info.metadata.ranking.map(entry=>byId.get(entry.canonical_id)),
+    ...original.filter(row=>row.kind==='eligible'&&!info.candidateSet.has(row.id)),
+    ...original.filter(row=>row.kind==='review'),...original.filter(row=>row.kind==='excluded')];
+}
+function rankingControls(info,mode) {
+  if(!info.available) return `<div class="ranking-notice" role="status"><strong>Original ranking</strong><p>${escapeHTML(info.message)}</p></div>`;
+  return `<div class="ranking-toolbar"><div class="ranking-toggle" role="group" aria-label="Provider ranking order"><button type="button" data-ranking-mode="ai" aria-pressed="${mode==='ai'}">AI ranking</button><button type="button" data-ranking-mode="original" aria-pressed="${mode==='original'}">Original ranking</button></div><p>${mode==='ai'?`AI reorders ${info.metadata.candidate_count} eligible candidates. Other eligible providers retain their original order.`:'Original SQL/Z3 order. Every saved provider remains available.'}</p></div><p class="ranking-disclosure">AI ranking changes the presentation order only. Solver verdicts, scores and evidence remain unchanged. Providers needing review are not sent to the ranking model.</p>`;
+}
+function renderResultGroups(rows,info,mode,query) {
+  const filtered=query?rows.filter(row=>(row.result.provider?.name || row.result.name || row.id || '').toLowerCase().includes(query)):rows;
+  if(!filtered.length) return `<div class="result-empty">${query?'No providers match that name. Clear the search to see every group.':'No providers were returned for this slot. Review the confirmed intake before running matching again.'}</div>`;
+  // Consecutive groups preserve the exact global results-array order in Original mode.
+  const groups=[];
+  for(const row of filtered) {let group=groups[groups.length-1];if(!group||group.kind!==row.kind){group={kind:row.kind,rows:[]};groups.push(group);}group.rows.push(row);}
+  const totals={eligible:0,review:0,excluded:0},used={eligible:0,review:0,excluded:0};
+  filtered.forEach(row=>totals[row.kind]++);
+  const labels={eligible:'Eligible providers',review:'Needs review',excluded:'Excluded by the solver'};
+  const descriptions={eligible:'No validated restriction rules out the stated deal. Current appetite still needs confirming.',review:'These results remain visible in their original relative order. Inconclusive or unrecognized verdicts need analyst review.',excluded:'The original solver verdict is ineligible. These providers were not sent to the ranking model.'};
+  return groups.map((group,index)=>{
+    const kind=group.kind,limit=kind==='eligible'?state.visibleProviders:state.groupLimits[kind];
+    const visible=group.rows.filter(()=>++used[kind]<=limit),last=!groups.slice(index+1).some(other=>other.kind===kind);
+    const shown=Math.min(limit,totals[kind]);
+    return `<section class="result-group" data-result-group="${kind}"><div class="result-group-heading"><h3 tabindex="-1">${labels[kind]} <span class="mono">${totals[kind]}</span></h3><p>${descriptions[kind]}</p></div><div class="provider-list">${visible.map(row=>providerCard(row.result,row.index,{info,mode})).join('')}</div>${last&&shown<totals[kind]?`<div class="group-pagination"><button type="button" ${kind==='eligible'?'id="show-more-providers"':''} class="button button-secondary button-small" data-show-more-group="${kind}">Show ${Math.min(15,totals[kind]-shown)} more <span class="mono">${shown} / ${totals[kind]}</span></button></div>`:''}</section>`;
+  }).join('');
+}
+function resetResultPagination() {state.visibleProviders=5;state.groupLimits={review:5,excluded:5};}
 function renderResults() {
-  const match = currentMatch(), slots = match.slots || [];
-  const index = Math.min(state.resultSlot,Math.max(0,slots.length-1)); state.resultSlot=index;
-  const selected = slots[index];
-  if (!selected) return '<div class="panel"><h2>No financing slots were returned.</h2><p>Review the intake and confirm at least one financing instrument.</p><button class="button" type="button" data-step="2">Review intake</button></div>';
-  const results = selected.results || [], query = state.providerQuery.toLowerCase();
-  const filtered = query ? results.filter(result=>(result.provider?.name || '').toLowerCase().includes(query)) : results;
-  const visible = filtered.slice(0,state.visibleProviders);
-  const total = selected.judged ?? results.length;
-  const assumptions = results.slice(0,5).reduce((n,result)=>n+resultAssumptions(result).length,0);
-  const version = state.current.versions.find(version=>version.id===match.intake_version_id) || latestVersion();
-  return `${steps(3)}<div class="results-header"><div><p class="eyebrow">CAPITAL MATCHING</p><h1>${escapeHTML(match.name || state.current.intake?.deal?.name || state.current.title || 'Your opportunity')}</h1><p class="results-summary">${escapeHTML(match.summary || state.current.intake?.summary || '')}</p></div><div class="results-meta">${escapeHTML(resultKnowledge(match))}${version?`<br>INTAKE ${escapeHTML(version.label || version.id || '')}`:''}${typeof match.seconds==='number'?`<br>${escapeHTML(match.seconds)}s MATCHING TIME`:''}</div></div><div class="result-stat-row"><div class="result-stat"><strong>${slots.length}</strong><span>financing ${slots.length===1?'slot':'slots'}</span></div><div class="result-stat"><strong>${escapeHTML(total)}</strong><span>providers checked in this slot</span></div><div class="result-stat"><strong>${Math.min(5,results.length)}</strong><span>shown first, with the full ranking below</span></div></div><div class="slot-tabs" role="tablist" aria-label="Financing slots">${slots.map((slot,i)=>`<button type="button" role="tab" aria-selected="${i===index}" class="slot-tab ${i===index?'active':''}" data-slot-index="${i}">${escapeHTML(slotLabel(slot))}<span class="slot-amount">${escapeHTML(slot.results?.length || 0)}</span></button>`).join('')}</div><div class="result-context"><h2>${query?'Matching provider names.':'Your shortlist.'}</h2><p class="small">${escapeHTML(selected.label || slotLabel(selected))}</p></div><p class="result-legend">Eligible means no validated restriction rules out the stated deal. It is not proof of current appetite or a commitment to finance. Missing evidence stays visible.</p><div class="provider-list">${visible.length?visible.map(result=>providerCard(result,results.indexOf(result))).join(''):'<div class="result-empty">No providers match that name. Try another search or clear the filter.</div>'}</div><div class="list-controls">${filtered.length>visible.length?`<button type="button" class="button button-secondary button-small" id="show-more-providers">Show ${Math.min(15,filtered.length-visible.length)} more <span class="mono">${visible.length} / ${filtered.length}</span></button>`:`<span class="small muted">${filtered.length} ${filtered.length===1?'provider':'providers'}${query?' matched':' in the saved ranking'}.</span>`}<label class="search-label" for="provider-search"><span>Find a provider</span><input type="search" class="input" id="provider-search" placeholder="Search the full ranking" value="${attr(state.providerQuery)}"></label></div><p class="result-note">${escapeHTML(match.demo_notice || match.notice || 'The shortlist uses the recorded provider evidence for this run. Inspect the assumptions and sources before approaching a provider.')}</p><div class="results-bottom"><div><section class="panel"><div class="panel-header"><div><p class="eyebrow">KEEP REFINING</p><h3>The intake remains yours.</h3></div></div><p class="results-intake-summary">${escapeHTML(shortText(state.current.intake?.summary || match.summary,400))}</p><div class="facts-inline">${state.current.intake?.deal?.country?`<span class="fact-pill">${escapeHTML(termLabel(state.current.intake.deal.country))}</span>`:''}${(state.current.intake?.deal?.sectors || []).map(sector=>`<span class="fact-pill">${escapeHTML(termLabel(sector))}</span>`).join('')}</div><div class="action-row"><button type="button" class="button button-secondary button-small" data-step="2">Review or revise intake</button><button type="button" class="button-link" id="run-match" data-busy-disabled data-unavailable="${!hasKnowledge()}" ${!hasKnowledge()?'disabled':''}>Run matching again</button></div>${renderWeights(match)}${renderMatchNotes(match)}</section>${versionsPanel()}</div>${documentsPanel()}</div>`;
+  const match=currentMatch(),slots=match.slots || [];
+  const index=Math.min(state.resultSlot,Math.max(0,slots.length-1));state.resultSlot=index;
+  const selected=slots[index];
+  if(!selected) return '<div class="panel"><h2>No financing slots were returned.</h2><p>Review the intake and confirm at least one financing instrument.</p><button class="button" type="button" data-step="2">Review intake</button></div>';
+  const results=selected.results || [],info=validatedAIRanking(selected,match),mode=selectedRankingMode(info),query=state.providerQuery.toLowerCase();
+  const rows=orderedResultRows(selected,info,mode),total=selected.judged ?? results.length;
+  const counts={eligible:0,review:0,excluded:0};rows.forEach(row=>counts[row.kind]++);
+  const version=state.current.versions.find(version=>version.id===match.intake_version_id) || latestVersion();
+  const groups=renderResultGroups(rows,info,mode,query);
+  return `${steps(3)}<div class="results-header"><div><p class="eyebrow">CAPITAL MATCHING</p><h1>${escapeHTML(match.name || state.current.intake?.deal?.name || state.current.title || 'Your opportunity')}</h1><p class="results-summary">${escapeHTML(match.summary || state.current.intake?.summary || '')}</p></div><div class="results-meta">${escapeHTML(resultKnowledge(match))}${version?`<br>INTAKE ${escapeHTML(version.label || version.id || '')}`:''}${typeof match.seconds==='number'?`<br>${escapeHTML(match.seconds)}s MATCHING TIME`:''}</div></div><div class="result-stat-row"><div class="result-stat"><strong>${slots.length}</strong><span>financing ${slots.length===1?'slot':'slots'}</span></div><div class="result-stat"><strong>${escapeHTML(total)}</strong><span>providers checked in this slot</span></div><div class="result-stat"><strong>${info.available?info.metadata.candidate_count:'—'}</strong><span>${info.available?'eligible AI candidates':'AI ranking not available'}</span></div></div><div class="slot-tabs" role="tablist" aria-label="Financing slots">${slots.map((slot,i)=>`<button type="button" role="tab" aria-selected="${i===index}" class="slot-tab ${i===index?'active':''}" data-slot-index="${i}">${escapeHTML(slotLabel(slot))}<span class="slot-amount">${escapeHTML(slot.results?.length || 0)}</span></button>`).join('')}</div><div class="result-context"><h2>Your shortlist.</h2><p class="small">${escapeHTML(selected.label || slotLabel(selected))}</p></div>${rankingControls(info,mode)}<div class="result-group-nav" role="group" aria-label="Provider verdict groups">${[['eligible','Eligible'],['review','Needs review'],['excluded','Excluded']].filter(([kind])=>counts[kind]).map(([kind,label])=>`<button type="button" class="button-link" data-result-group-target="${kind}">${label} <span class="mono">${counts[kind]}</span></button>`).join('')}</div><div class="list-controls result-search"><label class="search-label" for="provider-search"><span>Find a provider across all groups</span><input type="search" class="input" id="provider-search" placeholder="Search every saved provider" value="${attr(state.providerQuery)}"></label>${query?'<span class="tiny muted">The search filters every verdict group.</span>':''}</div>${groups}<p class="result-note">${escapeHTML(match.demo_notice || match.notice || 'The shortlist uses the recorded provider evidence for this run. Inspect the assumptions and sources before approaching a provider.')}</p><div class="results-bottom"><div><section class="panel"><div class="panel-header"><div><p class="eyebrow">KEEP REFINING</p><h3>The intake remains yours.</h3></div></div><p class="results-intake-summary">${escapeHTML(shortText(state.current.intake?.summary || match.summary,400))}</p><div class="facts-inline">${state.current.intake?.deal?.country?`<span class="fact-pill">${escapeHTML(termLabel(state.current.intake.deal.country))}</span>`:''}${(state.current.intake?.deal?.sectors || []).map(sector=>`<span class="fact-pill">${escapeHTML(termLabel(sector))}</span>`).join('')}</div><div class="action-row"><button type="button" class="button button-secondary button-small" data-step="2">Review or revise intake</button><button type="button" class="button-link" id="run-match" data-busy-disabled data-unavailable="${!hasKnowledge()}" ${!hasKnowledge()?'disabled':''}>Run matching again</button></div>${renderWeights(match)}${renderMatchNotes(match)}</section>${versionsPanel()}</div>${documentsPanel()}</div>`;
 }
 function renderMatchNotes(match) {
   const notes=[...(match.notes || []),...(match.dropped_facts || [])];
   return notes.length?`<details class="disclosure"><summary>Matching notes · ${notes.length}</summary><div class="disclosure-body"><ul class="warning-list">${notes.map(note=>`<li>${escapeHTML(itemText(note))}</li>`).join('')}</ul></div></details>`:'';
 }
-function providerCard(result,index) {
+function providerCard(result,index,{info,mode}={}) {
   const support = supportCounts(result), count = resultAssumptions(result).length;
   const signals = [];
   if (support.total) signals.push(`<span><strong>${support.supported}/${support.total}</strong> stated fields supported</span>`);
@@ -495,7 +570,11 @@ function providerCard(result,index) {
   const nSources = fieldEvidence(providerDetails(result)).filter(item=>item.quote || item.evidence_quote).length;
   if (nSources) signals.push(`<span>${nSources} source ${nSources===1?'excerpt':'excerpts'}</span>`);
   const name = result.provider?.name || result.name || result.canonical_id || 'Provider';
-  return `<article class="provider-card" role="button" tabindex="0" data-provider-index="${index}" data-provider-name="${attr(name)}" aria-label="Explore ${attr(name)}" aria-haspopup="dialog" aria-controls="provider-dialog"><span class="provider-rank">${escapeHTML(String(result.rank ?? index+1).padStart(2,'0'))}</span><div class="provider-main"><div class="provider-title"><span class="provider-name">${escapeHTML(name)}</span><span class="verdict ${attr(result.verdict || '')}">${escapeHTML(humanize(result.verdict || 'Not recorded'))}</span></div><p class="provider-category">${escapeHTML([result.provider?.category,result.provider?.home_market?`Dataset market: ${result.provider.home_market}`:null].filter(Boolean).join(' · '))}</p><p class="provider-rationale">${escapeHTML(shortText(result.rationale,250))}</p><div class="provider-signals">${signals.join('')}</div></div><span class="provider-open" aria-hidden="true">→</span></article>`;
+  const aiEntry=info?.available?info.entries.get(providerId(result)):null;
+  const useAI=mode==='ai'&&aiEntry;
+  const primaryRank=useAI?aiEntry.position:result.rank ?? index+1;
+  const aiNote=useAI?`<div class="ai-card-note"><span>AI ranking note · Original #${escapeHTML(result.rank ?? index+1)}</span><p>${escapeHTML(aiEntry.reason)}</p><small>${aiEntry.evidence_refs.length} recorded evidence ${aiEntry.evidence_refs.length===1?'reference':'references'} · inspect this provider</small></div>`:'';
+  return `<article class="provider-card" role="button" tabindex="0" data-provider-index="${index}" data-provider-name="${attr(name)}" aria-label="Explore ${attr(name)}" aria-haspopup="dialog" aria-controls="provider-dialog"><span class="provider-rank"><span class="rank-kind">${useAI?'AI RANK':'ORIGINAL'}</span><strong>${escapeHTML(String(primaryRank).padStart(2,'0'))}</strong></span><div class="provider-main"><div class="provider-title"><span class="provider-name">${escapeHTML(name)}</span><span class="verdict ${attr(result.verdict || '')}">${escapeHTML(humanize(result.verdict || 'Not recorded'))}</span></div><p class="provider-category">${escapeHTML([result.provider?.category,result.provider?.home_market?`Dataset market: ${result.provider.home_market}`:null].filter(Boolean).join(' · '))}</p>${aiNote}<p class="provider-rationale">${escapeHTML(shortText(result.rationale,250))}</p><div class="provider-signals">${signals.join('')}</div></div><span class="provider-open" aria-hidden="true">→</span></article>`;
 }
 function renderWeights(match) {
   const weights = match.weights || state.config?.weights || state.config?.knowledge?.weights;
@@ -518,6 +597,7 @@ const stageLabels = {
   preparing_match:['Preparing the matching run','Using the confirmed intake and the live knowledge snapshot.'],
   screening_and_solving:['Checking provider fit','Running the SQL screen and Z3 conditions. Unknowns remain visible.'],
   assembling_evidence:['Assembling provider evidence','Collecting the sources, assumptions and conditions for this run.'],
+  reranking_providers:['Ranking eligible providers with AI','Reviewing the top eligible candidates against the confirmed intake and their recorded evidence. Solver verdicts remain unchanged.'],
   saving_results:['Saving the matching result','Keeping the result with the confirmed intake version.'],
   retrying:['Waiting to retry','The service reported a temporary issue. This job is still queued.'],
 };
@@ -684,13 +764,13 @@ function sourceMetadata(evidence) {
   if(evidence.validated_at) values.push(`Validated ${niceDate(evidence.validated_at)}`);
   return values;
 }
-function evidenceCard(evidence,index=0) {
+function evidenceCard(evidence,index=0,{ranking=false}={}) {
   const quote=evidence.quote || evidence.evidence_quote;
   const url=safeURL(evidence.evidence_url || evidence.url || evidence.source_url);
   const field=evidence.field?fieldLabels[evidence.field] || humanize(evidence.field):'Source evidence';
   let value=evidence.value ?? evidence.value_term ?? evidence.value_text;
   if(value===undefined && (evidence.value_min!==undefined || evidence.value_max!==undefined)) value=[evidence.value_min,evidence.value_max].filter(v=>v!==null&&v!==undefined);
-  return `<article class="evidence-card"><div class="evidence-card-header"><span>${escapeHTML(field)}</span><span class="mono">${String(index+1).padStart(2,'0')}</span></div>${value!==undefined&&value!==null?`<p class="evidence-value">${escapeHTML(formatValue(value,evidence.field || ''))}${evidence.polarity?` <span class="status-chip">${escapeHTML(humanize(evidence.polarity))}</span>`:''}</p>`:''}${quote?`<blockquote>${escapeHTML(quote)}</blockquote>`:'<p class="small muted">No verbatim source passage is recorded for this item.</p>'}<div class="evidence-meta">${sourceMetadata(evidence).map(value=>`<span>${escapeHTML(value)}</span>`).join('')}</div>${url?`<a class="source-link" href="${attr(url)}" target="_blank" rel="noopener noreferrer">Open recorded source <span aria-hidden="true">→</span></a>`:'<p class="tiny muted">No source link is recorded.</p>'}${evidence.document_id?citationButton(evidence):''}</article>`;
+  return `<article class="evidence-card"><div class="evidence-card-header"><span>${escapeHTML(field)}</span><span class="mono">${String(index+1).padStart(2,'0')}</span></div>${value!==undefined&&value!==null?`<p class="evidence-value">${escapeHTML(formatValue(value,evidence.field || ''))}${evidence.polarity?` <span class="status-chip">${escapeHTML(humanize(evidence.polarity))}</span>`:''}</p>`:''}${quote?`<blockquote>${escapeHTML(quote)}</blockquote>`:'<p class="small muted">No verbatim source passage is recorded for this item.</p>'}<div class="evidence-meta">${sourceMetadata(evidence).map(value=>`<span>${escapeHTML(value)}</span>`).join('')}</div>${url?`<a class="source-link" href="${attr(url)}" target="_blank" rel="noopener noreferrer">Open recorded source <span aria-hidden="true">→</span></a>`:`<p class="tiny muted">${ranking?'No source link was supplied in this ranking excerpt. Inspect Sources for the original links.':'No source link is recorded.'}</p>`}${evidence.document_id?citationButton(evidence):''}</article>`;
 }
 function providerCoverage(result) {
   const entries=Object.entries(result.fields || {});
@@ -699,19 +779,30 @@ function providerCoverage(result) {
 function conditionList(items,emptyMessage) {
   return items.length?`<ul class="condition-list">${items.map(item=>`<li>${escapeHTML(itemText(item))}${item && typeof item==='object' && item.field?`<span class="tiny muted">${escapeHTML(fieldLabels[item.field] || humanize(item.field))}</span>`:''}</li>`).join('')}</ul>`:`<p class="small muted">${escapeHTML(emptyMessage)}</p>`;
 }
+function renderProviderAIRanking() {
+  const saved=state.currentProviderAI;
+  if(!saved) return '';
+  const {info,entry,id}=saved;
+  if(!entry) return '<div class="drawer-note">This provider was outside the AI candidate set. The original solver assessment is shown below.</div>';
+  const metadata=info.metadata,sources=metadata.evidence[id];
+  const details=[['Model',`${metadata.provider} / ${metadata.model}`],['Generated',niceDate(metadata.generated_at,true)],['Prompt version',metadata.prompt_version],['Knowledge version',metadata.knowledge_version],['Intake version',metadata.intake_version_id],['Input reference hash',metadata.input_sha256]];
+  return `<section class="ai-ranking-detail"><p class="eyebrow">AI RANKING NOTE · ${entry.position}</p><h3>A separate view of priority.</h3><p class="ai-provider-reason">${escapeHTML(entry.reason)}</p><p class="tiny muted">Generated ranking commentary based on the confirmed intake and supplied evidence. It does not change the original verdict or rationale.</p><details class="disclosure"><summary>Ranking evidence and model details</summary><div class="disclosure-body">${entry.evidence_refs.length?`<p>These bounded verbatim excerpts were supplied to the ranking model. Full recorded sources remain in Sources and Full trace.</p>${entry.evidence_refs.map((ref,index)=>`<div data-ai-evidence-ref="${attr(ref)}"><p class="eyebrow">${escapeHTML(ref)} · EVIDENCE STATE: ${escapeHTML(humanize(sources[ref].state))}</p>${evidenceCard(sources[ref],index,{ranking:true})}</div>`).join('')}`:'<p>No quoted evidence was supplied for this candidate. Its fit remains uncertain.</p>'}<dl class="ai-model-details">${details.map(([label,value])=>`<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('')}</dl></div></details></section>`;
+}
 function renderProvider() {
   const result=state.currentProvider;if(!result)return;
   const provider=result.provider || {},name=provider.name || result.name || result.canonical_id || 'Provider';
   const website=safeURL(provider.website),evidence=fieldEvidence(result),assumptions=resultAssumptions(result),pivotal=result.pivotal || [];
   let body='';
-  if(state.providerTab==='overview') body=`<section><p class="eyebrow">WHY THIS PROVIDER</p><h3>Read the fit, then the evidence.</h3><p class="provider-full-rationale">${escapeHTML(result.rationale || 'No written rationale was returned. The field-level trace and sources below are the available evidence.')}</p>${providerCoverage(result)}${pivotal.length?`<div class="pivotal-box"><p class="eyebrow">PIVOTAL CONDITIONS</p>${conditionList(pivotal,'No pivotal condition was returned.')}</div>`:''}<div class="drawer-note">${escapeHTML(assumptions.length?`${assumptions.length} ${assumptions.length===1?'assumption remains':'assumptions remain'} in this assessment. Open Assumptions to see what needs confirming.`:'No assumptions were returned in this trace. The recorded evidence still needs analyst review before outreach.')}</div><p class="tiny muted">Institution-level evidence only. This workspace does not provide contacts or an introduction path.</p></section>`;
+  if(state.providerTab==='overview') body=`${renderProviderAIRanking()}<section><p class="eyebrow">ORIGINAL SQL / Z3 ASSESSMENT</p><h3>Read the fit, then the evidence.</h3><p class="provider-full-rationale">${escapeHTML(result.rationale || 'No written rationale was returned. The field-level trace and sources below are the available evidence.')}</p>${providerCoverage(result)}${pivotal.length?`<div class="pivotal-box"><p class="eyebrow">PIVOTAL CONDITIONS</p>${conditionList(pivotal,'No pivotal condition was returned.')}</div>`:''}<div class="drawer-note">${escapeHTML(assumptions.length?`${assumptions.length} ${assumptions.length===1?'assumption remains':'assumptions remain'} in this assessment. Open Assumptions to see what needs confirming.`:'No assumptions were returned in this trace. The recorded evidence still needs analyst review before outreach.')}</div><p class="tiny muted">Institution-level evidence only. This workspace does not provide contacts or an introduction path.</p></section>`;
   else if(state.providerTab==='sources') body=`<section><p class="eyebrow">PROVIDER EVIDENCE</p><h3>Sources behind the assessment.</h3><p class="small muted">These are the recorded passages from the same knowledge snapshot used in this run. Human validation is shown separately from confidence.</p>${evidence.length?evidence.map(evidenceCard).join(''):'<div class="drawer-note">No source passages were returned for this provider. Its fit may rely on defaults or missing evidence; inspect the assumptions.</div>'}</section>`;
   else if(state.providerTab==='assumptions') body=`<section><p class="eyebrow">WHAT NEEDS CONFIRMING</p><h3>Keep the uncertainty in view.</h3><p class="small muted">Missing mandate evidence is not a rejection. A category default is an assumption, and only a human-validated restriction can produce a hard exclusion.</p><h4>Assumptions</h4>${conditionList(assumptions,'No assumptions were returned in this trace.')}<h4>Pivotal conditions</h4>${conditionList(pivotal,'No pivotal condition was returned. This does not establish current financing appetite.')}<h4>Recorded restrictions</h4>${(result.restrictions || []).length?(result.restrictions || []).map(evidenceCard).join(''):'<p class="small muted">No restriction was returned in this trace.</p>'}</section>`;
-  else body=`<section><p class="eyebrow">FULL MATCH TRACE</p><h3>Inspect the actual engine output.</h3><p class="small muted">The trace includes the ranking, field states, evidence and solver conditions returned for this provider. It has not been rewritten by an intake model.</p><div class="trace-meta">${[['Rank',result.rank],['Score',result.score],['Assumption burden',result.rank_burden ?? result.assumption_weight],['Recorded deals',result.n_deals]].filter(([,value])=>value!==undefined&&value!==null).map(([label,value])=>`<div><span>${escapeHTML(label)}</span><strong class="mono">${escapeHTML(value)}</strong></div>`).join('')}</div><pre class="trace-block" tabindex="0">${escapeHTML(JSON.stringify(result,null,2))}</pre></section>`;
-  $('#provider-content').innerHTML=`<div class="provider-hero"><div><p class="eyebrow">${escapeHTML(provider.category || 'CAPITAL PROVIDER')}</p><h2 id="provider-title">${escapeHTML(name)}</h2><div class="provider-hero-meta"><span class="verdict ${attr(result.verdict || '')}">${escapeHTML(humanize(result.verdict || 'Not recorded'))}</span>${result.rank?`<span class="mono">RANK ${escapeHTML(result.rank)}</span>`:''}${website?`<a href="${attr(website)}" target="_blank" rel="noopener noreferrer">Provider website →</a>`:''}</div>${provider.aliases?.length?`<p class="tiny muted">Also recorded as: ${escapeHTML(provider.aliases.join(', '))}</p>`:''}${provider.home_market?`<p class="tiny muted">Dataset market: ${escapeHTML(provider.home_market)}. Imported market/cohort label; inspect Sources for mandate geography.</p>`:''}</div></div><div class="drawer-provenance">${escapeHTML(resultKnowledge(currentMatch() || {}))}</div><div class="drawer-tabs" role="tablist" aria-label="Provider detail sections">${[['overview','Overview'],['sources',`Sources · ${evidence.length}`],['assumptions',`Assumptions · ${assumptions.length}`],['trace','Full trace']].map(([tab,label])=>`<button type="button" role="tab" aria-selected="${state.providerTab===tab}" class="${state.providerTab===tab?'active':''}" data-provider-tab="${tab}">${escapeHTML(label)}</button>`).join('')}</div><div class="drawer-body" role="tabpanel" tabindex="0">${body}</div>`;
+  else body=`<section><p class="eyebrow">FULL MATCH TRACE</p><h3>Inspect the actual engine output.</h3><p class="small muted">The trace includes the ranking, field states, evidence and solver conditions returned for this provider. It has not been rewritten by an intake model.</p><div class="trace-meta">${[['Original rank',result.rank],['Original score',result.score],['Assumption burden',result.rank_burden ?? result.assumption_weight],['Recorded deals',result.n_deals]].filter(([,value])=>value!==undefined&&value!==null).map(([label,value])=>`<div><span>${escapeHTML(label)}</span><strong class="mono">${escapeHTML(value)}</strong></div>`).join('')}</div><pre class="trace-block" tabindex="0">${escapeHTML(JSON.stringify(result,null,2))}</pre></section>`;
+  $('#provider-content').innerHTML=`<div class="provider-hero"><div><p class="eyebrow">${escapeHTML(provider.category || 'CAPITAL PROVIDER')}</p><h2 id="provider-title">${escapeHTML(name)}</h2><div class="provider-hero-meta"><span class="verdict ${attr(result.verdict || '')}">${escapeHTML(humanize(result.verdict || 'Not recorded'))}</span>${result.rank?`<span class="mono">ORIGINAL RANK ${escapeHTML(result.rank)}</span>`:''}${website?`<a href="${attr(website)}" target="_blank" rel="noopener noreferrer">Provider website →</a>`:''}</div>${provider.aliases?.length?`<p class="tiny muted">Also recorded as: ${escapeHTML(provider.aliases.join(', '))}</p>`:''}${provider.home_market?`<p class="tiny muted">Dataset market: ${escapeHTML(provider.home_market)}. Imported market/cohort label; inspect Sources for mandate geography.</p>`:''}</div></div><div class="drawer-provenance">${escapeHTML(resultKnowledge(currentMatch() || {}))}</div><div class="drawer-tabs" role="tablist" aria-label="Provider detail sections">${[['overview','Overview'],['sources',`Sources · ${evidence.length}`],['assumptions',`Assumptions · ${assumptions.length}`],['trace','Full trace']].map(([tab,label])=>`<button type="button" role="tab" aria-selected="${state.providerTab===tab}" class="${state.providerTab===tab?'active':''}" data-provider-tab="${tab}">${escapeHTML(label)}</button>`).join('')}</div><div class="drawer-body" role="tabpanel" tabindex="0">${body}</div>`;
 }
 function openProvider(index) {
   const result=currentMatch()?.slots?.[state.resultSlot]?.results?.[index];if(!result)return;
+  const info=validatedAIRanking(currentMatch().slots[state.resultSlot]);
+  state.currentProviderAI=info.available?{info,entry:info.entries.get(providerId(result)),id:providerId(result)}:null;
   state.currentProvider=providerDetails(result);state.providerTab='overview';renderProvider();
   const dialog=$('#provider-dialog');if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
 }
@@ -796,7 +887,10 @@ document.addEventListener('click',event=>{
   if(target.id==='run-match'){runMatch();return;}
   if(target.id==='add-intake-slot'){changeSlots();return;}
   if(target.dataset.removeIntakeSlot!==undefined){changeSlots(Number(target.dataset.removeIntakeSlot));return;}
-  if(target.dataset.slotIndex!==undefined){state.resultSlot=Number(target.dataset.slotIndex);state.providerQuery='';state.visibleProviders=5;render();return;}
+  if(target.dataset.slotIndex!==undefined){state.resultSlot=Number(target.dataset.slotIndex);state.providerQuery='';resetResultPagination();render();return;}
+  if(target.dataset.rankingMode){state.rankingModes[state.resultSlot]=target.dataset.rankingMode;resetResultPagination();render();$(`[data-ranking-mode="${target.dataset.rankingMode}"]`)?.focus();return;}
+  if(target.dataset.showMoreGroup){const kind=target.dataset.showMoreGroup;if(kind==='eligible')state.visibleProviders+=15;else if(Object.hasOwn(state.groupLimits,kind))state.groupLimits[kind]+=15;render();return;}
+  if(target.dataset.resultGroupTarget){const group=$(`[data-result-group="${target.dataset.resultGroupTarget}"]`);if(group){group.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('h3',group)?.focus({preventScroll:true});}else toast('No providers in this group match the current search.');return;}
   if(target.id==='show-more-providers'){state.visibleProviders+=15;render();return;}
   if(target.dataset.providerIndex!==undefined){openProvider(Number(target.dataset.providerIndex));return;}
   if(target.dataset.providerTab){state.providerTab=target.dataset.providerTab;renderProvider();$(`[data-provider-tab="${state.providerTab}"]`)?.focus();return;}
@@ -816,7 +910,7 @@ document.addEventListener('change',event=>{
 });
 document.addEventListener('input',event=>{
   if(event.target.id==='provider-search') {
-    const cursor=event.target.selectionStart;state.providerQuery=event.target.value;state.visibleProviders=5;render();const search=$('#provider-search');search?.focus();try{search?.setSelectionRange(cursor,cursor);}catch{/* Some browsers do not support selection on search inputs. */}
+    const cursor=event.target.selectionStart;state.providerQuery=event.target.value;resetResultPagination();render();const search=$('#provider-search');search?.focus();try{search?.setSelectionRange(cursor,cursor);}catch{/* Some browsers do not support selection on search inputs. */}
   }
 });
 document.addEventListener('submit',event=>{

@@ -1,5 +1,6 @@
-import { Store, AppError, id, prefix, isoNow } from "./store.mjs";
+import { Store, AppError, id, prefix, isoNow, MAX_STORED_JSON_BYTES } from "./store.mjs";
 import { callLlm } from "./llm.mjs";
+import { rerankMatch } from "./rerank.mjs";
 
 export async function computeFetch(
   env,
@@ -254,6 +255,7 @@ export async function processJob(
   jobId,
   { store = new Store(env), compute = computeJson, llm = callLlm } = {},
 ) {
+  const startedAt = Date.now();
   let job = await store.job(jobId);
   if (["complete", "failed", "cancelled"].includes(job.status)) return;
   const initial = await store.get(job.opportunity_id);
@@ -432,7 +434,7 @@ export async function processJob(
         );
       const confirmed = await store.getJson(version.key);
       await stage("refreshing_live_knowledge");
-      const result = await compute(env, "/compute/match", {
+      let result = await compute(env, "/compute/match", {
         body: {
           deal: confirmed.deal,
           weights: payload.weights || undefined,
@@ -440,15 +442,37 @@ export async function processJob(
         },
       });
       await active(store, job);
+      result.intake_version_id = version.id;
+      const originalResult = result;
+      result = await rerankMatch(env, result, confirmed.deal, {
+        llm,
+        onStage: stage,
+        assertActive: () => active(store, job),
+        totalBudgetMs: Math.max(
+          0,
+          Math.min(360_000, 840_000 - (Date.now() - startedAt)),
+        ),
+      });
+      await active(store, job);
       await stage("saving_results");
       const matchKey = `${prefix(op.id)}matches/${job.id}-${job.lease_owner}.json`;
-      result.intake_version_id = version.id;
       result.completed_at = isoNow();
+      originalResult.completed_at = result.completed_at;
+      // AI advice must not turn a valid core result into a storage failure.
+      // Keep the small notice in D1 metadata when its quoted context will not fit R2.
+      const aiRankingNotice = new TextEncoder().encode(JSON.stringify(result)).byteLength > MAX_STORED_JSON_BYTES
+        ? {
+            code: "AI_RANKING_STORAGE_BUDGET",
+            message: "AI ranking evidence exceeded the storage limit; the original SQL/Z3 order is retained.",
+          }
+        : null;
+      if (aiRankingNotice) result = originalResult;
       await store.putJson(matchKey, result);
       await store.update(
         op.id,
         (current) => {
           current.match_key = matchKey;
+          current.ai_ranking_notice = aiRankingNotice;
           current.status = "results_ready";
           current.active_job = null;
           current.last_completed_job = job.id;
