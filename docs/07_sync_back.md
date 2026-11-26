@@ -20,6 +20,11 @@ The existing `gaia_canonical_id` source namespace resolves snapshot IDs to survi
 
 ## Initial shared-registry upgrade
 
+The initial cutover is complete in Supabase migrations `20261126120540` and
+`20261126121428`. The following sequence documents that one-time deployment;
+future refreshes use the repeatable publisher. Existing facts and evidence IDs
+were retained, and the provider-to-institution FK is validated.
+
 1. Take a complete PostgreSQL 17+ `pg_dump -Fc` backup outside this repository. It contains private Warm data and must stay outside compiler files.
 2. Restore and probe a scratch project. Deploy the shared registry module and reviewed institution genesis seed with the Warm migration.
 3. Repoint Warm functions/search to the shared registry. Remove the old public compatibility-view dependencies before [upgrade_shared_identity.sql](../db/upgrade_shared_identity.sql) checks reviewed source-ID coverage and replaces the old physical provider alias/mapping/relation tables with views. It never recopies legacy alias/relationship rows after the reviewed seed. The SQL uses no `CASCADE`; an unexpected dependency aborts.
@@ -45,6 +50,10 @@ After the full backup and restored-copy rehearsal, execute the reviewed change:
 Use `--target-url-env REHEARSAL_DB_URL` for a scratch target. The command prints object counts, never credentials. Apply requires a nonempty backup outside the repository.
 
 The publisher stages only its explicit `gaia`/`kb` allowlist. It rejects unreviewed source identifier reassignment, adds missing stable identities, applies explicit reviewed metadata/alias corrections, upserts profiles/vocabulary, then reloads derived facts inside one locked transaction. It never truncates shared registry tables and never uses `TRUNCATE ... CASCADE`. An unrelated target institution, alias or priority membership survives. Unexpected dependencies abort rather than being deleted.
+
+The existing analyst account reads `gaia.provider_alias` through a provider-only
+RLS policy on the backing shared alias table. The upgrade preserves that scope
+without granting access to Warm-only aliases, other shared tables or writers.
 
 After that transaction commits, a new connection runs `select warm_private.after_knowledge_sync(true)`. Warm therefore refreshes against committed facts. If this step fails, the command reports that knowledge committed and instructs the operator to retry the refresh in a new transaction; it does not claim that publication rolled back.
 

@@ -91,6 +91,8 @@ create table gaia.provider_source_scope (
  country_scope text,
  profile jsonb not null
 );
+create index if not exists provider_source_scope_canonical_id_idx
+ on gaia.provider_source_scope(canonical_id);
 
 -- Every canonical_id seen in the snapshot scope, pointing at the surviving row.
 create view gaia.provider_id_map with (security_invoker=true) as

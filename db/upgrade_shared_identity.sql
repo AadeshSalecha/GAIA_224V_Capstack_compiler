@@ -44,6 +44,8 @@ CREATE TABLE IF NOT EXISTS gaia.provider_source_scope(
  country_scope text,
  profile jsonb NOT NULL
 );
+CREATE INDEX IF NOT EXISTS provider_source_scope_canonical_id_idx
+ ON gaia.provider_source_scope(canonical_id);
 ALTER TABLE gaia.dossier ADD COLUMN IF NOT EXISTS source_canonical_id text;
 ALTER TABLE kb.mandate_clause ADD COLUMN IF NOT EXISTS source_scope_key text;
 ALTER TABLE kb.mandate_clause ADD COLUMN IF NOT EXISTS scope_type text NOT NULL DEFAULT 'institution'
@@ -82,3 +84,28 @@ CREATE OR REPLACE VIEW kb.provider_mandate_json AS
    'source_scope_key',source_scope_key,'scope_type',scope_type,'country_scope',country_scope)) AS clauses
   FROM kb.mandate_clause_current GROUP BY canonical_id,field
  ) grouped GROUP BY canonical_id;
+
+-- Preserve the existing analyst's provider-alias read scope after replacing
+-- the old physical provider_alias table with a security-invoker view.
+-- The view needs backing-table SELECT; RLS keeps Warm-only institutions out.
+-- No shared master, Warm, source-identifier, priority or writer access is added.
+DO $analyst_alias_access$
+BEGIN
+ IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='gaia_analyst_ro') THEN
+  RETURN;
+ END IF;
+ IF to_regclass('gaia.institution_alias') IS NULL
+ OR to_regclass('gaia.provider_alias') IS NULL
+ OR to_regclass('gaia.provider') IS NULL THEN
+  RAISE EXCEPTION 'Shared registry and provider alias view are required for analyst compatibility';
+ END IF;
+
+ ALTER TABLE gaia.institution_alias ENABLE ROW LEVEL SECURITY;
+ DROP POLICY IF EXISTS institution_alias_analyst_provider_select ON gaia.institution_alias;
+ CREATE POLICY institution_alias_analyst_provider_select ON gaia.institution_alias
+  FOR SELECT TO gaia_analyst_ro
+  USING(EXISTS(
+   SELECT 1 FROM gaia.provider p WHERE p.canonical_id=institution_alias.canonical_id
+  ));
+ GRANT SELECT ON gaia.institution_alias,gaia.provider_alias TO gaia_analyst_ro;
+END $analyst_alias_access$;
