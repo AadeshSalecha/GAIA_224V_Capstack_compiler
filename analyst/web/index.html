@@ -37,8 +37,7 @@
       </header>
       <main id="main-content" tabindex="-1">
         <div id="global-notice" class="notice notice-global" hidden></div>
-        <div id="app-error" class="notice notice-error" role="alert" hidden></div>
-        <div id="job-status" class="job-status" role="status" aria-live="polite" hidden></div>
+        <div id="app-error" class="notice notice-error" role="alert" tabindex="-1" hidden></div>
         <div id="workspace-content" aria-live="polite"></div>
       </main>
       <footer class="workspace-footer"><span>GAIA is in development.</span><span>Evidence informs a shortlist. It is not a financing commitment.</span></footer>
@@ -56,6 +55,19 @@
   <dialog id="version-dialog" class="detail-dialog version-dialog" aria-labelledby="version-title">
     <div class="dialog-top"><span class="eyebrow">INTAKE HISTORY</span><button type="button" class="icon-button dialog-close" aria-label="Close intake version">×</button></div>
     <div id="version-content"></div>
+  </dialog>
+  <dialog id="busy-dialog" class="busy-dialog" aria-modal="true" aria-labelledby="busy-title" aria-describedby="busy-subtitle">
+    <div id="job-status" class="job-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
+      <div class="busy-heading"><span class="job-spinner" aria-hidden="true"></span><p class="eyebrow">WORKSPACE IN PROGRESS</p></div>
+      <h2 id="busy-title"></h2>
+      <p id="busy-subtitle"></p>
+      <span id="busy-stage" class="job-stage" hidden></span>
+      <div id="busy-upload" class="busy-upload" hidden>
+        <progress id="busy-upload-progress" max="100" aria-label="File upload progress"></progress>
+        <span id="busy-upload-label"></span>
+      </div>
+      <p class="busy-note">This view updates as the workspace reports progress.</p>
+    </div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>

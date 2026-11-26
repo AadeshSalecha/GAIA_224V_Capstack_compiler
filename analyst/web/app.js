@@ -10,7 +10,7 @@ const state = {
   config: null, opportunities: [], current: null, viewStep: 1,
   busy: false, uploadProgress: null, watchId: 0, sourceWatchId: 0,
   resultSlot: 0, visibleProviders: 5, providerQuery: '', providerTab: 'overview',
-  currentProvider: null, editedDeal: null, toastTimer: null,
+  currentProvider: null, editedDeal: null, toastTimer: null, busyFocus: null,
 };
 
 // Keep backend paths in one place so the authenticated transport can evolve independently.
@@ -68,7 +68,7 @@ function uploadFilesXHR(path, files, onProgress) {
     };
     xhr.upload.onload = () => onProgress(100);
     xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300 && xhr.response) resolve(xhr.response);
+      if (xhr.status >= 200 && xhr.status < 300 && xhr.response) { onProgress(100); resolve(xhr.response); }
       else if (xhr.status === 401 || xhr.status === 403 || !xhr.response) reject(new Error('The upload could not finish. Your session may have expired; reload to sign in again.'));
       else reject(new Error(errorMessage(xhr.response, xhr.status)));
     };
@@ -91,14 +91,48 @@ function toast(message) {
   state.toastTimer = setTimeout(() => { $('#toast').hidden = true; }, 4000);
 }
 function setBusy(busy, title = '', subtitle = '', stage = '') {
+  const wasBusy = state.busy;
+  const dialog = $('#busy-dialog');
+  if (busy && !wasBusy) {
+    const element = document.activeElement;
+    const selector = element?.id ? `#${CSS.escape(element.id)}`
+      : element?.matches('.provider-card[data-provider-index]') ? `.provider-card[data-provider-index="${CSS.escape(element.dataset.providerIndex)}"]`
+      : element?.dataset.openOpportunity ? `[data-open-opportunity="${CSS.escape(element.dataset.openOpportunity)}"]` : null;
+    state.busyFocus = element && ![document.body,document.documentElement].includes(element)
+      ? {element,selector,viewStep:state.viewStep,opportunityId:state.current?.id,scrollY:window.scrollY} : null;
+  }
   state.busy = busy;
   const node = $('#job-status');
   node.hidden = !busy;
   content.setAttribute('aria-busy',String(busy));
   if(busy) node.dataset.jobStatus='running'; else delete node.dataset.jobStatus;
-  if (busy) node.innerHTML = `<div class="job-spinner" aria-hidden="true"></div><div><strong>${escapeHTML(title)}</strong><span>${escapeHTML(subtitle)}</span></div>${stage ? `<span class="job-stage">${escapeHTML(stage)}</span>` : ''}`;
+  if (busy) {
+    $('#busy-title').textContent = title;
+    $('#busy-subtitle').textContent = subtitle;
+    $('#busy-stage').textContent = stage;
+    $('#busy-stage').hidden = !stage;
+    document.documentElement.classList.add('workspace-busy');
+    if (!dialog.open) { dialog.showModal(); node.focus({preventScroll:true}); }
+  }
   $$('[data-busy-disabled]', content).forEach(button => { button.disabled = busy || button.dataset.unavailable === 'true'; });
   $('#new-opportunity').disabled = busy;
+  if (!busy) {
+    if (dialog.open) dialog.close();
+    document.documentElement.classList.remove('workspace-busy');
+    const error = $('#app-error');
+    if (wasBusy && !error.hidden) {
+      error.focus({preventScroll:true});
+      const bounds = error.getBoundingClientRect();
+      if(bounds.top<0 || bounds.bottom>window.innerHeight) error.scrollIntoView({block:'nearest',behavior:'instant'});
+    } else if (wasBusy && state.busyFocus) {
+      const {element,selector,viewStep,opportunityId,scrollY,navigate} = state.busyFocus;
+      const sameView = !navigate && viewStep===state.viewStep && opportunityId===state.current?.id && Math.abs(scrollY-window.scrollY)<30;
+      const candidate = sameView ? (element.isConnected ? element : selector ? $(selector) : null) : null;
+      const target = candidate && !candidate.disabled && candidate.getClientRects().length ? candidate : $('#main-content');
+      target.focus({preventScroll:true});
+    }
+    state.busyFocus = null;
+  }
 }
 function niceDate(value, includeTime = false) {
   if (!value) return 'Not recorded';
@@ -181,7 +215,7 @@ function updateURL(id) {
   if (id) url.searchParams.set('opportunity', id); else url.searchParams.delete('opportunity');
   window.history.replaceState(null, '', url);
 }
-function closeDialogs() { $$('dialog[open]').forEach(dialog => dialog.close()); state.sourceWatchId++; }
+function closeDialogs() { $$('dialog[open]:not(#busy-dialog)').forEach(dialog => dialog.close()); state.sourceWatchId++; }
 
 async function loadOpportunity(id, {step, quiet = false} = {}) {
   const watch = ++state.watchId;
@@ -213,6 +247,10 @@ function newOpportunity() {
   if (window.innerWidth < 760) closeMobileMenu();
 }
 function closeMobileMenu() { $('#sidebar').classList.remove('open'); $('#mobile-menu').setAttribute('aria-expanded','false'); }
+function scrollWorkspaceTop() {
+  if(state.busy && state.busyFocus) state.busyFocus.navigate=true;
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
 
 function steps(active) {
   const attained = currentStep();
@@ -456,7 +494,8 @@ function providerCard(result,index) {
   signals.push(`<span>${count} ${count===1?'assumption':'assumptions'} to inspect</span>`);
   const nSources = fieldEvidence(providerDetails(result)).filter(item=>item.quote || item.evidence_quote).length;
   if (nSources) signals.push(`<span>${nSources} source ${nSources===1?'excerpt':'excerpts'}</span>`);
-  return `<article class="provider-card"><span class="provider-rank">${escapeHTML(String(result.rank ?? index+1).padStart(2,'0'))}</span><div class="provider-main"><div class="provider-title"><button type="button" class="provider-name" data-provider-index="${index}" data-provider-name="${attr(result.provider?.name || result.name || result.canonical_id || 'Provider')}">${escapeHTML(result.provider?.name || result.name || result.canonical_id || 'Provider')}</button><span class="verdict ${attr(result.verdict || '')}">${escapeHTML(humanize(result.verdict || 'Not recorded'))}</span></div><p class="provider-category">${escapeHTML([result.provider?.category,result.provider?.home_market?`Dataset market: ${result.provider.home_market}`:null].filter(Boolean).join(' · '))}</p><p class="provider-rationale">${escapeHTML(shortText(result.rationale,250))}</p><div class="provider-signals">${signals.join('')}</div></div><button type="button" class="provider-open" data-provider-index="${index}" data-provider-name="${attr(result.provider?.name || result.name || result.canonical_id || 'Provider')}" aria-label="Explore ${attr(result.provider?.name || 'provider')}">→</button></article>`;
+  const name = result.provider?.name || result.name || result.canonical_id || 'Provider';
+  return `<article class="provider-card" role="button" tabindex="0" data-provider-index="${index}" data-provider-name="${attr(name)}" aria-label="Explore ${attr(name)}" aria-haspopup="dialog" aria-controls="provider-dialog"><span class="provider-rank">${escapeHTML(String(result.rank ?? index+1).padStart(2,'0'))}</span><div class="provider-main"><div class="provider-title"><span class="provider-name">${escapeHTML(name)}</span><span class="verdict ${attr(result.verdict || '')}">${escapeHTML(humanize(result.verdict || 'Not recorded'))}</span></div><p class="provider-category">${escapeHTML([result.provider?.category,result.provider?.home_market?`Dataset market: ${result.provider.home_market}`:null].filter(Boolean).join(' · '))}</p><p class="provider-rationale">${escapeHTML(shortText(result.rationale,250))}</p><div class="provider-signals">${signals.join('')}</div></div><span class="provider-open" aria-hidden="true">→</span></article>`;
 }
 function renderWeights(match) {
   const weights = match.weights || state.config?.weights || state.config?.knowledge?.weights;
@@ -526,6 +565,12 @@ async function runAction(callback,{title='Saving the opportunity',subtitle='Wait
   finally { if(watch===state.watchId) { state.uploadProgress=null; setBusy(false); updateUploadProgress(); } }
 }
 function updateUploadProgress() {
+  const progress = state.uploadProgress;
+  $('#busy-upload').hidden = progress === null;
+  if (progress !== null) {
+    $('#busy-upload-progress').value = progress;
+    $('#busy-upload-label').textContent = progress===100 ? 'Upload received · waiting for extraction' : `${progress}% uploaded`;
+  }
   const card = $('.upload-card'); if (!card) return;
   let node = $('.file-progress',card);
   if (state.uploadProgress === null) { node?.remove(); return; }
@@ -564,7 +609,7 @@ async function synthesize(answers) {
   const id=state.current?.id; if(!id) return;
   await runAction(async()=>{
     const result=await requestJSON(routes.synthesize(id),{method:'POST',json:answers?{answers}:{}});
-    if(await receiveMutation(result,id,2)) { toast('The intake is ready for your review.'); window.scrollTo({top:0,behavior:'smooth'}); }
+    if(await receiveMutation(result,id,2)) { toast('The intake is ready for your review.'); scrollWorkspaceTop(); }
   },{title:'Submitting intake synthesis',subtitle:'The model will use only the supplied source material and your answers.'});
 }
 async function submitAnswers() {
@@ -606,7 +651,7 @@ async function confirmIntake(andMatch) {
     if(andMatch) {
       const version=latestVersion();
       const result=await requestJSON(routes.match(id),{method:'POST',json:version?.id?{version_id:version.id}:{}});
-      if(await receiveMutation(result,id,3)) {toast('Matching results are ready.');window.scrollTo({top:0,behavior:'smooth'});}
+      if(await receiveMutation(result,id,3)) {toast('Matching results are ready.');scrollWorkspaceTop();}
     } else toast('Intake saved as a confirmed version.');
   },{title:'Confirming the intake',subtitle:'Saving the exact structured facts you reviewed.'});
 }
@@ -618,7 +663,7 @@ async function runMatch({weights,versionId}={}) {
   closeDialogs();
   await runAction(async()=>{
     const result=await requestJSON(routes.match(id),{method:'POST',json:{version_id:version,...(weights?{weights}:{})}});
-    if(await receiveMutation(result,id,3)) {toast('Matching results are ready.');window.scrollTo({top:0,behavior:'smooth'});}
+    if(await receiveMutation(result,id,3)) {toast('Matching results are ready.');scrollWorkspaceTop();}
   },{title:'Submitting the matching run',subtitle:'The confirmed intake is being sent to the live matching engine.'});
 }
 function changeSlots(removeIndex) {
@@ -720,7 +765,16 @@ async function deleteOpportunity() {
 }
 
 document.addEventListener('click',event=>{
+  if(state.busy && !event.target.closest('#busy-dialog')) { event.preventDefault(); return; }
   if($('#sidebar').classList.contains('open')&&!event.target.closest('#sidebar')&&!event.target.closest('#mobile-menu')){closeMobileMenu();event.preventDefault();return;}
+  const card=event.target.closest('.provider-card[data-provider-index]');
+  if(card) {
+    // Keep future links/controls independent, and let analysts select/copy the rationale.
+    if(event.target.closest('a,button,input,select,textarea,summary,[contenteditable="true"]')) return;
+    const selection=window.getSelection();
+    if(selection && !selection.isCollapsed && selection.rangeCount && selection.getRangeAt(0).intersectsNode(card)) return;
+    openProvider(Number(card.dataset.providerIndex));return;
+  }
   const target=event.target.closest('button,a');
   if(!target) {if(event.target.closest('#drop-zone')&&!state.busy)$('#file-input')?.click();return;}
   if(target.disabled)return;
@@ -731,7 +785,7 @@ document.addEventListener('click',event=>{
   if(target.dataset.step) {
     if(state.busy)return;
     if($('#intake-editor'))state.editedDeal=collectDeal({validate:false});
-    state.viewStep=Number(target.dataset.step);render();window.scrollTo({top:0,behavior:'smooth'});return;
+    state.viewStep=Number(target.dataset.step);render();scrollWorkspaceTop();return;
   }
   if(target.id==='choose-files'){event.stopPropagation();if(!state.busy)$('#file-input')?.click();return;}
   if(target.id==='toggle-paste'){const area=$('#paste-area');area.hidden=!area.hidden;target.setAttribute('aria-expanded',String(!area.hidden));if(!area.hidden)$('#paste-text')?.focus();return;}
@@ -774,6 +828,15 @@ document.addEventListener('submit',event=>{
   }
 });
 document.addEventListener('keydown',event=>{
+  if(state.busy) {
+    if(event.key==='Escape')event.preventDefault();
+    if(event.key==='Tab') {event.preventDefault();$('#job-status').focus({preventScroll:true});}
+    return;
+  }
+  const card=event.target.closest('.provider-card[data-provider-index]');
+  if(card && event.target===card && ['Enter',' '].includes(event.key)) {
+    event.preventDefault();if(!event.repeat)openProvider(Number(card.dataset.providerIndex));return;
+  }
   if(event.key==='Escape')closeMobileMenu();
   const tab=event.target.closest('[role=tab]');
   if(tab&&['ArrowRight','ArrowLeft','Home','End'].includes(event.key)){
@@ -788,9 +851,10 @@ document.addEventListener('keydown',event=>{
   }
 });
 $$('dialog').forEach(dialog=>{
-  dialog.addEventListener('click',event=>{if(event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();}});
+  dialog.addEventListener('click',event=>{if(dialog.id!=='busy-dialog'&&event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();}});
   dialog.addEventListener('close',()=>{if(dialog.id==='source-dialog')state.sourceWatchId++;});
 });
+$('#busy-dialog').addEventListener('cancel',event=>{if(state.busy)event.preventDefault();});
 window.addEventListener('popstate',()=>{const id=new URL(window.location.href).searchParams.get('opportunity');if(id)loadOpportunity(id);else newOpportunity();});
 
 async function initialize() {
