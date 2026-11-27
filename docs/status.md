@@ -63,6 +63,7 @@ The application feature verification is complete: the live intake/matching workf
    The 19 partly-right restrictions need corrected values.
 5. **Later** ([ROADMAP.md](../ROADMAP.md)):
    - provider-evidence provenance, contributing-transaction drill-down and inspectable assumption inputs;
+   - faithful grounding-input capture and provider-specific review packets; historical archive reconstruction/truncation limits interpretation of current source-support results;
    - the Convergence deal database;
    - wider enrichment.
 

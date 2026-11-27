@@ -8,7 +8,9 @@ One already completed original item's case/slot/rank was retained across all thr
 
 All original v1 study files remain byte-identical and its private R2 state remains unchanged. A server-side migration copied only the actual overlapping item's usefulness, source-support rating, evidence-opened flag and optional notes into v2. One complete item was preserved, leaving 11 at migration. No score was invented, altered or committed. Original raw ratings were not returned to the model context or supplied to implementation/testing agents. Post-release metadata confirmed the original state revision still matched the migration source revision.
 
-Compact source/study hash: `60cbf9be7b335887852aaa9c98e593b8b51303324e0c3529a34bcd42ddbc54b9`. The new hash binds the archived source identity, selection and two-question rubric. All 12 items preserve their original IDs, rationale text and exact archived writer evidence. Existing machine-grading keys/answers/grades and the live database were not consulted.
+Later source-code inspection identified a historical capture limitation: exact matching to an exported grounding task establishes preservation of that archived packet, not correspondence to every input actually seen during generation. Shared/truncated research logs, reconstructed or expanded context, and possible inclusion of generated reasons affect interpretation. The review remains a spot-check of archived-material support; it cannot establish clean input-only grounding or primary-source correctness. The frozen study and existing ratings are preserved. [Capture limitations](README.md) and [planned correction](../ROADMAP.md#matching-quality) document the scope; no affected benchmark or grade was recomputed.
+
+Compact source/study hash: `60cbf9be7b335887852aaa9c98e593b8b51303324e0c3529a34bcd42ddbc54b9`. The new hash binds the archived source identity, selection and two-question rubric. All 12 items preserve their original IDs, rationale text and unchanged evidence from the original grading export. Existing machine-grading keys/answers/grades and the live database were not consulted.
 
 ## Verification
 
