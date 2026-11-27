@@ -1,4 +1,4 @@
-# Verification record — 2026-11-26
+# Verification record — 2026-11-27
 
 The internal analyst application, including its separate post-verdict AI review, is **deployed and functionally verified** on `codex-analyst-workspace`. On November 26, a fresh normal Queue job completed real Supabase/SQL/Z3 matching and Anthropic review; its actual server result passed the local UI contract check, and its isolated QA state was purged. The full November 24 sample-room workflow also passed intake, clarification, source review, confirmation, matching, FMO/IFC deep dives, downloads, resume and deletion. The approved [6m29s sharing video](https://gaia-capital-stack.pages.dev/help/walkthrough) covers that earlier workflow and predates AI review. Human-only authentication is restored, recording access is revoked, and post-deployment native/CURL gate checks pass. The user is using the authenticated workspace as of November 26; the exact Google/owner-OTP method has not been separately retested by the agent.
 
@@ -10,8 +10,8 @@ The internal analyst application, including its separate post-verdict AI review,
 | Public course demo | <https://gaia-224v.pages.dev/> | HTTP 200; unchanged by this internal rollout |
 | Internal Worker | `gaia-capital-stack-internal` | Analyst UI/API and private storage/Queue bindings deployed; workers.dev and preview URLs disabled |
 | Immutable compute image | `registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-capital-stack-internal@sha256:c526779bd1a856df5b22c05def3ffd51f1b15d276c10bfc05708551e298493bf` | Private image prepared and used for hosted extraction; empty local matching scratch, no baked private knowledge dump |
-| Current Worker version | `20980c99-f248-412c-b8a7-3222942909ea` | Compact human review deployed 2026-11-27 at 08:31 UTC; compute instance/image, matching, resources, secrets and authentication preserved. [Review verification](../human_review/VERIFICATION.md) |
-| Current deployment event | `446bd08c-58f7-4613-b49a-4a8468f7831a` | Native deployment list confirms 100% traffic on the Worker version above |
+| Current Worker version | `28e4d78a-7402-4b65-b8d8-086a68e24044` | Three-way preference review deployed 2026-11-27 at 13:49 UTC; compute image/instance, matching, resources, secrets and authentication preserved. [Review verification](../human_review/VERIFICATION.md) |
+| Current deployment event | `714ac65a-357d-4535-821b-b611fb66e5f7` | Native deployment list confirms 100% traffic on the Worker version above |
 | R2 | `gaia-capital-stack-analyst-files` | Private; public r2.dev access disabled; no custom domains; holds the verified sample extraction |
 | D1 | `c7c2ec31-6b54-465d-9d16-cd257952920c` (`gaia-capital-stack-analyst-state`) | Application schema, opportunity metadata, jobs and leases installed |
 | Queue | `545b556a9f674d9482a02a3c0d94fee2` (`gaia-capital-stack-analyst-jobs`) | Active; one-day message retention |
@@ -138,4 +138,4 @@ Supply runtime credentials only through encrypted Worker secrets or private proc
 
 ## 224V human rationale review
 
-The separate `/review` feature uses the unchanged internal authentication and private R2 storage. Its frozen sample, local test coverage, poster checks and hosted release are recorded in [human_review/VERIFICATION.md](../human_review/VERIFICATION.md). It makes no model/database calls and changes no matching behavior. Human outcomes remain pending until the actual reviewer completes and locks all ratings.
+The separate `/review` feature presents the 23-comparison preference study, using the unchanged internal authentication and private R2 storage; earlier source-review state remains separately downloadable. Its frozen sample, local test coverage, poster checks and hosted release are recorded in [human_review/VERIFICATION.md](../human_review/VERIFICATION.md). It makes no model/database calls and changes no matching behavior. Human outcomes remain pending until the actual reviewer completes and locks all ratings.

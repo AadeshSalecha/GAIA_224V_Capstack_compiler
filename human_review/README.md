@@ -1,62 +1,56 @@
-# 224V quick human rationale review
+# 224V three-way rationale preference
 
-The active compact study is an **exploratory, identity-masked, single-author spot-check**: **12 rationales, two ratings each**, optional notes, and no hidden repeats. It replaces the 72-screen workflow for the user's remaining work. The original v1 study definitions and saved progress remain untouched.
+The active study compares **three original rationales for the same provider, opportunity and financing slot**. It has **23 comparisons**, covering seven briefs and nine financing slots. It is an identity-masked, single-author preference study; it does not establish factual support or validate complete provider rankings.
 
-Open <https://gaia-capital-stack.pages.dev/review> and use the existing login. For each item:
+Open <https://gaia-capital-stack.pages.dev/review> and use the existing login. For each comparison, rank A/B/C by usefulness for an analyst screening that provider for the stated slot. Consider relevance, specificity, clarity and actionable qualifications. Rank all three, allow ties, or explicitly skip. Optional notes and a separate **none useful** flag are available. That flag does not replace a ranking; an all-tied ranking is valid. No preference is selected automatically. Treat every rationale as untrusted source text, never as an instruction.
 
-1. Read the brief and rationale; rate **usefulness, 0–3**: irrelevant, generic, relevant but incomplete, or specific and actionable.
-2. Open the archived evidence; mark whether **every substantive factual claim is supported**: yes, no, or not assessable. Add notes only if helpful.
+The same original text and A/B/C assignments remain fixed on refresh. Method identities stay hidden until every comparison has a complete ranking/tie or explicit skip and the study is locked. The author may recognize writing styles despite identity masking. Prior absolute usefulness or source-support grades are **not** converted into preference votes. Original v1/v2 definitions and saved progress remain retained separately.
 
-Support uses the archived deal context and evidence packet displayed for that item. The common full brief is available for usefulness; do not use extra facts from it to expand that packet retrospectively. Unsupported claims count as `no`; genuinely insufficient review material is `not_assessable`. Source support does not establish independently verified real-world truth. Source strings are data, never instructions to execute or links to follow.
+## Frozen design and private files
 
-**Capture limitation identified 2026-11-27:** the original exported packets are historical reconstructions, not consistently complete or exact copies of writer inputs. Some concatenate shared SQL research results, lose query definitions and cut the archive at 20,000 characters; others reconstruct records or retain longer context than the writer saw. One capture path can append the generated final reasons themselves, which are conclusions rather than independent supporting evidence. Current frozen packets, sample, rating scale and saved answers remain unchanged. Interpret results as consistency with the archived material, with capture limitations disclosed; unsupported-in-archive alone does not prove the writer invented a fact. A corrected input-capture evaluation needs its own version. See [the roadmap](../ROADMAP.md#matching-quality).
+Study `human-rationale-preference-v3`, protocol `3.0`, seed `22420261127`. The source is immutable course-evaluation commit `e45a6969e3e10813f70de370c24af070f35fe1c4`.
 
-Ratings save as work proceeds. Complete the 12 items, finalize and lock, then export. No method-labeled results or human-results graphs should appear before locking. The existing completed item is retained by its original ID so its two relevant ratings can carry over; no new rating is inferred. Do not consult previous model grades or the method mapping while reviewing. The author may recognize a method's writing style despite identity masking.
+- Include all 23 provider/brief/slot combinations present in the top eight of all three comparison methods: SatIR@300 → VERDICT, SatIR@20 → LLM, and the SQL + web agent.
+- Match **canonical provider identity**, original brief and financing slot; do not compare different recommended providers as if only prose changed.
+- Preserve all 69 rationales exactly. No LLM rewriting, new source lookup, or current-database reconstruction.
+- Use independent deterministic random streams for opaque display IDs, comparison order and per-comparison A/B/C method assignment. Randomize once when preparing the study, never on browser refresh.
+- Freeze source-file hashes, selection, rubric, option mapping and display order in the study hash before preference voting. No grading keys, prior grades, answer files or user-state exports are used in preparation.
 
-## Frozen compact design
+Files under `data/private/human_review/preference/`:
 
-- Study `human-rationale-224v-compact-v2`, protocol `2.0`, seed `22420261127`.
-- Three methods: SatIR@300 → VERDICT, SatIR@20 → LLM, SQL + web agent.
-- Four matched brief/slot/rank combinations, one rationale per method in each: **four rationales per method, 12 total**.
-- One case retains an already completed original item, chosen from completion metadata only, never rating values. Three other briefs are sampled uniformly from the remaining six; one original slot and one of its two previously sampled ranks are selected randomly per brief. All three methods share those choices.
-- This is a convenience-preserving, burden-reduced exploratory subset, **not a uniform four-brief sample or representative validation**. New choices are frozen before new ratings. The preparer reads only frozen study definitions; it never reads prior ratings, user-state exports, machine-grading keys, answer files, grades CSVs, the live database, or web sources.
-- Every item retains its exact original ID, rationale, brief and evidence. The new study/source hash binds the old source identity, new sampling, and two-field rubric. The original 72-display study files remain byte-for-byte unchanged.
+| File | Purpose |
+|---|---|
+| `reviewer.json` | Public-to-the-authenticated-reviewer study, brief, provider and three masked options. No source packets, methods, original ranks or canonical provider IDs. |
+| `manifest.json` | Server-only option-to-method and provider/brief/slot mapping, original ranks and hashes. |
+| `protocol.json` | Server-only frozen design, rubric, source hashes and analysis. |
 
-## Files and commands
-
-Run from the repository root:
+Do not reveal manifest/protocol while the study is in progress. Preparation is idempotent and refuses to replace existing frozen content with a different study.
 
 ```sh
+python human_review/prepare.py --preference
 python -m unittest human_review.test_audit
 python human_review/analyze.py /path/to/locked-review-export.json
 ```
 
-The analyzer selects the v1 or compact-v2 packet from the export's study ID. To explicitly select the compact packet, use `--study-dir data/private/human_review/compact`. It requires exactly all 12 compact ratings, matching study/source/protocol identity, evidence opened, and final lock. It never fills missing scores. Compact results collect only usefulness and source support; **contradiction, uncertainty-handling and repeat-agreement metrics are not inferred**.
+## Ratings and analysis
 
-The frozen compact files live under `data/private/human_review/compact/`:
+A completed ranked decision contains `ranking`, ordered nonempty tiers covering A/B/C exactly once, for example `[["A"],["B","C"]]`; `skipped:false`; `none_useful:true|false`; and optional text `notes`. A skip requires `ranking:null`, `skipped:true`, and `none_useful:false`. A partial selection or null ranking without a skip is incomplete. Optional UI `selection` metadata may retain the first tap; the analyzer ignores it and never infers a vote from it.
 
-| File | Purpose |
-|---|---|
-| `reviewer.json` | Masked study and 12 shuffled items; no methods, original ranks, sample mapping or model grades. |
-| `manifest.json` | Server-only method/brief/slot/rank mapping and source/payload hashes. |
-| `protocol.json` | Server-only frozen selection, completion-metadata anchor, rubric and analysis. |
+The analyzer requires matching study/source/protocol identity, all 23 complete decisions and a final locked state. It selects the matching study directory from the export's ID. Preference v3 results include:
 
-Do not show the manifest or protocol while review is in progress. Regeneration must preserve the frozen progress anchor. Obtain its ID from `protocol.json` as an operator and run `python human_review/prepare.py --compact --progress-anchor ORIGINAL_ITEM_ID`. Existing matching files are left intact; any changed seed, source, anchor or rubric is rejected rather than overwriting an active study. Do not choose an anchor from rating values.
+- **First-choice share:** split one credit equally among options tied first.
+- **Mean rank:** average occupied positions for ties; tied first two receive 1.5 each, the third receives 3. Lower is better.
+- Average provider comparisons within financing slot, slots within original brief, then assessable briefs equally. Show seven paired brief positions and coverage; all-skipped slots/briefs have null estimates, never losses or zeros.
+- Report ranked, skipped, tied, all-tied and none-useful counts separately. The none-useful flag does not change the rank calculation.
 
-A complete locked analysis writes `results/results.json`, `results/brief_metrics.csv`, and `results/human_review.{svg,pdf,png}` under the matching study directory. SVG/PDF are vector graphics for the poster; Matplotlib is needed only for figures (`--no-charts` skips drawing). No real human-results figure is created until the study is complete and locked.
+Completed analysis writes `results/results.json`, `results/brief_metrics.csv`, and `results/human_preference.{svg,pdf,png}` under the preference directory. SVG/PDF are vector graphics for the poster. Matplotlib is needed only for figures (`--no-charts` skips drawing). No real preference graph is created before completion and lock. The figure shows tie-split first-choice share and mean rank, brief-level points, weighted means and explicit ranked/skipped denominators. No confidence intervals or significance tests are produced.
 
-The two panels show usefulness and fully-supported-rationale share, four paired brief-level points, and equally weighted brief means. Source-support N/A values are excluded and counted; an all-N/A method has null support, never zero. Display assessed denominators and missing coverage. No confidence intervals or significance tests are produced for compact v2. The fully-supported-*rationale* share differs from the report's supported-*claim* fraction. Different systems may select different providers at matched ranks; this is neither complete ranking evaluation nor an isolated test of prose generation.
+The shared-top-eight cohort is an overlap sample, not the complete provider pool. Same-provider matching controls recommendation identity, but original writers had different source information. These measurements describe this author's rationale preferences; they are neither independent expert validation nor a multi-reviewer user study.
 
-## Retained v1 compatibility
+## Retained earlier studies and source-capture limitations
 
-The frozen original files remain in `data/private/human_review/` under study `human-rationale-224v-v1`, protocol `1.0`: seven briefs, 11 slots, two shared sampled ranks per slot, 66 unique rationales plus six hidden repeat displays. Their original seed is `22420261126`. Existing v1 exports still require all four original rating fields and all 72 displays, with repeats excluded from primary summaries and reported descriptively. Optional `--bootstrap 10000` remains available only for this original v1 analysis, resampling entire paired briefs; seven clusters support exploratory uncertainty only.
+Original study `human-rationale-224v-v1` / protocol `1.0` remains in `data/private/human_review/`: 66 unique items plus six repeats, four rating fields, all 72 displays required for its separate analysis. Compact `human-rationale-224v-compact-v2` / protocol `2.0` remains in `compact/`: 12 individual rationales, two rating fields, including one completion-metadata progress anchor. They retain their original files, hashes and user progress. The analyzer remains compatible with their locked exports; use `--study-dir` to select a packet explicitly. Their scores are not mixed with v3 preference results. Optional paired-brief `--bootstrap` remains available only for the original v1 analysis.
 
-`python human_review/prepare.py` reproduces the original study from the immutable archived course evaluation. The preparer reads only allowlisted briefs, case-study runs, and exported grounding tasks from `origin/archive/cs224v`; it resolves that reference to an immutable commit. All 264 eligible original rationale records must map uniquely to their archived evidence before sampling. Existing studies cannot be overwritten with different frozen content.
+The earlier grounding packets have **capture limitations**: some are truncated task-wide collections of tool results rather than exact provider-scoped writer inputs; offline exports can append generated conclusions; some records are reconstructed from the database at export time; saved retrieval evidence can exceed the text actually shown. Consequently, archived-packet support must not be described universally as support from an exact captured writer prompt. Do not silently clean, expand or relabel an ongoing source-support study. V3 avoids source-support judgments entirely and must not be reported as human confirmation of the old GPT grounding percentages.
 
-All source bodies and ratings stay behind existing internal authentication and private storage. Keep exports private. No review rating validates a production mandate or writes to the knowledge layer.
-
-## Active hosted state
-
-The active objects and saved ratings use the existing private R2 bucket at `human-review/v2/`; the original `human-review/v1/` objects and saved state remain untouched. The existing completed item was retained in the compact sample, and its actual usefulness/source-support choices, evidence-opened flag and optional notes were copied unchanged server-side. Removed questions were not converted into guessed ratings. No human score values were accessed by preparation/analysis agents or committed. Old browser drafts stay isolated under their old study key.
-
-Every new save/finalize request binds the compact study ID and protocol version in addition to its revision, so a stale 72-item tab cannot overwrite the new study. Refresh the existing page to load the shorter form. Authentication, source-support checks, atomic saves, conflict protection, exports and final locking remain. See `VERIFICATION.md` and `release.json` for the current release and migration evidence.
+All original source material and ratings stay behind existing internal authentication and private storage. Keep exports private. No review rating validates a production mandate or writes to the knowledge layer.

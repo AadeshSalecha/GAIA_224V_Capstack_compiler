@@ -8,7 +8,7 @@ Current checks and verification limits are recorded in [VERIFICATION.md](VERIFIC
 
 ## 224V human rationale review
 
-The separate [human review](https://gaia-capital-stack.pages.dev/review) uses the same internal login and private R2 storage. The author rates 12 identity-masked rationales with only two required choices each: usefulness and source support. Notes are optional, and there are no repeat items. One completed answer was carried over; the original study and saved work remain preserved. Autosave/resume and locking before method reveal remain. The four-case comparison is an exploratory author spot-check. No model, live database or matching operation is involved. See [the frozen protocol, export and analysis instructions](../human_review/README.md); keep the method mapping and previous machine grades hidden during review.
+The separate [human review](https://gaia-capital-stack.pages.dev/review) uses the same internal login and private R2 storage. It presents 23 comparisons: three original rationales for the same provider, opportunity and financing slot, with method identities masked. Select best and least useful, allow ties or explicitly skip; notes and a separate none-useful flag are optional. Partial selections, completed orders and refresh/resume are supported. Lock all decisions before revealing method-level preference results. Earlier source-review answers remain separate and downloadable; they are not converted to preference votes. This single-author study measures relative explanation preference, not factual support or complete provider-ranking quality. It makes no model/database calls. See [protocol and analysis instructions](../human_review/README.md).
 
 ## Analyst workflow
 

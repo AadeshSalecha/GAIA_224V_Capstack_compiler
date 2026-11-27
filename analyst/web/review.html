@@ -4,71 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Private, identity-masked human review of capital-provider rationales.">
-  <title>Human rationale review · GAIA</title>
+  <meta name="description" content="Private, identity-masked comparison of capital-provider explanations.">
+  <title>Explanation review · GAIA</title>
   <link rel="stylesheet" href="/static/review.css">
   <script src="/static/review.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#review-main">Skip to review</a>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="GAIA analyst workspace">GAIA<span>RESEARCH WORKSPACE</span></a>
-    <nav aria-label="Workspace"><a href="/">Analyst workspace</a><a href="/cdn-cgi/access/logout">Sign out</a></nav>
-  </header>
+  <header class="site-header"><a class="brand" href="/" aria-label="GAIA analyst workspace">GAIA<span>RESEARCH WORKSPACE</span></a><nav aria-label="Workspace"><a href="/">Analyst workspace</a><a href="/cdn-cgi/access/logout">Sign out</a></nav></header>
   <main id="review-main" tabindex="-1">
-    <div class="page-heading">
-      <div><p class="eyebrow">CS224V / HUMAN EVALUATION</p><h1>Read. Check. Review.</h1><p class="lead">Your judgment, before the method names.</p><p class="study-scope" id="study-scope">12 rationales · 2 ratings each</p></div>
-      <div class="save-indicator" id="save-state" role="status" aria-live="polite">Connecting to your review…</div>
-    </div>
-
+    <div class="page-heading"><div><p class="eyebrow">CS224V / HUMAN EVALUATION</p><h1>Which explanation helps?</h1><p class="lead">The same provider. Three explanations. Your judgment.</p><p class="study-scope" id="study-scope">23 comparisons · choose best and least useful</p></div><div class="save-indicator" id="save-state" role="status" aria-live="polite">Connecting to your review…</div></div>
     <div class="alert" id="error" role="alert" tabindex="-1" hidden><p id="error-text"></p><div class="button-row"><button id="retry-save" type="button" hidden>Retry save</button><button id="conflict-reload" type="button" hidden>Load saved version</button><button id="error-draft" type="button">Download browser draft</button></div></div>
-    <section class="recovery" id="recovery" aria-labelledby="recovery-title" hidden>
-      <h2 id="recovery-title">A browser draft is available</h2><p id="recovery-description"></p>
-      <div class="button-row"><button class="primary" id="restore-draft" type="button">Restore draft</button><button id="download-recovery" type="button">Download draft</button><button id="discard-draft" type="button">Use saved version</button></div>
-    </section>
-
+    <section class="recovery" id="recovery" aria-labelledby="recovery-title" hidden><h2 id="recovery-title">A browser draft is available</h2><p id="recovery-description"></p><div class="button-row"><button class="primary" id="restore-draft" type="button">Restore draft</button><button id="download-recovery" type="button">Download draft</button><button id="discard-draft" type="button">Use saved version</button></div></section>
     <section class="guide" id="guide" aria-labelledby="guide-title">
-      <div class="guide-main"><p class="eyebrow">BEFORE YOU START</p><h2 id="guide-title">A short author spot check</h2><p>Two ratings per rationale; notes are optional. Complete this yourself as the project author. Method labels and previous model grades stay hidden until you lock the review.</p></div>
-      <ol><li><strong>Rate usefulness, 0–3.</strong> Read the brief and rationale before opening the evidence.</li><li><strong>Check source support.</strong> Open the writer’s evidence, then choose Yes, No, or Not assessable.</li><li><strong>Save and continue.</strong> Your inputs save automatically. You can pause and return.</li></ol>
-      <details><summary>Scoring guide and limits</summary><div class="guide-details"><p>Usefulness: <strong>0</strong> irrelevant, <strong>1</strong> generic, <strong>2</strong> relevant but incomplete, <strong>3</strong> specific and actionable. “Fully supported” means every substantive claim is supported by the archived deal context or source packet. Additional facts in the common brief were not necessarily available to the writer. Choose “Not assessable” when necessary evidence is unavailable.</p><p>This is a small, exploratory single-author check of rationale quality, not a ranking benchmark or independent validation. Source support does not establish real-world truth. Writing style may reveal clues despite hidden method labels. Use only the supplied material for source checks; do not consult previous grades or method identities before locking.</p></div></details>
-      <button class="primary" id="start-review" type="button" disabled>Start review</button>
+      <div class="guide-main"><p class="eyebrow">BEFORE YOU START</p><h2 id="guide-title">A quick analyst preference check</h2><p>Compare three original explanations for the same opportunity, financing slot, and provider. Their method names stay hidden until you finish and lock the review.</p></div>
+      <ol><li><strong>Choose the best explanation.</strong> Which would help you most as an analyst?</li><li><strong>Choose the least useful.</strong> The remaining explanation goes in the middle. You can also allow ties or skip.</li><li><strong>Save and continue.</strong> Completed orders save automatically. Notes are optional.</li></ol>
+      <details><summary>Review scope and limits</summary><div class="guide-details"><p>Complete this yourself as the project author. This small, exploratory review measures your preference for explanations, not factual verification, provider eligibility, or complete ranking quality. Writing style may offer clues despite hidden method labels.</p><p>Use “Top two tied,” “Bottom two tied,” or “All similar” when appropriate. “None would be useful” is a separate flag: you can still rank the three explanations. Skip when you cannot judge a comparison. Your choices, including an unfinished first selection, save automatically. Do not consult method identities or previous grades before locking.</p></div></details>
+      <p class="legacy-note">Your earlier source-review answers are kept separately. This comparison starts unrated.</p><button class="primary" id="start-review" type="button" disabled>Start comparisons</button>
     </section>
-
-    <section class="review-workspace" id="review-workspace" hidden aria-label="Rationale review">
-      <div class="progress-area">
-        <div class="progress-copy"><span id="progress-text">0 of 12 rationales saved</span><span id="item-counter"></span></div>
-        <progress id="review-progress" max="12" value="0" aria-label="Rationales with both ratings saved"></progress>
-      </div>
-      <div class="review-grid">
-        <div class="reading-column">
-          <section class="panel brief-panel" aria-labelledby="brief-name"><p class="eyebrow">OPPORTUNITY</p><h2 id="brief-name"></h2><div class="slot-label"><span class="eyebrow">FINANCING SLOT</span><strong id="slot-name"></strong></div><details id="brief-details"><summary>Read the opportunity brief</summary><div id="brief-text" class="source-text"></div></details></section>
-          <article class="panel rationale-panel" aria-labelledby="provider-name"><div class="rationale-heading"><p class="eyebrow">RECOMMENDATION RATIONALE</p><span class="item-id" id="item-id"></span></div><h2 id="provider-name" tabindex="-1"></h2><div id="rationale-text" class="rationale-text"></div></article>
-          <section class="panel evidence-panel" aria-labelledby="evidence-heading"><p class="eyebrow">CHECK THE CLAIMS</p><h2 id="evidence-heading" tabindex="-1">Evidence available to the writer</h2><p class="secondary" id="evidence-hint">Choose a usefulness rating first. Then inspect the source evidence.</p><button id="open-evidence" type="button" disabled>Inspect source evidence</button><div id="evidence-content" hidden></div><button id="return-to-ratings" class="mobile-evidence quiet" type="button" hidden>Rate source support</button></section>
-        </div>
-
-        <form class="rating-column" id="rating-form" aria-labelledby="rating-heading">
-          <div class="rating-header"><p class="eyebrow">YOUR ASSESSMENT</p><h2 id="rating-heading">Just two ratings</h2><span class="item-status" id="item-status">0 of 2 ratings</span></div>
-          <fieldset id="usefulness-field"><legend><span class="field-step">01</span> How useful is it?</legend><p class="field-help">Judge screening value before opening the evidence.</p><div class="choices usefulness-choices">
-            <label><input type="radio" name="usefulness" value="0"><span><strong>0 · Irrelevant</strong><small>No useful fit for this slot.</small></span></label>
-            <label><input type="radio" name="usefulness" value="1"><span><strong>1 · Generic</strong><small>Broad claims, little screening value.</small></span></label>
-            <label><input type="radio" name="usefulness" value="2"><span><strong>2 · Relevant but incomplete</strong><small>Useful fit, with important gaps.</small></span></label>
-            <label><input type="radio" name="usefulness" value="3"><span><strong>3 · Specific and actionable</strong><small>Clear fit and practical checks.</small></span></label>
-          </div></fieldset>
-          <button id="inspect-evidence-mobile" class="mobile-evidence" type="button" disabled>Inspect source evidence</button>
-          <div class="grounding-lock" id="grounding-lock">Open the source evidence to give your second rating.</div>
-          <fieldset id="support-field" disabled><legend id="support-heading" tabindex="-1"><span class="field-step">02</span> Fully supported?</legend><p class="field-help">Every substantive claim is supported by the archived deal context or source packet.</p><div class="choices compact"><label><input type="radio" name="fully_supported" value="yes"><span>Yes</span></label><label><input type="radio" name="fully_supported" value="no"><span>No</span></label><label><input type="radio" name="fully_supported" value="not_assessable"><span>Not assessable</span></label></div></fieldset>
-          <div class="notes-field"><label for="review-notes">Notes <span class="secondary">(optional)</span></label><textarea id="review-notes" rows="2" maxlength="3000" placeholder="Anything you want to flag? You can leave this blank."></textarea><span class="notes-limit">Up to 3,000 characters. Do not add personal contact information.</span></div>
-        </form>
-      </div>
-      <div class="navigation"><button id="previous-item" type="button">Previous</button><div class="navigation-middle"><button id="next-unrated" type="button">Next incomplete</button><button id="toggle-item-list" class="quiet" type="button" aria-expanded="false" aria-controls="item-list">Review all items</button></div><button class="primary" id="next-item" type="button">Save &amp; next</button></div>
-      <div class="item-list" id="item-list" hidden aria-label="Jump to an item"></div>
-      <div class="review-footer"><div><strong id="finish-status">Complete all ratings before locking the review.</strong><p>Locking saves the final ratings and reveals method identities. You cannot edit ratings afterward.</p></div><button id="finalize-review" class="primary" type="button" disabled>Lock review &amp; reveal results</button></div>
+    <section class="review-workspace" id="review-workspace" hidden aria-label="Explanation comparison">
+      <div class="progress-area"><div class="progress-copy"><span id="progress-text">0 of 23 comparisons saved</span><span id="item-counter"></span></div><progress id="review-progress" max="23" value="0" aria-label="Completed comparisons saved"></progress></div>
+      <section class="panel shared-context" aria-labelledby="provider-name"><div><p class="eyebrow">SAME PROVIDER</p><h2 id="provider-name" tabindex="-1"></h2></div><div class="context-meta"><span id="brief-name"></span><strong id="slot-name"></strong></div><details id="brief-details"><summary>Read the shared opportunity brief</summary><div id="brief-text" class="source-text"></div></details></section>
+      <div class="comparison-heading"><div><h2 id="comparison-heading">Which explanation would be most useful to you as an analyst?</h2><p id="choice-instruction">Choose the best, then the least useful. The third goes in the middle.</p></div><span class="item-id" id="item-id"></span></div>
+      <div class="explanations" id="explanation-cards" aria-labelledby="comparison-heading"></div>
+      <form class="preference-form" id="rating-form" aria-labelledby="order-heading">
+        <div class="order-summary"><div><p class="eyebrow" id="order-heading">YOUR ORDER</p><p id="order-preview" role="status" aria-live="polite">No choices yet.</p></div><span class="item-status" id="item-status">Not yet complete</span><button type="button" class="quiet" id="clear-order">Clear choices</button></div>
+        <details id="tie-options" class="tie-options"><summary>Ties or a difficult comparison?</summary><div class="tie-buttons" role="group" aria-label="Allow a tie"><button type="button" id="strict-mode" data-mode="strict" aria-pressed="true">Best and least</button><button type="button" id="top-tie-mode" data-mode="top_tie" aria-pressed="false">Top two tied</button><button type="button" id="bottom-tie-mode" data-mode="bottom_tie" aria-pressed="false">Bottom two tied</button><button type="button" id="all-similar" data-mode="all_tied" aria-pressed="false">All similar</button></div><p class="secondary" id="tie-help">For a tie, choose the remaining least or best explanation.</p><button type="button" id="skip-comparison">Skip comparison</button></details>
+        <label class="none-useful"><input type="checkbox" id="none-useful" disabled><span>None would be useful <small>Optional. You can still rank the explanations.</small></span></label>
+        <details class="notes-details"><summary>Add a note <span class="secondary">(optional)</span></summary><label class="visually-hidden" for="review-notes">Optional review notes</label><textarea id="review-notes" rows="2" maxlength="3000" placeholder="Anything you want to flag? You can leave this blank."></textarea><span class="notes-limit">Up to 3,000 characters. Do not add personal contact information.</span></details>
+      </form>
+      <div class="navigation"><button id="previous-item" type="button">Previous</button><div class="navigation-middle"><button id="next-unrated" type="button">Next incomplete</button><button id="toggle-item-list" class="quiet" type="button" aria-expanded="false" aria-controls="item-list">Review all comparisons</button></div><button class="primary" id="next-item" type="button">Save &amp; next</button></div>
+      <div class="item-list" id="item-list" hidden aria-label="Jump to a comparison"></div>
+      <div class="review-footer"><div><strong id="finish-status">Rank, tie, or skip each comparison before locking.</strong><p>Locking saves your final choices and reveals method identities. You cannot edit afterward.</p></div><button id="finalize-review" class="primary" type="button" disabled>Lock review &amp; reveal results</button></div>
     </section>
-
-    <section class="results-section" id="results-section" aria-labelledby="results-heading" hidden><p class="eyebrow">HUMAN RATIONALE REVIEW</p><h2 id="results-heading">Your review is locked</h2><p id="locked-description">Ratings are final. Method identities can now be shown.</p><div id="results-content"></div></section>
-
-    <footer class="page-footer"><span>Private author review · GAIA / CS224V</span><div class="button-row"><button class="quiet" id="download-draft" type="button" disabled>Download browser draft</button><a id="export-review" href="/api/review/export" download>Download saved ratings</a></div></footer>
+    <section class="results-section" id="results-section" aria-labelledby="results-heading" hidden><p class="eyebrow">HUMAN EXPLANATION PREFERENCE</p><h2 id="results-heading">Your review is locked</h2><p id="locked-description">Choices are final. Method identities can now be shown.</p><div id="results-content"></div></section>
+    <footer class="page-footer"><span>Private author review · GAIA / CS224V</span><div class="button-row"><button class="quiet" id="download-draft" type="button" disabled>Download browser draft</button><a id="export-review" href="/api/review/export" download>Download saved choices</a></div><details class="archive-links"><summary>Earlier source reviews</summary><a href="/api/review/archives/v1/export" download>Download original source review</a><a href="/api/review/archives/v2/export" download>Download short source review</a></details></footer>
   </main>
-  <dialog id="lock-dialog" aria-labelledby="lock-title"><form method="dialog"><p class="eyebrow">FINALIZE HUMAN REVIEW</p><h2 id="lock-title">Lock your ratings?</h2><p>This saves your completed review and reveals method identities. The locked ratings cannot be changed.</p><p>You can still return to check your ratings before locking.</p><div class="button-row"><button value="cancel">Keep reviewing</button><button class="primary" id="confirm-lock" value="lock">Lock &amp; reveal</button></div></form></dialog>
+  <dialog id="lock-dialog" aria-labelledby="lock-title"><form method="dialog"><p class="eyebrow">FINALIZE HUMAN REVIEW</p><h2 id="lock-title">Lock your choices?</h2><p>This saves your completed review and reveals method identities. The locked choices cannot be changed.</p><p>You can still return to check your comparisons before locking.</p><div class="button-row"><button value="cancel">Keep reviewing</button><button class="primary" id="confirm-lock" value="lock">Lock &amp; reveal</button></div></form></dialog>
 </body>
 </html>

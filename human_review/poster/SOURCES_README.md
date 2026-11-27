@@ -1,6 +1,6 @@
 # fin poster draft — sources and reproduction
 
-This is a **36 × 24 inch landscape, editable PowerPoint poster draft** following the supplied Stanford-maroon three-column structure. It contains **415 visible words**. The large center holds the method/worked example; side columns hold motivation, data, results, pending human review and next steps.
+This is a **36 × 24 inch landscape, editable PowerPoint poster draft** following the supplied Stanford-maroon three-column structure. It contains **422 visible words**. The large center holds the method/worked example; side columns hold motivation, data, results, pending human review and next steps.
 
 ## Deliverables
 
@@ -32,10 +32,10 @@ No grading key, grades CSV, live database, model API or new benchmark was consul
 | Top-10 recall: fin | 41% | Abstract, §5.2; all 161 held-out deals |
 | Top-10 recall: SatIR only | 29% | Abstract, §5.2; same 161 deals |
 | Top-10 recall: deal-count lookup | 36% | Abstract, §5.2; same 161 deals |
-| GPT-supported claim share: fin | 93.9% | Report Table 4; **GPT**, not human; 88 rationales per method |
-| GPT-supported claim share: SatIR@20 → LLM | 81.2% | Report Table 4; **GPT**, not human |
-| GPT-supported claim share: SQL + web agent | 68.5% | Report Table 4; **GPT**, not human |
-| Contradicted fin claims | None in this GPT audit | Report Table 4 |
+| GPT-supported claim share: fin | 93.9% | Report Table 4; reported **GPT**, not human; reconstructed archives, 88 rationales per method |
+| GPT-supported claim share: SatIR@20 → LLM | 81.2% | Report Table 4; reported **GPT**, not human; reconstructed archives |
+| GPT-supported claim share: SQL + web agent | 68.5% | Report Table 4; reported **GPT**, not human; reconstructed archives |
+| Contradicted fin claims | None in this GPT audit | Report Table 4; reconstructed archives |
 | True investors eliminated by missing-as-reject | 52 / 151 reaching the solver (34% rounded) | Report §5.3; denominator is the 151 true investors reaching the solver, not all 161 held-out deals |
 | Restriction violations rejected with correct fact | 97 / 97 | Report §5.5; restrictions treated as validated in stress test |
 
@@ -43,11 +43,19 @@ The two charts use native vector rectangles whose widths are calculated from the
 
 The CGIF example is from report §4.3: Pakistan / USD 10M guarantee, tenor and currency unstated, an unvalidated ASEAN+3 restriction. USD 10M is the normalized ticket amount; the financing currency is unstated. It yields **inconclusive**, with a geography counterfactual. It does not claim a human has validated this restriction or that it justifies exclusion.
 
-## Human review is pending
+## Human preference review is pending
 
-Both human-review frames are intentionally empty: **no data marks, fake bars, values, numerical axes or confidence intervals**. “Awaiting completed review” and “HUMAN REVIEW PENDING” are visible. The compact sample is **12 unique rationales, two required ratings each, three methods, four briefs and four financing slots, with no repeat items**. Usefulness and source support are the only required ratings; notes are optional. The report benchmark remains seven briefs/11 slots, separately labeled in the data section. The labels refer to usefulness/relevance and fully supported **rationale** share; this is distinct from the existing GPT **claim** support percentages.
+Both human-preference frames are intentionally empty: **no data marks, fake bars, values, numerical axes or confidence intervals**. “Awaiting completed review” and “HUMAN REVIEW PENDING” are visible. The study presents **23 matched comparison screens containing 69 original rationales, three methods, seven briefs and nine financing slots**. Each screen compares the same provider for the same brief and slot across all three methods. Comparisons come from providers common to the three methods' original top-eight recommendation lists; no new rationales are generated. The full report benchmark remains seven briefs/11 slots, separately labeled in the data section.
 
-The design is an identity-masked, single-author exploratory spot-check. One already completed item’s brief/slot/rank is retained across all three methods; three other briefs are sampled without viewing rating values. This preserves the prior work while keeping comparisons balanced. The old larger study and its saved work remain separate. The compact study is not yet complete; existing individual ratings are not read or embedded by the poster generator. It does not establish full ranking quality, human nDCG or independent expert validation. Human results must be inserted only after actual review and analysis. The public QR remains `https://gaia-224v.pages.dev/`; the gated review flow is `https://gaia-capital-stack.pages.dev/review` and is not the QR destination.
+The reviewer selects the best and worst explanation, with explicit ties, skip and none-useful options. Notes remain optional. These are **explanation preferences**, not human judgments of grounding, factual accuracy, provider eligibility or overall capital-provider ranking. Older absolute usefulness/source-support ratings are preserved separately and are not converted into preference votes. No individual rating or private item-to-method mapping is read by this poster generator.
+
+The design is identity-masked, single-author and exploratory. The author has prior familiarity with the systems, so masking does not establish independent evaluation. Selecting recommendations shared by all three methods improves comparison of explanations for the same institution, but restricts the sample; results cannot represent recommendations unique to a method. Any completed figure must report tie/skip/none-useful handling and denominators, and aggregate by original brief rather than treating the 69 rationales as independent observations.
+
+The pending plot labels are **Preferred explanation share** and **Mean preference rank (lower is better)**. Human results must be inserted only after the actual preference review is completed and locked. The public QR remains `https://gaia-224v.pages.dev/`; the gated review flow is `https://gaia-capital-stack.pages.dev/review` and is not the QR destination.
+
+### Grounding limitation
+
+The numerical GPT claim-support values remain the supplied report's frozen values, unchanged. Their archived evidence packets are reconstructed archives, which do not establish a complete contemporaneous record of each original model input. The poster now labels the chart **Reported GPT claim support** and explicitly states that grounding uses reconstructed archives. These numbers must not be presented as human-confirmed factual accuracy or as an independent audit of exactly what the original models saw. The existing single-GPT-grader limitation is retained. This preference study adds no human grounding result.
 
 The poster states the measured tradeoff: SatIR@20 → LLM and the SQL + web agent ranked more plausibly to the GPT grader. The evaluated system is the original **SatIR@300 → VERDICT**. The trace-based LLM reranking prototype is explicitly **not benchmarked here**.
 
@@ -73,6 +81,6 @@ The build writes only beside its script. It uses a temporary unique LibreOffice 
 - 344 native editable shapes; zero picture objects.
 - All shapes lie inside the slide bounds.
 - PDF rendered at 2592 × 1728 points; preview at 2400 × 1600 pixels.
-- Rendered PDF preserves all 415 words and all required numeric/pending labels.
+- Rendered PDF preserves all 422 words and all required numeric/pending labels.
 - Visual inspection completed after fixing the header spacing and removing inherited theme shadows, including from QR modules.
 - QR modules were generated with a standard QR encoder for the approved public URL. A QR decoder was unavailable; no scan verification is claimed.

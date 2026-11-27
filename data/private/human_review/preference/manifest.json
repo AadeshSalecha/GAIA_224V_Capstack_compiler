@@ -1,0 +1,473 @@
+{
+  "study_id": "human-rationale-preference-v3",
+  "protocol_version": "3.0",
+  "source_hash": "4ff45bfbb04c9573369837d118015f3afa4236c7e777ec302a993d74b31a932e",
+  "reviewer_sha256": "5ce56bd6528356f90cc8d054020c9c7159312fe44204b98706e12273a74675b5",
+  "method_labels": {
+    "full": "SatIR@300 → VERDICT",
+    "llm_judge": "SatIR@20 → LLM",
+    "agent": "LLM agent (SQL + web)"
+  },
+  "items": {
+    "P-ee48f2250e536020": {
+      "brief": "aetp",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-01056",
+      "options": {
+        "A": "full",
+        "B": "agent",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 6,
+        "llm_judge": 2,
+        "agent": 2
+      },
+      "rationale_sha256": {
+        "A": "fe607bd9a40f821a924374acea56c8d029e2cf330cf4861689b107bf348ace1b",
+        "B": "62e0a6f01e199cc29753f7eaafebd0705af9e33f002358a4bf231b4a3f8bf46c",
+        "C": "0fb02a6123db6780031461b8d88b3894c0607df26b7c30f1e91f55c58c0351a2"
+      }
+    },
+    "P-9962b918cc6ea702": {
+      "brief": "aetp",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-01062",
+      "options": {
+        "A": "agent",
+        "B": "full",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 1,
+        "llm_judge": 5,
+        "agent": 3
+      },
+      "rationale_sha256": {
+        "A": "bd2b6b0a6de2f4731953d807b75127d1cba5767d793082fd43cb6f870c8c1f55",
+        "B": "4808a2e44460018b0ecfa8934b3325f0d5f3d3e4a81c7957bc9095b2e110612e",
+        "C": "ba3ee631d664eb974f6d99ea8e9df5c07c50097e1997937cc51374e760566439"
+      }
+    },
+    "P-291c97996d26a2ef": {
+      "brief": "aetp",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-01063",
+      "options": {
+        "A": "llm_judge",
+        "B": "agent",
+        "C": "full"
+      },
+      "original_ranks": {
+        "full": 7,
+        "llm_judge": 6,
+        "agent": 6
+      },
+      "rationale_sha256": {
+        "A": "92a7058b86d963a86e42492355f15d00dfb239a7d517b8d5e795be8bdfafe263",
+        "B": "39f7e536982e35fa391528fb94df2ad7317e94896d3d8265f92a3b6da2299a4d",
+        "C": "8538192e2d7abddb800e732f837bb9732ccdfbdaee92b8a115861b62a3a04a73"
+      }
+    },
+    "P-51c197b5aa6267ac": {
+      "brief": "aetp",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-01188",
+      "options": {
+        "A": "full",
+        "B": "agent",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 2,
+        "llm_judge": 3,
+        "agent": 1
+      },
+      "rationale_sha256": {
+        "A": "658f4db14a64c75f2695c77fef31bc55511a5b0231545b457ebaf4745c6bc940",
+        "B": "a5751e10b3dbf9a8a05cd7314eed37883e448f668c8cc655f23b6d56dc4c9cc5",
+        "C": "2ce0fc642debcba93b035de06c848d6083de464b34c4f6b319a99b8edcd0aa26"
+      }
+    },
+    "P-616654be39795e39": {
+      "brief": "aetp",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-02087",
+      "options": {
+        "A": "full",
+        "B": "agent",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 4,
+        "llm_judge": 8,
+        "agent": 7
+      },
+      "rationale_sha256": {
+        "A": "6b9eac30a7de9f2b45ee40dd64cd36dfb82598a099de3638211af3e304850f5d",
+        "B": "4e6be056f29ff0c7a7fefb25559b9e99181d66a726ac7cd030ea402175ebfd89",
+        "C": "7328b027690dd1392fb51b775ece54a60442b2e8ca70166a83a2093103fa6d42"
+      }
+    },
+    "P-a40bdeef79e956ac": {
+      "brief": "basigo",
+      "slot": "instr:equity",
+      "provider_key": "TARA-01056",
+      "options": {
+        "A": "agent",
+        "B": "full",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 1,
+        "llm_judge": 1,
+        "agent": 4
+      },
+      "rationale_sha256": {
+        "A": "b5dea4bf481ece4ebc8f5e490a4fe9b74d9399a1a715cce3b084c45b93512480",
+        "B": "3e63ad404262691fc46894d02b6e13f024d064c421d0e0f0c02291ec6cb7a4a8",
+        "C": "134df5a2b0b0083ae8d5b6b03da9d4938a3e11b4d63d76cda9e7687bd38f9af6"
+      }
+    },
+    "P-80cf3dec595e382b": {
+      "brief": "basigo",
+      "slot": "instr:equity",
+      "provider_key": "TARA-02271",
+      "options": {
+        "A": "agent",
+        "B": "full",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 3,
+        "llm_judge": 2,
+        "agent": 6
+      },
+      "rationale_sha256": {
+        "A": "82c909097a2e646cd1860da8ca917d54ebfcadd60312fd40a186f493e557e11b",
+        "B": "c30590baee90cbe7b4bbbc3176d1295008ab6b24e92be3e4c42d547418a22f27",
+        "C": "93cf3b2f256646a17e425c0b8d414778dd3e5517db90158854c91e4154861404"
+      }
+    },
+    "P-09768e6fbed63edd": {
+      "brief": "ci_solar_fund",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-01056",
+      "options": {
+        "A": "agent",
+        "B": "full",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 4,
+        "llm_judge": 3,
+        "agent": 6
+      },
+      "rationale_sha256": {
+        "A": "8902f8acff4e375f59654e44ce3236a30085ca873d2f13bb7875be79e4e7e0d9",
+        "B": "52e2933ff5ce31fe4ffaac1495e347803d6a8fcc74cbc43886a5864530fe06e5",
+        "C": "709d841c024175af389bc55a2a7a43de4c45c31733dd575c18eba0c8f06f9bce"
+      }
+    },
+    "P-80a244a4fc776c4b": {
+      "brief": "ci_solar_fund",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-01062",
+      "options": {
+        "A": "agent",
+        "B": "full",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 3,
+        "llm_judge": 5,
+        "agent": 8
+      },
+      "rationale_sha256": {
+        "A": "8be63e8728d9e975e56c83b5e2a8d764ca8075c16d5f5225e5d5524d0d4d82ae",
+        "B": "a0d19210e7357a23ce223615f5ec1aa4cf48771cdb5150c7148a34f93671e900",
+        "C": "9a1dd8ddb18093e674fca951ec53372e27aac0e060e9ffa1ee95951688167370"
+      }
+    },
+    "P-ed072199964413a7": {
+      "brief": "ci_solar_fund",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-01188",
+      "options": {
+        "A": "full",
+        "B": "agent",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 2,
+        "llm_judge": 1,
+        "agent": 1
+      },
+      "rationale_sha256": {
+        "A": "63653952483e7ed895dc63e1b9728f6bd700f244d2e83e5d2df62554b0dc3633",
+        "B": "b57e1309f48210a2a4e0a7bec25114c87412c6bcdbc2fc0940429a6c5cc2c8a5",
+        "C": "aa429e477439971469a4ce4c86ca3dc9607f3cdc1b18716625fa0f5ebcb24e45"
+      }
+    },
+    "P-4ccc5302e841383e": {
+      "brief": "ci_solar_fund",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-02087",
+      "options": {
+        "A": "agent",
+        "B": "full",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 5,
+        "llm_judge": 6,
+        "agent": 3
+      },
+      "rationale_sha256": {
+        "A": "10fc3298466d94a5e367528d6d235ff14ba689c466c323fc53c5ae61ff898286",
+        "B": "56cff02bb87dd19de669893ef7d8c7ce2c41e9d35a4f6fae3a26a839f08bc37f",
+        "C": "f782a14afbf41512d48961854d48a91f78a91b0d05c6bda88f72141be777dc3e"
+      }
+    },
+    "P-22a3773245aaa76e": {
+      "brief": "ci_solar_fund",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-02387",
+      "options": {
+        "A": "llm_judge",
+        "B": "agent",
+        "C": "full"
+      },
+      "original_ranks": {
+        "full": 1,
+        "llm_judge": 2,
+        "agent": 5
+      },
+      "rationale_sha256": {
+        "A": "a5abd788b71491694fa017107eacb15741b2eccc078d520ab8f98f932955945d",
+        "B": "e4e64eb9d74d14c441da8e6318ad2cf1b4793e381a48d2f2b2549e43d1e34bdf",
+        "C": "3e7cccf15569e36d060589ec7d90818ee75c13f3bc74528020bf36af5f8b8a5b"
+      }
+    },
+    "P-6bddcc6ca4397e39": {
+      "brief": "ci_solar_fund",
+      "slot": "instr:fund_equity",
+      "provider_key": "TARA-02493",
+      "options": {
+        "A": "full",
+        "B": "llm_judge",
+        "C": "agent"
+      },
+      "original_ranks": {
+        "full": 7,
+        "llm_judge": 4,
+        "agent": 4
+      },
+      "rationale_sha256": {
+        "A": "895ef09f0b9740b227b248cad6ad792bef485020a7e4f594bb2aec4afd5d45bf",
+        "B": "ca765994685fe697bdfab0ab6204d2c6d15533fb560836a72ce933826559838e",
+        "C": "24bb2f9a426a6c72836d1a25bc94a0b85ac153b4d7c280f76f0bfd36d6848571"
+      }
+    },
+    "P-dfe25477ceb1b839": {
+      "brief": "ci_solar_fund",
+      "slot": "instr:grant_ta",
+      "provider_key": "TARA-01056",
+      "options": {
+        "A": "agent",
+        "B": "full",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 4,
+        "llm_judge": 3,
+        "agent": 6
+      },
+      "rationale_sha256": {
+        "A": "785507f935aa0776ae4eca3324db3d3ee27f57dc83903ec63aa68d23d2f30d7f",
+        "B": "ca1f3fd738f47fc51d3d369cd4f83ab48762f80514f1cd1d78211c66c48f1615",
+        "C": "db226ef6b06a9e2156823171fc4027b2d9fd038f7abeb12cf43ab32076260f56"
+      }
+    },
+    "P-19f2aef8481116cb": {
+      "brief": "ci_solar_fund",
+      "slot": "instr:grant_ta",
+      "provider_key": "TARA-06300",
+      "options": {
+        "A": "llm_judge",
+        "B": "agent",
+        "C": "full"
+      },
+      "original_ranks": {
+        "full": 2,
+        "llm_judge": 1,
+        "agent": 5
+      },
+      "rationale_sha256": {
+        "A": "514687cbe326fd01b53e99fe788ec770be464e1d994bd97a84674c1837a387a9",
+        "B": "1f4b09470f8f3011ecc179253152ca274004a4b5c26679e71600acb4bdf0027c",
+        "C": "d306a4975ea6d041e329f2ef80fbf6330b49b15303e1a399645f6546f1ef381b"
+      }
+    },
+    "P-77c08500f24ff26c": {
+      "brief": "gridless",
+      "slot": "instr:debt",
+      "provider_key": "TARA-01188",
+      "options": {
+        "A": "agent",
+        "B": "full",
+        "C": "llm_judge"
+      },
+      "original_ranks": {
+        "full": 5,
+        "llm_judge": 3,
+        "agent": 2
+      },
+      "rationale_sha256": {
+        "A": "8cfc6b444fca6808aedcb17c6ddb79ebf1c15eed55f8a8f0feedd931693f9122",
+        "B": "a4f046a8f9919f23939fff14435955fb34e8968496d5cafe8fcc508cc55d41c4",
+        "C": "b0c878a8b2163aa79dd9255f94f5e9796f02c385f58236ab088663680d5adcfe"
+      }
+    },
+    "P-fea696af15111699": {
+      "brief": "gridless",
+      "slot": "instr:debt",
+      "provider_key": "TARA-01993",
+      "options": {
+        "A": "llm_judge",
+        "B": "agent",
+        "C": "full"
+      },
+      "original_ranks": {
+        "full": 2,
+        "llm_judge": 1,
+        "agent": 6
+      },
+      "rationale_sha256": {
+        "A": "b01fab335c93ebb02615d1f02ecf572f5d1a915f568e58a6ebec7640ee3631d8",
+        "B": "288508676c21e37e46722e5367d0d308e9c7511974d7c853c938fbbd57e12ac0",
+        "C": "5ff67415b9399f864afb5b30c51b05a520de7dea1cf757cbca85fbd37bd08ff6"
+      }
+    },
+    "P-7a067fb582d065ba": {
+      "brief": "oyika",
+      "slot": "instr:debt",
+      "provider_key": "TARA-01949",
+      "options": {
+        "A": "llm_judge",
+        "B": "full",
+        "C": "agent"
+      },
+      "original_ranks": {
+        "full": 6,
+        "llm_judge": 2,
+        "agent": 1
+      },
+      "rationale_sha256": {
+        "A": "7ec864e663bad4d1717eeb294079fdce21bfff5fb5d7bbd5a1ee76a2dfda0fc5",
+        "B": "c71e9977b7c574693c6e9822445f07729b49827c965ee1269d5d6967db25c35c",
+        "C": "ded16eee422faae53e2bf4e6159c3c9ad910809fac54f5c9b3518543439eb8b7"
+      }
+    },
+    "P-872ce783a02987a3": {
+      "brief": "oyika",
+      "slot": "instr:debt",
+      "provider_key": "TARA-06524",
+      "options": {
+        "A": "llm_judge",
+        "B": "full",
+        "C": "agent"
+      },
+      "original_ranks": {
+        "full": 7,
+        "llm_judge": 8,
+        "agent": 4
+      },
+      "rationale_sha256": {
+        "A": "50c655e51666bbb5412a6601064f91b50fe4f4491482b73ede789f4181b23402",
+        "B": "b287acc0680e46eb3fd6a433dd6ed9fc9300920cfc87998bb6a9cfacbcd1081a",
+        "C": "4ab89990b40ca695c9fbbc2952e03678a77006b107ce2c3f37f7d15734d468d7"
+      }
+    },
+    "P-0d16dd05f8ac3645": {
+      "brief": "solshare",
+      "slot": "instr:debt",
+      "provider_key": "TARA-00001",
+      "options": {
+        "A": "llm_judge",
+        "B": "agent",
+        "C": "full"
+      },
+      "original_ranks": {
+        "full": 3,
+        "llm_judge": 1,
+        "agent": 2
+      },
+      "rationale_sha256": {
+        "A": "6e44c91aab2fe4be9d82ad16bffba2475065c38adfacdbd73250ffa32b7aaa2d",
+        "B": "3ecd0d68486946ccb8257f2d527de59cd7ed045f1c9bd8c98e8726339fae1acd",
+        "C": "d936cc9637675b6d04a6b3fa4f829fece60f0804156f51ed6add62b3a550c086"
+      }
+    },
+    "P-d7286854ca650645": {
+      "brief": "solshare",
+      "slot": "instr:equity",
+      "provider_key": "TARA-01062",
+      "options": {
+        "A": "full",
+        "B": "llm_judge",
+        "C": "agent"
+      },
+      "original_ranks": {
+        "full": 3,
+        "llm_judge": 7,
+        "agent": 8
+      },
+      "rationale_sha256": {
+        "A": "2273ac81657676fab792337feed0ccf47a69373f064a98c1b3493669ad1f42bc",
+        "B": "022270d7136b3ef56397b6b0ea06cdf3c4bb8d799bbf52f3120f708f09b8f01b",
+        "C": "a1c2a303c99c800ed8bd041106ce282b5203143d17a65b56e848fde98dfd2513"
+      }
+    },
+    "P-95b83d672ccf87c9": {
+      "brief": "xsolar",
+      "slot": "instr:equity",
+      "provider_key": "TARA-01188",
+      "options": {
+        "A": "agent",
+        "B": "llm_judge",
+        "C": "full"
+      },
+      "original_ranks": {
+        "full": 2,
+        "llm_judge": 8,
+        "agent": 4
+      },
+      "rationale_sha256": {
+        "A": "1977cf58ee869cfb336e934808f8133fa7efa7040f451d29be249324e850b53b",
+        "B": "96904160f1d963fa6c5dc9073ad0000b9dba8fc54ac480b410526799ad2da9ca",
+        "C": "ced1d35760471b22ad093fb473ce2bf8afb5a8515538d72916a81b64248d8163"
+      }
+    },
+    "P-36984aea37745e38": {
+      "brief": "xsolar",
+      "slot": "instr:equity",
+      "provider_key": "TARA-02833",
+      "options": {
+        "A": "llm_judge",
+        "B": "agent",
+        "C": "full"
+      },
+      "original_ranks": {
+        "full": 7,
+        "llm_judge": 1,
+        "agent": 1
+      },
+      "rationale_sha256": {
+        "A": "9f488ac33986248e119ae152235ba27faef53271c4233b04574041ae8f399cee",
+        "B": "336d42dab6d988a73019ac7c5d97fb4fc342af60c4a5e1543ca2a36122eb612a",
+        "C": "65a6056a81d382a9009138599e190425e3ac0ef2042a2513dfabc9824be8637f"
+      }
+    }
+  }
+}

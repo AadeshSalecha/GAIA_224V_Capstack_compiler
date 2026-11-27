@@ -120,7 +120,7 @@ Deal-count lookup
 
 50%
 
-GPT claim support  /  n = 88 rationales per method
+Reported GPT claim support (88 rationales/method)
 
 fin (ours)
 
@@ -140,7 +140,7 @@ Agent (SQL + web)
 
 100%
 
-Claim-level; no contradicted fin claims in this GPT audit.
+Reconstructed archives; no contradicted fin claims.
 
 34%
 
@@ -155,26 +155,27 @@ with the right fact
 
 ¹ Stress test treats restrictions as validated.
 
-Human review & limitations
+Human preference & limitations
 
 HUMAN REVIEW PENDING
 
-Usefulness / relevance
+Preferred explanation share
 
 Awaiting completed review
 
-Fully supported
-rationale share
+Mean preference rank
+(lower is better)
 
 Awaiting completed review
 
-12 rationales · 2 ratings each.
-Three methods; 4 briefs / 4 slots.
-Identity-masked, single-author exploratory spot-check.
+23 matched comparisons / 69 original rationales.
+Same provider, brief and slot; three methods.
+7 briefs / 9 slots; identity-masked author preference.
 
 Silver labels: one known investor per deal.
-Plausibility and grounding use one GPT grader.
-Human review measures rationale quality,
-not full ranking quality.
+GPT grounding uses reconstructed archives.
+One GPT grader; author has prior familiarity.
+Shared-provider sample; human preference only.
+No factual accuracy or ranking validation.
 
 Source: frozen project report, §§3–7 and Tables 3–5  •  Adapted from SatIR (arXiv:2604.08849) and VERDICT (arXiv:2609.03366)

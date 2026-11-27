@@ -1,0 +1,53 @@
+{
+  "study_id": "human-rationale-preference-v3",
+  "protocol_version": "3.0",
+  "source_hash": "4ff45bfbb04c9573369837d118015f3afa4236c7e777ec302a993d74b31a932e",
+  "source_commit": "e45a6969e3e10813f70de370c24af070f35fe1c4",
+  "source_files_sha256": {
+    "data/private/eval_datarooms/casestudy_run_aetp.json": "2720049d861be758b03dd8ca7435ecb21295e741d9a22065ca24ee677eb0dde8",
+    "data/private/eval_datarooms/aetp_brief.txt": "d692339aed2ea2fb5bc503817cd59b766144a1a2aa915d1ec2274f09126b403f",
+    "data/private/eval_datarooms/casestudy_run_basigo.json": "943755526f6f5e2f8445d09321e7097fb781f6fa367a7984f8f19bc57ea67547",
+    "data/private/eval_datarooms/basigo_brief.txt": "47afb0473dc24678906cdc126340ccae75c8a1e07f7a911a8cef9c83dd95eeeb",
+    "data/private/eval_datarooms/casestudy_run_ci_solar_fund.json": "93a3f2faeee551c2b0782b2e9c90cf4a22e78c7948613d6640fcd11fe215a717",
+    "data/private/eval_datarooms/ci_solar_fund_brief.txt": "0930ecc6bc4204ddf2e384d3b016acf3f84f88bc936b4a992b11709a26475c92",
+    "data/private/eval_datarooms/casestudy_run_gridless.json": "ef0dcca773fb9227086fce0f674177afadf9f6c1dceab383dec0aa1792007f79",
+    "data/private/eval_datarooms/gridless_brief.txt": "c4a2d98455c1101d6767065536b2c19c85b38671bbcd556e269ed1583cf60b3d",
+    "data/private/eval_datarooms/casestudy_run_oyika.json": "3d94440e9899ef2f2c791aeb1b3b9227659b019eec8a746cc1aa070aedb2cf5c",
+    "data/private/eval_datarooms/oyika_brief.txt": "e83327172d67d4bfcb811d9f3513f4e0cc7037462c2d5c111ef1967d19536fd5",
+    "data/private/eval_datarooms/casestudy_run_solshare.json": "ac3164f36bce1589a2c729e15e1c126e6eb3b06602695a1ceb99b3fac3a9100b",
+    "data/private/eval_datarooms/solshare_brief.txt": "ede704e1642c7bc092ad8d6b3d4c8d119320447d2ae67cd905d6f2c9db980b97",
+    "data/private/eval_datarooms/casestudy_run_xsolar.json": "74ca11e44d677706425b65059b7bb694518f647b3a1efdfd4274ffcb4a699af6",
+    "data/private/eval_datarooms/xsolar_brief.txt": "800bfa0ac3f7c32f72626e469fb7c0b5cbebce758d7cd8e677a6544ca9fe6996"
+  },
+  "seed": 22420261127,
+  "sampling": {
+    "selection": "All providers present in the top eight of all three methods for the same original opportunity and financing slot",
+    "triplets": 23,
+    "rationales": 69,
+    "brief_count": 7,
+    "slot_count": 9,
+    "method_count": 3,
+    "hidden_repeats": 0
+  },
+  "method_labels": {
+    "full": "SatIR@300 → VERDICT",
+    "llm_judge": "SatIR@20 → LLM",
+    "agent": "LLM agent (SQL + web)"
+  },
+  "rubric": {
+    "question": "Rank these three rationales by usefulness for an analyst screening this same provider for this financing slot.",
+    "criteria": "Consider relevance to the brief, specificity, clarity and actionable qualifications. This is rationale preference, not a source-support check or a ranking of providers.",
+    "ranking": "Ordered nonempty tiers covering A, B and C exactly once. The first tier is preferred. Options within a tier are tied.",
+    "skipped": "Explicit skip records a decision without a ranking; ranking must be null and none_useful must be false.",
+    "none_useful": "Optional independent flag that none of the three is useful. Still supply a ranking or all-tied ranking; do not convert this flag into a rank.",
+    "notes": "Optional free-text observations."
+  },
+  "randomization": "Independent seeded streams for opaque display IDs, per-triplet A/B/C method assignment and triplet display order. Frozen once in the packet, never randomized on browser refresh.",
+  "completion": "Every triplet has either a complete ordinal ranking, including ties, or an explicit skip; then the study is locked. No automatic preference, absolute grade or evidence-opened state.",
+  "primary_metric": "First-choice credit is split equally among options in the first tier. Average provider triplets within financing slot, slots within original brief, then assessable briefs equally; show seven original brief positions and coverage, with null for all-skipped briefs. Exclude skips, never count them as losses.",
+  "secondary_metric": "Mean rank uses average occupied positions for tied tiers: e.g. tied first two receive 1.5 each, third receives 3. Apply the same provider→slot→brief weighting. Lower rank is better.",
+  "counts": "Report recorded, ranked, skipped, none-useful, any-tie and all-tied triplets separately. None-useful is an independent flag on ranked items, not a scoring transformation.",
+  "analysis": "Descriptive single-author rationale preference. Show paired brief-level points, no confidence intervals or significance claims. Report rankable triplet, slot and brief denominators and skip coverage. No factual-support, contradiction or provider-ranking inference.",
+  "migration": "No prior absolute usefulness/support ratings migrate into preference votes. Original v1/v2 definitions and user states remain untouched.",
+  "limits": "Same-provider matching controls recommendation identity, but source information available to the original writers differed. Restriction to providers shared by all top-eight lists can favor their overlap and does not represent the full provider pool. One author may recognize writing styles; this is neither independent validation nor a user study with multiple reviewers. Original archived evidence has capture/truncation limitations and is not used as preference evidence here."
+}

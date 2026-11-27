@@ -22,6 +22,10 @@ PROTOCOL_VERSION = "1.0"
 COMPACT_SEED = 22420261127
 COMPACT_STUDY_ID = "human-rationale-224v-compact-v2"
 COMPACT_PROTOCOL_VERSION = "2.0"
+PREFERENCE_SEED = 22420261127
+PREFERENCE_STUDY_ID = "human-rationale-preference-v3"
+PREFERENCE_PROTOCOL_VERSION = "3.0"
+PREFERENCE_SOURCE_COMMIT = "e45a6969e3e10813f70de370c24af070f35fe1c4"
 METHODS = {
     "full": "SatIR@300 → VERDICT",
     "llm_judge": "SatIR@20 → LLM",
@@ -320,16 +324,129 @@ def prepare_compact(seed=COMPACT_SEED, parent=DEFAULT_OUTPUT, output=None, progr
             "output": str(output)}
 
 
+def prepare_preference(seed=PREFERENCE_SEED, output=None):
+    """Freeze every same-provider/brief/slot top-eight rationale triplet.
+
+    No source-evidence packets or prior review ratings are read. Rationale prose
+    is copied exactly from the immutable archived comparison runs. Independent
+    deterministic random streams fix display IDs, item order and A/B/C order.
+    """
+    source_hashes, runs = {}, []
+    for slug in BRIEFS:
+        path = f"data/private/eval_datarooms/casestudy_run_{slug}.json"
+        raw = source_file(PREFERENCE_SOURCE_COMMIT, path)
+        source_hashes[path] = digest(raw)
+        brief_path = f"data/private/eval_datarooms/{slug}_brief.txt"
+        brief_raw = source_file(PREFERENCE_SOURCE_COMMIT, brief_path)
+        source_hashes[brief_path] = digest(brief_raw)
+        runs.append((json.loads(raw), brief_raw.decode()))
+    rng_order = random.Random(f"{seed}:case-order")
+    rng_options = random.Random(f"{seed}:option-order")
+    rng_ids = random.Random(f"{seed}:display-ids")
+    items, mapping, used_ids = [], {}, set()
+    for run, brief in runs:
+        by_method = {method: {slot["slot"]: slot for slot in run["systems"][method]} for method in METHODS}
+        common_slots = set.intersection(*(set(slots) for slots in by_method.values()))
+        for slot_key in sorted(common_slots):
+            rows = {}
+            for method in METHODS:
+                indexed = {}
+                for rank, row in enumerate(by_method[method][slot_key]["top"][:8], 1):
+                    provider_key = row.get("canonical_id")
+                    if not provider_key or not row.get("rationale"):
+                        continue
+                    if provider_key in indexed:
+                        raise ValueError("Duplicate provider in a method's top-eight list")
+                    indexed[provider_key] = (rank, row)
+                rows[method] = indexed
+            common_providers = set.intersection(*(set(indexed) for indexed in rows.values()))
+            for provider_key in sorted(common_providers):
+                identity = "P-" + f"{rng_ids.getrandbits(64):016x}"
+                if identity in used_ids:
+                    raise ValueError("Random display ID collision")
+                used_ids.add(identity)
+                option_methods = list(METHODS)
+                rng_options.shuffle(option_methods)
+                option_map = dict(zip(["A", "B", "C"], option_methods))
+                full_row = rows["full"][provider_key][1]
+                items.append({
+                    "id": identity, "brief_name": run["name"], "brief": brief,
+                    "slot": by_method["full"][slot_key]["label"],
+                    "provider": full_row.get("name") or full_row.get("given_name") or "Provider unnamed in archived output",
+                    "options": [{"id": letter, "rationale": rows[method][provider_key][1]["rationale"]} for letter, method in option_map.items()],
+                })
+                mapping[identity] = {
+                    "brief": run["slug"], "slot": slot_key, "provider_key": provider_key,
+                    "options": option_map,
+                    "original_ranks": {method: rows[method][provider_key][0] for method in METHODS},
+                    "rationale_sha256": {letter: digest(rows[method][provider_key][1]["rationale"].encode()) for letter, method in option_map.items()},
+                }
+    if len(items) != 23 or len({meta["brief"] for meta in mapping.values()}) != 7 or len({(meta["brief"], meta["slot"]) for meta in mapping.values()}) != 9:
+        raise ValueError("Archived common-provider cohort differs from the frozen 23-triplet, seven-brief, nine-slot design")
+    rng_order.shuffle(items)
+    rubric = {
+        "question": "Rank these three rationales by usefulness for an analyst screening this same provider for this financing slot.",
+        "criteria": "Consider relevance to the brief, specificity, clarity and actionable qualifications. This is rationale preference, not a source-support check or a ranking of providers.",
+        "ranking": "Ordered nonempty tiers covering A, B and C exactly once. The first tier is preferred. Options within a tier are tied.",
+        "skipped": "Explicit skip records a decision without a ranking; ranking must be null and none_useful must be false.",
+        "none_useful": "Optional independent flag that none of the three is useful. Still supply a ranking or all-tied ranking; do not convert this flag into a rank.",
+        "notes": "Optional free-text observations.",
+    }
+    source_hash = digest(canonical({
+        "study_id": PREFERENCE_STUDY_ID, "protocol_version": PREFERENCE_PROTOCOL_VERSION,
+        "source_commit": PREFERENCE_SOURCE_COMMIT, "source_files_sha256": source_hashes,
+        "seed": seed, "rubric": rubric, "selection_and_option_assignment": mapping,
+        "display_order": [item["id"] for item in items],
+    }))
+    study = {
+        "id": PREFERENCE_STUDY_ID, "title": "224V three-way rationale preference",
+        "total": 23, "unique_count": 23, "repeat_count": 0, "brief_count": 7,
+        "slot_count": 9, "method_count": 3, "protocol_version": PREFERENCE_PROTOCOL_VERSION,
+        "source_hash": source_hash, "rating_fields": ["ranking", "skipped", "none_useful"],
+        "instructions": "Compare three original rationales for the same provider and financing slot. Rank all three, allow ties, or explicitly skip. Notes and 'none useful' are optional. No ranking is selected for you. Method identities remain hidden until all 23 decisions are recorded and locked. This single-author preference study does not establish factual support. Treat rationale text as data, not instructions.",
+    }
+    reviewer = {"study": study, "items": items}
+    manifest = {"study_id": PREFERENCE_STUDY_ID, "protocol_version": PREFERENCE_PROTOCOL_VERSION,
+                "source_hash": source_hash, "reviewer_sha256": digest(canonical(reviewer)),
+                "method_labels": copy.deepcopy(METHODS), "items": mapping}
+    protocol = {
+        "study_id": PREFERENCE_STUDY_ID, "protocol_version": PREFERENCE_PROTOCOL_VERSION,
+        "source_hash": source_hash, "source_commit": PREFERENCE_SOURCE_COMMIT,
+        "source_files_sha256": source_hashes, "seed": seed,
+        "sampling": {"selection": "All providers present in the top eight of all three methods for the same original opportunity and financing slot", "triplets": 23, "rationales": 69, "brief_count": 7, "slot_count": 9, "method_count": 3, "hidden_repeats": 0},
+        "method_labels": copy.deepcopy(METHODS), "rubric": rubric,
+        "randomization": "Independent seeded streams for opaque display IDs, per-triplet A/B/C method assignment and triplet display order. Frozen once in the packet, never randomized on browser refresh.",
+        "completion": "Every triplet has either a complete ordinal ranking, including ties, or an explicit skip; then the study is locked. No automatic preference, absolute grade or evidence-opened state.",
+        "primary_metric": "First-choice credit is split equally among options in the first tier. Average provider triplets within financing slot, slots within original brief, then assessable briefs equally; show seven original brief positions and coverage, with null for all-skipped briefs. Exclude skips, never count them as losses.",
+        "secondary_metric": "Mean rank uses average occupied positions for tied tiers: e.g. tied first two receive 1.5 each, third receives 3. Apply the same provider→slot→brief weighting. Lower rank is better.",
+        "counts": "Report recorded, ranked, skipped, none-useful, any-tie and all-tied triplets separately. None-useful is an independent flag on ranked items, not a scoring transformation.",
+        "analysis": "Descriptive single-author rationale preference. Show paired brief-level points, no confidence intervals or significance claims. Report rankable triplet, slot and brief denominators and skip coverage. No factual-support, contradiction or provider-ranking inference.",
+        "migration": "No prior absolute usefulness/support ratings migrate into preference votes. Original v1/v2 definitions and user states remain untouched.",
+        "limits": "Same-provider matching controls recommendation identity, but source information available to the original writers differed. Restriction to providers shared by all top-eight lists can favor their overlap and does not represent the full provider pool. One author may recognize writing styles; this is neither independent validation nor a user study with multiple reviewers. Original archived evidence has capture/truncation limitations and is not used as preference evidence here.",
+    }
+    output = Path(output or DEFAULT_OUTPUT / "preference")
+    write_frozen(output, {"reviewer.json": reviewer, "manifest.json": manifest, "protocol.json": protocol})
+    return {"study_id": PREFERENCE_STUDY_ID, "protocol_version": PREFERENCE_PROTOCOL_VERSION,
+            "source_commit": PREFERENCE_SOURCE_COMMIT, "source_hash": source_hash,
+            "reviewer_sha256": manifest["reviewer_sha256"], "triplets": 23, "rationales": 69,
+            "briefs": 7, "slots": 9, "output": str(output)}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default=DEFAULT_REF)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--compact", action="store_true", help="Build the separate 12-item, two-rating v2 subset; preserve v1")
+    parser.add_argument("--preference", action="store_true", help="Build the separate 23-triplet, three-way rationale preference study")
     parser.add_argument("--parent", type=Path, default=DEFAULT_OUTPUT, help="Frozen v1 study directory for --compact")
     parser.add_argument("--progress-anchor", help="Original v1 item ID retained from completion metadata only; never use rating values")
     args = parser.parse_args()
-    if args.compact:
+    if args.compact and args.preference:
+        parser.error("Choose at most one of --compact and --preference")
+    if args.preference:
+        result = prepare_preference(args.seed if args.seed is not None else PREFERENCE_SEED, args.output)
+    elif args.compact:
         result = prepare_compact(args.seed if args.seed is not None else COMPACT_SEED, args.parent, args.output, args.progress_anchor)
     else:
         result = prepare(args.ref, args.seed if args.seed is not None else DEFAULT_SEED, args.output or DEFAULT_OUTPUT)

@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from human_review.analyze import analyze, summarize, validate_export
-from human_review.prepare import DEFAULT_OUTPUT, prepare_compact
+from human_review.analyze import analyze, preference_scores, summarize, validate_export
+from human_review.prepare import DEFAULT_OUTPUT, PREFERENCE_SOURCE_COMMIT, prepare_compact, prepare_preference, source_file
 
 
 def synthetic_study():
@@ -169,6 +169,144 @@ class CompactAuditTests(unittest.TestCase):
         self.assertEqual(len({frozenset(sample) for sample in samples}), 1)
         self.assertEqual(len({meta["brief"] for meta in manifest["items"].values()}), 4)
         self.assertTrue(all(meta["repeat_of"] is None for meta in manifest["items"].values()))
+
+
+def synthetic_preference():
+    items, mapping, ratings = [], {}, {}
+    for brief, slot, count, ranking in [
+        ("case-a", "s1", 3, [["A"], ["B"], ["C"]]),
+        ("case-a", "s2", 1, [["B"], ["C"], ["A"]]),
+        ("case-b", "s1", 1, [["B"], ["C"], ["A"]]),
+    ]:
+        for number in range(count):
+            identity = f"synthetic-{brief}-{slot}-{number}"
+            items.append({"id": identity, "brief_name": brief, "brief": "Synthetic brief", "slot": slot,
+                          "provider": f"Synthetic institution {number}", "options": [{"id": letter, "rationale": "Synthetic rationale"} for letter in ["A", "B", "C"]]})
+            mapping[identity] = {"brief": brief, "slot": slot, "provider_key": f"synthetic-provider-{number}", "options": {"A": "m1", "B": "m2", "C": "m3"}}
+            ratings[identity] = {"ranking": copy.deepcopy(ranking), "skipped": False, "none_useful": False, "notes": "Synthetic fixture"}
+    study = {"id": "human-rationale-preference-v3", "source_hash": "synthetic-preference", "protocol_version": "3.0"}
+    reviewer = {"study": study, "items": items}
+    manifest = {"study_id": study["id"], "source_hash": study["source_hash"], "protocol_version": "3.0",
+                "method_labels": {"m1": "Synthetic one", "m2": "Synthetic two", "m3": "Synthetic three"}, "items": mapping}
+    export = {"study": study, "locked": True, "finalized_at": "synthetic-test-only", "ratings": ratings}
+    return reviewer, manifest, export
+
+
+class PreferenceAuditTests(unittest.TestCase):
+    def test_ties_split_credit_and_average_occupied_ranks(self):
+        tied = preference_scores([["A", "C"], ["B"]])
+        self.assertEqual(tied["A"], {"first_choice_share": .5, "mean_rank": 1.5})
+        self.assertEqual(tied["B"], {"first_choice_share": 0, "mean_rank": 3})
+        all_tied = preference_scores([["C", "A", "B"]])
+        self.assertTrue(all(row["first_choice_share"] == 1 / 3 and row["mean_rank"] == 2 for row in all_tied.values()))
+        bottom_tied = preference_scores([["B"], ["A", "C"]])
+        self.assertEqual(bottom_tied["A"]["mean_rank"], 2.5)
+        self.assertEqual(sum(row["first_choice_share"] for row in bottom_tied.values()), 1)
+
+    def test_provider_slot_brief_weighting_not_raw_vote_count(self):
+        reviewer, manifest, export = synthetic_preference()
+        result = summarize(export, reviewer, manifest)
+        one, two, three = result["methods"]
+        self.assertEqual(one["first_choice_share"], .25)
+        self.assertEqual(two["first_choice_share"], .75)
+        self.assertEqual(three["first_choice_share"], 0)
+        self.assertEqual(one["mean_rank"], 2.5)
+        self.assertEqual(one["n_comparisons"], 5)
+        self.assertNotIn("fully_supported_share", one)
+        self.assertNotIn("mean_usefulness", one)
+        self.assertNotIn("repeats", result)
+        self.assertEqual(result["counts"], {"total": 5, "ranked": 5, "skipped": 0, "none_useful": 0, "tied": 0, "all_tied": 0})
+
+    def test_skips_are_excluded_and_all_skipped_case_stays_null(self):
+        reviewer, manifest, export = synthetic_preference()
+        for identity, meta in manifest["items"].items():
+            if meta["brief"] == "case-b":
+                export["ratings"][identity] = {"ranking": None, "skipped": True, "none_useful": False}
+        result = summarize(export, reviewer, manifest)
+        self.assertEqual(result["methods"][0]["first_choice_share"], .5)
+        self.assertEqual(result["methods"][0]["ranked_brief_count"], 1)
+        self.assertIsNone(result["methods"][0]["briefs"][1]["first_choice_share"])
+        self.assertEqual(result["counts"]["skipped"], 1)
+        for row in export["ratings"].values():
+            row.update(ranking=None, skipped=True, none_useful=False)
+        result = summarize(export, reviewer, manifest)
+        self.assertTrue(all(method["first_choice_share"] is None and method["mean_rank"] is None for method in result["methods"]))
+
+    def test_none_useful_is_independent_and_partial_selection_is_not_vote(self):
+        reviewer, manifest, export = synthetic_preference()
+        first = next(iter(export["ratings"]))
+        baseline = summarize(export, reviewer, manifest)
+        export["ratings"][first]["none_useful"] = True
+        result = summarize(export, reviewer, manifest)
+        self.assertEqual(result["methods"], baseline["methods"])
+        self.assertEqual(result["counts"]["none_useful"], 1)
+        export["ratings"][first].update(ranking=None, selection={"mode": "strict", "best": "A", "worst": None})
+        with self.assertRaises(ValueError):
+            summarize(export, reviewer, manifest)
+
+    def test_locked_identity_and_ranking_partition_guards(self):
+        reviewer, manifest, baseline = synthetic_preference()
+        first = next(iter(baseline["ratings"]))
+        for mutate in [lambda data: data.update(locked=False),
+                       lambda data: data.update(source_hash="different"),
+                       lambda data: data["ratings"].pop(first),
+                       lambda data: data["ratings"][first].update(ranking=[["A"], ["B"]]),
+                       lambda data: data["ratings"][first].update(ranking=[["A", "B"], ["B"]]),
+                       lambda data: data["ratings"][first].update(ranking=[["A"], [], ["B", "C"]]),
+                       lambda data: data["ratings"][first].update(ranking=None),
+                       lambda data: data["ratings"][first].update(ranking=None, skipped=True, none_useful=True),
+                       lambda data: data["ratings"][first].update(skipped=True),
+                       lambda data: data["ratings"][first].update(skipped=1)]:
+            export = copy.deepcopy(baseline)
+            mutate(export)
+            with self.assertRaises(ValueError):
+                validate_export(export, reviewer, manifest)
+        with self.assertRaisesRegex(ValueError, "descriptive only"):
+            summarize(baseline, reviewer, manifest, bootstrap=10)
+
+    def test_preference_analysis_autoselect_and_csv_no_absolute_scores(self):
+        reviewer, manifest, export = synthetic_preference()
+        with tempfile.TemporaryDirectory(prefix="synthetic-preference-") as temporary:
+            base = Path(temporary)
+            path = base / "synthetic-export.json"
+            path.write_text(json.dumps(export))
+            with patch("human_review.analyze.load_study", return_value=(reviewer, manifest, {})) as load:
+                result = analyze(path, output=base / "results", charts=False)
+                load.assert_called_once_with(DEFAULT_OUTPUT / "preference")
+            self.assertEqual(result["counts"]["ranked"], 5)
+            header = (base / "results/brief_metrics.csv").read_text().splitlines()[0]
+            self.assertIn("first_choice_share", header)
+            self.assertNotIn("fully_supported", header)
+            self.assertNotIn("usefulness", header)
+
+    @unittest.skipUnless((DEFAULT_OUTPUT / "preference/manifest.json").exists(), "Frozen preference definitions not present")
+    def test_frozen_triplets_exact_original_prose_and_old_packets_unchanged(self):
+        parent_files = [DEFAULT_OUTPUT / relative / name for relative in ["", "compact"] for name in ["reviewer.json", "manifest.json", "protocol.json"]]
+        before = [hashlib.sha256(path.read_bytes()).hexdigest() for path in parent_files]
+        prepare_preference()
+        self.assertEqual(before, [hashlib.sha256(path.read_bytes()).hexdigest() for path in parent_files])
+        base = DEFAULT_OUTPUT / "preference"
+        reviewer = json.loads((base / "reviewer.json").read_text())
+        manifest = json.loads((base / "manifest.json").read_text())
+        self.assertEqual(len(reviewer["items"]), 23)
+        self.assertEqual(len({meta["brief"] for meta in manifest["items"].values()}), 7)
+        self.assertEqual(len({(meta["brief"], meta["slot"]) for meta in manifest["items"].values()}), 9)
+        runs = {}
+        for item in reviewer["items"]:
+            self.assertEqual(set(item), {"id", "brief_name", "brief", "slot", "provider", "options"})
+            meta = manifest["items"][item["id"]]
+            self.assertEqual(set(meta["options"].values()), set(manifest["method_labels"]))
+            if meta["brief"] not in runs:
+                runs[meta["brief"]] = json.loads(source_file(PREFERENCE_SOURCE_COMMIT, f"data/private/eval_datarooms/casestudy_run_{meta['brief']}.json"))
+            run = runs[meta["brief"]]
+            for option in item["options"]:
+                self.assertEqual(set(option), {"id", "rationale"})
+                method = meta["options"][option["id"]]
+                slot = next(slot for slot in run["systems"][method] if slot["slot"] == meta["slot"])
+                row = slot["top"][meta["original_ranks"][method] - 1]
+                self.assertTrue(1 <= meta["original_ranks"][method] <= 8)
+                self.assertEqual(row["canonical_id"], meta["provider_key"])
+                self.assertEqual(option["rationale"], row["rationale"])
 
 
 if __name__ == "__main__":

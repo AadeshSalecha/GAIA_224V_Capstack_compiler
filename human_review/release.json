@@ -1,50 +1,55 @@
 {
   "deployed": true,
-  "version_id": "20980c99-f248-412c-b8a7-3222942909ea",
+  "version_id": "28e4d78a-7402-4b65-b8d8-086a68e24044",
   "traffic": 100,
-  "deployment_event": "446bd08c-58f7-4613-b49a-4a8468f7831a",
-  "created_on": "2026-11-27T08:31:52.937904Z",
+  "deployment_event": "714ac65a-357d-4535-821b-b611fb66e5f7",
+  "created_on": "2026-11-27T13:49:47.091541Z",
   "url": "https://gaia-capital-stack.pages.dev/review",
-  "worker_bytes": 364376,
-  "worker_sha256": "2dba7e969429434964b019e6e70bd07a8f750614adecdbc309d6cfd292d41bf5",
-  "study_id": "human-rationale-224v-compact-v2",
-  "protocol_version": "2.0",
-  "source_hash": "60cbf9be7b335887852aaa9c98e593b8b51303324e0c3529a34bcd42ddbc54b9",
-  "items": 12,
-  "required_ratings_per_item": 2,
-  "briefs": 4,
-  "slots": 4,
+  "worker_bytes": 368836,
+  "worker_sha256": "8abca96b8e98f55a221ddd3d9445aa2cd9da8980e6aebe1574491f32c6773c52",
+  "compute_and_auth_preserved": true,
+  "study_id": "human-rationale-preference-v3",
+  "protocol_version": "3.0",
+  "source_hash": "4ff45bfbb04c9573369837d118015f3afa4236c7e777ec302a993d74b31a932e",
+  "comparisons": 23,
+  "original_rationales": 69,
+  "briefs": 7,
+  "slots": 9,
   "methods": 3,
   "repeats": 0,
-  "migration": {
-    "migrated_items": 1,
-    "migrated_complete_items": 1,
-    "source_revision": 6,
-    "v1_state_unchanged": true,
-    "ratings_created_by_ai": 0
-  },
   "frozen_objects": [
     {
       "name": "reviewer.json",
-      "bytes": 197807,
-      "sha256": "c35692fc3d9806af4222ba48f7c063bbe352021758af9faf0681a78e9300c066"
+      "bytes": 71086,
+      "sha256": "4da89d59453d2d219ce4ced1bfa79de4fd83aa6e5f2df83a9cd09b041996422e"
     },
     {
       "name": "manifest.json",
-      "bytes": 5583,
-      "sha256": "03dd9c17b08019d149a1e95502920e0dc65d5283f1cb98c19ed3a9a4a4e67d7d"
+      "bytes": 14239,
+      "sha256": "f1f2105444d34988a7904e30fe965bace607230361fc459863776944b8f64186"
     },
     {
       "name": "protocol.json",
-      "bytes": 4902,
-      "sha256": "d671db7162971e43f8074f9ae909aa8f4027dd239f2e37355e81ece40b7b670a"
+      "bytes": 5329,
+      "sha256": "a3504a5d07b6a7edba17f33c93c8cd1ab182cc56fe0ad51d6edc26478caec0e7"
     }
   ],
-  "node_checks": 121,
-  "python_audit_checks": 8,
-  "browser_checks": 72,
+  "preference_votes_created_by_setup": 0,
+  "preference_state_absent_at_postdeploy": true,
+  "legacy_source_reviews_preserved": true,
+  "active_prefix": "human-review/v3/",
+  "retained_prefixes": [
+    "human-review/v1/",
+    "human-review/v2/"
+  ],
+  "node_checks": 125,
+  "python_checks": {
+    "existing_passed": 95,
+    "audit_passed": 15,
+    "unchanged_scratch_integration_skipped": 1
+  },
+  "browser_checks": 91,
+  "unsigned_access_redirect_302_routes": 8,
   "public_demo_status": 200,
-  "unsigned_review_routes_access_redirect_302": 6,
-  "retained_original_prefix": "human-review/v1/",
-  "active_prefix": "human-review/v2/"
+  "normal_user_first_preference_save": "Not independently exercised; no authentication exception introduced"
 }

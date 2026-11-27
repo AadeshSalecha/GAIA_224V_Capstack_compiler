@@ -6,7 +6,7 @@
     24
   ],
   "editable_shapes": 344,
-  "visible_word_count": 415,
+  "visible_word_count": 422,
   "bounds_issues": [],
   "chart_values": {
     "top10_recall_percent": {
@@ -26,16 +26,23 @@
     "true_investors_reaching_solver": 151,
     "reported_rounded_percent": 34
   },
-  "grounding_units": "claim-level supported share; 88 rationales per method",
+  "grounding_units": "reported claim-level supported share against reconstructed archives; 88 rationales per method",
   "human_results": "PENDING: no data marks, values, confidence intervals or numerical axes",
   "human_review_design": {
-    "unique_rationales": 12,
-    "required_ratings_per_rationale": 2,
+    "comparison_count": 23,
+    "original_rationale_count": 69,
+    "required_choices_per_comparison": 2,
     "method_count": 3,
-    "brief_count": 4,
-    "slot_count": 4,
-    "repeat_count": 0,
-    "design": "Identity-masked, single-author exploratory spot-check"
+    "brief_count": 7,
+    "slot_count": 9,
+    "matching": "Same provider, brief and financing slot within each comparison",
+    "selection": "Common providers within the three methods original top-eight recommendation lists",
+    "design": "Identity-masked, single-author explanation preference study; prior familiarity and shared-recommendation selection",
+    "pending_panels": [
+      "Preferred explanation share",
+      "Mean preference rank (lower is better)"
+    ],
+    "analysis_unit": "Matched comparison, summarized with equal weight per original brief; 69 rationales are not independent observations"
   },
   "qr_url": "https://gaia-224v.pages.dev/",
   "qr_matrix_modules": 29

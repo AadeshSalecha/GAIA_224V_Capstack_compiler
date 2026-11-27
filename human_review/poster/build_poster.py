@@ -183,9 +183,9 @@ tx(10.25,22.04,15.0,1.28,'Evaluated: original SatIR@300 → VERDICT.\nLLM rerank
 section(RX,2.98,RW,'Results')
 barchart(3.97,'Top-10 held-out recall  /  n = 161',[
  ('fin (ours)',41,MAROON),('SatIR only',29,GRAY),('Deal-count lookup',36,GRAY)],50,[0,25,50],'Held-out top10 recall')
-barchart(7.98,'GPT claim support  /  n = 88 rationales per method',[
+barchart(7.98,'Reported GPT claim support (88 rationales/method)',[
  ('fin (ours)',93.9,MAROON),('SatIR@20 → LLM',81.2,GRAY),('Agent (SQL + web)',68.5,GRAY)],100,[0,50,100],'GPT claim support')
-tx(26.3,11.36,9.03,.51,'Claim-level; no contradicted fin claims in this GPT audit.',20.5,MUTED)
+tx(26.3,11.36,9.03,.51,'Reconstructed archives; no contradicted fin claims.',20.5,MUTED)
 rule(26.31,12.02,9.03)
 tx(26.30,12.25,4.23,.68,'34%',40,MAROON,True)
 tx(26.31,12.99,4.24,1.00,'52/151 true investors\nreaching solver lost if\nmissing → reject',19.5)
@@ -194,16 +194,16 @@ tx(31.09,13.00,4.20,.84,'violations rejected¹\nwith the right fact',21.5)
 tx(26.31,14.03,9.03,.43,'¹ Stress test treats restrictions as validated.',18.5,MUTED)
 
 # Human graph intentionally contains no data marks, values, CI, or numerical axis.
-section(RX,14.75,RW,'Human review & limitations')
+section(RX,14.75,RW,'Human preference & limitations')
 rect(26.31,15.69,9.03,.62,AMBER,line='D9BB74',lw=.7)
 tx(26.4,15.80,8.85,.43,'HUMAN REVIEW PENDING',25,AMBERTEXT,True,PP_ALIGN.CENTER)
-for xx,label in [(26.31,'Usefulness / relevance'),(30.98,'Fully supported\nrationale share')]:
+for xx,label in [(26.31,'Preferred explanation share'),(30.98,'Mean preference rank\n(lower is better)')]:
     rect(xx,16.60,4.36,2.18,None,line=LINE,lw=1)
     tx(xx+.15,16.81,4.06,.68,label,20.5,INK,True,PP_ALIGN.CENTER)
     tx(xx+.15,17.77,4.06,.48,'Awaiting completed review',19.5,MUTED,False,PP_ALIGN.CENTER)
-tx(26.31,19.10,9.03,1.42,'12 rationales · 2 ratings each.\nThree methods; 4 briefs / 4 slots.\nIdentity-masked, single-author exploratory spot-check.',21.5)
+tx(26.31,19.10,9.03,1.42,'23 matched comparisons / 69 original rationales.\nSame provider, brief and slot; three methods.\n7 briefs / 9 slots; identity-masked author preference.',21.5)
 rule(26.31,20.80,9.03)
-tx(26.31,21.08,9.03,1.80,'Silver labels: one known investor per deal.\nPlausibility and grounding use one GPT grader.\nHuman review measures rationale quality,\nnot full ranking quality.',21.5)
+tx(26.31,21.08,9.03,1.80,'Silver labels: one known investor per deal.\nGPT grounding uses reconstructed archives.\nOne GPT grader; author has prior familiarity.\nShared-provider sample; human preference only.\nNo factual accuracy or ranking validation.',21.5)
 
 # Small source footer, retained as editable text and as PPTX notes.
 rule(.35,23.51,35.30)
@@ -214,7 +214,7 @@ notes.text = ('DRAFT — human review pending. All statistics are the report ben
  'Frozen top-10 recall: fin 41%, SatIR only 29%, deal-count lookup 36%, n=161 held-out deals. '
  'GPT claim support (claim-level; 88 rationales per method): fin 93.9%, SatIR@20 → LLM 81.2%, agent (SQL+web) 68.5%. '
  'Missing-as-reject loses 52 of the 151 true investors reaching the solver (34% rounded). '
- 'The human-result frames are empty; the review is not complete. Compact sample: 12 unique rationales, two ratings each, no repeats; three methods, four briefs and four financing slots. '
+ 'The human-preference frames are empty; the review is not complete. The preference study compares 23 matched triplets (69 original rationales), three methods, seven briefs and nine financing slots. Within each comparison, the provider, brief and slot are shared. Best/worst choices permit ties, skip and none useful; older absolute ratings are not preference votes. The author has prior familiarity and comparisons select shared recommendations. This evaluates explanation preference, not grounding, factual accuracy or provider ranking. GPT claim support is reported against reconstructed archives, not claimed as an audit of original model inputs. '
  'Original SatIR@300 → VERDICT was evaluated. The current trace-based reranking prototype is not benchmarked here. '
  'The source template supplies only the maroon three-column structure; its placeholder project and author text are not facts. '
  'Author/course line: Aadesh Salecha · CS224V, supplied for this draft.')
@@ -237,9 +237,9 @@ manifest={'output':PPTX.name,'slides':len(prs.slides),'size_inches':[36,24],
  'gpt_claim_support_percent':{'fin':93.9,'SatIR@20 → LLM':81.2,'Agent (SQL + web)':68.5}},
  'chart_notes':'Point estimates only. Recall percentages are rounded report values. No confidence intervals are fabricated.',
  'missing_as_reject':{'lost':52,'true_investors_reaching_solver':151,'reported_rounded_percent':34},
- 'grounding_units':'claim-level supported share; 88 rationales per method',
+ 'grounding_units':'reported claim-level supported share against reconstructed archives; 88 rationales per method',
  'human_results':'PENDING: no data marks, values, confidence intervals or numerical axes',
- 'human_review_design':{'unique_rationales':12,'required_ratings_per_rationale':2,'method_count':3,'brief_count':4,'slot_count':4,'repeat_count':0,'design':'Identity-masked, single-author exploratory spot-check'},
+ 'human_review_design':{'comparison_count':23,'original_rationale_count':69,'required_choices_per_comparison':2,'method_count':3,'brief_count':7,'slot_count':9,'matching':'Same provider, brief and financing slot within each comparison','selection':'Common providers within the three methods original top-eight recommendation lists','design':'Identity-masked, single-author explanation preference study; prior familiarity and shared-recommendation selection','pending_panels':['Preferred explanation share','Mean preference rank (lower is better)'],'analysis_unit':'Matched comparison, summarized with equal weight per original brief; 69 rationales are not independent observations'},
  'qr_url':URL,'qr_matrix_modules':n}
 (OUT/'poster_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 (OUT/'poster_text.txt').write_text('\n\n'.join(TEXTS)+'\n')
