@@ -1,39 +1,34 @@
-# Human review and poster verification — 2026-11-26
+# Compact human review and poster verification — 2026-11-27
 
-## Data and blinding
+## Active design and preserved work
 
-The frozen source is `archive/cs224v` commit `e45a6969e3e10813f70de370c24af070f35fe1c4`. Preparation reads only allowlisted original case-study runs, common briefs and exported grounding tasks. It does not read grading keys, existing answers or grade CSVs, and does not query a live database or search the web.
+The active study is `human-rationale-224v-compact-v2`, protocol `2.0`: 12 unique rationales, three masked methods, four matched briefs/financing slots, two required ratings per rationale, optional notes and no repeats. Usefulness and source support are collected; contradiction, uncertainty-handling and repeat consistency are not inferred.
 
-The packet has 66 unique rationales plus six exact hidden-repeat displays, three methods, seven briefs and 11 slots. Every selected rationale maps uniquely to its archived writer evidence; all 72 displays have evidence. The common full brief supports usefulness review; source support is assessed against the separately identified archived writer context and evidence. No substantive source wording was rewritten. Automated contact/credential scans found no contact fields, emails, phone candidates or credential labels.
+One already completed original item's case/slot/rank was retained across all three methods using completion metadata only. Three other briefs were sampled with the frozen seed without viewing rating values. This is a convenience-preserving, exploratory author spot-check, not a representative validation or ranking study. Analysis is descriptive, with four paired brief values and assessable denominators; no confidence intervals or significance tests are generated for compact v2.
 
-Study ID: `human-rationale-224v-v1`; protocol: `1.0`; source hash: `70f846dd867c33f9f002bd3bb3be430876121392455f5d35e20c8a2cbb0c129a`.
+All original v1 study files remain byte-identical and its private R2 state remains unchanged. A server-side migration copied only the actual overlapping item's usefulness, source-support rating, evidence-opened flag and optional notes into v2. One complete item was preserved, leaving 11 at migration. No score was invented, altered or committed. Original raw ratings were not returned to the model context or supplied to implementation/testing agents. Post-release metadata confirmed the original state revision still matched the migration source revision.
 
-Private R2 uploads were integrity-checked before upload. The existing bucket has no public development URL or custom domain. The reviewer packet, server-only manifest and protocol were uploaded under `human-review/v1/`; no real rating state was created by setup or QA.
+Compact source/study hash: `60cbf9be7b335887852aaa9c98e593b8b51303324e0c3529a34bcd42ddbc54b9`. The new hash binds the archived source identity, selection and two-question rubric. All 12 items preserve their original IDs, rationale text and exact archived writer evidence. Existing machine-grading keys/answers/grades and the live database were not consulted.
 
-## Local verification
+## Verification
 
-- Existing Python suite: **95 passed, one skipped**. The unchanged skipped test requires an explicitly configured isolated analyst scratch database; this review feature uses neither matching nor a database.
-- Audit preparation/analysis: **four tests passed**, covering complete/locked guards, paired brief aggregation, repeated-item exclusion, assessable denominators, source identity and paired bootstrap.
-- Review API: **14 tests passed**, including masked exports, fixed routes, unavailable data, partial autosave, input limits, rubric consistency, evidence order, changed snapshots, concurrent R2 conditional writes, incomplete finalization, immutable lock, private mapping checks and unavailable-mapping rollback before locking.
-- Existing Worker integration checks plus the two new authorization/origin cases: **13 passed**. All review UI/API/export routes reject unauthorized requests before touching storage; cross-origin mutations fail first.
-- Existing JWT authentication checks: **11 passed**.
-- Full combined Node edge/auth suite: **118 passed**, including the review checks above.
-- Review JavaScript syntax and Worker build passed.
+- Full combined edge/auth Node suite: **121 passed**, including 17 review API tests. Coverage includes partial saves, source inspection, rubric bounds, atomic R2 concurrent writes, complete locking, unavailable mappings, four-case paired aggregation, not-assessable denominators and missing/wrong study/protocol mutation guards. A stale v1 request cannot write into v2, including with shared item IDs and a coincident revision.
+- Audit preparation/analysis suite: **eight passed**, preserving original v1 analysis and adding compact sampling, exact two-field completion, progress-anchor retention, balanced matching, unchanged-source assertions and descriptive graph behavior.
+- Full Python compiler/analyst/audit suite: **103 passed, one skipped**. The unchanged skipped test requires an explicitly configured isolated analyst scratch database; the review makes no database calls.
+- Compact browser QA: **50 baseline plus 22 focused assertions passed**, zero JavaScript errors or external requests. Phone, tablet and desktop checks cover exactly two rating groups, optional notes, evidence order, mobile stage shortcuts, partial autosave, resume, export, failed saves, conflict recovery, stale-v1 draft isolation, failed locking without reveal and complete two-field locking with four brief markers per method.
+- The actual 198 KB compact masked packet also rendered read-only at 390/820/1440px, all local fixture ratings unset and GET-only transport. No source screenshots, source logs or private mapping were used in browser QA.
+- JavaScript syntax and the production Worker build passed. The deployed Worker bytes/hash match the frozen tested source.
 
-**57 synthetic browser checks passed** at phone (390px), tablet (820px) and desktop (1440px) sizes, including stage-jump controls that avoid mobile scroll-back. There were zero JavaScript errors or external requests. These tests use only loopback fixtures and synthetic ratings. They cover desktop/mobile source gates, text-only rendering of untrusted rationale/evidence, partial save and refresh, navigation waiting for saves, interrupted save/retry, conflict protection, backup downloads, explicit browser-draft restore, service outage, failed finalization without reveal, successful finalization and immutable results. They do not invoke production APIs, models or databases. Metadata and screenshots are under `/workspace/artifacts/human-review-qa/`.
+QA artifacts are under `/workspace/artifacts/human-review-compact-qa/`. Synthetic fixture grades were never written to production or analyzed as human outcomes.
 
-The actual masked 1.34 MB packet was also loaded in an isolated local browser at desktop/mobile sizes, with all ratings unset and GET-only synthetic transport. Its 72 items and exact rationale DOM content passed overflow/error checks; no source-body screenshots or logs were produced. This verifies rendering, not a human judgment.
+## Deployment and access
+
+The compact review is deployed at <https://gaia-capital-stack.pages.dev/review>, with 100% traffic on Worker version `20980c99-f248-412c-b8a7-3222942909ea` (2026-11-27 08:31 UTC), deployment event `446bd08c-58f7-4613-b49a-4a8468f7831a`. `release.json` records immutable hashes, frozen object sizes and migration counts.
+
+Active private R2 objects use `human-review/v2/`; original `human-review/v1/` objects remain untouched. Saves and finalization bind study ID, protocol version and revision. Browser drafts remain separated by study ID. The reviewer should refresh the existing page to receive the short form.
+
+The existing compute image/instance, runtime bindings, secrets and authentication policies are preserved. Workers.dev and previews remain disabled; R2 remains private. Six unsigned review/UI/API/export requests returned Access redirects (302), and the independent public demo returned 200. No recording identity, temporary token or authentication bypass was introduced. These checks do not claim an independent normal-user login or new live model/database workflow.
 
 ## Poster
 
-The editable one-slide poster is 36×24 inches, with 417 visible words and 344 native shapes. PowerPoint output was rendered to PDF/PNG and visually inspected. Shape bounds, plot values and QR destination were checked. The plotted results use only the supplied report’s frozen statistics; the 34% result names its 52/151 denominator, and grounding names its claim-level unit and 88 rationales per method. The newer reranking prototype is not represented as benchmarked.
-
-Both human panels are empty and visibly labeled pending. No actual human results or synthetic observations are presented as study findings. The supplied report DOCX is unchanged.
-
-## Hosted release
-
-The review is deployed at <https://gaia-capital-stack.pages.dev/review>, with 100% traffic on Worker version `4cd57b97-822a-476c-a272-b4b6b1c836c7` (2026-11-26 16:49 UTC), deployment event `cc3c2d6d-fc09-4396-9ff0-68f1c4f1cb0b`. The existing compute image/instance, resources, secrets, authentication and public demo were preserved. Workers.dev/previews remain disabled; the R2 bucket remains private. The three frozen objects and their sizes/hashes were checked, with no real rating state present at post-release inspection. See `release.json` for immutable identifiers and hashes.
-
-A current normal-user login and first save require the actual reviewer; no recording identity, token, public preview exception or authentication bypass is introduced for QA. No model/database workflow is claimed from these review-only checks.
-
-Post-release unsigned CURL checks returned Access redirects (302) for the review HTML, JavaScript, CSS, API, exports, results, finalize path and guessed private-data path. The independent public demo still returned HTTP 200. These verify the external login boundary; authenticated first use/save remains the reviewer’s step. The shell HTTP check uses the inherited proxy and TLS verification.
+The editable 36×24 poster, print PDF and preview were regenerated: 415 visible words, 344 native shapes, no picture objects or shape-bounds issues. The human panels are empty and marked pending, showing 12 rationales/two ratings/four briefs/four slots. The separate frozen benchmark remains seven briefs/11 slots and all quantitative charts are unchanged. Rendered PDF/PNG were visually inspected. The supplied report remains unchanged.

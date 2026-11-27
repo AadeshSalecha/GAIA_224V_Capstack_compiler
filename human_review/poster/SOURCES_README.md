@@ -1,6 +1,6 @@
 # fin poster draft — sources and reproduction
 
-This is a **36 × 24 inch landscape, editable PowerPoint poster draft** following the supplied Stanford-maroon three-column structure. It contains **417 visible words**. The large center holds the method/worked example; side columns hold motivation, data, results, pending human review and next steps.
+This is a **36 × 24 inch landscape, editable PowerPoint poster draft** following the supplied Stanford-maroon three-column structure. It contains **415 visible words**. The large center holds the method/worked example; side columns hold motivation, data, results, pending human review and next steps.
 
 ## Deliverables
 
@@ -45,9 +45,9 @@ The CGIF example is from report §4.3: Pakistan / USD 10M guarantee, tenor and c
 
 ## Human review is pending
 
-Both human-review frames are intentionally empty: **no data marks, fake bars, values, numerical axes or confidence intervals**. “No observations yet” and “HUMAN REVIEW PENDING” are visible. The planned sample is **66 unique rationales plus six hidden repeats, three methods, seven briefs and 11 slots**. The labels refer to usefulness/relevance and fully supported **rationale** share; this is distinct from the existing GPT **claim** support percentages.
+Both human-review frames are intentionally empty: **no data marks, fake bars, values, numerical axes or confidence intervals**. “Awaiting completed review” and “HUMAN REVIEW PENDING” are visible. The compact sample is **12 unique rationales, two required ratings each, three methods, four briefs and four financing slots, with no repeat items**. Usefulness and source support are the only required ratings; notes are optional. The report benchmark remains seven briefs/11 slots, separately labeled in the data section. The labels refer to usefulness/relevance and fully supported **rationale** share; this is distinct from the existing GPT **claim** support percentages.
 
-The design is an identity-masked, single-author, exploratory rationale-quality review. It does not establish full ranking quality, human nDCG or independent expert validation. Human results must be inserted only after actual review and analysis. The public QR remains `https://gaia-224v.pages.dev/`; the separately planned gated review flow is `https://gaia-capital-stack.pages.dev/review` and is not the QR destination.
+The design is an identity-masked, single-author exploratory spot-check. One already completed item’s brief/slot/rank is retained across all three methods; three other briefs are sampled without viewing rating values. This preserves the prior work while keeping comparisons balanced. The old larger study and its saved work remain separate. The compact study is not yet complete; existing individual ratings are not read or embedded by the poster generator. It does not establish full ranking quality, human nDCG or independent expert validation. Human results must be inserted only after actual review and analysis. The public QR remains `https://gaia-224v.pages.dev/`; the gated review flow is `https://gaia-capital-stack.pages.dev/review` and is not the QR destination.
 
 The poster states the measured tradeoff: SatIR@20 → LLM and the SQL + web agent ranked more plausibly to the GPT grader. The evaluated system is the original **SatIR@300 → VERDICT**. The trace-based LLM reranking prototype is explicitly **not benchmarked here**.
 
@@ -73,6 +73,6 @@ The build writes only beside its script. It uses a temporary unique LibreOffice 
 - 344 native editable shapes; zero picture objects.
 - All shapes lie inside the slide bounds.
 - PDF rendered at 2592 × 1728 points; preview at 2400 × 1600 pixels.
-- Rendered PDF preserves all 417 words and all required numeric/pending labels.
+- Rendered PDF preserves all 415 words and all required numeric/pending labels.
 - Visual inspection completed after fixing the header spacing and removing inherited theme shadows, including from QR modules.
 - QR modules were generated with a standard QR encoder for the approved public URL. A QR decoder was unavailable; no scan verification is claimed.

@@ -200,8 +200,8 @@ tx(26.4,15.80,8.85,.43,'HUMAN REVIEW PENDING',25,AMBERTEXT,True,PP_ALIGN.CENTER)
 for xx,label in [(26.31,'Usefulness / relevance'),(30.98,'Fully supported\nrationale share')]:
     rect(xx,16.60,4.36,2.18,None,line=LINE,lw=1)
     tx(xx+.15,16.81,4.06,.68,label,20.5,INK,True,PP_ALIGN.CENTER)
-    tx(xx+.15,17.77,4.06,.48,'No observations yet',19.5,MUTED,False,PP_ALIGN.CENTER)
-tx(26.31,19.10,9.03,1.42,'Planned: 66 unique rationales + 6 hidden repeats.\nThree methods; all 7 briefs / 11 slots.\nIdentity-masked, single-author; exploratory.',21.5)
+    tx(xx+.15,17.77,4.06,.48,'Awaiting completed review',19.5,MUTED,False,PP_ALIGN.CENTER)
+tx(26.31,19.10,9.03,1.42,'12 rationales · 2 ratings each.\nThree methods; 4 briefs / 4 slots.\nIdentity-masked, single-author exploratory spot-check.',21.5)
 rule(26.31,20.80,9.03)
 tx(26.31,21.08,9.03,1.80,'Silver labels: one known investor per deal.\nPlausibility and grounding use one GPT grader.\nHuman review measures rationale quality,\nnot full ranking quality.',21.5)
 
@@ -214,7 +214,7 @@ notes.text = ('DRAFT — human review pending. All statistics are the report ben
  'Frozen top-10 recall: fin 41%, SatIR only 29%, deal-count lookup 36%, n=161 held-out deals. '
  'GPT claim support (claim-level; 88 rationales per method): fin 93.9%, SatIR@20 → LLM 81.2%, agent (SQL+web) 68.5%. '
  'Missing-as-reject loses 52 of the 151 true investors reaching the solver (34% rounded). '
- 'The human-review frames contain no observations. Planned 66 unique rationales + 6 hidden repeats; three methods, 7 briefs, 11 slots. '
+ 'The human-result frames are empty; the review is not complete. Compact sample: 12 unique rationales, two ratings each, no repeats; three methods, four briefs and four financing slots. '
  'Original SatIR@300 → VERDICT was evaluated. The current trace-based reranking prototype is not benchmarked here. '
  'The source template supplies only the maroon three-column structure; its placeholder project and author text are not facts. '
  'Author/course line: Aadesh Salecha · CS224V, supplied for this draft.')
@@ -239,6 +239,7 @@ manifest={'output':PPTX.name,'slides':len(prs.slides),'size_inches':[36,24],
  'missing_as_reject':{'lost':52,'true_investors_reaching_solver':151,'reported_rounded_percent':34},
  'grounding_units':'claim-level supported share; 88 rationales per method',
  'human_results':'PENDING: no data marks, values, confidence intervals or numerical axes',
+ 'human_review_design':{'unique_rationales':12,'required_ratings_per_rationale':2,'method_count':3,'brief_count':4,'slot_count':4,'repeat_count':0,'design':'Identity-masked, single-author exploratory spot-check'},
  'qr_url':URL,'qr_matrix_modules':n}
 (OUT/'poster_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 (OUT/'poster_text.txt').write_text('\n\n'.join(TEXTS)+'\n')

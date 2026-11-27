@@ -1,0 +1,84 @@
+{
+  "study_id": "human-rationale-224v-compact-v2",
+  "protocol_version": "2.0",
+  "source_hash": "60cbf9be7b335887852aaa9c98e593b8b51303324e0c3529a34bcd42ddbc54b9",
+  "source_commit": "e45a6969e3e10813f70de370c24af070f35fe1c4",
+  "parent_study_id": "human-rationale-224v-v1",
+  "parent_source_hash": "70f846dd867c33f9f002bd3bb3be430876121392455f5d35e20c8a2cbb0c129a",
+  "parent_reviewer_sha256": "9f9ca5723404303a1eeb499c1d2325acac2b7ba4e9ac2b2235f0ef0281360139",
+  "sampling": {
+    "seed": 22420261127,
+    "parent_unique_pool": 66,
+    "parent_brief_pool": 7,
+    "brief_count": 4,
+    "slot_count": 4,
+    "method_count": 3,
+    "brief_selection": "Retain the completed item's brief; uniformly sample three of the remaining six briefs without replacement",
+    "slot_selection": "Retain the progress anchor's slot; uniformly select one slot within each of the three other sampled briefs",
+    "rank_selection": "Retain the progress anchor's rank; uniformly select one of the two original sampled ranks for each other slot",
+    "shared_rank_draws_across_methods": true,
+    "draws": [
+      {
+        "brief": "basigo",
+        "slot": "instr:equity",
+        "rank": 5
+      },
+      {
+        "brief": "aetp",
+        "slot": "instr:fund_equity",
+        "rank": 7
+      },
+      {
+        "brief": "gridless",
+        "slot": "instr:debt",
+        "rank": 2
+      },
+      {
+        "brief": "oyika",
+        "slot": "instr:equity",
+        "rank": 6
+      }
+    ],
+    "unique_items_per_method": 4,
+    "unique_items": 12,
+    "hidden_repeats_per_method": 0,
+    "total_displays": 12,
+    "sampling_progress_anchor": {
+      "item_id": "R-a23ea37156fbb36b",
+      "reason": "Retains one already completed item, selected using completion metadata only, never rating values. Remaining three briefs are random; new choices are frozen before new ratings."
+    }
+  },
+  "method_labels": {
+    "full": "SatIR@300 → VERDICT",
+    "llm_judge": "SatIR@20 → LLM",
+    "agent": "LLM agent (SQL + web)"
+  },
+  "rubric": {
+    "usefulness": {
+      "0": "Irrelevant",
+      "1": "Generic",
+      "2": "Relevant but incomplete",
+      "3": "Specific and actionable"
+    },
+    "fully_supported": {
+      "yes": "Every substantive factual claim is supported by the archived deal context and evidence supplied to the writer",
+      "no": "At least one substantive claim is unsupported or contradicted",
+      "not_assessable": "Supplied material is insufficient to assess"
+    }
+  },
+  "required_rating_fields": [
+    "usefulness",
+    "fully_supported"
+  ],
+  "optional_fields": [
+    "notes"
+  ],
+  "completion_requires": "Open the archived evidence and provide both ratings on every one of 12 items, then lock the study.",
+  "design": "Exploratory, identity-masked, single-author convenience-preserving spot-check; four paired briefs, four rationales per method. Not independent validation, a representative uniform four-brief sample, or a ranking preference test.",
+  "revision_reason": "Reduce reviewer burden at the user's request and preserve one completed item. The progress anchor comes solely from completion metadata provided by the operator; remaining selection uses the frozen v1 definitions and fixed random seed. This tool reads no prior ratings, user state or outcomes.",
+  "review_order": "Assess usefulness against the common brief before opening evidence. Assess source support only against the archived deal context and evidence given to the writer; do not retroactively expand it using the full brief.",
+  "exclusions": "No hidden repeats. Not-assessable support ratings are excluded from its denominator and counted explicitly. No exclusions based on rating outcomes.",
+  "analysis": "One item per financing slot and brief for each method; average the four brief-level usefulness values equally. Source support uses assessable brief/item values and reports its denominator and missing coverage. Show four paired brief points. Descriptive only, no significance claims or default confidence intervals. Do not report contradictions, uncertainty handling or repeat agreement because they are not measured.",
+  "migration_policy": "Exact original v1 item IDs and item bodies are retained. Only overlapping usefulness/support ratings, optional notes and genuine evidence-opened state may migrate after matching original study/source identity. No unrelated or repeat-only grades are inferred. Original v1 definitions and user state remain untouched.",
+  "limits": "Small post hoc burden-reduced convenience-preserving subset, with one case anchored to preserve completed work. Do not extrapolate to the full corpus or claim significance. Method identities may be recognized by the author. Different methods can select different providers at the shared rank. Source support is not independently verified truth; these ratings do not validate ranking quality or isolate prose quality alone."
+}

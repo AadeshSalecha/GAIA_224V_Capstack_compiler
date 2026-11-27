@@ -18,6 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STUDY = ROOT / "data/private/human_review"
 SUPPORT = {"yes", "no", "not_assessable"}
 UNCERTAINTY = {"clear", "partial", "poor", "not_applicable"}
+COMPACT_STUDY_ID = "human-rationale-224v-compact-v2"
+
+
+def is_compact(manifest):
+    return manifest.get("study_id") == COMPACT_STUDY_ID and manifest.get("protocol_version") == "2.0"
 
 
 def mean(values):
@@ -56,17 +61,20 @@ def validate_export(export, reviewer, manifest):
     ratings = export.get("ratings")
     if not isinstance(ratings, dict) or set(ratings) != set(manifest["items"]):
         raise ValueError("Export must contain exactly one complete rating for every frozen review display")
+    compact = is_compact(manifest)
     for identity, row in ratings.items():
         if not isinstance(row, dict):
             raise ValueError("A rating is not an object")
         usefulness = row.get("usefulness")
         if type(usefulness) is not int or not 0 <= usefulness <= 3:
             raise ValueError("Usefulness must be an integer from 0 to 3")
-        if row.get("fully_supported") not in SUPPORT or row.get("contradiction") not in SUPPORT or row.get("uncertainty") not in UNCERTAINTY:
+        if row.get("fully_supported") not in SUPPORT:
             raise ValueError("A required categorical rating is absent or invalid")
+        if not compact and (row.get("contradiction") not in SUPPORT or row.get("uncertainty") not in UNCERTAINTY):
+            raise ValueError("A required v1 categorical rating is absent or invalid")
         if row.get("evidence_opened") is not True:
             raise ValueError("Every item requires opening the archived source evidence before completion")
-        if row["fully_supported"] == "yes" and row["contradiction"] == "yes":
+        if not compact and row["fully_supported"] == "yes" and row["contradiction"] == "yes":
             raise ValueError("A fully supported rationale cannot also contain an explicit contradiction")
         if not isinstance(row.get("notes", ""), str):
             raise ValueError("Rating notes must be text")
@@ -75,6 +83,9 @@ def validate_export(export, reviewer, manifest):
 
 def summarize(export, reviewer, manifest, bootstrap=0):
     ratings = validate_export(export, reviewer, manifest)
+    compact = is_compact(manifest)
+    if compact and bootstrap:
+        raise ValueError("The compact four-brief spot-check is descriptive only; confidence intervals are not produced")
     groups = defaultdict(lambda: defaultdict(list))
     names = {item["id"]: item["brief_name"] for item in reviewer["items"]}
     for identity, meta in manifest["items"].items():
@@ -85,19 +96,21 @@ def summarize(export, reviewer, manifest, bootstrap=0):
         slots = []
         for (brief, slot), rows in sorted(groups[method].items()):
             support = [row["fully_supported"] == "yes" for _, row in rows if row["fully_supported"] != "not_assessable"]
-            slots.append({
+            slot_summary = {
                 "brief": brief, "brief_name": names[rows[0][0]], "slot": slot,
                 "usefulness": mean(row["usefulness"] for _, row in rows),
                 "fully_supported_share": mean(support),
                 "unique_count": len(rows), "assessable_count": len(support),
                 "not_assessable_count": len(rows) - len(support),
-                "contradiction_count": sum(row["contradiction"] == "yes" for _, row in rows),
-                "contradiction_not_assessable_count": sum(row["contradiction"] == "not_assessable" for _, row in rows),
-            })
+            }
+            if not compact:
+                slot_summary.update({"contradiction_count": sum(row["contradiction"] == "yes" for _, row in rows),
+                                     "contradiction_not_assessable_count": sum(row["contradiction"] == "not_assessable" for _, row in rows)})
+            slots.append(slot_summary)
         briefs = []
         for brief in sorted({slot["brief"] for slot in slots}):
             rows = [slot for slot in slots if slot["brief"] == brief]
-            briefs.append({
+            brief_summary = {
                 "brief": brief, "brief_name": rows[0]["brief_name"],
                 "usefulness": mean(slot["usefulness"] for slot in rows),
                 "fully_supported_share": mean(slot["fully_supported_share"] for slot in rows),
@@ -106,10 +119,12 @@ def summarize(export, reviewer, manifest, bootstrap=0):
                 "unique_count": sum(slot["unique_count"] for slot in rows),
                 "assessable_count": sum(slot["assessable_count"] for slot in rows),
                 "not_assessable_count": sum(slot["not_assessable_count"] for slot in rows),
-                "contradiction_count": sum(slot["contradiction_count"] for slot in rows),
-            })
+            }
+            if not compact:
+                brief_summary["contradiction_count"] = sum(slot["contradiction_count"] for slot in rows)
+            briefs.append(brief_summary)
         original_ratings = [row for rows in groups[method].values() for _, row in rows]
-        methods.append({
+        method_summary = {
             "method": method, "label": label, "n_unique": len(original_ratings),
             "mean_usefulness": mean(brief["usefulness"] for brief in briefs),
             "fully_supported_share": mean(brief["fully_supported_share"] for brief in briefs),
@@ -117,14 +132,18 @@ def summarize(export, reviewer, manifest, bootstrap=0):
             "assessable_brief_count": sum(brief["fully_supported_share"] is not None for brief in briefs),
             "assessable_count": sum(brief["assessable_count"] for brief in briefs),
             "not_assessable_count": sum(brief["not_assessable_count"] for brief in briefs),
-            "contradiction_count": sum(row["contradiction"] == "yes" for row in original_ratings),
-            "contradiction_not_assessable_count": sum(row["contradiction"] == "not_assessable" for row in original_ratings),
-            "uncertainty_counts": dict(Counter(row["uncertainty"] for row in original_ratings)),
             "briefs": briefs, "slots": slots,
-        })
+        }
+        if not compact:
+            method_summary.update({
+                "contradiction_count": sum(row["contradiction"] == "yes" for row in original_ratings),
+                "contradiction_not_assessable_count": sum(row["contradiction"] == "not_assessable" for row in original_ratings),
+                "uncertainty_counts": dict(Counter(row["uncertainty"] for row in original_ratings)),
+            })
+        methods.append(method_summary)
     repeats = [(ratings[identity], ratings[meta["repeat_of"]]) for identity, meta in manifest["items"].items() if meta["repeat_of"]]
     fields = ["usefulness", "fully_supported", "contradiction", "uncertainty"]
-    repeat_summary = {
+    repeat_summary = None if compact else {
         "pairs": len(repeats),
         "exact_agreement_count": {field: sum(a[field] == b[field] for a, b in repeats) for field in fields},
         "all_fields_agreement_count": sum(all(a[field] == b[field] for field in fields) for a, b in repeats),
@@ -146,14 +165,17 @@ def summarize(export, reviewer, manifest, bootstrap=0):
                 comparison["exploratory_paired_bootstrap_95_interval"] = [values[int(.025 * (len(values) - 1))], values[int(.975 * (len(values) - 1))]]
                 comparison["bootstrap_unit"] = "Entire paired brief; each draw retains all methods and financing slots"
             comparisons.append(comparison)
-    return {
+    result = {
         "study_id": manifest["study_id"], "source_hash": manifest["source_hash"],
         "protocol_version": manifest["protocol_version"], "locked": True,
         "finalized_at": export["finalized_at"], "review_displays": len(ratings),
         "unique_rationales": sum(method["n_unique"] for method in methods),
-        "methods": methods, "repeats": repeat_summary, "paired_comparisons": comparisons,
-        "analysis_note": "Items averaged within slot, slots within brief, seven briefs equally weighted. Not-assessable source-support ratings are excluded from support denominators and counted. Repeat displays excluded. Rationale-level support is not claim-level support. Small single-author audit is exploratory, not a ranking or independent validation study.",
+        "methods": methods, "paired_comparisons": comparisons,
+        "analysis_note": "Exploratory convenience-preserving spot-check: one completed-item case retained, three other briefs randomly selected without reading outcomes. Four paired briefs, one item per method and brief; briefs equally weighted. Not-assessable source support is excluded and counted. No hidden repeats, contradiction or uncertainty ratings collected; do not infer them. No confidence intervals, significance claims or extrapolation. Rationale-level support differs from claim-level support; this is not ranking validation." if compact else "Items averaged within slot, slots within brief, seven briefs equally weighted. Not-assessable source-support ratings are excluded from support denominators and counted. Repeat displays excluded. Rationale-level support is not claim-level support. Small single-author audit is exploratory, not a ranking or independent validation study.",
     }
+    if not compact:
+        result["repeats"] = repeat_summary
+    return result
 
 
 def plot(summary, output):
@@ -183,21 +205,27 @@ def plot(summary, output):
         axis.tick_params(axis="x", labelsize=10)
     axes[0].set_yticks([0, 1, 2, 3])
     axes[1].yaxis.set_major_formatter(PercentFormatter(1))
-    fig.suptitle("Human rationale audit · single author, method identities masked", fontsize=15, fontweight="bold")
-    fig.supxlabel("Markers: brief-level values · Thick marks: equally weighted brief means\nSeven original briefs; six repeat displays excluded. N/A support is excluded from its denominator, never counted as unsupported.", fontsize=9)
+    compact = summary["study_id"] == COMPACT_STUDY_ID
+    fig.suptitle("Human rationale spot-check · single author, method identities masked" if compact else "Human rationale audit · single author, method identities masked", fontsize=15, fontweight="bold")
+    caption = "Four paired briefs; 12 unique rationales; descriptive only. N/A support is excluded from its denominator, never counted as unsupported." if compact else "Seven original briefs; six repeat displays excluded. N/A support is excluded from its denominator, never counted as unsupported."
+    fig.supxlabel("Markers: brief-level values · Thick marks: equally weighted brief means\n" + caption, fontsize=9)
     for suffix in ["svg", "pdf", "png"]:
         fig.savefig(output / f"human_review.{suffix}", dpi=220, facecolor="white")
     plt.close(fig)
 
 
-def analyze(ratings_path, study_dir=DEFAULT_STUDY, output=None, bootstrap=0, charts=True):
-    reviewer, manifest, _ = load_study(study_dir)
+def analyze(ratings_path, study_dir=None, output=None, bootstrap=0, charts=True):
     export = json.loads(Path(ratings_path).read_text())
+    identity = export.get("study_id") or (export.get("study") or {}).get("id")
+    study_dir = Path(study_dir) if study_dir else DEFAULT_STUDY / "compact" if identity == COMPACT_STUDY_ID else DEFAULT_STUDY
+    reviewer, manifest, _ = load_study(study_dir)
     summary = summarize(export, reviewer, manifest, bootstrap)
     output = Path(output or Path(study_dir) / "results")
     output.mkdir(parents=True, exist_ok=True)
     (output / "results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-    columns = ["method", "label", "brief", "brief_name", "usefulness", "fully_supported_share", "slot_count", "assessable_slot_count", "unique_count", "assessable_count", "not_assessable_count", "contradiction_count"]
+    columns = ["method", "label", "brief", "brief_name", "usefulness", "fully_supported_share", "slot_count", "assessable_slot_count", "unique_count", "assessable_count", "not_assessable_count"]
+    if not is_compact(manifest):
+        columns.append("contradiction_count")
     with (output / "brief_metrics.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
         writer.writeheader()
@@ -212,7 +240,7 @@ def analyze(ratings_path, study_dir=DEFAULT_STUDY, output=None, bootstrap=0, cha
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ratings", type=Path, help="Complete locked export from the private review app")
-    parser.add_argument("--study-dir", type=Path, default=DEFAULT_STUDY)
+    parser.add_argument("--study-dir", type=Path, help="Defaults to the matching v1 or compact-v2 packet based on export study ID")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--bootstrap", type=int, default=0, help="Optional paired brief-cluster replicates (exploratory)")
     parser.add_argument("--no-charts", action="store_true")
@@ -223,5 +251,11 @@ if __name__ == "__main__":
         summary = analyze(args.ratings, args.study_dir, args.output, args.bootstrap, not args.no_charts)
     except (ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"Review not scored: {error}\n")
-    print(json.dumps({"study_id": summary["study_id"], "unique_rationales": summary["unique_rationales"],
-                      "methods": [{key: method[key] for key in ["label", "mean_usefulness", "fully_supported_share", "assessable_count", "not_assessable_count", "contradiction_count"]} for method in summary["methods"]], "repeats": summary["repeats"]}, ensure_ascii=False, indent=2))
+    keys = ["label", "mean_usefulness", "fully_supported_share", "assessable_count", "not_assessable_count"]
+    if "repeats" in summary:
+        keys.append("contradiction_count")
+    printed = {"study_id": summary["study_id"], "unique_rationales": summary["unique_rationales"],
+               "methods": [{key: method[key] for key in keys} for method in summary["methods"]]}
+    if "repeats" in summary:
+        printed["repeats"] = summary["repeats"]
+    print(json.dumps(printed, ensure_ascii=False, indent=2))

@@ -161,16 +161,16 @@ HUMAN REVIEW PENDING
 
 Usefulness / relevance
 
-No observations yet
+Awaiting completed review
 
 Fully supported
 rationale share
 
-No observations yet
+Awaiting completed review
 
-Planned: 66 unique rationales + 6 hidden repeats.
-Three methods; all 7 briefs / 11 slots.
-Identity-masked, single-author; exploratory.
+12 rationales · 2 ratings each.
+Three methods; 4 briefs / 4 slots.
+Identity-masked, single-author exploratory spot-check.
 
 Silver labels: one known investor per deal.
 Plausibility and grounding use one GPT grader.

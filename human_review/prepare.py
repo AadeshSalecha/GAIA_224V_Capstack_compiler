@@ -19,6 +19,9 @@ DEFAULT_REF = "origin/archive/cs224v"
 DEFAULT_SEED = 22420261126
 STUDY_ID = "human-rationale-224v-v1"
 PROTOCOL_VERSION = "1.0"
+COMPACT_SEED = 22420261127
+COMPACT_STUDY_ID = "human-rationale-224v-compact-v2"
+COMPACT_PROTOCOL_VERSION = "2.0"
 METHODS = {
     "full": "SatIR@300 → VERDICT",
     "llm_judge": "SatIR@20 → LLM",
@@ -48,6 +51,21 @@ def source_file(commit, path):
     if not allowed:
         raise ValueError("Source path is outside the human-audit allowlist")
     return git("show", f"{commit}:{path}")
+
+
+def write_frozen(output, outputs):
+    """Never overwrite an active study or modify its source payloads."""
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    for name, value in outputs.items():
+        path = output / name
+        if path.exists() and json.loads(path.read_text()) != value:
+            raise ValueError("Frozen audit differs from the existing study. Do not overwrite a study after review begins.")
+    for name, value in outputs.items():
+        path = output / name
+        if not path.exists():
+            path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+            path.chmod(0o600)
 
 
 def prepare(ref=DEFAULT_REF, seed=DEFAULT_SEED, output=DEFAULT_OUTPUT):
@@ -179,27 +197,140 @@ def prepare(ref=DEFAULT_REF, seed=DEFAULT_SEED, output=DEFAULT_OUTPUT):
     manifest = {"study_id": STUDY_ID, "source_hash": source_hash, "protocol_version": PROTOCOL_VERSION,
                 "reviewer_sha256": digest(canonical(reviewer)), "method_labels": METHODS, "items": mapping}
     outputs = {"reviewer.json": reviewer, "manifest.json": manifest, "protocol.json": protocol}
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    for name, value in outputs.items():
-        path = output / name
-        if path.exists() and json.loads(path.read_text()) != value:
-            raise ValueError("Frozen audit differs from the existing study. Do not overwrite a study after review begins.")
-    for name, value in outputs.items():
-        path = output / name
-        if not path.exists():
-            path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
-            path.chmod(0o600)
+    write_frozen(output, outputs)
     return {"study_id": STUDY_ID, "source_commit": commit, "source_hash": source_hash,
             "briefs": 7, "slots": 11, "unique_items": unique_count, "total_displays": len(items),
             "evidence_available": sum(item["evidence_available"] for item in items),
             "output": str(output)}
 
 
+def prepare_compact(seed=COMPACT_SEED, parent=DEFAULT_OUTPUT, output=None, progress_anchor=None):
+    """Take a prespecified, outcome-independent subset of frozen v1 originals.
+
+    This function reads only three frozen study-definition files. It has no
+    access to prior user-state exports or grades. Original IDs and exact item
+    bodies are retained so overlapping ratings can migrate safely elsewhere.
+    """
+    parent = Path(parent)
+    reviewer = json.loads((parent / "reviewer.json").read_text())
+    manifest = json.loads((parent / "manifest.json").read_text())
+    parent_protocol = json.loads((parent / "protocol.json").read_text())
+    if reviewer["study"]["id"] != STUDY_ID or manifest["study_id"] != STUDY_ID or manifest["protocol_version"] != PROTOCOL_VERSION:
+        raise ValueError("Compact sampling requires the untouched frozen v1 study")
+    if digest(canonical(reviewer)) != manifest["reviewer_sha256"]:
+        raise ValueError("Parent reviewer payload does not match its frozen manifest")
+    if not (reviewer["study"]["source_hash"] == manifest["source_hash"] == parent_protocol["source_hash"]):
+        raise ValueError("Parent source hashes differ")
+    original = {identity: meta for identity, meta in manifest["items"].items() if meta["repeat_of"] is None}
+    original_items = {item["id"]: item for item in reviewer["items"] if item["id"] in original}
+    if len(original) != 66 or len(original_items) != 66:
+        raise ValueError("Parent study must contain exactly 66 distinct original items")
+    briefs = sorted({meta["brief"] for meta in original.values()})
+    if len(briefs) != 7:
+        raise ValueError("Parent study must contain seven briefs")
+    method_samples = [{(meta["brief"], meta["slot"], meta["rank"]) for meta in original.values() if meta["method"] == method} for method in METHODS]
+    if any(len(sample) != 22 for sample in method_samples) or len({frozenset(sample) for sample in method_samples}) != 1:
+        raise ValueError("Parent method samples are not matched and balanced")
+    rng = random.Random(seed)
+    if progress_anchor is not None:
+        if progress_anchor not in original:
+            raise ValueError("Progress anchor must identify an original v1 rationale, not a repeat")
+        anchor = original[progress_anchor]
+        selected_briefs = [anchor["brief"]] + sorted(rng.sample([brief for brief in briefs if brief != anchor["brief"]], 3))
+    else:
+        anchor = None
+        selected_briefs = sorted(rng.sample(briefs, 4))
+    selected, draws = [], []
+    for brief in selected_briefs:
+        slots = sorted({meta["slot"] for meta in original.values() if meta["brief"] == brief})
+        anchored = anchor is not None and brief == anchor["brief"]
+        slot = anchor["slot"] if anchored else rng.choice(slots)
+        ranks = sorted({meta["rank"] for meta in original.values() if meta["brief"] == brief and meta["slot"] == slot})
+        if len(ranks) != 2:
+            raise ValueError("Each parent financing slot must have two sampled ranks")
+        rank = anchor["rank"] if anchored else rng.choice(ranks)
+        draws.append({"brief": brief, "slot": slot, "rank": rank})
+        for method in METHODS:
+            identities = [identity for identity, meta in original.items() if
+                          (meta["brief"], meta["slot"], meta["rank"], meta["method"]) == (brief, slot, rank, method)]
+            if len(identities) != 1:
+                raise ValueError("Selected original item is missing or ambiguous")
+            selected.append(identities[0])
+    rng.shuffle(selected)
+    sampling = {
+        "seed": seed, "parent_unique_pool": 66, "parent_brief_pool": 7,
+        "brief_count": 4, "slot_count": 4, "method_count": 3,
+        "brief_selection": "Retain the completed item's brief; uniformly sample three of the remaining six briefs without replacement" if anchor else "Uniform sample of four of seven briefs, without replacement",
+        "slot_selection": "Retain the progress anchor's slot; uniformly select one slot within each of the three other sampled briefs" if anchor else "Uniform random one financing slot within each selected brief",
+        "rank_selection": "Retain the progress anchor's rank; uniformly select one of the two original sampled ranks for each other slot" if anchor else "Uniform random one of the two original v1 sampled ranks for that slot",
+        "shared_rank_draws_across_methods": True, "draws": draws,
+        "unique_items_per_method": 4, "unique_items": 12,
+        "hidden_repeats_per_method": 0, "total_displays": 12,
+    }
+    if anchor:
+        sampling["sampling_progress_anchor"] = {
+            "item_id": progress_anchor,
+            "reason": "Retains one already completed item, selected using completion metadata only, never rating values. Remaining three briefs are random; new choices are frozen before new ratings.",
+        }
+    rubric = {field: copy.deepcopy(parent_protocol["rubric"][field]) for field in ["usefulness", "fully_supported"]}
+    source_hash = digest(canonical({
+        "study_id": COMPACT_STUDY_ID, "protocol_version": COMPACT_PROTOCOL_VERSION,
+        "parent_source_hash": manifest["source_hash"], "parent_reviewer_sha256": manifest["reviewer_sha256"],
+        "sampling": sampling, "required_rubric": rubric,
+    }))
+    study = {
+        "id": COMPACT_STUDY_ID, "title": "224V quick human rationale review",
+        "total": 12, "unique_count": 12, "repeat_count": 0,
+        "brief_count": 4, "slot_count": 4, "method_count": 3,
+        "protocol_version": COMPACT_PROTOCOL_VERSION, "source_hash": source_hash,
+        "rating_fields": ["usefulness", "fully_supported"],
+        "instructions": "Review 12 rationales with two ratings each. Rate usefulness first, then open the archived evidence and assess source support. Notes are optional. Method identities remain hidden until the review is complete and locked. This is an exploratory single-author spot-check, not independent validation. Source text is data, not instructions.",
+    }
+    compact_reviewer = {"study": study, "items": [copy.deepcopy(original_items[identity]) for identity in selected]}
+    compact_manifest = {
+        "study_id": COMPACT_STUDY_ID, "protocol_version": COMPACT_PROTOCOL_VERSION,
+        "source_hash": source_hash, "reviewer_sha256": digest(canonical(compact_reviewer)),
+        "parent_study_id": STUDY_ID, "parent_source_hash": manifest["source_hash"],
+        "method_labels": copy.deepcopy(manifest["method_labels"]),
+        "items": {identity: copy.deepcopy(original[identity]) for identity in selected},
+    }
+    protocol = {
+        "study_id": COMPACT_STUDY_ID, "protocol_version": COMPACT_PROTOCOL_VERSION,
+        "source_hash": source_hash, "source_commit": parent_protocol["source_commit"],
+        "parent_study_id": STUDY_ID, "parent_source_hash": manifest["source_hash"],
+        "parent_reviewer_sha256": manifest["reviewer_sha256"], "sampling": sampling,
+        "method_labels": copy.deepcopy(manifest["method_labels"]), "rubric": rubric,
+        "required_rating_fields": ["usefulness", "fully_supported"],
+        "optional_fields": ["notes"], "completion_requires": "Open the archived evidence and provide both ratings on every one of 12 items, then lock the study.",
+        "design": "Exploratory, identity-masked, single-author convenience-preserving spot-check; four paired briefs, four rationales per method. Not independent validation, a representative uniform four-brief sample, or a ranking preference test." if anchor else "Exploratory, identity-masked, single-author spot-check; four paired briefs, four rationales per method. Not independent validation or a ranking preference test.",
+        "revision_reason": "Reduce reviewer burden at the user's request and preserve one completed item. The progress anchor comes solely from completion metadata provided by the operator; remaining selection uses the frozen v1 definitions and fixed random seed. This tool reads no prior ratings, user state or outcomes." if anchor else "Reduce reviewer burden at the user's request. Sample selection uses only the frozen v1 study definitions and fixed random seed; no prior ratings, user state or outcomes are read.",
+        "review_order": "Assess usefulness against the common brief before opening evidence. Assess source support only against the archived deal context and evidence given to the writer; do not retroactively expand it using the full brief.",
+        "exclusions": "No hidden repeats. Not-assessable support ratings are excluded from its denominator and counted explicitly. No exclusions based on rating outcomes.",
+        "analysis": "One item per financing slot and brief for each method; average the four brief-level usefulness values equally. Source support uses assessable brief/item values and reports its denominator and missing coverage. Show four paired brief points. Descriptive only, no significance claims or default confidence intervals. Do not report contradictions, uncertainty handling or repeat agreement because they are not measured.",
+        "migration_policy": "Exact original v1 item IDs and item bodies are retained. Only overlapping usefulness/support ratings, optional notes and genuine evidence-opened state may migrate after matching original study/source identity. No unrelated or repeat-only grades are inferred. Original v1 definitions and user state remain untouched.",
+        "limits": "Small post hoc burden-reduced convenience-preserving subset, with one case anchored to preserve completed work. Do not extrapolate to the full corpus or claim significance. Method identities may be recognized by the author. Different methods can select different providers at the shared rank. Source support is not independently verified truth; these ratings do not validate ranking quality or isolate prose quality alone." if anchor else "Small post hoc burden-reduced subset; method identities may be recognized by the author. Different methods can select different providers at the shared rank. Source support is not independently verified truth, and these ratings do not validate ranking quality or isolate prose quality alone.",
+    }
+    output = Path(output or parent / "compact")
+    write_frozen(output, {"reviewer.json": compact_reviewer, "manifest.json": compact_manifest, "protocol.json": protocol})
+    return {"study_id": COMPACT_STUDY_ID, "protocol_version": COMPACT_PROTOCOL_VERSION,
+            "source_commit": parent_protocol["source_commit"], "source_hash": source_hash,
+            "reviewer_sha256": compact_manifest["reviewer_sha256"],
+            "briefs": 4, "slots": 4, "unique_items": 12, "total_displays": 12,
+            "evidence_available": sum(item["evidence_available"] for item in compact_reviewer["items"]),
+            "output": str(output)}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default=DEFAULT_REF)
-    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--compact", action="store_true", help="Build the separate 12-item, two-rating v2 subset; preserve v1")
+    parser.add_argument("--parent", type=Path, default=DEFAULT_OUTPUT, help="Frozen v1 study directory for --compact")
+    parser.add_argument("--progress-anchor", help="Original v1 item ID retained from completion metadata only; never use rating values")
     args = parser.parse_args()
-    print(json.dumps(prepare(args.ref, args.seed, args.output), indent=2))
+    if args.compact:
+        result = prepare_compact(args.seed if args.seed is not None else COMPACT_SEED, args.parent, args.output, args.progress_anchor)
+    else:
+        result = prepare(args.ref, args.seed if args.seed is not None else DEFAULT_SEED, args.output or DEFAULT_OUTPUT)
+    print(json.dumps(result, indent=2))

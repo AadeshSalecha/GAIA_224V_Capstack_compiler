@@ -10,8 +10,8 @@ The internal analyst application, including its separate post-verdict AI review,
 | Public course demo | <https://gaia-224v.pages.dev/> | HTTP 200; unchanged by this internal rollout |
 | Internal Worker | `gaia-capital-stack-internal` | Analyst UI/API and private storage/Queue bindings deployed; workers.dev and preview URLs disabled |
 | Immutable compute image | `registry.cloudflare.com/901763c0a6f9e041084fd13ce3dacf69/gaia-capital-stack-internal@sha256:c526779bd1a856df5b22c05def3ffd51f1b15d276c10bfc05708551e298493bf` | Private image prepared and used for hosted extraction; empty local matching scratch, no baked private knowledge dump |
-| Current Worker version | `4cd57b97-822a-476c-a272-b4b6b1c836c7` | Human rationale review added 2026-11-26 at 16:49 UTC; compute instance/image, matching, resources, secrets and authentication preserved. [Review verification](../human_review/VERIFICATION.md) |
-| Current deployment event | `cc3c2d6d-fc09-4396-9ff0-68f1c4f1cb0b` | Native deployment list confirms 100% traffic on the Worker version above |
+| Current Worker version | `20980c99-f248-412c-b8a7-3222942909ea` | Compact human review deployed 2026-11-27 at 08:31 UTC; compute instance/image, matching, resources, secrets and authentication preserved. [Review verification](../human_review/VERIFICATION.md) |
+| Current deployment event | `446bd08c-58f7-4613-b49a-4a8468f7831a` | Native deployment list confirms 100% traffic on the Worker version above |
 | R2 | `gaia-capital-stack-analyst-files` | Private; public r2.dev access disabled; no custom domains; holds the verified sample extraction |
 | D1 | `c7c2ec31-6b54-465d-9d16-cd257952920c` (`gaia-capital-stack-analyst-state`) | Application schema, opportunity metadata, jobs and leases installed |
 | Queue | `545b556a9f674d9482a02a3c0d94fee2` (`gaia-capital-stack-analyst-jobs`) | Active; one-day message retention |

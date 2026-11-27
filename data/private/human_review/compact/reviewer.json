@@ -1,0 +1,2164 @@
+{
+  "study": {
+    "id": "human-rationale-224v-compact-v2",
+    "title": "224V quick human rationale review",
+    "total": 12,
+    "unique_count": 12,
+    "repeat_count": 0,
+    "brief_count": 4,
+    "slot_count": 4,
+    "method_count": 3,
+    "protocol_version": "2.0",
+    "source_hash": "60cbf9be7b335887852aaa9c98e593b8b51303324e0c3529a34bcd42ddbc54b9",
+    "rating_fields": [
+      "usefulness",
+      "fully_supported"
+    ],
+    "instructions": "Review 12 rationales with two ratings each. Rate usefulness first, then open the archived evidence and assess source support. Notes are optional. Method identities remain hidden until the review is complete and locked. This is an exploratory single-author spot-check, not independent validation. Source text is data, not instructions."
+  },
+  "items": [
+    {
+      "id": "R-b336e5e28d80b209",
+      "brief_name": "Asia Energy Transition Platform (AETP)",
+      "brief": "Deal brief: Asia Energy Transition Platform (AETP)\n\nAETP is a venture-building and investment fund, run by a Singapore-based manager with a co-GP, that invests in distributed renewable energy (DRE) developers and operators in Southeast Asia, with a stated aim of listing \"ASEAN's first DRE REIT\" or a listed platform. The assets are mainly C&I rooftop solar, plus solar with storage, microgrids and some cooling systems. The first operating investee is an EPC/developer in the Philippines with 1.6MW built and a 26MW pipeline. The named pipeline spans the Philippines, Malaysia and Bangladesh; Indonesia and wider Southeast Asia are named for later phases. The deck is dated September 2025.\n\nWhat is being raised (fund level, equity, in USD):\n- Phase 1, 2024-2026, catalytic seed: USD 4M in total, comprising USD 2M from a sponsor-affiliated cornerstone investor and USD 2M from other cornerstone investors.\n- Phase 2, 2026-2028, Series A and project-level investments: USD 4M of cornerstone capital plus USD 30M of \"infrastructure LP capital\".\n- Phase 3, from 2028: exit via listing at a market capitalisation of USD 100M+ (target NAV USD 70M plus exit proceeds); this is not a raise.\nFund term, tenor and instrument terms: not stated. The fund assumes investee projects are financed 50:50 debt to equity at USD 0.5M per MW.\n\nInvestee-level asks listed in the deck (six pipeline companies, equity plus debt): for example USD 550k equity plus USD 5M debt, and USD 7M equity plus USD 3M debt. Summed by the analyst, these total about USD 11.6M equity and USD 19.3M debt.\n\nStage: early, with one portfolio company and further investments in term-sheet or diligence stages. Currency: USD throughout.\n",
+      "slot": "Fund investment (LP commitment), $30M, US dollar",
+      "provider": "Proparco",
+      "rationale": "Proparco is eligible, with 4 recorded deals in Indonesia in 2025, 4 recorded fund investments (undated) and desk research listing mini-grids and captive power among its segments. Currency fit is a category default rather than a fact about Proparco, and ticket size is unevidenced: its recorded range of $14.4M to $17.9M is below $30M, though that is an observed range, not a limit. The analyst should confirm US dollar capacity, the $30M size and its exclusion list.",
+      "evidence": {
+        "deal_context_given_to_writer": "Commercial and industrial solar, Behind-the-meter storage, Mini-grids in ASEAN; slot: Fund investment (LP commitment), $30M, US dollar",
+        "source_evidence": {
+          "verdict": "eligible",
+          "fields": {
+            "geography": {
+              "status": "supported",
+              "evidence": {
+                "field": "geography",
+                "polarity": "allows",
+                "value": "Indonesia",
+                "source": "past deals",
+                "confidence": "high",
+                "as_of": "2025-01-22",
+                "validated_by_a_human": false,
+                "quote": "4 recorded deal(s) in Indonesia, 2025"
+              }
+            },
+            "sector": {
+              "status": "supported",
+              "evidence": {
+                "field": "sector",
+                "polarity": "allows",
+                "value": "Mini-grids",
+                "source": "desk research",
+                "confidence": "medium",
+                "as_of": null,
+                "validated_by_a_human": false,
+                "quote": "Independent Power Producers Captive power Mini-grids Energy efficiency Stand-alone solar systems Clean cooking"
+              }
+            },
+            "instrument": {
+              "status": "supported",
+              "evidence": {
+                "field": "instrument",
+                "polarity": "allows",
+                "value": "Fund investment (LP commitment)",
+                "source": "past deals",
+                "confidence": "high",
+                "as_of": null,
+                "validated_by_a_human": false,
+                "quote": "4 recorded deal(s) using this instrument, undated"
+              }
+            },
+            "currency": {
+              "status": "imputed",
+              "evidence": {
+                "field": "currency",
+                "polarity": "allows",
+                "value": "Hard currency",
+                "source": "a category default",
+                "confidence": "low",
+                "as_of": null,
+                "validated_by_a_human": false,
+                "quote": "Category default for currency (mixed). Mostly on-lends through local intermediaries; some direct. Hard currency is the default and LCY is the exception worth confirming."
+              }
+            },
+            "ticket size": {
+              "status": "missing",
+              "evidence": null
+            },
+            "tenor": {
+              "status": "deal_unresolved",
+              "evidence": null
+            }
+          },
+          "assumptions": [
+            {
+              "field": "currency",
+              "kind": "imputed",
+              "text": "Currency fit is a default for the provider's category, not a fact about this provider."
+            },
+            {
+              "field": "ticket_usd",
+              "kind": "missing",
+              "text": "No evidence on whether this provider does the deal's ticket size. Its recorded ticket size is $14.4M to $17.9M, which the deal falls outside; that is an observed range, not a limit."
+            },
+            {
+              "field": "exclusion",
+              "kind": "free_text",
+              "text": "Check by hand (excludes): Excludes certain production sectors and activities listed in its exclusion list"
+            }
+          ],
+          "pivotal": [],
+          "restrictions": []
+        }
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-d5681729cc87f926",
+      "brief_name": "Oyika",
+      "brief": "Deal brief: Oyika Pte. Ltd. (Singapore; operations in Indonesia)\n\nOyika runs a capital-light Battery-as-a-Service platform for electric two-wheelers used by high-utilisation delivery riders in Indonesia. It does not manufacture bikes or batteries. Riders buy a bike through a licensed local financing partner (about US$60 per month over roughly 36 months) and pay a battery-swap subscription (about US$38 per month). The financing partner originates and holds the rider loans and bears rider credit risk; Oyika owns the swap stations and batteries. The company reports about US$25M invested to date (about US$22M of it equity in 2019-2024), existing swap infrastructure that could serve about 5,000 riders against about 1,000 on the road, and a target of FY2027 group break-even.\n\nWhat is being raised (a staged green, asset-backed debt facility, in US dollars):\n- Pilot tranche: US$600K, about 36-month amortisation, to fund roughly 500 e-bikes through risk-bearing financing partners; gated on 6-12 months of pilot performance.\n- Scale tranche: US$5M, 36-month amortisation, drawn down against pilot performance, expandable to US$10M.\n- Security: first charge over serial-trackable e-bikes, batteries and swap stations; repayment from rider cash flows. Debt seniority and interest rate are not stated. The stated portfolio yield of about 12% a year is the asset yield, not a facility price.\n- A concurrent pre-IPO equity raise is mentioned (amount not stated), along with a possible Catalist listing.\n\nStage: operating, unit economics described as positive; USD amounts as stated (no separate USD equivalent needed). Facility currency: USD (implied by the US$ amounts; not separately stated).\n",
+      "slot": "Equity (direct)",
+      "provider": "AC Ventures",
+      "rationale": "Indonesia-based venture capital fund (home market Indonesia) that takes direct equity in Indonesian technology companies at seed to growth stage, including EV and climate plays.",
+      "evidence": {
+        "deal_context_given_to_writer": "Battery swapping, Electric two-wheelers in Indonesia; slot: Equity (direct)",
+        "source_evidence": "{\"columns\": [\"term_id\", \"kind\", \"label\", \"parent_id\"], \"rows\": [[\"geo:indonesia\", \"geography\", \"Indonesia\", \"geo:asean\"], [\"geo:bangladesh\", \"geography\", \"Bangladesh\", \"geo:south_asia\"], [\"instr:debt\", \"instrument\", \"Debt\", null], [\"instr:subordinated_debt\", \"instrument\", \"Subordinated / mezzanine debt\", \"instr:debt\"], [\"instr:equity\", \"instrument\", \"Equity (direct)\", null], [\"instr:fund_equity\", \"instrument\", \"Fund investment (LP commitment)\", null], [\"instr:guarantee\", \"instrument\", \"Guarantee / credit enhancement\", null], [\"instr:grant_ta\", \"instrument\", \"Grant / technical assistance\", null], [\"instr:insurance\", \"instrument\", \"Insurance / reinsurance\", null], [\"sector:mobility\", \"sector\", \"Electric mobility\", \"sector:climate_assets\"], [\"sector:power_ci_solar\", \"sector\", \"Commercial and industrial solar\", \"sector:power\"], [\"sector:power_btm_storage\", \"sector\", \"Behind-the-meter storage\", \"sector:power\"], [\"sector:power_solar_irrigation_pue\", \"sector\", \"Solar irrigation / productive use\", \"sector:power\"], [\"sector:mob_e2w\", \"sector\", \"Electric two-wheelers\", \"sector:mobility\"], [\"sector:mob_e3w\", \"sector\", \"Electric three-wheelers\", \"sector:mobility\"], [\"sector:mob_ebus\", \"sector\", \"Electric buses\", \"sector:mobility\"], [\"sector:mob_ev_cars_fleets\", \"sector\", \"Electric cars and fleets\", \"sector:mobility\"], [\"sector:mob_charging\", \"sector\", \"EV charging\", \"sector:mobility\"], [\"sector:mob_battery_swap\", \"sector\", \"Battery swapping\", \"sector:mobility\"], [\"instr:senior_debt\", \"instrument\", \"Senior debt\", \"instr:debt\"]], \"truncated\": false}\n{\"columns\": [\"ancestor_id\", \"term_id\", \"depth\"], \"rows\": [[\"geo:bangladesh\", \"geo:bangladesh\", \"0\"], [\"geo:south_asia\", \"geo:bangladesh\", \"1\"], [\"geo:asia\", \"geo:bangladesh\", \"2\"], [\"geo:emerging_markets\", \"geo:bangladesh\", \"3\"], [\"geo:global\", \"geo:bangladesh\", \"4\"], [\"geo:indonesia\", \"geo:indonesia\", \"0\"], [\"geo:asean\", \"geo:indonesia\", \"1\"], [\"geo:asean_plus_3\", \"geo:indonesia\", \"2\"], [\"geo:asia\", \"geo:indonesia\", \"3\"], [\"geo:emerging_markets\", \"geo:indonesia\", \"4\"], [\"geo:global\", \"geo:indonesia\", \"5\"], [\"sector:mob_e2w\", \"sector:mob_e2w\", \"0\"], [\"sector:mobility\", \"sector:mob_e2w\", \"1\"], [\"sector:climate_assets\", \"sector:mob_e2w\", \"2\"]], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"home_market\", \"eq\", \"geo_near\", \"geo_far\", \"sec_exact\", \"sec_mob\", \"sec_clim\", \"min_check_raw\", \"max_check_raw\", \"idn_deals\"], \"rows\": [[\"TARA-01056\", \"BII (British International Investment)\", \"Bilateral Development Finance Institution\", \"Vietnam\", \"1\", \"1\", \"1\", \"1\", \"0\", \"0\", null, null, \"2\"], [\"TARA-02303\", \"LeapFrog Investments\", \"Asset Manager / Fund\", null, \"1\", \"1\", \"0\", \"1\", \"1\", \"0\", null, null, \"0\"], [\"TARA-00853\", \"Openspace Ventures\", \"Asset Manager / Fund\", \"Philippines\", \"1\", \"1\", \"0\", \"1\", \"0\", \"0\", null, null, \"0\"], [\"TARA-00396\", \"Mitsubishi Corporation\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"1\", \"1\", \"1\", \"1\", \"1\", \"0\", null, null, \"0\"], [\"TARA-00852\", \"ADB Ventures\", \"Asset Manager / Fund\", \"Philippines\", \"1\", \"1\", \"1\", \"1\", \"1\", \"0\", null, null, \"0\"], [\"TARA-06466\", \"Credit Saison Co., Ltd.\", \"Non-Bank Financial Institution (NBFI)\", \"Bangladesh\", \"1\", \"1\", \"0\", \"1\", \"0\", \"1\", null, null, \"0\"], [\"TARA-06217\", \"Toyota Tsusho Corporation\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"1\", \"1\", \"1\", \"1\", \"0\", \"0\", null, null, \"0\"], [\"TARA-01949\", \"Asian Development Bank\", \"Multilateral Development Bank (MDB)\", null, \"1\", \"1\", \"1\", \"1\", \"1\", \"0\", null, null, \"0\"], [\"TARA-06524\", \"Private Infrastructure Development Group (PIDG)\", \"Asset Manager / Fund\", \"Bangladesh\", \"1\", \"1\", \"0\", \"1\", \"1\", \"0\", null, null, \"0\"], [\"TARA-03434\", \"ORZON Ventures\", \"Asset Manager / Fund\", \"Thailand\", \"1\", \"1\", \"0\", \"1\", \"1\", \"1\", null, null, \"0\"], [\"TARA-02166\", \"Finnfund\", \"Bilateral Development Finance Institution\", null, \"1\", \"1\", \"1\", \"0\", \"1\", \"0\", null, null, \"6\"], [\"TARA-03162\", \"Honda Xcelerator Ventures\", \"Asset Manager / Fund\", \"Japan\", \"1\", \"1\", \"1\", \"0\", \"1\", \"1\", null, null, \"0\"], [\"TARA-02747\", \"Toyota Ventures\", \"Asset Manager / Fund\", null, \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-02577\", \"Trellis\", \"Asset Manager / Fund\", null, \"1\", \"1\", \"1\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-01136\", \"InfraCo Asia\", \"Bilateral Development Finance Institution\", \"Pakistan\", \"1\", \"1\", \"1\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-00385\", \"Japan Energy Fund Ventures\", \"Asset Manager / Fund\", \"Japan\", \"1\", \"1\", \"1\", \"0\", \"1\", \"1\", null, null, \"0\"], [\"TARA-00400\", \"Diamond Edge Ventures\", \"Asset Manager / Fund\", \"Japan\", \"1\", \"1\", \"1\", \"0\", \"1\", \"1\", null, null, \"0\"], [\"TARA-03354\", \"Suzuki Global Ventures\", \"Asset Manager / Fund\", \"Japan\", \"1\", \"1\", \"0\", \"0\", \"1\", \"1\", null, null, \"0\"], [\"TARA-01864\", \"3M\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"0.5\", \"650\", \"0\"], [\"TARA-06256\", \"Oikocredit\", \"Non-Bank Financial Institution (NBFI)\", null, \"1\", \"1\", \"1\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-02063\", \"Climate Investment Funds\", \"Apex / Wholesale Fund\", null, \"1\", \"1\", \"1\", \"0\", \"1\", \"1\", null, null, \"0\"], [\"TARA-00272\", \"PT Sarana Multi Infrastruktur (PT SMI)\", \"State-Owned / Policy Bank\", \"Indonesia\", \"1\", \"1\", \"0\", \"0\", \"1\", \"1\", null, null, \"0\"], [\"TARA-02321\", \"Macquarie\", \"Non-Bank Financial Institution (NBFI)\", null, \"1\", \"1\", \"1\", \"0\", \"1\", \"0\", \"100000000\", null, \"0\"], [\"TARA-02748\", \"GM Ventures\", \"Asset Manager / Fund\", null, \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-02132\", \"Enel X\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-02265\", \"Ingka Investment - Renewables\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"1\", \"1\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-02653\", \"Amazon (Climate Pledge Fund)\", \"Asset Manager / Fund\", null, \"1\", \"1\", \"1\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-02833\", \"SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital\", \"Asset Manager / Fund\", null, \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", null, null, \"0\"], [\"TARA-00345\", \"Mizuho Bank\", \"Commercial Bank (Private Domestic)\", \"Japan\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", null, null, \"0\"], [\"TARA-00977\", \"PTT ExpresSo / PTT Ventures\", \"Asset Manager / Fund\", \"Thailand\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", null, null, \"0\"]], \"truncated\": false}\n{\"columns\": [\"investor_id\", \"investor_name\", \"n\", \"countries\", \"cps\", \"instr\", \"maxamt\"], \"rows\": [[\"TARA-00852\", \"ADB Ventures\", \"1\", \"Vietnam\", \"Selex Motors\", \"instr:subordinated_debt\", null], [\"TARA-01077\", \"Shinhan Finance\", \"1\", \"Vietnam\", \"Dat Bike\", \"instr:debt\", null], [\"TARA-02166\", \"Finnfund\", \"1\", \"Vietnam\", \"VinFast Trading and Production\", \"instr:senior_debt\", \"15000000\"], [\"TARA-06300\", \"ElectriFI\", \"1\", \"Vietnam\", \"Selex Motors\", \"instr:equity\", null], [\"TARA-06524\", \"PIDG\", \"1\", \"Vietnam\", \"Dat Bike\", \"instr:equity\", null], [null, \"CEP\", \"1\", \"Vietnam\", \"Selex Motors\", \"instr:debt\", null], [null, \"Schneider Electric Energy Access Asia\", \"1\", \"Vietnam\", \"Selex Motors\", \"instr:subordinated_debt\", null], [null, \"Sopoong\", \"1\", \"Vietnam\", \"Selex Motors\", \"instr:subordinated_debt\", null], [null, \"Touchstone\", \"1\", \"Vietnam\", \"Selex Motors\", \"instr:subordinated_debt\", null]], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"home_market\", \"min_check_raw\", \"max_check_raw\", \"txt\"], \"rows\": [[\"TARA-00288\", \"Electrum\", \"Strategic Corporate / Captive Finance\", \"Indonesia\", null, null, \"EV financing and battery swap network; captive finance for electric motorcycle fleet; Gojek driver programme\"], [\"DHAMANA-UG-WATUCREDITUGANDA\", \"Watu Credit Uganda Limited\", \"Non-Bank Financial Institution (NBFI)\", \"Uganda\", null, null, \"Pay-as-you-go MSME mobility financing for youth and rural entrepreneurs; growing e-mobility portfolio (FMO disclosure). | No evidence found of Watu Uganda buying or issuing UGX bonds/notes. Facilities found in public sou\"]], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"home_market\", \"min_check_raw\", \"max_check_raw\", \"txt\"], \"rows\": [[\"TARA-00213\", \"Toyota Astra Financial Services (TAF)\", \"Non-Bank Financial Institution (NBFI)\", \"Indonesia\", null, null, \"Toyota automotive financing and leasing; EV financing products under Toyota-Astra JV | Joint venture multifinance company between Toyota Motor Finance and Astra International providing Toyota vehicle financing, leasing and EV financing in Indonesia\"], [\"TARA-00288\", \"Electrum\", \"Strategic Corporate / Captive Finance\", \"Indonesia\", null, null, \"EV financing and battery swap network; captive finance for electric motorcycle fleet; Gojek driver programme | Gojek-TBS EV joint venture \\u2014 Indonesia's #1 electric motorcycle brand with 350+ battery swap stations. Offers in-house EV financing from Rp 45000/day\"], [\"TARA-01512\", \"Energy Development Corporation (EDC)\", \"Strategic Corporate / Captive Finance\", \"Philippines\", null, null, \" | Largest pure renewable energy company in the Philippines (geothermal, wind, hydro, solar; ~1,480 MW). Issued a PHP 15 billion ASEAN Green Bond shelf program in tranches on PDEx: PHP 5bn in 2021 and PHP 10bn (Series C/D/E) in 2024, funding renewable energy e\"]], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"home_market\", \"geo_idn\", \"geo_asean\", \"secs\", \"tmin\", \"tmax\", \"idn_eq\"], \"rows\": [[\"TARA-02271\", \"International Finance Corporation (IFC)\", \"Multilateral Development Bank (MDB)\", null, \"1\", \"0\", \"adj_agri,adj_green_buildings,mob_ebus,mob_ev_cars_fleets,power_energy_efficiency,power_utility_scale_re\", \"100000000\", \"215000000\", \"21\"], [\"TARA-01062\", \"Norfund\", \"Bilateral Development Finance Institution\", null, \"1\", \"0\", \"power,power_utility_scale_re\", \"4601125\", \"50000000\", \"3\"], [\"TARA-02594\", \"U.S. International Development Finance Corporation (DFC)\", \"Bilateral Development Finance Institution\", null, \"1\", \"0\", \"adj_agri,power\", \"11599992\", \"260000000\", \"2\"], [\"TARA-02087\", \"DEG\", \"Bilateral Development Finance Institution\", null, \"1\", \"0\", \"power,power_minigrid\", \"20516000\", \"50000000\", \"2\"], [\"TARA-02533\", \"Swedfund\", \"Bilateral Development Finance Institution\", null, \"1\", \"1\", null, \"20000000\", \"25000000\", \"1\"], [\"TARA-01056\", \"BII (British International Investment)\", \"Bilateral Development Finance Institution\", \"Vietnam\", \"1\", \"0\", \"adj_agri,adj_green_buildings,mob_battery_swap,mob_charging,mob_e2w,mob_e3w,mob_ebus,mob_ev_cars_fleets,power_btm_storage,power_ci_solar,power_energy_efficiency,power_shs_offgrid_paygo,power_utility_scale_re\", \"16500000\", \"98885609\", \"1\"], [\"TARA-00343\", \"Daiwa Asset Management\", \"Asset Manager / Fund\", \"Japan\", \"1\", \"0\", \"climate_assets\", null, null, \"0\"], [\"TARA-00378\", \"ORIX Corporation\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"1\", \"0\", \"adj_green_buildings,asset_finance,cap_consumer_durable_finance,cap_ice_moto_finance,cap_msme_equipment_finance,mob_charging,mob_ev_cars_fleets,power_btm_storage,power_ci_solar,power_energy_efficiency,power_rooftop_residential,power_utility_scale_re\", null, null, \"0\"], [\"TARA-00379\", \"Sumitomo Corporation\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"1\", \"1\", \"adj_green_buildings,power_ci_solar,power_energy_efficiency,power_minigrid,power_shs_offgrid_paygo,power_utility_scale_re\", null, null, \"0\"], [\"TARA-00385\", \"Japan Energy Fund Ventures\", \"Asset Manager / Fund\", \"Japan\", \"1\", \"0\", \"climate_assets,mob_charging,mobility,power,power_utility_scale_re\", null, null, \"0\"], [\"TARA-00391\", \"Japan Bank for International Cooperation (JBIC)\", \"Bilateral Development Finance Institution\", \"Japan\", \"1\", \"1\", \"climate_assets,power,power_energy_efficiency,power_utility_scale_re\", null, null, \"0\"], [\"TARA-00392\", \"Japan International Cooperation Agency (JICA)\", \"Bilateral Development Finance Institution\", \"Japan\", \"1\", \"0\", \"adj_agri,cap_msme_equipment_finance,mob_ev_cars_fleets,power,power_ci_solar,power_energy_efficiency,power_minigrid,power_rooftop_residential,power_shs_offgrid_paygo,power_utility_scale_re\", \"10000000\", null, \"0\"], [\"TARA-00396\", \"Mitsubishi Corporation\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"1\", \"0\", \"mob_battery_swap,mobility,power_ci_solar,power_utility_scale_re\", null, null, \"0\"], [\"TARA-00397\", \"Mitsui & Co.\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"1\", \"0\", \"cap_ice_moto_finance,cap_msme_equipment_finance,mob_ebus,mob_ev_cars_fleets,power,power_ci_solar,power_utility_scale_re\", null, null, \"0\"], [\"TARA-00398\", \"Marubeni Ventures\", \"Asset Manager / Fund\", \"Japan\", \"1\", \"0\", \"adj_agri,climate_assets,power\", null, null, \"0\"], [\"TARA-00399\", \"Itochu Corporation\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"1\", \"0\", \"adj_green_buildings,mob_charging,mob_ev_cars_fleets,power,power_btm_storage,power_ci_solar,power_utility_scale_re\", null, null, \"0\"], [\"TARA-00400\", \"Diamond Edge Ventures\", \"Asset Manager / Fund\", \"Japan\", \"1\", \"0\", \"climate_assets,mobility,power\", null, null, \"0\"], [\"TARA-00403\", \"Panasonic Holdings Corporation\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"1\", \"0\", \"climate_assets\", null, null, \"0\"], [\"TARA-00852\", \"ADB Ventures\", \"Asset Manager / Fund\", \"Philippines\", \"1\", \"1\", \"adj_agri,adj_clean_cooking,mob_battery_swap,mob_e2w,mob_e3w,mob_ev_cars_fleets,mobility,power,power_btm_storage,power_energy_efficiency\", null, \"4000000\", \"0\"], [\"TARA-00982\", \"East Ventures\", \"Asset Manager / Fund\", \"Thailand\", \"1\", \"1\", \"adj_agri,climate_assets,power_ci_solar\", \"100000\", \"10000000\", \"0\"], [\"TARA-01063\", \"Proparco\", \"Bilateral Development Finance Institution\", null, \"1\", \"0\", \"adj_clean_cooking,power_energy_efficiency,power_minigrid,power_shs_offgrid_paygo,power_utility_scale_re\", \"14353200\", \"42905381\", \"0\"], [\"TARA-01136\", \"InfraCo Asia\", \"Bilateral Development Finance Institution\", \"Pakistan\", \"1\", \"1\", \"adj_clean_cooking,mobility,power,power_btm_storage,power_minigrid,power_shs_offgrid_paygo,power_solar_irrigation_pue,power_utility_scale_re\", \"5000000\", \"25000000\", \"0\"], [\"TARA-01141\", \"Scatec\", \"Strategic Corporate / Captive Finance\", \"Pakistan\", \"1\", \"0\", \"power,power_utility_scale_re\", null, null, \"0\"], [\"TARA-01188\", \"FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)\", \"Bilateral Development Finance Institution\", \"Pakistan\", \"1\", \"0\", \"power,power_ci_solar,power_energy_efficiency,power_minigrid,power_shs_offgrid_paygo,power_utility_scale_re\", \"13523760\", \"37400000\", \"0\"], [\"TARA-01864\", \"3M\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"0\", \"mobility\", null, null, \"0\"], [\"TARA-01867\", \"Abu Dhabi Fund for Development\", \"Bilateral Development Finance Institution\", null, \"1\", \"0\", \"power\", \"10000000\", \"500000000\", \"0\"], [\"TARA-01872\", \"Actis\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, \"50000000\", \"200000000\", \"0\"], [\"TARA-01882\", \"Aegon Asset Management\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01904\", \"Alfa8\", \"Family Office\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01906\", \"AllianceBernstein\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01924\", \"Amundi\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01931\", \"APG Asset Management\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01936\", \"Ara Partners\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, \"50000000\", null, \"0\"], [\"TARA-01941\", \"Ardian\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01949\", \"Asian Development Bank\", \"Multilateral Development Bank (MDB)\", null, \"1\", \"0\", \"adj_agri,mob_battery_swap,mob_charging,mob_e2w,mob_ev_cars_fleets,mobility,power_ci_solar,power_energy_efficiency\", \"135000000\", \"135000000\", \"0\"], [\"TARA-01961\", \"Aviva\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, \"10000000\", \"500000000\", \"0\"], [\"TARA-01962\", \"AXA\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01963\", \"AXA Investment Managers\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01967\", \"Baillie Gifford\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01990\", \"Bezos Expeditions\", \"Family Office\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01993\", \"BIO\", \"Asset Manager / Fund\", null, \"1\", \"0\", \"power_minigrid,power_shs_offgrid_paygo,power_utility_scale_re\", \"5198515\", \"16200000\", \"0\"], [\"TARA-01995\", \"Blackrock\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-01997\", \"Blackstone\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02007\", \"Blue Pool Capital\", \"Family Office\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02008\", \"BlueOrchard\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02011\", \"BNP Paribas Asset Management\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02012\", \"BNY Mellon Investment Management\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02015\", \"BP\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02017\", \"Breakthrough Catalyst\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02024\", \"Brookfield Asset Management\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02025\", \"Builders Vision\", \"Family Office\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02034\", \"Capital Group\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02036\", \"Capricorn Investment Group\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02037\", \"CarbonFix\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, \"250000\", \"250000\", \"0\"], [\"TARA-02041\", \"Cascade Investment\", \"Family Office\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02043\", \"Celsius Industries\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, \"5000000\", \"0\"], [\"TARA-02069\", \"Compa\\u00f1\\u00eda Espa\\u00f1ola de Financiaci\\u00f3n del Desarrollo (COFIDES)\", \"Bilateral Development Finance Institution\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02071\", \"Cool Climate Collective\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02072\", \"Copenhagen Infrastructure Partners (CIP)\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, \"100000000\", \"1000000000\", \"0\"], [\"TARA-02083\", \"Dalio Family Office\", \"Family Office\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02084\", \"Decarbonization Partners\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02093\", \"Dimensional Fund Advisors\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02101\", \"DWS Alternative Infrastructure\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02112\", \"ECP\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02113\", \"EDF\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"0\", null, \"10000000\", \"500000000\", \"0\"], [\"TARA-02116\", \"Edmond de Rothschild Asset Management\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02117\", \"Edmond de Rothschild Group (Family Office)\", \"Family Office\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02118\", \"EDP Ventures\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"0\", null, \"1000000\", \"10000000\", \"0\"], [\"TARA-02122\", \"EIFO\", \"Bilateral Development Finance Institution\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02125\", \"Elemental Impact\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, \"350000\", \"10000000\", \"0\"], [\"TARA-02132\", \"Enel X\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"0\", \"mobility,power\", null, null, \"0\"], [\"TARA-02136\", \"Engie New Ventures (corporate VC, family-like governance)\", \"Strategic Corporate / Captive Finance\", null, \"1\", \"0\", null, null, null, \"0\"], [\"TARA-02141\", \"EQT Future\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, \"350000000\", null, \"0\"], [\"TARA-02142\", \"EQT Private Equity\", \"Asset Manager / Fund\", null, \"1\", \"0\", null, \"125000000\", \"1500000000\", \"0\"], [\"TARA-02143\", \"EQT Value-Add Infrastructure\", \"Asset Manager / Fund\", null, \"1\", \"0\", null"
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-1188de0acd313cdd",
+      "brief_name": "Asia Energy Transition Platform (AETP)",
+      "brief": "Deal brief: Asia Energy Transition Platform (AETP)\n\nAETP is a venture-building and investment fund, run by a Singapore-based manager with a co-GP, that invests in distributed renewable energy (DRE) developers and operators in Southeast Asia, with a stated aim of listing \"ASEAN's first DRE REIT\" or a listed platform. The assets are mainly C&I rooftop solar, plus solar with storage, microgrids and some cooling systems. The first operating investee is an EPC/developer in the Philippines with 1.6MW built and a 26MW pipeline. The named pipeline spans the Philippines, Malaysia and Bangladesh; Indonesia and wider Southeast Asia are named for later phases. The deck is dated September 2025.\n\nWhat is being raised (fund level, equity, in USD):\n- Phase 1, 2024-2026, catalytic seed: USD 4M in total, comprising USD 2M from a sponsor-affiliated cornerstone investor and USD 2M from other cornerstone investors.\n- Phase 2, 2026-2028, Series A and project-level investments: USD 4M of cornerstone capital plus USD 30M of \"infrastructure LP capital\".\n- Phase 3, from 2028: exit via listing at a market capitalisation of USD 100M+ (target NAV USD 70M plus exit proceeds); this is not a raise.\nFund term, tenor and instrument terms: not stated. The fund assumes investee projects are financed 50:50 debt to equity at USD 0.5M per MW.\n\nInvestee-level asks listed in the deck (six pipeline companies, equity plus debt): for example USD 550k equity plus USD 5M debt, and USD 7M equity plus USD 3M debt. Summed by the analyst, these total about USD 11.6M equity and USD 19.3M debt.\n\nStage: early, with one portfolio company and further investments in term-sheet or diligence stages. Currency: USD throughout.\n",
+      "slot": "Fund investment (LP commitment), $30M, US dollar",
+      "provider": "DEG",
+      "rationale": "Observed fund-LP clause, Philippines/Indonesia/Vietnam geography, power and mini-grid sector clauses; 3 recorded Southeast Asian fund commitments.",
+      "evidence": {
+        "deal_context_given_to_writer": "Commercial and industrial solar, Behind-the-meter storage, Mini-grids in ASEAN; slot: Fund investment (LP commitment), $30M, US dollar",
+        "source_evidence": "{\"columns\": [\"term_id\", \"kind\", \"label\", \"parent_id\"], \"rows\": [[\"geo:asia\", \"geography\", \"Asia\", \"geo:emerging_markets\"], [\"geo:asean_plus_3\", \"geography\", \"ASEAN+3\", \"geo:asia\"], [\"geo:asean\", \"geography\", \"ASEAN\", \"geo:asean_plus_3\"], [\"geo:south_asia\", \"geography\", \"South Asia\", \"geo:asia\"], [\"geo:philippines\", \"geography\", \"Philippines\", \"geo:asean\"], [\"geo:bangladesh\", \"geography\", \"Bangladesh\", \"geo:south_asia\"], [\"geo:kenya\", \"geography\", \"Kenya\", \"geo:east_africa\"], [\"instr:debt\", \"instrument\", \"Debt\", null], [\"instr:subordinated_debt\", \"instrument\", \"Subordinated / mezzanine debt\", \"instr:debt\"], [\"instr:equity\", \"instrument\", \"Equity (direct)\", null], [\"instr:fund_equity\", \"instrument\", \"Fund investment (LP commitment)\", null], [\"instr:guarantee\", \"instrument\", \"Guarantee / credit enhancement\", null], [\"instr:grant_ta\", \"instrument\", \"Grant / technical assistance\", null], [\"instr:insurance\", \"instrument\", \"Insurance / reinsurance\", null], [\"sector:power_ci_solar\", \"sector\", \"Commercial and industrial solar\", \"sector:power\"], [\"sector:power_shs_offgrid_paygo\", \"sector\", \"Solar home systems / pay-as-you-go\", \"sector:power\"], [\"sector:power_minigrid\", \"sector\", \"Mini-grids\", \"sector:power\"], [\"sector:power_btm_storage\", \"sector\", \"Behind-the-meter storage\", \"sector:power\"], [\"sector:power_solar_irrigation_pue\", \"sector\", \"Solar irrigation / productive use\", \"sector:power\"], [\"sector:mob_ebus\", \"sector\", \"Electric buses\", \"sector:mobility\"], [\"sector:mob_charging\", \"sector\", \"EV charging\", \"sector:mobility\"], [\"instr:senior_debt\", \"instrument\", \"Senior debt\", \"instr:debt\"]], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"home_market\", \"obs\", \"g\", \"s\", \"min_check_raw\", \"max_check_raw\", \"n\"], \"rows\": [[\"TARA-01188\", \"FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)\", \"Bilateral Development Finance Institution\", \"Pakistan\", \"True\", \"geo:asia,geo:emerging_markets,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power,sector:power_ci_solar,sector:power_minigrid\", null, \"$39,000,000 (Sukkur tranche)\", \"128\"], [\"TARA-02594\", \"U.S. International Development Finance Corporation (DFC)\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power\", null, null, \"65\"], [\"TARA-01056\", \"BII (British International Investment)\", \"Bilateral Development Finance Institution\", \"Vietnam\", \"True\", \"geo:asia,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power_btm_storage,sector:power_ci_solar\", null, null, \"54\"], [\"TARA-01062\", \"Norfund\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:asia,geo:cambodia,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power\", \"1000000\", \"50000000\", \"46\"], [\"TARA-01063\", \"Proparco\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:asia,geo:emerging_markets,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power_minigrid\", null, null, \"40\"], [\"TARA-02087\", \"DEG\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:emerging_markets,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power,sector:power_minigrid\", null, null, \"35\"], [\"TARA-01993\", \"BIO\", \"Asset Manager / Fund\", null, \"True\", \"geo:emerging_markets,geo:indonesia,geo:philippines,geo:vietnam\", \"sector:power_minigrid\", null, null, \"22\"], [\"TARA-01189\", \"Green Climate Fund (GCF)\", \"Multilateral Development Bank (MDB)\", \"Pakistan\", \"True\", \"geo:asean,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power_ci_solar\", null, \"$10,000,000 (GCF tranche); $54,000,000 (total project)\", \"12\"], [\"TARA-01949\", \"Asian Development Bank\", \"Multilateral Development Bank (MDB)\", null, \"True\", \"geo:asia,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power_ci_solar\", null, null, \"10\"], [\"TARA-00392\", \"Japan International Cooperation Agency (JICA)\", \"Bilateral Development Finance Institution\", \"Japan\", \"True\", \"geo:asia,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power,sector:power_ci_solar,sector:power_minigrid\", null, null, \"7\"], [\"TARA-02493\", \"SIFEM (Swiss Investment Fund for Emerging Markets)\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:emerging_markets,geo:global,geo:indonesia,geo:philippines,geo:vietnam\", \"sector:power\", null, null, \"6\"], [\"TARA-00397\", \"Mitsui & Co.\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"True\", \"geo:asia,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power,sector:power_ci_solar\", null, null, \"2\"], [\"TARA-06217\", \"Toyota Tsusho Corporation\", \"Strategic Corporate / Captive Finance\", \"Japan\", \"True\", \"geo:asia,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power_ci_solar\", null, null, \"1\"], [\"TARA-00344\", \"MUFG Bank\", \"Commercial Bank (Private Domestic)\", \"Japan\", \"True\", \"geo:asia,geo:emerging_markets,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power\", null, null, \"1\"], [\"TARA-00341\", \"Norinchukin Bank\", \"Commercial Bank (Private Domestic)\", \"Japan\", \"True\", \"geo:global\", \"sector:power_ci_solar\", null, null, \"1\"], [\"TARA-00334\", \"Sumitomo Life Insurance\", \"Insurance Company\", \"Japan\", \"True\", \"geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power\", null, null, \"0\"], [\"TARA-00977\", \"PTT ExpresSo / PTT Ventures\", \"Asset Manager / Fund\", \"Thailand\", \"True\", \"geo:emerging_markets,geo:global,geo:thailand\", \"sector:power\", null, null, \"0\"], [\"TARA-01670\", \"SCG (Siam Cement Group)\", \"Strategic Corporate / Captive Finance\", \"Thailand\", \"True\", \"geo:thailand\", \"sector:power_ci_solar\", null, \"Thailand; ASEAN\", \"0\"], [\"TARA-02387\", \"OeEB\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:asia,geo:emerging_markets,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", \"sector:power\", null, null, \"0\"], [\"TARA-02271\", \"International Finance Corporation (IFC)\", \"Multilateral Development Bank (MDB)\", null, \"True\", \"geo:emerging_markets,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", null, null, null, \"595\"], [\"TARA-02533\", \"Swedfund\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:asean,geo:asia,geo:emerging_markets,geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", null, null, null, \"18\"], [\"TARA-00394\", \"Development Bank of Japan (DBJ)\", \"State-Owned / Policy Bank\", \"Japan\", \"True\", \"geo:global,geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", null, null, null, \"2\"], [\"TARA-03354\", \"Suzuki Global Ventures\", \"Asset Manager / Fund\", \"Japan\", \"True\", \"geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", null, null, null, \"1\"], [\"TARA-02943\", \"Hybrid Energy Generation For Remote Islands In The Philippines\", \"Strategic Corporate / Captive Finance\", \"Philippines\", \"True\", \"geo:philippines\", null, null, null, \"0\"], [\"TARA-03107\", \"Japan Investment Corporation (JIC)\", \"Sovereign Wealth Fund\", \"Japan\", \"True\", \"geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", null, null, null, \"0\"], [\"TARA-06532\", \"Sarona Asset Management Inc.\", \"Asset Manager / Fund\", \"Bangladesh\", \"True\", \"geo:emerging_markets,geo:indonesia,geo:philippines,geo:vietnam\", null, null, null, \"0\"], [\"TARA-02495\", \"SIMEST\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:indonesia,geo:philippines,geo:thailand,geo:vietnam\", null, null, null, \"0\"], [\"TARA-01915\", \"Alterra\", \"Asset Manager / Fund\", null, \"True\", \"geo:asia,geo:global\", null, null, null, \"0\"], [\"TARA-02803\", \"CDP (Cassa Depositi e Prestiti) \\u2013 Green programs\", \"Bilateral Development Finance Institution\", null, \"True\", \"geo:emerging_markets,geo:indonesia,geo:thailand,geo:vietnam\", null, null, null, \"0\"]], \"truncated\": false}\n{\"columns\": [\"investor_id\", \"name\", \"category\", \"n\", \"n_sea\", \"cps\"], \"rows\": [[\"TARA-02271\", \"International Finance Corporation (IFC)\", \"Multilateral Development Bank (MDB)\", \"38\", \"31\", \"ABRAAJ PAKISTAN FUND I LP; AC Ventures V L.P.; ACV CAPITAL; ALPHA JWC VENTURES III LP; ANCHORLESS PARTNERS LLC; ARCHIPELAGO ASIA FOCUS FUND II, LP; ASCEND VIETNAM VENTURES; Acumen Climate Action Pakistan Cooperati; DRAGON CAPITAL GROUP LIMITED; EXCELSIOR CAPITAL VIETNAM PARTNERS II, L; FALCON HOUSE PARTNERS FUND II, LP; FALCON HOUSE PARTNERS INDONESIA FUND I, ; FRONTIER BANGLADESH II LP; FRONTIER \"], [\"TARA-01188\", \"FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)\", \"Bilateral Development Finance Institution\", \"11\", \"11\", \"ACTIAM-FMO SME Finance Fund I (now Carda; CAPSQUARE ASIA PARTNERS FUND II; Excelsior Capital Vietnam Partners II, L; Excelsior Capital Vietnam Partners, LP; FALCON HOUSE PARTNERS FUND II, LP; Lima Impact Fund Pte. Ltd.; MEKONG ENTERPRISE FUND III-B LIMITE; NAVEGAR I PARALLEL L.P.; NAVEGAR II L.P.; Navegar III L.P.; THE MELOY FUND - I , GP LLC\"], [\"TARA-01062\", \"Norfund\", \"Bilateral Development Finance Institution\", \"9\", \"9\", \"Aureos South-East Asia Fund; Excelsior Vietnam; Excelsior Vietnam II; Frontier Fund; Frontier Fund II; SEAF Blue Waters Growth Fund; Siam Investment Fund II; Vietnam Equity Fund; Vietnam Investments Fund IV\"], [\"TARA-01056\", \"BII (British International Investment)\", \"Bilateral Development Finance Institution\", \"6\", \"4\", \"Abraaj Pakistan Fund I LP; Bangladesh Managed Account C.V.; Frontier Bangladesh II LP; Navis Asia Credit Fund; Techxila Fund I; Upgrade Energy Philippines (UGEP)\"], [\"TARA-01063\", \"Proparco\", \"Bilateral Development Finance Institution\", \"4\", \"4\", \"CAPSQUARE ASIA PARTNERS FUND II, L.P.; FALCON HOUSE PARTNERS FUND II, L.P; Lombard Asia V L.P.; Navegar II LP\"], [\"TARA-02087\", \"DEG\", \"Bilateral Development Finance Institution\", \"3\", \"3\", \"LC Healthcare SEA Fund I, L.P.; Osmanthus II Cayman Investment, L.P.; VI (Vietnam Investments) Fund IV L.P.\"], [\"TARA-02493\", \"SIFEM (Swiss Investment Fund for Emerging Markets)\", \"Bilateral Development Finance Institution\", \"3\", \"3\", \"Excelsior Capital Vietnam Partners II; Navegar II; Navegar III\"], [\"TARA-02594\", \"U.S. International Development Finance Corporation (DFC)\", \"Bilateral Development Finance Institution\", \"2\", \"2\", \"Inclusive Capital Fund Pte. Ltd.; Meloy Fund (Rare)\"], [\"TARA-01949\", \"Asian Development Bank\", \"Multilateral Development Bank (MDB)\", \"1\", \"1\", \"Leading Asia's Private Infrastructure Fu\"], [\"TARA-01189\", \"Green Climate Fund (GCF)\", \"Multilateral Development Bank (MDB)\", \"1\", \"1\", \"Mekong Capital Ltd. (Vietnam)\"], [\"TARA-00392\", \"Japan International Cooperation Agency (JICA)\", \"Bilateral Development Finance Institution\", \"2\", \"1\", \"Leading Asia's Private Infrastructure Fu\"], [\"TARA-01993\", \"BIO\", \"Asset Manager / Fund\", \"1\", \"1\", \"Amartha - Inclusive Capital Fund SPV\"], [\"TARA-02533\", \"Swedfund\", \"Bilateral Development Finance Institution\", \"1\", \"1\", \"Excelsior Fund II\"]], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"home_market\", \"t\", \"min_check_raw\", \"max_check_raw\"], \"rows\": [], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"home_market\", \"t\", \"max_check_raw\"], \"rows\": [[\"TARA-06550\", \"The David and Lucile Packard Foundation\", \"Foundation / Philanthropy\", \"Bangladesh\", \"AVPN member (foundation-trust); active in: Bangladesh. Financing: grant. | [from TARA-02409] Philanthropy funding climate and oceans | [from TARA-06348] Major US foundation with grants and investments\", null], [\"TARA-01688\", \"Eastern Water Resources Development and Management PCL (East Water)\", \"Strategic Corporate / Captive Finance\", \"Thailand\", \"IFC subscribed to East Water's 620M THB (~$19.1M) blue bond (Aug 2025); East Water's first blue bond; IFC's first blue financing in infrastructure sector in Asia Pacific; 553km water transmission netw\", \"Thailand\"], [\"TARA-02833\", \"SEACEF (Southeast Asia Clean Energy Facility) / Clime Capital\", \"Asset Manager / Fund\", null, \"Singapore-based blended-finance facility managed by Clime Capital Management. SEACEF II reached final close at USD 175M in 2024, deploying early-stage high-risk capital to renewable energy platforms, \", null], [\"TARA-02834\", \"Coefficient Giving (formerly Open Philanthropy)\", \"Foundation / Philanthropy\", null, \"US-based philanthropic funder (rebranded from Open Philanthropy in 2025). Confirmed Tara Climate Foundation funder via the USD 150M Regranting Challenge (2023 awardee); Tara's regranting mandate cover\", null], [\"TARA-02835\", \"AKO Foundation\", \"Foundation / Philanthropy\", null, \"UK-based philanthropic foundation with a climate portfolio previously focused on China and India; extended to Tara Climate Foundation to cover the rest of Asia (South, Southeast, and East Asia excludi\", null], [\"TARA-03104\", \"Danantara (BPI Daya Anagata Nusantara)\", \"Sovereign Wealth Fund\", \"Indonesia\", \"Indonesia's SOE superholding / sovereign fund (est. 2025) consolidating state-owned enterprise assets (~$900B) with an investment mandate that includes energy transition projects.\", null], [\"TARA-03105\", \"Maharlika Investment Corporation (MIC)\", \"Sovereign Wealth Fund\", \"Philippines\", \"The Philippines' sovereign wealth fund (Maharlika Investment Fund, est. 2023); mandate includes infrastructure and energy \\u2014 announced investments in grid (NGCP) and renewables.\", null]], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"home_market\", \"g\", \"t\", \"instr\"], \"rows\": [[\"TARA-00846\", \"AC Ventures (Ayala Corporation)\", \"Asset Manager / Fund\", \"Philippines\", \"False\", null, \"instr:debt:imputed,instr:equity:imputed\"], [\"TARA-00861\", \"ACEN Corporation\", \"Strategic Corporate / Captive Finance\", \"Philippines\", \"False\", \"Ayala Group's renewable energy platform; issued maiden peso-denominated ASEAN Green Bonds of PHP 10 billion (8.6x oversubscribed) in September 2022 on\", \"instr:senior_debt:observed\"], [\"TARA-00870\", \"ACMobility (Ayala)\", \"Strategic Corporate / Captive Finance\", \"Philippines\", \"False\", null, \"instr:equity:imputed\"], [\"TARA-00927\", \"AIA (Thailand)\", \"Insurance Company\", \"Thailand\", \"False\", null, \"instr:senior_debt:imputed\"], [\"TARA-01899\", \"AIA Group\", \"Insurance Company\", null, \"True\", \"Pan-Asian life insurer\", \"instr:debt:observed,instr:equity:observed\"], [\"TARA-00813\", \"AIA Philippines (Philam Life)\", \"Insurance Company\", \"Philippines\", \"False\", null, \"instr:senior_debt:imputed\"], [\"TARA-01821\", \"AIA Vietnam (AIA Life Insurance Vietnam)\", \"Insurance Company\", \"Vietnam\", \"False\", \"Vietnam subsidiary of AIA Group; institutional investor in all five GuarantCo-guaranteed green bonds in Vietnam as of Nov 2024; anchor institutional i\", \"instr:senior_debt:observed\"], [\"TARA-00499\", \"AIIB (Asian Infrastructure Investment Bank)\", \"Multilateral Development Bank (MDB)\", \"Vietnam\", \"False\", \"China-initiated multilateral development bank focused on infrastructure development | Total Annual Commitments: ~$6-8 billion | Cli Fi Commitments: ~$\", \"instr:debt:observed,instr:senior_debt:observed\"], [\"TARA-01874\", \"Acumen\", \"Asset Manager / Fund\", null, \"True\", null, \"instr:debt:imputed,instr:equity:imputed\"], [\"TARA-01208\", \"Acumen Climate Action Pakistan Cooperatief U.A.\", \"Asset Manager / Fund\", \"Pakistan\", \"False\", null, \"instr:grant_ta:observed\"], [\"TARA-06432\", \"Acumen Fund Inc.\", \"Asset Manager / Fund\", \"Pakistan\", \"False\", \"AVPN member (impact-fund); active in: Pakistan. Financing: convertible-debt, equity.\", \"instr:debt:imputed,instr:equity:imputed\"], [\"TARA-01908\", \"Allianz\", \"Insurance Company\", null, \"True\", \"Global insurer with large climate/infra investment arm | [from TARA-06413] Allianz SE is classified as Insurance Company and is headquartered in Germa\", \"instr:debt:observed,instr:equity:observed\"], [\"TARA-00507\", \"Allianz / Prudential Indonesia\", \"Insurance Company\", \"Indonesia\", \"False\", null, \"instr:senior_debt:imputed\"], [\"TARA-00932\", \"Allianz Ayudhya Assurance PCL\", \"Insurance Company\", \"Thailand\", \"False\", null, \"instr:senior_debt:imputed\"], [\"TARA-00943\", \"Allianz Ayudhya General Insurance PCL\", \"Insurance Company\", \"Thailand\", \"False\", null, \"instr:guarantee:observed,instr:insurance:observed\"], [\"TARA-02847\", \"Allianz General Insurance (vietnam) CO LTD\", \"Insurance Company\", \"Vietnam\", \"False\", \"DFI client: 1 transaction(s) with IFC (2002\\u20132002); sectors: Financial Services.\", \"instr:senior_debt:imputed\"], [\"TARA-06386\", \"Allianz Global Investors (AGI)\", \"Asset Manager / Fund\", null, \"True\", \"AllianzGI is the German insurer's global asset-management arm.\", \"instr:debt:imputed,instr:equity:imputed\"], [\"TARA-00818\", \"Allianz PNB Life\", \"Insurance Company\", \"Philippines\", \"False\", null, \"instr:senior_debt:imputed\"], [\"TARA-00340\", \"Amova Asset Management (Sumitomo Mitsui Trust)\", \"Asset Manager / Fund\", \"Japan\", \"False\", \"Commitment to Responsible Investing Policy; Sustainability Report 2025; Global Climate Change Report 2025; Japan Stewardship Code signatory\", \"instr:debt:observed,instr:equity:observed\"], [\"TARA-00854\", \"Ayala Corporation (ACMobility, ACEN)\", \"Strategic Corporate / Captive Finance\", \"Philippines\", \"False\", null, \"instr:equity:observed\"], [\"TARA-01618\", \"Ayala Foundation, Inc.\", \"Foundation / Philanthropy\", \"Philippines\", \"False\", \"Light at Home Palawan project: solar home systems for approx. 1,200 households (~5,000 people) and 20 community service centers (schools, health cente\", \"instr:grant_ta:observed\"], [\"TARA-01514\", \"Ayala Land Inc.\", \"Strategic Corporate / Captive Finance\", \"Philippines\", \"False\", \"Leading Philippine real estate developer; issued multiple tranches of ASEAN Sustainability-Linked Bonds on PDEx (P8bn in Jan 2025, P15bn Series C/D in\", \"instr:senior_debt:observed\"], [\"TARA-03183\", \"AyalaLand Logistics Holdings\", \"Asset Manager / Fund\", \"Philippines\", \"False\", \"AyalaLand Logistics Holdings Corp., also known as ALLHC, is a developer and operator in the industrial parks and real estate logistics sectors. The co\", \"instr:debt:imputed,instr:equity:imputed\"], [\"TARA-01056\", \"BII (British International Investment)\", \"Bilateral Development Finance Institution\", \"Vietnam\", \"False\", \"UK DFI (British International Investment); active across multiple TARA markets. | [from TARA-02021] UK's development finance institution focused on po\", \"instr:debt:observed,instr:equity:observed,instr:fund_equity:observed,instr:grant_ta:observed,instr:guarantee:observed,instr:senior_debt:observed,instr:subordinated_debt:observed\"], [\"TARA-00816\", \"BPI AIA Life Assurance\", \"Insurance Company\", \"Philippines\", \"False\", null, \"instr:senior_debt:imputed\"], [\"TARA-00251\", \"Bank UOB Indonesia\", \"Commercial Bank (Private Domestic)\", \"Indonesia\", \"False\", \"PT Bank UOB Indonesia; subsidiary of United Overseas Bank Singapore; corporate and retail banking\", \"instr:senior_debt:imputed\"], [\"TARA-02000\", \"Bloomberg Philanthropies\", \"Foundation / Philanthropy\", null, \"True\", \"Philanthropy of Michael R. Bloomberg\", \"instr:grant_ta:observed\"], [\"TARA-02025\", \"Builders Vision\", \"Family Office\", null, \"True\", \"Family office focused on sustainable systems change\", \"instr:equity:observed,instr:grant_ta:observed\"], [\"TARA-02629\", \"CDPQ (Canada)\", \"Pension Fund\", null, \"True\", \"Qu\\u00e9bec public pension with climate strategy\", \"instr:debt:observed,instr:equity:observed\"], [\"G224-00030\", \"COVID-19 Energy Access Relief Fund (EARF)\", \"Asset Manager / Fund\", null, \"True\", \"Short-term relief loans to an estimated 90 off-grid energy access companies in sub-Saharan Africa and Asia.\", \"instr:debt:imputed,instr:equity:imputed\"], [\"TARA-06380\", \"Calvert Impact Capital\", \"Asset Manager / Fund\", null, \"True\", \"Calvert Impact is a US impact investment intermediary with global portfolios.\", \"instr:debt:imputed,instr:equity:imputed\"], [\"TARA-02062\", \"Climate Fund Managers\", \"Asset Manager / Fund\", null, \"True\", null, \"instr:debt:imputed,instr:equity:imputed\"], [\"TARA-02063\", \"Climate Investment Funds\", \"Apex / Wholesale Fund\", null, \"True\", \"One of largest climate finance mechanisms accelerating clean technology deployment | Total Annua"
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-e6f4819c9772fc53",
+      "brief_name": "Gridless",
+      "brief": "Deal brief: Gridless (Kenya-based; operations in Africa)\n\nGridless places containerised bitcoin-mining units on rural renewable power plants (mainly micro-hydro, with geothermal and biomass also mentioned) whose output is otherwise stranded or under-used. Revenue is shared 70% to Gridless and 30% to the energy partner. The deck reports 3MW across six sites in Kenya, Malawi and Zambia, cumulative capacity of 8MW by 2025 after adding sites in Guinea and the DR Congo, and a plan of 16MW in 2026 and 26MW by 2028. Stated 2025 mining revenue is $1.2M, with a net loss of $0.5M.\n\nNext stage: Gridless intends to build and own the power generation itself, using a separate vehicle (Outpost Power) \"to access traditional project financing\". A separate pilot brief describes a 75kW solar plus 373kWh storage microgrid in Korr, Kenya, anchored by a 10kW AI-inference server and about 30kW of bitcoin mining, with total capex of about $369,000 and year-one EBITDA of about $6,000. How the pilot is to be funded is not stated.\n\nWhat is being raised:\n- Convertible note (equity-linked, instrument at corporate level): $5M, in USD. Use of funds: $0.5M general operations, $1.25M new mining operations, $3.25M owned energy development. Tenor, interest rate, discount and conversion terms: not stated.\n- Project-level financing for owned energy (via the separate vehicle): amount, instrument and tenor not stated.\n- Korr pilot ($369,000 capex): instrument, tenor and facility currency not stated.\n\nStage: operating sites in several countries, loss-making, raising corporate growth capital before moving into asset ownership. USD equivalent: amounts are given in USD.\n",
+      "slot": "Debt, $5M, US dollar",
+      "provider": "BIO",
+      "rationale": "BIO is eligible: desk research supports mini-grids, US dollars and Sub-Saharan Africa (via an investment in a solar debt fund), and the observed ticket range of $2.8M to $16.2M covers $5M. Debt support is thin, a single undated recorded deal. The analyst should confirm direct debt lending and check the Harmonized EDFI Exclusion List.",
+      "evidence": {
+        "deal_context_given_to_writer": "Mini-grids, Distributed and utility power in Africa; slot: Debt, $5M, US dollar",
+        "source_evidence": {
+          "verdict": "eligible",
+          "fields": {
+            "geography": {
+              "status": "supported",
+              "evidence": {
+                "field": "geography",
+                "polarity": "allows",
+                "value": "Africa",
+                "source": "desk research",
+                "confidence": "medium",
+                "as_of": "2023-01-01",
+                "validated_by_a_human": false,
+                "quote": "BIO has invested EUR 10 M in the Afrigreen Debt Impact Fund, a private equity fund focused on solar renewable energy in Sub Saharan Africa."
+              }
+            },
+            "sector": {
+              "status": "supported",
+              "evidence": {
+                "field": "sector",
+                "polarity": "allows",
+                "value": "Mini-grids",
+                "source": "desk research",
+                "confidence": "medium",
+                "as_of": null,
+                "validated_by_a_human": false,
+                "quote": "Mini-grids"
+              }
+            },
+            "instrument": {
+              "status": "supported",
+              "evidence": {
+                "field": "instrument",
+                "polarity": "allows",
+                "value": "Debt",
+                "source": "past deals",
+                "confidence": "high",
+                "as_of": null,
+                "validated_by_a_human": false,
+                "quote": "1 recorded deal(s) using this instrument, undated"
+              }
+            },
+            "currency": {
+              "status": "supported",
+              "evidence": {
+                "field": "currency",
+                "polarity": "allows",
+                "value": "US dollar",
+                "source": "desk research",
+                "confidence": "medium",
+                "as_of": null,
+                "validated_by_a_human": false,
+                "quote": "US Dollars"
+              }
+            },
+            "ticket size": {
+              "status": "supported",
+              "evidence": {
+                "field": "ticket size",
+                "polarity": "allows",
+                "value": "$2.8M to $16.2M",
+                "source": "past deals",
+                "confidence": "high",
+                "as_of": "2026-12-03",
+                "validated_by_a_human": false,
+                "quote": "10th-90th percentile of 11 deal amounts, 2014-2026; observed range, not a stated limit"
+              }
+            },
+            "tenor": {
+              "status": "deal_unresolved",
+              "evidence": null
+            }
+          },
+          "assumptions": [
+            {
+              "field": "exclusion",
+              "kind": "free_text",
+              "text": "Check by hand (excludes): Does not make investments that breach the Harmonized EDFI Exclusion List"
+            }
+          ],
+          "pivotal": [],
+          "restrictions": []
+        }
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-316c2c7513b57a96",
+      "brief_name": "Oyika",
+      "brief": "Deal brief: Oyika Pte. Ltd. (Singapore; operations in Indonesia)\n\nOyika runs a capital-light Battery-as-a-Service platform for electric two-wheelers used by high-utilisation delivery riders in Indonesia. It does not manufacture bikes or batteries. Riders buy a bike through a licensed local financing partner (about US$60 per month over roughly 36 months) and pay a battery-swap subscription (about US$38 per month). The financing partner originates and holds the rider loans and bears rider credit risk; Oyika owns the swap stations and batteries. The company reports about US$25M invested to date (about US$22M of it equity in 2019-2024), existing swap infrastructure that could serve about 5,000 riders against about 1,000 on the road, and a target of FY2027 group break-even.\n\nWhat is being raised (a staged green, asset-backed debt facility, in US dollars):\n- Pilot tranche: US$600K, about 36-month amortisation, to fund roughly 500 e-bikes through risk-bearing financing partners; gated on 6-12 months of pilot performance.\n- Scale tranche: US$5M, 36-month amortisation, drawn down against pilot performance, expandable to US$10M.\n- Security: first charge over serial-trackable e-bikes, batteries and swap stations; repayment from rider cash flows. Debt seniority and interest rate are not stated. The stated portfolio yield of about 12% a year is the asset yield, not a facility price.\n- A concurrent pre-IPO equity raise is mentioned (amount not stated), along with a possible Catalist listing.\n\nStage: operating, unit economics described as positive; USD amounts as stated (no separate USD equivalent needed). Facility currency: USD (implied by the US$ amounts; not separately stated).\n",
+      "slot": "Equity (direct)",
+      "provider": "U.S. International Development Finance Corporation (DFC)",
+      "rationale": "DFC is eligible on geography (15 recorded deals in Indonesia) and instrument, though its direct equity record is thin (3 deals, 2022-2023). There is no evidence on the deal's sector; recorded sectors are climate-smart agriculture and power. The analyst should confirm whether it does two-wheeler battery swapping and how much direct equity it writes.",
+      "evidence": {
+        "deal_context_given_to_writer": "Battery swapping, Electric two-wheelers in Indonesia; slot: Equity (direct)",
+        "source_evidence": {
+          "verdict": "eligible",
+          "fields": {
+            "geography": {
+              "status": "supported",
+              "evidence": {
+                "field": "geography",
+                "polarity": "allows",
+                "value": "Indonesia",
+                "source": "past deals",
+                "confidence": "high",
+                "as_of": "2024-01-01",
+                "validated_by_a_human": false,
+                "quote": "15 recorded deal(s) in Indonesia, 2007-2024"
+              }
+            },
+            "sector": {
+              "status": "missing",
+              "evidence": null
+            },
+            "instrument": {
+              "status": "supported",
+              "evidence": {
+                "field": "instrument",
+                "polarity": "allows",
+                "value": "Equity (direct)",
+                "source": "past deals",
+                "confidence": "high",
+                "as_of": "2023-01-01",
+                "validated_by_a_human": false,
+                "quote": "3 recorded deal(s) using this instrument, 2022-2023"
+              }
+            },
+            "currency": {
+              "status": "deal_unresolved",
+              "evidence": null
+            },
+            "ticket size": {
+              "status": "deal_unresolved",
+              "evidence": null
+            },
+            "tenor": {
+              "status": "deal_unresolved",
+              "evidence": null
+            }
+          },
+          "assumptions": [
+            {
+              "field": "sector",
+              "kind": "missing",
+              "text": "No evidence on whether this provider does the deal's sector. Recorded: Climate-smart agriculture, Distributed and utility power."
+            }
+          ],
+          "pivotal": [],
+          "restrictions": []
+        }
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-7d8ac1d6880ea894",
+      "brief_name": "Gridless",
+      "brief": "Deal brief: Gridless (Kenya-based; operations in Africa)\n\nGridless places containerised bitcoin-mining units on rural renewable power plants (mainly micro-hydro, with geothermal and biomass also mentioned) whose output is otherwise stranded or under-used. Revenue is shared 70% to Gridless and 30% to the energy partner. The deck reports 3MW across six sites in Kenya, Malawi and Zambia, cumulative capacity of 8MW by 2025 after adding sites in Guinea and the DR Congo, and a plan of 16MW in 2026 and 26MW by 2028. Stated 2025 mining revenue is $1.2M, with a net loss of $0.5M.\n\nNext stage: Gridless intends to build and own the power generation itself, using a separate vehicle (Outpost Power) \"to access traditional project financing\". A separate pilot brief describes a 75kW solar plus 373kWh storage microgrid in Korr, Kenya, anchored by a 10kW AI-inference server and about 30kW of bitcoin mining, with total capex of about $369,000 and year-one EBITDA of about $6,000. How the pilot is to be funded is not stated.\n\nWhat is being raised:\n- Convertible note (equity-linked, instrument at corporate level): $5M, in USD. Use of funds: $0.5M general operations, $1.25M new mining operations, $3.25M owned energy development. Tenor, interest rate, discount and conversion terms: not stated.\n- Project-level financing for owned energy (via the separate vehicle): amount, instrument and tenor not stated.\n- Korr pilot ($369,000 capex): instrument, tenor and facility currency not stated.\n\nStage: operating sites in several countries, loss-making, raising corporate growth capital before moving into asset ownership. USD equivalent: amounts are given in USD.\n",
+      "slot": "Debt, $5M, US dollar",
+      "provider": "FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)",
+      "rationale": "Observed debt clauses with Africa geography and mini-grid/off-grid sectors; web: FMO financed Hydrobox small hydro mini-grids in Kenya.",
+      "evidence": {
+        "deal_context_given_to_writer": "Mini-grids, Distributed and utility power in Africa; slot: Debt, $5M, US dollar",
+        "source_evidence": "{\"columns\": [\"term_id\", \"kind\", \"label\", \"parent_id\"], \"rows\": [[\"geo:africa\", \"geography\", \"Africa\", \"geo:emerging_markets\"], [\"geo:east_africa\", \"geography\", \"East Africa\", \"geo:africa\"], [\"geo:kenya\", \"geography\", \"Kenya\", \"geo:east_africa\"], [\"sector:mob_battery_swap\", \"sector\", \"Battery swapping\", \"sector:mobility\"], [\"sector:mob_charging\", \"sector\", \"EV charging\", \"sector:mobility\"], [\"sector:mob_e2w\", \"sector\", \"Electric two-wheelers\", \"sector:mobility\"], [\"sector:mob_e3w\", \"sector\", \"Electric three-wheelers\", \"sector:mobility\"], [\"sector:mob_ebus\", \"sector\", \"Electric buses\", \"sector:mobility\"], [\"sector:mob_ev_cars_fleets\", \"sector\", \"Electric cars and fleets\", \"sector:mobility\"], [\"sector:mobility\", \"sector\", \"Electric mobility\", \"sector:climate_assets\"], [\"sector:power\", \"sector\", \"Distributed and utility power\", \"sector:climate_assets\"], [\"sector:power_btm_storage\", \"sector\", \"Behind-the-meter storage\", \"sector:power\"], [\"sector:power_ci_solar\", \"sector\", \"Commercial and industrial solar\", \"sector:power\"], [\"sector:power_energy_efficiency\", \"sector\", \"Energy efficiency\", \"sector:power\"], [\"sector:power_minigrid\", \"sector\", \"Mini-grids\", \"sector:power\"], [\"sector:power_rooftop_residential\", \"sector\", \"Residential rooftop solar\", \"sector:power\"], [\"sector:power_shs_offgrid_paygo\", \"sector\", \"Solar home systems / pay-as-you-go\", \"sector:power\"], [\"sector:power_solar_irrigation_pue\", \"sector\", \"Solar irrigation / productive use\", \"sector:power\"], [\"sector:power_utility_scale_re\", \"sector\", \"Utility-scale renewables\", \"sector:power\"]], \"truncated\": false}\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"instr\", \"geo\", \"sec\", \"mn\", \"mx\", \"d\"], \"rows\": [[\"TARA-06524\", \"Private Infrastructure Development Group (PIDG)\", \"Asset Manager / Fund\", \"instr:debt,instr:senior_debt,instr:subordinated_debt\", \"geo:africa\", \"sector:power,sector:power_minigrid\", null, null, \"AVPN member (impact-fund); active in: Bangladesh, Indonesia, Pakistan, Philippines, Vietnam. Financi\"], [\"TARA-KE-AFRICAENTERPRISECHALLENGEFUNDAEC\", \"Africa Enterprise Challenge Fund (AECF)\", \"Non-Bank Financial Institution (NBFI)\", \"instr:debt\", \"geo:africa,geo:kenya,geo:tanzania\", \"sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"Africa-based non-profit challenge fund headquartered in Nairobi that provides patient capital to sma\"], [\"TARA-01993\", \"BIO\", \"Asset Manager / Fund\", \"instr:debt,instr:senior_debt,instr:subordinated_debt\", \"geo:africa\", \"sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"Belgian Investment Company for Developing Countries focusing on private sector development | Total A\"], [\"TARA-00379\", \"Sumitomo Corporation\", \"Strategic Corporate / Captive Finance\", \"instr:senior_debt\", \"geo:africa\", \"sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"One of Japan's five major trading houses (sogo shosha); issued green bonds in 2025; major renewable \"], [\"TARA-06256\", \"Oikocredit\", \"Non-Bank Financial Institution (NBFI)\", \"instr:senior_debt,instr:subordinated_debt\", \"geo:africa\", \"sector:power,sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"International cooperative providing microfinance and investment services; active across Asia includi\"], [\"TARA-01063\", \"Proparco\", \"Bilateral Development Finance Institution\", \"instr:debt,instr:senior_debt\", \"geo:africa\", \"sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"French development finance institution | Private sector arm of Agence Fran\\u00e7aise de D\\u00e9veloppement | F\"], [\"TARA-RW-AFRICANLOCALCURRENCYBONDFUNDALCB\", \"African Local Currency Bond Fund (ALCB Fund) - managed by Cygnum Capital\", \"Asset Manager / Fund\", \"instr:senior_debt\", \"geo:africa,geo:rwanda\", \"sector:power,sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"Fund established by KfW in 2012 on behalf of Germany's BMZ to support African capital markets; manag\"], [\"TARA-01136\", \"InfraCo Asia\", \"Bilateral Development Finance Institution\", \"instr:senior_debt\", \"geo:africa\", \"sector:power,sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"PIDG's project development solution operating across 12 Asian countries including Pakistan; supports\"], [\"DHAMANA-UG-UGANDADEVELOPMENT\", \"Uganda Development Bank Limited\", \"State-Owned / Policy Bank\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_minigrid\", null, null, \"Uganda's national Development Finance Institution, established by the Government of Uganda; Fitch na\"], [\"TARA-RW-DEVELOPMENTRWANDABRD\", \"Development Bank of Rwanda (BRD)\", \"State-Owned / Policy Bank\", \"instr:senior_debt\", \"geo:rwanda\", \"sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"Rwanda's national development bank (Development Bank of Rwanda PLC; banking licence no. 003 issued b\"], [\"TARA-01188\", \"FMO (Nederlandse Financierings-Maatschappij voor Ontwikkelingslanden)\", \"Bilateral Development Finance Institution\", \"instr:debt,instr:senior_debt\", \"geo:africa\", \"sector:power,sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, \"$39,000,000 (Sukkur tranche)\", \"Dutch development bank; lead lender ($39M) in 150MW Sukkur solar project in Pakistan (Scatec/Nizam E\"], [\"TARA-06384\", \"Mirova\", \"Asset Manager / Fund\", \"instr:senior_debt\", \"geo:africa\", \"sector:power_minigrid,sector:power_shs_offgrid_paygo\", null, null, \"Mirova is a French sustainable investment manager with emerging-market funds.\"], [\"DHAMANA-UG-UGANDADEVELOPMENT-2\", \"Uganda Development Corporation\", \"State-Owned / Policy Bank\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_minigrid\", null, null, \"Corporate entity established under the Uganda Development Corporation Act 2016; described as the gov\"], [\"TARA-02387\", \"OeEB\", \"Bilateral Development Finance Institution\", \"instr:debt,instr:senior_debt\", \"geo:africa\", \"sector:power\", null, null, \"Austrian Development Bank providing financing for private sector projects | Total Annual Commitments\"], [\"TARA-KE-STANBICKENYA\", \"Stanbic Bank Kenya Limited\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:kenya\", \"sector:power_shs_offgrid_paygo\", null, null, \"CBK-licensed commercial bank (licensed 1st June 2008; peer group Medium; branches: 31; non-operating\"], [\"TARA-KE-MKOPALOANKENYA\", \"M-Kopa Loan Kenya Limited\", \"Non-Bank Financial Institution (NBFI)\", \"instr:senior_debt\", \"geo:kenya\", \"sector:power_shs_offgrid_paygo\", null, null, \"CBK-licensed digital credit provider (non-deposit-taking) (licensed January 30, 2023).\"], [\"TARA-02764\", \"Soci\\u00e9t\\u00e9 G\\u00e9n\\u00e9rale\", \"Commercial Bank (International)\", \"instr:debt,instr:senior_debt\", \"geo:africa\", \"sector:power\", null, null, \"French bank; renewables project finance\"], [\"TARA-02120\", \"EIB (European Investment Bank)\", \"Multilateral Development Bank (MDB)\", \"instr:debt,instr:senior_debt\", \"geo:africa\", \"sector:power\", null, null, \"European public bank supporting climate initiatives\"], [\"TARA-KE-ECLOFKENYA\", \"ECLOF Kenya\", \"Microfinance Institution (MFI)\", \"instr:senior_debt\", \"geo:kenya\", \"sector:power_shs_offgrid_paygo\", null, null, \"Microfinance institution providing financial and non-financial services to micro, small and medium e\"], [\"TARA-KE-MICROENTERPRISESSUPPORTPROGRAMME\", \"Micro Enterprises Support Programme Trust (MESPT)\", \"Non-Bank Financial Institution (NBFI)\", \"instr:senior_debt\", \"geo:kenya\", \"sector:power\", null, null, \"Trust running a credit/wholesale finance programme that on-lends term loans to MFIs, banks and SACCO\"], [\"DHAMANA-TZ-NMB\", \"NMB BANK PLC\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:tanzania\", \"sector:power\", null, null, \"Tanzania second-largest bank (total assets US$4.7bn at 30-Jun-2023; 228 branches per IFC disclosure)\"], [\"DHAMANA-TZ-CRDB\", \"CRDB BANK PLC\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:tanzania\", \"sector:power\", null, null, \"Largest bank in Tanzania by balance sheet (top 3 in Burundi), listed on the DSE. Subsidiaries: CRDB \"], [\"DHAMANA-TZ-TIBDEVELOPMENT\", \"TIB DEVELOPMENT BANK LIMITED\", \"State-Owned / Policy Bank\", \"instr:senior_debt\", \"geo:tanzania\", \"sector:power\", null, null, \"Government policy bank established November 1970 by the Tanzania Investment Bank Act, re-designated \"], [\"DHAMANA-TZ-DEEMFINANCE\", \"DEEM FINANCE LIMITED\", \"Microfinance Institution (MFI)\", \"instr:senior_debt\", \"geo:tanzania\", \"sector:power_shs_offgrid_paygo\", null, null, \"Tier 2 microfinance service provider (non-deposit-taking) licensed by the Bank of Tanzania under the\"], [\"DHAMANA-TZ-SIMUSOLAR\", \"Simusolar\", \"Strategic Corporate / Captive Finance\", \"instr:debt\", \"geo:east_africa,geo:tanzania,geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Tanzania-headquartered solar distributor: 'distributing, financing, and servicing productive use equ\"], [\"DHAMANA-TZ-SELFMICROFINANCEFUND\", \"SELF MICROFINANCE FUND LIMITED\", \"Microfinance Institution (MFI)\", \"instr:senior_debt\", \"geo:tanzania\", \"sector:power_shs_offgrid_paygo\", null, null, \"Tier 2 microfinance service provider (non-deposit-taking) licensed by the Bank of Tanzania under the\"], [\"TARA-RW-BPRRWANDA\", \"BPR Bank Rwanda Plc\", \"Commercial Bank (Private Domestic)\", \"instr:debt\", \"geo:rwanda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Commercial bank (origins in 1975 Banques Populaires; commercial bank since 2008), formerly Banque Po\"], [\"DHAMANA-UG-ABSAUGANDA\", \"Absa Bank Uganda Limited\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Subsidiary of Absa Group Limited (JSE-listed, 12 African markets), per bank's own About page https:/\"], [\"DHAMANA-UG-CENTENARYRURALDEVELOPMENT\", \"Centenary Rural Development Bank Limited\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Commercial bank with rural/microfinance focus. Total assets UGX 8.61tn at Dec 2025 (deposits UGX 5.2\"], [\"TARA-KE-CITIBANKNAKENYA\", \"Citibank N.A Kenya\", \"Commercial Bank (International)\", \"instr:senior_debt\", \"geo:kenya\", \"sector:power_shs_offgrid_paygo\", null, null, \"CBK-licensed commercial bank (licensed 1st July 1974; peer group Medium; branches: 2).\"], [\"TARA-00391\", \"Japan Bank for International Cooperation (JBIC)\", \"Bilateral Development Finance Institution\", \"instr:debt,instr:senior_debt\", \"geo:africa\", \"sector:power\", \"Project Finance / Loans / Equity\", \"Renewable Energy; Infrastructure; Energy Transition\", \"Japan's policy-based financial institution supporting international cooperation through export/impor\"], [\"TARA-06502\", \"Lendable Asset Management LLC\", \"Asset Manager / Fund\", \"instr:debt\", \"geo:africa,geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"AVPN member (impact-fund); active in: Bangladesh, Indonesia, Philippines, Thailand, Vietnam. Financi\"], [\"DHAMANA-UG-NCBAUGANDA\", \"NCBA Bank Uganda Limited\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power\", null, null, \"Listed as a subsidiary site of NCBA Group Plc (Kenya), https://ncbagroup.com/ug/2025/09/18/. | Total\"], [\"DHAMANA-UG-STANBICUGANDA\", \"Stanbic Bank Uganda Limited\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Subsidiary of Stanbic Uganda Holdings Limited (USE-listed), member of Standard Bank Group (https://e\"], [\"DHAMANA-UG-FINANCETRUST\", \"Finance Trust\", \"Non-Bank Financial Institution (NBFI)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Finance Trust Bank; moved from commercial bank to Tier II credit institution effective 1 Apr 2026 (h\"], [\"DHAMANA-UG-PEARLUGANDA\", \"Pearl Bank Uganda Ltd\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Formerly PostBank Uganda; Tier 1 commercial bank incorporated 1998 (https://www.pearlbank.co.ug/); r\"], [\"DHAMANA-UG-BRACUGANDA\", \"BRAC Uganda Bank Limited\", \"Non-Bank Financial Institution (NBFI)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power,sector:power_shs_offgrid_paygo\", null, null, \"BRAC International-sponsored Tier II bank (licence Apr 2019); shareholders per 2022 audited accounts\"], [\"DHAMANA-UG-EBOCOOPERATIVESAVINGSANDCREDITSO\", \"EBO Cooperative Savings and Credit Society Limited\", \"Rural / Community Bank\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, null], [\"DHAMANA-UG-EXPORTIMPORTINDIA\", \"Export-Import Bank of India\", \"Bilateral Development Finance Institution\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power\", null, null, \"Indian export credit agency; USD 5M line of credit to Uganda Development Bank, guaranteed by the Gov\"], [\"DHAMANA-UG-MKOPAUGANDA\", \"M-KOPA UGANDA LIMITED\", \"Non-Bank Financial Institution (NBFI)\", \"instr:debt\", \"geo:kenya,geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Also on UMRA list (as M-KOPA UGANDA LIMITED). Pay-as-you-go asset-financing provider (solar, later b\"], [\"TARA-KE-YOUTHENTERPRISEDEVELOPMENTFUNDYE\", \"Youth Enterprise Development Fund (YEDF)\", \"Non-Bank Financial Institution (NBFI)\", \"instr:senior_debt\", \"geo:kenya\", \"sector:power\", \"KES 20,000 (Go Green Finance Loan)\", \"KES 2,000,000 (Go Green Finance Loan)\", \"State corporation (established by Legal Notice 167/2006; State Corporation Order 63 of 2007) financi\"], [\"TARA-02577\", \"Trellis\", \"Asset Manager / Fund\", \"instr:debt,instr:senior_debt\", \"geo:africa,geo:east_africa\", \"sector:power\", null, null, \"Catalytic capital provider for climate infrastructure\"], [\"DHAMANA-UG-UGAFODE\", \"UGAFODE\", \"Microfinance Institution (MFI)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power,sector:power_shs_offgrid_paygo\", null, null, \"MDI (UGAFODE Microfinance Limited), incorporated 2010 from Uganda Agency for Development (1994); Acc\"], [\"TARA-00393\", \"Nippon Export and Investment Insurance (NEXI)\", \"State-Owned / Policy Bank\", \"instr:debt,instr:senior_debt\", \"geo:africa,geo:kenya\", \"sector:power\", null, null, \"Japan's export credit and investment insurance agency providing trade insurance and overseas investm\"], [\"TARA-01056\", \"BII (British International Investment)\", \"Bilateral Development Finance Institution\", \"instr:debt,instr:senior_debt,instr:subordinated_debt\", \"geo:africa,geo:kenya\", \"sector:power_shs_offgrid_paygo\", null, null, \"UK DFI (British International Investment); active across multiple TARA markets. | [from TARA-02021] \"], [\"TARA-01062\", \"Norfund\", \"Bilateral Development Finance Institution\", \"instr:debt,instr:senior_debt\", \"geo:africa\", \"sector:power\", \"1000000\", \"50000000\", \"Norwegian development finance institution | Norwegian government\\u2019s DFI for private sector | Norwegia\"], [\"DHAMANA-UG-UGANDAENERGYCREDITCAPITALISATION\", \"Uganda Energy Credit Capitalisation Company\", \"Apex / Wholesale Fund\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Government institution set up under the Companies Act as a company limited by guarantee (no share ca\"], [\"DHAMANA-UG-EQUITYUGANDA\", \"Equity Bank Uganda Limited\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power,sector:power_shs_offgrid_paygo\", null, null, \"Subsidiary of Equity Group Holdings (Kenya); formerly Uganda Microfinance Limited, renamed 2008 (htt\"], [\"TARA-05971\", \"STANDARD CHARTERED BANK\", \"Commercial Bank (International)\", \"instr:debt\", \"geo:africa\", \"sector:power\", null, null, \"Indonesia branch of a foreign-incorporated bank (KCBLN), licensed by OJK. OJK bank umum head-office \"], [\"TARA-01890\", \"Africa Finance Corporation (AFC)\", \"Multilateral Development Bank (MDB)\", \"instr:senior_debt,instr:subordinated_debt\", \"geo:africa\", \"sector:power\", null, null, null], [\"DHAMANA-UG-HOUSINGFINANCE\", \"Housing Finance Bank Limited\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power,sector:power_shs_offgrid_paygo\", null, null, \"Reported shareholders: NSSF (~50%), Government of Uganda (~49%), NHCC (<1%) (https://en.wikipedia.or\"], [\"TARA-KE-OPERATIVEKENYA\", \"Co-operative Bank of Kenya Limited\", \"Commercial Bank (Private Domestic)\", \"instr:senior_debt\", \"geo:kenya\", \"sector:power_shs_offgrid_paygo\", null, null, \"CBK-licensed commercial bank (licensed 1st July 1968; peer group Large; branches: 184).\"], [\"DHAMANA-UG-OPPORTUNITYUGANDA\", \"Opportunity Bank Uganda Limited\", \"Non-Bank Financial Institution (NBFI)\", \"instr:senior_debt\", \"geo:uganda\", \"sector:power_shs_offgrid_paygo\", null, null, \"Operating as Tier II credit institution from 1 Jul 2024 (https://eagle.co.ug/2024/03/28/bou-upgrades\"], [\"TA\n{\"columns\": [\"canonical_id\", \"name\", \"category\", \"is_global\", \"home_market\", \"instr\", \"sec\", \"mn\", \"mx\", \"d\"], \"rows\": [[\"TARA-01970\", \"**Bamboo Capital Partners**\", \"Asset Manager / Fund\", \"True\", null, null, null, null, null, null], [\"TARA-KE-ABSAKENYA\", \"ABSA Bank Kenya PLC\", \"Commercial Bank (Private Domestic)\", \"False\", \"Kenya\", \"instr:senior_debt\", \"sector:adj_green_buildings,sector:cap_consumer_durable_finance,sector:power_ci_solar,sector:power_energy_efficiency,sector:power_shs_offgrid_paygo\", null, null, \"CBK-licensed commercial bank (licensed 1916; peer group Large; branches: 96).\"], [\"TARA-01938\", \"ARCH Emerging Markets Partners\", \"Asset Manager / Fund\", \"True\", null, null, null, null, null, null], [\"TARA-01874\", \"Acumen\", \"Asset Manager / Fund\", \"True\", null, null, null, null, null, null], [\"TARA-01208\", \"Acumen Climate Action Pakistan Cooperatief U.A.\", \"Asset Manager / Fund\", \"False\", \"Pakistan\", \"instr:grant_ta\", \"sector:adj_agri\", null, null, null], [\"TARA-06432\", \"Acumen Fund Inc.\", \"Asset Manager / Fund\", \"False\", \"Pakistan\", null, \"sector:adj_agri\", null, null, \"AVPN member (impact-fund); active in: Pakistan. Financing: convertible-debt, equ\"], [\"TARA-01888\", \"Afreximbank\", \"Multilateral Development Bank (MDB)\", \"True\", null, \"instr:senior_debt\", null, null, null, \"African Export-Import Bank\"], [\"TARA-01892\", \"African Development Bank (AfDB)\", \"Multilateral Development Bank (MDB)\", \"True\", null, \"instr:debt,instr:equity,instr:fund_equity,instr:guarantee,instr:senior_debt\", null, null, null, \"Regional development bank for Africa\"], [\"TARA-RW-AFRICANLOCALCURRENCYBONDFUNDALCB\", \"African Local Currency Bond Fund (ALCB Fund) - managed by Cygnum Capital\", \"Asset Manager / Fund\", \"False\", \"Rwanda\", \"instr:grant_ta,instr:senior_debt\", \"sector:adj_agri,sector:cap_ice_moto_finance,sector:cap_msme_equipment_finance,sector:power,sector:power_btm_storage,sector:power_ci_solar,sector:power_energy_efficiency,sector:power_minigrid,sector:power_shs_offgrid_paygo,sector:power_solar_irrigation_pue,sector:power_utility_scale_re\", null, null, \"Fund established by KfW in 2012 on behalf of Germany's BMZ to support African ca\"], [\"TARA-01939\", \"Arch Re\", \"Insurance Company\", \"True\", null, null, null, null, null, null], [\"TARA-02853\", \"Archipelago ASIA Focus FUND II, LP\", \"Asset Manager / Fund\", \"False\", \"Philippines\", null, null, null, null, \"DFI client: 1 transaction(s) with IFC (2020\\u20132020); sectors: Financial Services.\"], [\"TARA-01940\", \"Architect Capital\", \"Non-Bank Financial Institution (NBFI)\", \"True\", null, \"instr:senior_debt,instr:subordinated_debt\", null, \"5000000\", \"20000000\", \"Provides specialized lending solutions for technology companies\"], [\"TARA-01994\", \"Black Sea Trade & Development Bank (BSTDB)\", \"Multilateral Development Bank (MDB)\", \"True\", null, \"instr:equity,instr:senior_debt\", null, null, null, \"Regional development bank for Black Sea region\"], [\"TARA-02008\", \"BlueOrchard\", \"Asset Manager / Fund\", \"True\", null, \"instr:debt,instr:equity\", null, null, null, \"Impact investment manager\"], [\"TARA-06365\", \"BlueOrchard Microfinance Fund\", \"Asset Manager / Fund\", \"True\", null, \"instr:senior_debt,instr:subordinated_debt\", null, null, null, \"Swiss microfinance fund manager operating globally; extensive investment in Sout\"], [\"G224-00030\", \"COVID-19 Energy Access Relief Fund (EARF)\", \"Asset Manager / Fund\", \"True\", null, null, null, null,"
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-7f37477ab1adc0a8",
+      "brief_name": "Oyika",
+      "brief": "Deal brief: Oyika Pte. Ltd. (Singapore; operations in Indonesia)\n\nOyika runs a capital-light Battery-as-a-Service platform for electric two-wheelers used by high-utilisation delivery riders in Indonesia. It does not manufacture bikes or batteries. Riders buy a bike through a licensed local financing partner (about US$60 per month over roughly 36 months) and pay a battery-swap subscription (about US$38 per month). The financing partner originates and holds the rider loans and bears rider credit risk; Oyika owns the swap stations and batteries. The company reports about US$25M invested to date (about US$22M of it equity in 2019-2024), existing swap infrastructure that could serve about 5,000 riders against about 1,000 on the road, and a target of FY2027 group break-even.\n\nWhat is being raised (a staged green, asset-backed debt facility, in US dollars):\n- Pilot tranche: US$600K, about 36-month amortisation, to fund roughly 500 e-bikes through risk-bearing financing partners; gated on 6-12 months of pilot performance.\n- Scale tranche: US$5M, 36-month amortisation, drawn down against pilot performance, expandable to US$10M.\n- Security: first charge over serial-trackable e-bikes, batteries and swap stations; repayment from rider cash flows. Debt seniority and interest rate are not stated. The stated portfolio yield of about 12% a year is the asset yield, not a facility price.\n- A concurrent pre-IPO equity raise is mentioned (amount not stated), along with a possible Catalist listing.\n\nStage: operating, unit economics described as positive; USD amounts as stated (no separate USD equivalent needed). Facility currency: USD (implied by the US$ amounts; not separately stated).\n",
+      "slot": "Equity (direct)",
+      "provider": "Suzuki Global Ventures",
+      "rationale": "Suzuki Global Ventures makes direct equity investments in sustainability and mobility and has invested in Indonesian mobility (movus). An electric two-wheeler battery-swapping business fits its stated fields and its geography.",
+      "evidence": {
+        "deal_context_given_to_writer": "Battery swapping, Electric two-wheelers in Indonesia; slot: Equity (direct)",
+        "source_evidence": {
+          "provider": {
+            "name": "Suzuki Global Ventures",
+            "category": "Asset Manager / Fund",
+            "home_market": "Japan",
+            "is_global": false,
+            "description": "Suzuki Global Ventures is the corporate venture capital fund of Suzuki. It invests in sustainability (mobility, carbon neutrality, and agritech), healthtech, Industry 4.0, DX, and fintech companies.",
+            "mandate_text": null
+          },
+          "mandate": {
+            "sector": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "It invests in sustainability (mobility, carbon neutrality, and agritech), healthtech, Industry 4.0, DX, and fintech companies.",
+                "state": "observed",
+                "value": "sector:adj_agri",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2022-10-01",
+                "quote": "| Investment fields | Sustainability (Mobility / Carbon neutrality / Agritech) / Healthtech / Industry 4.0 / DX / Fintech, etc. |",
+                "state": "observed",
+                "value": "sector:adj_agri",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-05-01",
+                "quote": "movus is a Japanese startup that provides an eco-car subscription service in Indonesia for ride-hailing drivers by combining IoT devices with its proprietary credit assessment system, which utilizes data obtained via smartphones and other sources.",
+                "state": "observed",
+                "value": "sector:cap_ice_moto_finance",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "It invests in sustainability (mobility, carbon neutrality, and agritech), healthtech, Industry 4.0, DX, and fintech companies.",
+                "state": "observed",
+                "value": "sector:mobility",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2022-04-04",
+                "quote": "Prime Market listed companies must disclose climate-related information based on the TCFD framework or an equivalent",
+                "state": "observed",
+                "value": "sector:climate_assets",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "regulatory_rule"
+              }
+            ],
+            "currency": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Category default for currency (mixed). Deploys into companies and funds rather than originating a loan book. Currency capability depends entirely on the vehicle's domicile.",
+                "state": "imputed",
+                "value": "ccy:hard",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "category_prior"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Category default for currency (mixed). Deploys into companies and funds rather than originating a loan book. Currency capability depends entirely on the vehicle's domicile.",
+                "state": "imputed",
+                "value": "ccy:local",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "category_prior"
+              }
+            ],
+            "geography": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Vietnam p=0.61",
+                "state": "observed",
+                "value": "geo:vietnam",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Pakistan p=0.54",
+                "state": "observed",
+                "value": "geo:pakistan",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Thailand p=0.58",
+                "state": "observed",
+                "value": "geo:thailand",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Indonesia p=0.61",
+                "state": "observed",
+                "value": "geo:indonesia",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Bangladesh p=0.58",
+                "state": "observed",
+                "value": "geo:bangladesh",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Philippines p=0.57",
+                "state": "observed",
+                "value": "geo:philippines",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "is a named new investor in Movus (movus technologies)'s Series B funding round in Indonesia, announced May 2026",
+                "state": "observed",
+                "value": "geo:indonesia",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Peach Cars (Kenya)",
+                "state": "observed",
+                "value": "geo:kenya",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "1 recorded deal(s) in Japan, 2026",
+                "state": "observed",
+                "value": "geo:japan",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "スズキ、「Suzuki Global Ventures」を通じてケニアでPeach Carsを展開するCordia Directions, Ltd.に出資",
+                "state": "observed",
+                "value": "geo:kenya",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:24:44.514032+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "スズキ、「Suzuki Global Ventures」を通じてインドネシアでモビリティサービスを展開するmovus technologiesに出資",
+                "state": "observed",
+                "value": "geo:indonesia",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:24:44.514032+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA files this institution under Japan",
+                "state": "observed",
+                "value": "geo:japan",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              }
+            ],
+            "instrument": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "making direct and VC-fund investments in stated fields of sustainability (mobility, carbon neutrality, agritech), healthtech, Industry 4.0, DX and fintech.\n",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Equity; VC",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "1 recorded deal(s) using this instrument, 2026",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "スズキ、「Suzuki Global Ventures」を通じてインドネシアでモビリティサービスを展開するmovus technologiesに出資",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:24:44.514032+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "The SV Angel Growth II, in which SGV invested, focuses mainly on investments into technology and AI start-ups in growing stage.",
+                "state": "observed",
+                "value": "instr:fund_equity",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:24:44.514032+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "fund investments in SV Angel and A.Capital",
+                "state": "observed",
+                "value": "instr:fund_equity",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              }
+            ]
+          }
+        }
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-7a43d93642c42373",
+      "brief_name": "BasiGo",
+      "brief": "Deal brief: BasiGo (Kenya and Rwanda)\n\nBasiGo, founded in Nairobi in 2021, assembles electric buses, coaches and vans in Kenya and leases them to private operators and savings co-operatives on a pay-as-you-drive per-kilometre lease that includes charging and maintenance. It also operates 60 DC fast chargers. Fleet: 136 vehicles in service and 43 in production in May 2026 (more than 150 by October 2026), with over 1,200 reservations. Reported 2025 revenue was $3.0M with EBITDA of about negative $4.5M; the plan is group break-even in 2027 at about 500 vehicles. To date it reports $38M of equity and $23M of debt raised.\n\nCurrent financing: debt lenders fund the operating companies; a Kenyan bank also buys buses and leases them back to BasiGo for a fixed fee (a back-to-back lease), in local currency.\n\nWhat is being raised:\n- Series B equity: $18M, in USD, alongside the AssetCo. The documents describe its status as not known.\n- Proposed AssetCo: two off-balance-sheet special purpose vehicles funded by \"infrastructure capital\", one buying vehicles and one buying chargers, leasing back to BasiGo for a fixed monthly USD fee sized to give investors an asset-backed USD IRR above 20%. BasiGo keeps utilisation and FX risk. Amount: not stated by BasiGo (the plan implies about 4,800 vehicles and 840 chargers over 2027-2030; an internal analyst brief floats a first close of roughly $25-30M, which is an illustration, not a company figure). Instrument split and tenor: not stated. The deck's per-bus model assumes 65% leverage at 10% over six years.\n- Equity need: the deck states about $20M of further equity into BasiGo to fund the plan to 2030.\n\nFacility currency: USD for the SPV lease fee and Series B; Kenyan shillings for the existing bank leases. Stage: growth, loss-making, raising Series B and structuring an AssetCo.\n",
+      "slot": "Equity (direct), $20M, US dollar",
+      "provider": "Japan Bank for International Cooperation (JBIC)",
+      "rationale": "JBIC is eligible on its stated mandate, which covers environmental projects in developing countries through loans, guarantees and equity financing, with Asia and Africa named for energy projects. The sector match is only at the broad climate level, not electric buses or charging. There is no evidence on US dollar (recorded: local currency) or on a $20M ticket, so the fit rests on missing data that the analyst must confirm.",
+      "evidence": {
+        "deal_context_given_to_writer": "Electric buses, EV charging in Kenya; slot: Equity (direct), $20M, US dollar",
+        "source_evidence": {
+          "verdict": "eligible",
+          "fields": {
+            "geography": {
+              "status": "supported",
+              "evidence": {
+                "field": "geography",
+                "polarity": "allows",
+                "value": "Africa",
+                "source": "its stated mandate",
+                "confidence": "high",
+                "as_of": "2025-01-01",
+                "validated_by_a_human": false,
+                "quote": "projects contributing toward the supply of renewable energy and next-generation energy in third countries, particularly in Asia and Africa."
+              }
+            },
+            "sector": {
+              "status": "supported",
+              "evidence": {
+                "field": "sector",
+                "polarity": "allows",
+                "value": "Climate assets",
+                "source": "its stated mandate",
+                "confidence": "high",
+                "as_of": "2026-01-01",
+                "validated_by_a_human": false,
+                "quote": "JBIC provides enhanced support for environmental projects in developing countries in the form of loans, guarantees and equity financing, while mobilizing private-sector funds."
+              }
+            },
+            "instrument": {
+              "status": "supported",
+              "evidence": {
+                "field": "instrument",
+                "polarity": "allows",
+                "value": "Equity (direct)",
+                "source": "its stated mandate",
+                "confidence": "high",
+                "as_of": "2026-01-01",
+                "validated_by_a_human": false,
+                "quote": "JBIC provides enhanced support for environmental projects in developing countries in the form of loans, guarantees and equity financing, while mobilizing private-sector funds."
+              }
+            },
+            "currency": {
+              "status": "missing",
+              "evidence": null
+            },
+            "ticket size": {
+              "status": "missing",
+              "evidence": null
+            },
+            "tenor": {
+              "status": "deal_unresolved",
+              "evidence": null
+            }
+          },
+          "assumptions": [
+            {
+              "field": "currency",
+              "kind": "missing",
+              "text": "No evidence on whether this provider does the deal's currency. Recorded: Local currency."
+            },
+            {
+              "field": "ticket_usd",
+              "kind": "missing",
+              "text": "No evidence on whether this provider does the deal's ticket size."
+            }
+          ],
+          "pivotal": [],
+          "restrictions": []
+        }
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-5dd886f66c8857f2",
+      "brief_name": "Asia Energy Transition Platform (AETP)",
+      "brief": "Deal brief: Asia Energy Transition Platform (AETP)\n\nAETP is a venture-building and investment fund, run by a Singapore-based manager with a co-GP, that invests in distributed renewable energy (DRE) developers and operators in Southeast Asia, with a stated aim of listing \"ASEAN's first DRE REIT\" or a listed platform. The assets are mainly C&I rooftop solar, plus solar with storage, microgrids and some cooling systems. The first operating investee is an EPC/developer in the Philippines with 1.6MW built and a 26MW pipeline. The named pipeline spans the Philippines, Malaysia and Bangladesh; Indonesia and wider Southeast Asia are named for later phases. The deck is dated September 2025.\n\nWhat is being raised (fund level, equity, in USD):\n- Phase 1, 2024-2026, catalytic seed: USD 4M in total, comprising USD 2M from a sponsor-affiliated cornerstone investor and USD 2M from other cornerstone investors.\n- Phase 2, 2026-2028, Series A and project-level investments: USD 4M of cornerstone capital plus USD 30M of \"infrastructure LP capital\".\n- Phase 3, from 2028: exit via listing at a market capitalisation of USD 100M+ (target NAV USD 70M plus exit proceeds); this is not a raise.\nFund term, tenor and instrument terms: not stated. The fund assumes investee projects are financed 50:50 debt to equity at USD 0.5M per MW.\n\nInvestee-level asks listed in the deck (six pipeline companies, equity plus debt): for example USD 550k equity plus USD 5M debt, and USD 7M equity plus USD 3M debt. Summed by the analyst, these total about USD 11.6M equity and USD 19.3M debt.\n\nStage: early, with one portfolio company and further investments in term-sheet or diligence stages. Currency: USD throughout.\n",
+      "slot": "Fund investment (LP commitment), $30M, US dollar",
+      "provider": "OeEB",
+      "rationale": "OeEB's stated mandate includes fund-of-funds commitments to private equity and infrastructure funds in Asia, finances power and energy efficiency in emerging markets, and lends in USD. No ticket limit is recorded and nothing in its exclusions (EDFI list, oil, coal, gas) touches C&I solar, storage or mini-grids.",
+      "evidence": {
+        "deal_context_given_to_writer": "Commercial and industrial solar, Behind-the-meter storage, Mini-grids in ASEAN; slot: Fund investment (LP commitment), $30M, US dollar",
+        "source_evidence": {
+          "provider": {
+            "name": "OeEB",
+            "category": "Bilateral Development Finance Institution",
+            "home_market": null,
+            "is_global": true,
+            "description": "Austrian Development Bank providing financing for private sector projects | Total Annual Commitments: ~€150-250 million | Cli Fi Commitments: ~€75-125 million | [from TARA-02388] Austrian development bank for private sector",
+            "mandate_text": null
+          },
+          "mandate": {
+            "sector": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "OeEB is the Austrian Development Bank, financing private-sector renewable energy and MSME projects with ~€150-250M annual commitments [1].",
+                "state": "observed",
+                "value": "sector:power",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "refinancing lines for financial institutions with a specific loan purpose (e.g. financing of small hydroelectric power plants, projects of small and medium-sized enterprises or projects in the energy efficiency sector)",
+                "state": "observed",
+                "value": "sector:power_energy_efficiency",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              }
+            ],
+            "currency": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "near-market (without interest relief) in EUR or USD",
+                "state": "observed",
+                "value": "ccy:usd",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "near-market (without interest relief) in EUR or USD",
+                "state": "observed",
+                "value": "ccy:eur",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              }
+            ],
+            "exclusion": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "we do not finance projects in any sector listed on the following Harmonized EDFI Exclusion List",
+                "state": "observed",
+                "value": "No financing of projects in sectors on the Harmonized EDFI Exclusion List",
+                "polarity": "excludes",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2024-01-01",
+                "quote": "OeEB will exclude any new financing of oil and coal, exploration and production of natural gas - directly or indirectly via funds or financial intermediaries",
+                "state": "observed",
+                "value": "No new financing of oil and coal, or exploration and production of natural gas, directly or via funds or financial intermediaries",
+                "polarity": "excludes",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              }
+            ],
+            "geography": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "will invest in approximately ten well-established private equity and infrastructure funds across Asia, Africa, and Latin America.",
+                "state": "observed",
+                "value": "geo:asia",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Japan p=0.53",
+                "state": "observed",
+                "value": "geo:japan",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Vietnam p=0.84",
+                "state": "observed",
+                "value": "geo:vietnam",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Pakistan p=0.84",
+                "state": "observed",
+                "value": "geo:pakistan",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Thailand p=0.82",
+                "state": "observed",
+                "value": "geo:thailand",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Indonesia p=0.83",
+                "state": "observed",
+                "value": "geo:indonesia",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Bangladesh p=0.84",
+                "state": "observed",
+                "value": "geo:bangladesh",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA target geography: Austria → Developing countries | [from TARA-02388] Global",
+                "state": "observed",
+                "value": "geo:global",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "OeEB (Oesterreichische Entwicklungsbank) is Austria's development bank supporting private-sector projects in developing countries [1].\n",
+                "state": "observed",
+                "value": "geo:emerging_markets",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "we only offer financing for projects in developing countries and emerging markets, and thus only outside of the EU.",
+                "state": "observed",
+                "value": "geo:emerging_markets",
+                "polarity": "only",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "will invest in approximately ten well-established private equity and infrastructure funds across Asia, Africa, and Latin America.",
+                "state": "observed",
+                "value": "geo:africa",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Philippines p=0.83",
+                "state": "observed",
+                "value": "geo:philippines",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              }
+            ],
+            "instrument": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Policy-Driven Lending",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA structure field: Debt/Equity",
+                "state": "observed",
+                "value": "instr:debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA structure field: Debt/Equity",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: On-Lending",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Debt/Equity",
+                "state": "observed",
+                "value": "instr:debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Debt/Equity",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Policy-Driven Lending",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "refinancing lines for financial institutions with a specific loan purpose (e.g. financing of small hydroelectric power plants, projects of small and medium-sized enterprises or projects in the energy efficiency sector)",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "The fund is structured as a fund of funds and will invest in approximately ten well-established private equity and infrastructure funds across Asia, Africa, and Latin America.",
+                "state": "observed",
+                "value": "instr:fund_equity",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              }
+            ],
+            "tenor_years": [
+              {
+                "max": 15,
+                "min": null,
+                "slot": null,
+                "as_of": "2026-01-01",
+                "quote": "up to 15 year repayment period (incl. interest-only periods)",
+                "state": "observed",
+                "value": null,
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-13T07:01:12.916199+00:00",
+                "source_kind": "stated_mandate"
+              }
+            ]
+          }
+        }
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-a23ea37156fbb36b",
+      "brief_name": "BasiGo",
+      "brief": "Deal brief: BasiGo (Kenya and Rwanda)\n\nBasiGo, founded in Nairobi in 2021, assembles electric buses, coaches and vans in Kenya and leases them to private operators and savings co-operatives on a pay-as-you-drive per-kilometre lease that includes charging and maintenance. It also operates 60 DC fast chargers. Fleet: 136 vehicles in service and 43 in production in May 2026 (more than 150 by October 2026), with over 1,200 reservations. Reported 2025 revenue was $3.0M with EBITDA of about negative $4.5M; the plan is group break-even in 2027 at about 500 vehicles. To date it reports $38M of equity and $23M of debt raised.\n\nCurrent financing: debt lenders fund the operating companies; a Kenyan bank also buys buses and leases them back to BasiGo for a fixed fee (a back-to-back lease), in local currency.\n\nWhat is being raised:\n- Series B equity: $18M, in USD, alongside the AssetCo. The documents describe its status as not known.\n- Proposed AssetCo: two off-balance-sheet special purpose vehicles funded by \"infrastructure capital\", one buying vehicles and one buying chargers, leasing back to BasiGo for a fixed monthly USD fee sized to give investors an asset-backed USD IRR above 20%. BasiGo keeps utilisation and FX risk. Amount: not stated by BasiGo (the plan implies about 4,800 vehicles and 840 chargers over 2027-2030; an internal analyst brief floats a first close of roughly $25-30M, which is an illustration, not a company figure). Instrument split and tenor: not stated. The deck's per-bus model assumes 65% leverage at 10% over six years.\n- Equity need: the deck states about $20M of further equity into BasiGo to fund the plan to 2030.\n\nFacility currency: USD for the SPV lease fee and Series B; Kenyan shillings for the existing bank leases. Stage: growth, loss-making, raising Series B and structuring an AssetCo.\n",
+      "slot": "Equity (direct), $20M, US dollar",
+      "provider": "InfraCo Asia",
+      "rationale": "The recorded mandate covers e-mobility within infrastructure platforms and lists equity and quasi-equity tickets of $5M-$25M, which brackets $20M. Geography is the weaker point: Africa appears only in desk research while the name and other records point to Asia, so Kenya should be confirmed.",
+      "evidence": {
+        "deal_context_given_to_writer": "Electric buses, EV charging in Kenya; slot: Equity (direct), $20M, US dollar",
+        "source_evidence": {
+          "provider": {
+            "name": "InfraCo Asia",
+            "category": "Bilateral Development Finance Institution",
+            "home_market": "Pakistan",
+            "is_global": false,
+            "description": "PIDG's project development solution operating across 12 Asian countries including Pakistan; supports early-stage infrastructure projects; shareholder in InfraZamin Pakistan",
+            "mandate_text": "Early-stage infrastructure project development in 12 Asian countries; PIDG member; active in Pakistan as shareholder of InfraZamin Pakistan"
+          },
+          "mandate": {
+            "sector": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids E-Mobility Stand-alone solar systems Clean cooking Battery / Storage Energy for productive use",
+                "state": "observed",
+                "value": "sector:power_shs_offgrid_paygo",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids E-Mobility Stand-alone solar systems Clean cooking Battery / Storage Energy for productive use",
+                "state": "observed",
+                "value": "sector:adj_clean_cooking",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids E-Mobility Stand-alone solar systems Clean cooking Battery / Storage Energy for productive use",
+                "state": "observed",
+                "value": "sector:power_btm_storage",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids E-Mobility Stand-alone solar systems Clean cooking Battery / Storage Energy for productive use",
+                "state": "observed",
+                "value": "sector:power_solar_irrigation_pue",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Infrastructure project development; early-stage project finance; renewable energy; Pakistan infrastructure via InfraZamin shareholding",
+                "state": "observed",
+                "value": "sector:power",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids E-Mobility Stand-alone solar systems Clean cooking Battery / Storage Energy for productive use",
+                "state": "observed",
+                "value": "sector:power_utility_scale_re",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids E-Mobility Stand-alone solar systems Clean cooking Battery / Storage Energy for productive use",
+                "state": "observed",
+                "value": "sector:power_minigrid",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids E-Mobility Stand-alone solar systems Clean cooking Battery / Storage Energy for productive use",
+                "state": "observed",
+                "value": "sector:mobility",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              }
+            ],
+            "currency": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Category default for currency (mixed). Mostly on-lends through local intermediaries; some direct. Hard currency is the default and LCY is the exception worth confirming.",
+                "state": "imputed",
+                "value": "ccy:hard",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "category_prior"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Category default for currency (mixed). Mostly on-lends through local intermediaries; some direct. Hard currency is the default and LCY is the exception worth confirming.",
+                "state": "imputed",
+                "value": "ccy:local",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "category_prior"
+              }
+            ],
+            "geography": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Vietnam p=0.64",
+                "state": "observed",
+                "value": "geo:vietnam",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Thailand p=0.69",
+                "state": "observed",
+                "value": "geo:thailand",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Indonesia p=0.65",
+                "state": "observed",
+                "value": "geo:indonesia",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Bangladesh p=0.69",
+                "state": "observed",
+                "value": "geo:bangladesh",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Philippines p=0.64",
+                "state": "observed",
+                "value": "geo:philippines",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "1 recorded deal(s) in Pakistan, undated",
+                "state": "observed",
+                "value": "geo:pakistan",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA files this institution under Pakistan",
+                "state": "observed",
+                "value": "geo:pakistan",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "investing in and co-developing infrastructure projects and platforms across Africa, south and southeast Asia",
+                "state": "observed",
+                "value": "geo:africa",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "investing in and co-developing infrastructure projects and platforms across Africa, south and southeast Asia",
+                "state": "observed",
+                "value": "geo:south_asia",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "investing in and co-developing infrastructure projects and platforms across Africa, south and southeast Asia",
+                "state": "observed",
+                "value": "geo:asean",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "InfraCo Asia has entered into the Joint Investment and Development Agreement (JIDA) with Markhor Energy for the development of the portfolio of projects in KPK",
+                "state": "observed",
+                "value": "geo:pakistan",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "active in Pakistan as shareholder of InfraZamin Pakistan",
+                "state": "observed",
+                "value": "geo:pakistan",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Early-stage infrastructure project development in 12 Asian countries",
+                "state": "observed",
+                "value": "geo:asia",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              }
+            ],
+            "instrument": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "Equity and quasi equity investments of USD 5-25m",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Project Finance / On-Lending",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-01",
+                "quote": "We can enable access to relevant support, such as technical assistance grants, guarantees and long-term debt through our multiple solutions.",
+                "state": "observed",
+                "value": "instr:grant_ta",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              }
+            ],
+            "ticket_usd": [
+              {
+                "max": 25000000,
+                "min": 5000000,
+                "slot": "instr:equity",
+                "as_of": "2025-01-01",
+                "quote": "Equity and quasi equity investments of USD 5-25m",
+                "state": "observed",
+                "value": null,
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T07:08:03.249951+00:00",
+                "source_kind": "desk_research"
+              }
+            ]
+          }
+        }
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-876effadd715aecc",
+      "brief_name": "BasiGo",
+      "brief": "Deal brief: BasiGo (Kenya and Rwanda)\n\nBasiGo, founded in Nairobi in 2021, assembles electric buses, coaches and vans in Kenya and leases them to private operators and savings co-operatives on a pay-as-you-drive per-kilometre lease that includes charging and maintenance. It also operates 60 DC fast chargers. Fleet: 136 vehicles in service and 43 in production in May 2026 (more than 150 by October 2026), with over 1,200 reservations. Reported 2025 revenue was $3.0M with EBITDA of about negative $4.5M; the plan is group break-even in 2027 at about 500 vehicles. To date it reports $38M of equity and $23M of debt raised.\n\nCurrent financing: debt lenders fund the operating companies; a Kenyan bank also buys buses and leases them back to BasiGo for a fixed fee (a back-to-back lease), in local currency.\n\nWhat is being raised:\n- Series B equity: $18M, in USD, alongside the AssetCo. The documents describe its status as not known.\n- Proposed AssetCo: two off-balance-sheet special purpose vehicles funded by \"infrastructure capital\", one buying vehicles and one buying chargers, leasing back to BasiGo for a fixed monthly USD fee sized to give investors an asset-backed USD IRR above 20%. BasiGo keeps utilisation and FX risk. Amount: not stated by BasiGo (the plan implies about 4,800 vehicles and 840 chargers over 2027-2030; an internal analyst brief floats a first close of roughly $25-30M, which is an illustration, not a company figure). Instrument split and tenor: not stated. The deck's per-bus model assumes 65% leverage at 10% over six years.\n- Equity need: the deck states about $20M of further equity into BasiGo to fund the plan to 2030.\n\nFacility currency: USD for the SPV lease fee and Series B; Kenyan shillings for the existing bank leases. Stage: growth, loss-making, raising Series B and structuring an AssetCo.\n",
+      "slot": "Equity (direct), $20M, US dollar",
+      "provider": "U.S. International Development Finance Corporation (DFC)",
+      "rationale": "Observed equity clause; web shows a USD 10M DFC facility already supports the company's Kenya operations, so it knows the credit and can add equity.",
+      "evidence": {
+        "deal_context_given_to_writer": "Electric buses, EV charging in Kenya; slot: Equity (direct), $20M, US dollar",
+        "source_evidence": "{\"columns\": [\"id\", \"n\", \"c\", \"h\", \"g\", \"s\", \"mn\", \"mx\", \"nk\"], \"rows\": [[\"TARA-RW-RWANDAINNOVATIONFUNDMANAGEDBYANG\", \"Rwanda Innovation Fund (managed by Angaza Cap\", \"Asset Manager \", \"Rwanda\", \"east_africa\", \"mobility\", \"250000 USD\", \"2000000 USD\", \"0\"], [\"TARA-00977\", \"PTT ExpresSo / PTT Ventures\", \"Asset Manager \", \"Thaila\", \"emerging_markets,global\", \"climate_assets,mobility\", null, null, \"0\"], [\"TARA-00378\", \"ORIX Corporation\", \"Strategic Corp\", \"Japan\", \"global\", \"mob_charging\", null, null, \"0\"], [\"TARA-00385\", \"Japan Energy Fund Ventures\", \"Asset Manager \", \"Japan\", \"global\", \"climate_assets,mob_charging,mobility\", null, null, \"0\"], [\"TARA-00391\", \"Japan Bank for International Cooperation (JBI\", \"Bilateral Deve\", \"Japan\", \"africa,emerging_markets,global\", \"climate_assets\", \"Project Finance / Lo\", \"Renewable Energy; Infrast\", \"0\"], [\"TARA-00394\", \"Development Bank of Japan (DBJ)\", \"State-Owned / \", \"Japan\", \"global\", \"climate_assets,mob_charging\", null, null, \"0\"], [\"TARA-00396\", \"Mitsubishi Corporation\", \"Strategic Corp\", \"Japan\", \"global\", \"mobility\", null, null, \"0\"], [\"TARA-00397\", \"Mitsui & Co.\", \"Strategic Corp\", \"Japan\", \"global\", \"mob_ebus\", null, null, \"0\"], [\"TARA-00398\", \"Marubeni Ventures\", \"Asset Manager \", \"Japan\", \"global\", \"climate_assets\", null, null, \"0\"], [\"TARA-00399\", \"Itochu Corporation\", \"Strategic Corp\", \"Japan\", \"global\", \"mob_charging\", null, null, \"0\"], [\"TARA-00400\", \"Diamond Edge Ventures\", \"Asset Manager \", \"Japan\", \"global\", \"climate_assets,mobility\", null, null, \"0\"], [\"TARA-00403\", \"Panasonic Holdings Corporation\", \"Strategic Corp\", \"Japan\", \"global\", \"climate_assets\", null, null, \"0\"], [\"TARA-02321\", \"Macquarie\", \"Non-Bank Finan\", null, \"global\", \"mobility\", \"100000000\", null, \"0\"], [\"TARA-02577\", \"Trellis\", \"Asset Manager \", null, \"africa,east_africa,global\", \"mobility\", null, null, \"0\"], [\"TARA-01056\", \"BII (British International Investment)\", \"Bilateral Deve\", \"Vietna\", \"africa,kenya\", \"mob_charging,mob_ebus\", null, null, \"0\"], [\"TARA-01136\", \"InfraCo Asia\", \"Bilateral Deve\", \"Pakist\", \"africa\", \"mobility\", null, null, \"0\"], [\"TARA-00342\", \"Tokio Marine & Nichido Life Insurance\", \"Insurance Comp\", \"Japan\", \"global\", \"climate_assets\", null, null, \"0\"], [\"TARA-00343\", \"Daiwa Asset Management\", \"Asset Manager \", \"Japan\", \"global\", \"climate_assets\", null, null, \"0\"], [\"TARA-02166\", \"Finnfund\", \"Bilateral Deve\", null, \"global\", \"mobility\", null, null, \"0\"], [\"TARA-02265\", \"Ingka Investment - Renewables\", \"Strategic Corp\", null, \"global\", \"mobility\", null, null, \"0\"], [\"TARA-02271\", \"International Finance Corporation (IFC)\", \"Multilateral D\", null, \"africa,emerging_markets,global\", \"mob_ebus\", null, null, \"0\"], [\"TARA-02311\", \"Lightrock\", \"Asset Manager \", null, \"emerging_markets\", \"climate_assets\", \"10000000\", \"40000000\", \"0\"], [\"TARA-02370\", \"Nordic Environment Finance Corporation (NEFCO\", \"Multilateral D\", null, \"africa,global,kenya\", \"climate_assets\", null, null, \"0\"], [\"TARA-02566\", \"Tokio Marine\", \"Insurance Comp\", \"Japan\", \"global\", \"climate_assets\", null, null, \"0\"], [\"TARA-03162\", \"Honda Xcelerator Ventures\", \"Asset Manager \", \"Japan\", \"global\", \"climate_assets,mobility\", null, null, \"0\"], [\"TARA-01915\", \"Alterra\", \"Asset Manager \", null, \"global\", \"climate_assets\", null, null, \"0\"], [\"TARA-02303\", \"LeapFrog Investments\", \"Asset Manager \", null, \"africa\", \"mobility\", null, null, \"0\"], [\"TARA-02063\", \"Climate Investment Funds\", \"Apex / Wholesa\", null, \"emerging_markets,global\", \"climate_assets,mobility\", null, null, \"0\"], [\"TARA-03354\", \"Suzuki Global Ventures\", \"Asset Manager \", \"Japan\", \"kenya\", \"climate_assets,mobility\", null, null, \"0\"], [\"TARA-02653\", \"Amazon (Climate Pledge Fund)\", \"Asset Manager \", null, \"global\", \"mobility\", null, null, \"0\"], [\"TARA-06524\", \"Private Infrastructure Development Group (PID\", \"Asset Manager \", \"Bangla\", \"africa\", \"mobility\", null, null, \"0\"], [\"TARA-06256\", \"Oikocredit\", \"Non-Bank Finan\", null, \"africa\", \"mobility\", null, null, \"0\"], [\"TARA-06292\", \"IDA PSW Blended Finance Facility (BFF)\", \"Multilateral D\", null, \"global\", \"climate_assets\", null, null, \"0\"]], \"truncated\": false}\n{\"columns\": [\"investor_id\", \"n\", \"cp\", \"country\", \"s\", \"i\", \"a\", \"y\"], \"rows\": [], \"truncated\": false}\n{\"columns\": [\"id\", \"n\", \"c\", \"h\", \"t\", \"mx\", \"i\"], \"rows\": [[\"TARA-01928\", \"A.P. Moller\", \"Strategic Co\", null, null, null, \"equityi\"], [\"TARA-01938\", \"ARCH Emerging Markets Partners\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-01872\", \"Actis\", \"Asset Manage\", null, \"Global private equity firm focused on sustainable infrastructure investments in \", \"200000000\", \"equityo\"], [\"TARA-06299\", \"Actis Capital LLP\", \"Asset Manage\", null, \"Leading London-based PE/VC firm with significant emerging markets presence acros\", null, \"equityi\"], [\"TARA-01874\", \"Acumen\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-01208\", \"Acumen Climate Action Pakistan Cooperatief U.A.\", \"Asset Manage\", \"Pakist\", null, null, null], [\"TARA-06432\", \"Acumen Fund Inc.\", \"Asset Manage\", \"Pakist\", \"AVPN member (impact-fund); active in: Pakistan. Financing: convertible-debt, equ\", null, \"equityi\"], [\"TARA-01875\", \"Adenia\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-01891\", \"Africa50\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-01892\", \"African Development Bank (AfDB)\", \"Multilateral\", null, \"Regional development bank for Africa\", null, \"equityo,fund_equityo\"], [\"TARA-01895\", \"African Infrastructure Investment Managers (AIIM\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-00340\", \"Amova Asset Management (Sumitomo Mitsui Trust)\", \"Asset Manage\", \"Japan\", \"Commitment to Responsible Investing Policy; Sustainability Report 2025; Global C\", null, \"equityo\"], [\"TARA-01056\", \"BII (British International Investment)\", \"Bilateral De\", \"Vietna\", \"UK DFI (British International Investment); active across multiple TARA markets. \", null, \"equityo,fund_equityo\"], [\"TARA-00026\", \"Bangladesh Industrial Finance Company Limited (B\", \"Non-Bank Fin\", \"Bangla\", \"TARA-pilot-BGD\", null, null], [\"TARA-02002\", \"Blue Earth Capital - Private Equity\", \"Asset Manage\", null, \"Private equity firm focused on sustainable investments\", \"25000000\", \"equityo\"], [\"TARA-02003\", \"Blue Earth Capital AG\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-02017\", \"Breakthrough Catalyst\", \"Asset Manage\", null, \"Multi-structure climate technology investor\", null, \"equityo\"], [\"TARA-02029\", \"Camco Clean Energy\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-02062\", \"Climate Fund Managers\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-06417\", \"CrossBoundary\", \"Asset Manage\", null, \"CrossBoundary is classified as Asset Manager / Fund and is headquartered in Unit\", null, \"equityi\"], [\"TARA-02079\", \"CrossBoundary Access\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-02080\", \"CrossBoundary Energy\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-02087\", \"DEG\", \"Bilateral De\", null, \"German development finance company, wholly owned by KfW, focused on private ente\", null, \"equityo,fund_equityo\"], [\"TARA-02104\", \"E3 Capital\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-02115\", \"EDFI Management Company\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-02107\", \"East African Development Bank (EADB)\", \"Multilateral\", null, null, null, null], [\"TARA-06300\", \"ElectriFI\", \"Bilateral De\", null, \"EDFI-managed blended finance facility for clean energy; confirmed active in 5 TA\", null, \"equityo\"], [\"TARA-01188\", \"FMO (Nederlandse Financierings-Maatschappij voor\", \"Bilateral De\", \"Pakist\", \"Utility-scale renewable energy project finance in developing markets; non-recour\", \"$39,000,000 (Sukku\", \"equityo,fund_equityo\"], [\"TARA-06391\", \"Finland-IFC Blended Finance for Climate Program\", \"Multilateral\", null, \"Finland-backed climate program is managed through IFC.\", null, \"equityo\"], [\"TARA-RW-FINTECHFOCUSEDAFRICAFUNDBACKEDBY\", \"Fintech-focused Africa Fund (backed by MyGrowthF\", \"Asset Manage\", \"Rwanda\", \"Fintech-focused Africa fund announced by KIFC at a forum in Dubai; USD 50 millio\", null, \"equityi\"], [\"TARA-02183\", \"Gaia Impact Investors\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-06290\", \"Global Innovation Fund (GIF)\", \"Asset Manage\", null, \"London-based blended finance fund; active in emerging markets including multiple\", null, null], [\"G224-00020\", \"Helios Investors V, L.P. (Helios Fund V)\", \"Asset Manage\", null, \"Growth equity, anticipated average investment USD 70-80m; up to 100% of capital \", null, \"equityi\"], [\"TARA-02938\", \"Helios Power (pvt.) LTD.\", \"Strategic Co\", \"Pakist\", \"DFI client: 1 transaction(s) with FMO; sectors: Energy.\", null, \"equityi\"], [\"TARA-03279\", \"Hifumi Crossover Pro\", \"Asset Manage\", \"Japan\", \"Hifumi Crossover Pro is a company that provides investment trust services within\", null, \"equityi\"], [\"TARA-06324\", \"Hivos-Triodos Fund\", \"Asset Manage\", null, \"Netherlands-based impact fund; known investments in SE Asia and South Asia.\", null, \"equityi\"], [\"TARA-06316\", \"IFC Managed Co-Lending Portfolio Program (MCPP)\", \"Multilateral\", null, \"IFC-managed multilateral co-lending facility with global investment mandate.\", null, null], [\"TARA-02254\", \"IFU (Denmark)\", \"Bilateral De\", null, \"Danish Investment Fund for Developing Countries\", null, \"equityo\"], [\"TARA-02268\", \"Inspired Evolution\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-02271\", \"International Finance Corporation (IFC)\", \"Multilateral\", null, \"Private sector arm of the World Bank Group\", null, \"equityo,fund_equityo\"], [\"TARA-06254\", \"KLP Norfund Investments\", \"Asset Manage\", null, \"Joint vehicle of KLP pension fund and Norfund (bilateral DFI) with documented TA\", null, null], [\"TARA-KE-KENYACLIMATEVENTURESKCV\", \"Kenya Climate Ventures Limited (KCV)\", \"Asset Manage\", \"Kenya\", \"Mission: invest, de-risk and grow early-stage climate-smart and gender-inclusive\", null, \"equityo\"], [\"TARA-06392\", \"Korea Green Resilient and Innovative Development\", \"Multilateral\", null, \"K-GRID is a Korea-backed program administered by IFC.\", null, null], [\"TARA-03315\", \"LIFULL Investment\", \"Asset Manage\", \"Japan\", \"LIFULL Investment provides financial services within the real estate investment \", null, \"equityi\"], [\"TARA-02303\", \"LeapFrog Investments\", \"Asset Manage\", null, null, null, \"equityo\"], [\"TARA-02967\", \"Leapfrog II Inclusion Holdings\", \"Asset Manage\", \"Indone\", \"DFI client: 1 transaction(s) with FMO; sectors: Financial Services.\", null, \"equityi\"], [\"TARA-02311\", \"Lightrock\", \"Asset Manage\", null, \"Climate impact focused growth investor\", \"40000000\", \"equityo\"], [\"TARA-02329\", \"Marubeni Corporation + Marubeni Ventures\", \"Asset Manage\", \"Japan\", \"Japanese trading company with venture arm\", null, \"equityi\"], [\"TARA-00398\", \"Marubeni Ventures\", \"Asset Manage\", \"Japan\", \"Cleantech and energy transition CVC; seeks startups that can benefit from Marube\", null, \"equityo\"], [\"TARA-02335\", \"Meridiam\", \"Asset Manage\", null, \"Global infrastructure investor\", null, \"equityo\"], [\"TARA-02336\", \"Metier\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-06384\", \"Mirova\", \"Asset Manage\", null, \"Mirova is a French sustainable investment manager with emerging-market funds.\", null, null], [\"TARA-00397\", \"Mitsui & Co.\", \"Strategic Co\", \"Japan\", \"Energy transition and distributed energy investment mandate; Asia Pacific infras\", null, \"equityo,fund_equityo\"], [\"TARA-03140\", \"Mitsui & Co. Digital Asset Management\", \"Asset Manage\", \"Japan\", \"Mitsui & Co. Digital Asset Management is a company that specializes in asset man\", null, \"equityi\"], [\"TARA-06187\", \"Mitsui Direct General Insurance Co., Ltd.\", \"Insurance Co\", \"Japan\", \"Non-life (general) insurer \\u2014 member of the General Insurance Association of Japa\", null, null], [\"TARA-03307\", \"Mitsui Fudosan Frontier REIT Management\", \"Asset Manage\", \"Japan\", \"Mitsui Fudosan Frontier REIT Management operates as a Japanese real estate inves\", null, \"equityi\"], [\"TARA-03529\", \"Mitsui Kinzoku-SBI Material Innovation Fund\", \"Asset Manage\", \"Japan\", \"Mitsui Kinzoku-SBI Material Innovation Fund is a joint venture between Mitsui Mi\", null, \"equityi\"], [\"TARA-00219\", \"Mitsui Leasing Capital Indonesia\", \"Non-Bank Fin\", \"Indone\", \"Equipment and vehicle leasing; capital goods financing under Mitsui group\", null, null], [\"TARA-06243\", \"Mitsui O.S.K. Lines\", \"Strategic Co\", \"Japan\", \"Mitsui O.S.K. Lines is classified as Strategic Corporate / Captive Finance and i\", null, \"equityi\"], [\"TARA-06157\", \"Mitsui Sumitomo Aioi Life Insurance Company, Lim\", \"Insurance Co\", \"Japan\", \"Life insurer \\u2014 member of the Life Insurance Association of Japan (LIAJ). Member \", null, null], [\"TARA-06188\", \"Mitsui Sumitomo Insurance Co., Ltd.\", \"Insurance Co\", \"Japan\", \"Non-life (general) insurer \\u2014 member of the General Insurance Association of Japa\", null, null], [\"TARA-06158\", \"Mitsui Sumitomo Primary Life Insurance Company, \", \"Insurance Co\", \"Japan\", \"Life insurer \\u2014 member of the Life Insurance Association of Japan (LIAJ). Member \", null, null], [\"TARA-00877\", \"National Electrification Administration (NEA)\", \"Rural / Comm\", \"Philip\", null, null, null], [\"TARA-02360\", \"Neuberger Berman\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-02368\", \"Nithio\", \"Non-Bank Fin\", null, null, null, null], [\"TARA-01062\", \"Norfund\", \"Bilateral De\", null, \"Norwegian development finance institution | Norwegian government\\u2019s DFI for priva\", \"50000000\", \"equityo,fund_equityo\"], [\"TARA-06297\", \"Novastar Ventures\", \"Asset Manage\", null, \"East African venture fund; active in emerging markets including Bangladesh.\", null, \"equityi\"], [\"TARA-06256\", \"Oikocredit\", \"Non-Bank Fin\", null, \"International cooperative providing microfinance and investment services; active\", null, \"equityo\"], [\"TARA-00287\", \"PT TotalEnergies Indonesia\", \"Strategic Co\", \"Indone\", \"Renewable energy investment; solar power plants; BESS; global energy major with \", null, \"equityi\"], [\"TARA-06282\", \"Partech Ventures\", \"Asset Manage\", null, \"France-based VC with Southeast Asia focus; invests in Indonesia, Philippines, Vi\", null, \"equityi\"], [\"TARA-02418\", \"Persistent\", \"Asset Manage\", null, null, null, \"equityi\"], [\"TARA-01063\", \"Proparco\", \"Bilateral De\", null, \"French development finance institution | Private sector arm of Agence Fran\\u00e7aise \", null, \"equityo,fund_equityo\"], [\"DHAMANA-TZ-SANLAMINVESTMENTSEASTAFRICA\", \"SANLAM INVESTMENTS EAST AFRICA LIMITED\", \"Asset Manage\", \"Tanzan\", \"Asset Management Company licensed by the Capital Markets and Securities Authorit\", null, \"equityi\"], [\"TARA-03798\", \"SBI Bio Life Science Investment\", \"Asset Manage\", \"Japan\", \"SBI Bio Life Science Investment is based in Japan.\", null, \"equityi\"], [\"TARA-03255\", \"SBI Rheos Hifumi\", \"Asset Manage\", \"Japan\", \"SBI Rheos Hifumi is a holding company focused on asset management within the fin\", null, \"equityi\"], [\"TARA-02507\", \"SPRIND - Federal Agency for Breakthrough Agency\", \"Asset Manage\", null, \"German innovation agency\", null, \"equityo\"], [\"DHAMANA-UG-SANLAMALLIANZINVESTMENTS\", \"Sanlam Allianz Investments Limited\", \"Asset Manage\", \"Uganda\", \"Industry context (not manager-specific): CMA reports CIS portfolios at Mar 2026 \", null, \"equityi\"], [\"TARA-KE-SANLAMALLIANZINVESTMENTS\", \"Sanlamallianz Investments Limited\", \"Asset Manage\", \"Kenya\", \"Fund manager in Kenya since 1998 (AIG Investments, then PineBridge, then Sanlam \", null, \"equityi\"], [\"TARA-02490\", \"Shell Foundation\", \"Foundation /\", null, \"Corporate foundation focusing on energy access\", null, null], [\"TARA-00379\", \"Sumitomo Corporation\", \"Strategic Co\", \"Japan\", \"Issues green bonds for renewable energy and sustainability projects; develops so\", null, \"equityo\"], [\"TARA-03356\", \"Sumitomo Mitsui Asset Management\", \"Asset Manage\", \"Japan\", \"Sumitomo Mitsui Asset Management (SMAM) is focused on investment management and \", null, \"equityi\"], [\"TARA-00897\", \"Sumitomo Mitsui Banking Corp (SMBC), Bangkok\", \"Commercial B\", \"Thaila\", null, null, null], [\"TARA-00346\", \"Sumitomo Mitsui Banking Corporation (SMBC)\", \"Commercial B\", \"Japan\", \"FSA-licensed megabank; Equator Principles signatory; co-finances ADB infrastruct\", null, null], [\"TARA-00785\", \"Sumitomo Mitsui Banking Corporation - Manila Bra\", \"Commercial B\", \"Philip\", null, null, null], [\"TARA-03139\", \"Sumitomo Mitsui DS Asset Management\", \"Asset Manage\", \"Japan\", \"Sumitomo Mitsui DS Asset Management specializes in asset management within the f\", null, \"equityi\"], [\"TARA-03177\", \"Sumitomo Mitsui Trust Asset Management\", \"Asset Manage\", \"Japan\", \"Sumitomo Mitsui Trust Asset Management specializes in asset management services \", null, \"equityi\"], [\"TARA-00348\", \"Sumitomo Mitsui Trust Bank\", \"Commercial B\", \"Japan\", \"FSA-licensed trust bank; large asset manager with ESG mandate\", null, null], [\"TARA-02527\", \"Sunfunder\", \"Non-Bank Fin\", null, null, null, null], [\"TARA-02533\", \"Swedfund\", \"Bilateral De\", null, \"Swedish government DFI | Swedish development finance institution focused on sust\", null, \"equityo,fund_equityo\"], [\"TARA-04256\", \"The Gifu Ken Ishi Credit Cooperative\", \"Rural / Comm\", \"Japan\", \"Shinkumi bank (credit cooperative) \\u2014 member-owned cooperative financial institut\", null, null], [\"TARA-06271\", \"TotalEnergies SE\", \"Strategic Co\", null, \"French multinational energy company with significant upstream/downstream operati\", null, \"equityi\"], [\"TARA-02655\", \"TotalEnergies Ventures\", \"Strategic Co\", null, \"Corporate venture & project equity\", null, \"equityo\"], [\"TARA-06217\", \"Toyota Tsusho Corporation\", \"Strategic Co\", \"Japan\", \"General trading company (sogo shosha) of the Toyota group; renewable-energy IPP \", null, \"equityo,fund_equityo\"], [\"TARA-06356\", \"Triodos Bank\", \"Commercial B\", null, \"Dutch sustainable bank with international operations and impact investments incl\", null, null], [\"TARA-02581\", \"Triodos Investment Management\", \"Asset Manage\", null, \"Impact investment arm of Triodos Bank\", null, \"equityo\"], [\"TARA-02594\", \"U.S. International Development Finance Corporati\", \"Bilateral De\", null, \"US government DFI for private sector | [from TARA-02593] America's development b\", null, \"equityo,fund_equityo\"], [\"TARA-02613\", \"West African Development Bank (BOAD)\", \"Multilateral\", null, \"Regional development bank for WAEMU countries\", null, \"equityo\"], [\"TARA-06403\", \"responsAbility Investments AG\", \"Asset Manage\", null, \"Swiss impact asset manager responsAbility has investments through financial inst\", null, \"equityo\"], [\"TARA-06302\", \"responsAbility Micro and SME Finance Fund\", \"Asset Manage\", null, \"Swiss impact fund with confirmed operations in Southeast Asia\", null, \"equityo\"], [\"TARA-06303\", \"responsAbility Participations AG\", \"Asset Manage\", null, \"Swiss parent company; operates impact funds across Southeast Asia\", null, \"equityi\"], [\"TARA-RW-TIMBUKTOOAFRICAINNOVATIONFUNDUND\", \"timbuktoo Africa Innovation Fund (UNDP-backed; H\", \"Asset Manage\", \"Rwanda\", \"UNDP-backed pan-African innovation financing facility launched in Davos in Janua\", null, \"equityi\"]], \"truncated\": false}\n{\"columns\": [\"id\", \"n\", \"c\", \"h\", \"t\", \"mx\"], \"rows\": [[\"TARA-02833\", \"SEACEF (Southeast Asia Clean Energy Facility) / Cl\", \"Asset Manage\", null, \"Singapore-based blended-finance facility managed by Clime Capital Management. SEACEF II reached final close at USD 175M in 2024, d\", null], [\"DHAMANA-UG-SIMBAGROUP\", \"The Simba Group\", \"Strategic Co\", \"Uganda\", \"Not published as an investment mandate; site describes sector build-out (energy 2005, hospitality 2007/2017, environmental service\", null]], \"truncated\": false}\n'Africa50, a pan-African infrastructure investor and asset manager, led the equity funding round, with participation from Novastar Ventures and others.' Series A (Oct 2024): '$24 million in equity plus $17.5 million in debt'; other named participants: 'CFAO Kenya, Mobility54, and SBI Investments', 'Trucks VC, Moxxie Ventures, and the Susquehanna Foundation'. 'The loan includes a $10 million facility from DFC to support ... operations in Keny"
+      },
+      "evidence_available": true
+    },
+    {
+      "id": "R-364e7ccaa4f019d5",
+      "brief_name": "Gridless",
+      "brief": "Deal brief: Gridless (Kenya-based; operations in Africa)\n\nGridless places containerised bitcoin-mining units on rural renewable power plants (mainly micro-hydro, with geothermal and biomass also mentioned) whose output is otherwise stranded or under-used. Revenue is shared 70% to Gridless and 30% to the energy partner. The deck reports 3MW across six sites in Kenya, Malawi and Zambia, cumulative capacity of 8MW by 2025 after adding sites in Guinea and the DR Congo, and a plan of 16MW in 2026 and 26MW by 2028. Stated 2025 mining revenue is $1.2M, with a net loss of $0.5M.\n\nNext stage: Gridless intends to build and own the power generation itself, using a separate vehicle (Outpost Power) \"to access traditional project financing\". A separate pilot brief describes a 75kW solar plus 373kWh storage microgrid in Korr, Kenya, anchored by a 10kW AI-inference server and about 30kW of bitcoin mining, with total capex of about $369,000 and year-one EBITDA of about $6,000. How the pilot is to be funded is not stated.\n\nWhat is being raised:\n- Convertible note (equity-linked, instrument at corporate level): $5M, in USD. Use of funds: $0.5M general operations, $1.25M new mining operations, $3.25M owned energy development. Tenor, interest rate, discount and conversion terms: not stated.\n- Project-level financing for owned energy (via the separate vehicle): amount, instrument and tenor not stated.\n- Korr pilot ($369,000 capex): instrument, tenor and facility currency not stated.\n\nStage: operating sites in several countries, loss-making, raising corporate growth capital before moving into asset ownership. USD equivalent: amounts are given in USD.\n",
+      "slot": "Debt, $5M, US dollar",
+      "provider": "Proparco",
+      "rationale": "Proparco's record lists mini-grids, IPPs and stand-alone solar, covers Africa, and offers loans from EUR 3M to EUR 100M, which includes a $5M debt ticket. USD capability is only a category default, but it is standard for a European DFI.",
+      "evidence": {
+        "deal_context_given_to_writer": "Mini-grids, Distributed and utility power in Africa; slot: Debt, $5M, US dollar",
+        "source_evidence": {
+          "provider": {
+            "name": "Proparco",
+            "category": "Bilateral Development Finance Institution",
+            "home_market": null,
+            "is_global": true,
+            "description": "French development finance institution | Private sector arm of Agence Française de Développement | French development finance institution, subsidiary of Agence Française de Développement | Total Annual Commitments: ~€2-3 billion | Cli Fi Commitments: ~€1.2-1.8 billion",
+            "mandate_text": null
+          },
+          "mandate": {
+            "sector": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids Energy efficiency Stand-alone solar systems Clean cooking",
+                "state": "observed",
+                "value": "sector:adj_clean_cooking",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T06:57:55.658611+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids Energy efficiency Stand-alone solar systems Clean cooking",
+                "state": "observed",
+                "value": "sector:power_shs_offgrid_paygo",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T06:57:55.658611+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids Energy efficiency Stand-alone solar systems Clean cooking",
+                "state": "observed",
+                "value": "sector:power_minigrid",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T06:57:55.658611+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Independent Power Producers Captive power Mini-grids Energy efficiency Stand-alone solar systems Clean cooking",
+                "state": "observed",
+                "value": "sector:power_energy_efficiency",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T06:57:55.658611+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "including co-investments and secondaries in renewables and infrastructure [1].",
+                "state": "observed",
+                "value": "sector:power_utility_scale_re",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              }
+            ],
+            "currency": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Category default for currency (mixed). Mostly on-lends through local intermediaries; some direct. Hard currency is the default and LCY is the exception worth confirming.",
+                "state": "imputed",
+                "value": "ccy:hard",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "category_prior"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Category default for currency (mixed). Mostly on-lends through local intermediaries; some direct. Hard currency is the default and LCY is the exception worth confirming.",
+                "state": "imputed",
+                "value": "ccy:local",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "category_prior"
+              }
+            ],
+            "exclusion": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Like its European counterparts, Proparco excludes certain production sectors and activities (Proparco’s exclusion list).",
+                "state": "observed",
+                "value": "Excludes certain production sectors and activities listed in its exclusion list",
+                "polarity": "excludes",
+                "confidence": "high",
+                "captured_at": "2026-11-13T06:57:55.658611+00:00",
+                "source_kind": "stated_mandate"
+              }
+            ],
+            "geography": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-01-22",
+                "quote": "4 recorded deal(s) in Indonesia, 2025",
+                "state": "observed",
+                "value": "geo:indonesia",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2024-10-04",
+                "quote": "9 recorded deal(s) in Pakistan, 2009-2024",
+                "state": "observed",
+                "value": "geo:pakistan",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-07-22",
+                "quote": "2 recorded deal(s) in Philippines, 2025",
+                "state": "observed",
+                "value": "geo:philippines",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "1 recorded deal(s) in Thailand, undated",
+                "state": "observed",
+                "value": "geo:thailand",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Proparco is the French bilateral DFI and private-sector subsidiary of AFD, active across South America, Africa, Asia and LAC with global reach [1].",
+                "state": "observed",
+                "value": "geo:africa",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Its stated preference is for co-investments and secondaries in emerging markets, spanning South America, Africa, Asia, Latin America/Caribbean and global mandates",
+                "state": "observed",
+                "value": "geo:emerging_markets",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2024-06-17",
+                "quote": "13 recorded deal(s) in Vietnam, 2022-2024",
+                "state": "observed",
+                "value": "geo:vietnam",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA target geography: South America | Africa | Asia | LAC | Global",
+                "state": "observed",
+                "value": "geo:global",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA target geography: South America | Africa | Asia | LAC | Global",
+                "state": "observed",
+                "value": "geo:asia",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA target geography: South America | Africa | Asia | LAC | Global",
+                "state": "observed",
+                "value": "geo:africa",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Japan p=0.56",
+                "state": "observed",
+                "value": "geo:japan",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Vietnam p=0.92",
+                "state": "observed",
+                "value": "geo:vietnam",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Pakistan p=0.90",
+                "state": "observed",
+                "value": "geo:pakistan",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Thailand p=0.90",
+                "state": "observed",
+                "value": "geo:thailand",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Indonesia p=0.92",
+                "state": "observed",
+                "value": "geo:indonesia",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Bangladesh p=0.91",
+                "state": "observed",
+                "value": "geo:bangladesh",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Proparco is the French bilateral DFI and private-sector subsidiary of AFD, active across South America, Africa, Asia and LAC with global reach [1].",
+                "state": "observed",
+                "value": "geo:global",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA role-tag model: relevance to Philippines p=0.89",
+                "state": "observed",
+                "value": "geo:philippines",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "model_tag"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Proparco is the French bilateral DFI and private-sector subsidiary of AFD, active across South America, Africa, Asia and LAC with global reach [1].",
+                "state": "observed",
+                "value": "geo:asia",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2023-12-18",
+                "quote": "11 recorded deal(s) in Bangladesh, 2023",
+                "state": "observed",
+                "value": "geo:bangladesh",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              }
+            ],
+            "instrument": [
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2025-07-22",
+                "quote": "24 recorded deal(s) using this instrument, 2022-2025",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "2 recorded deal(s) using this instrument, undated",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "4 recorded deal(s) using this instrument, undated",
+                "state": "observed",
+                "value": "instr:fund_equity",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": "2009-01-01",
+                "quote": "1 recorded deal(s) using this instrument, 2009",
+                "state": "observed",
+                "value": "instr:guarantee",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "6 recorded deal(s) using this instrument, undated",
+                "state": "observed",
+                "value": "instr:debt",
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA structure field: Equity_TopCo-level,Debt_Project-level / Project Finance,Equity_Project-level | Debt/Equity",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA structure field: Equity_TopCo-level,Debt_Project-level / Project Finance,Equity_Project-level | Debt/Equity",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: On-Lending",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Project Finance / On-Lending",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Policy-Driven Lending",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "GAIA research dossier financing model: Policy-Driven Lending",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "low",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "gaia_field"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "Proparco offers loans from EUR 3 million to EUR 100 million",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-13T06:57:55.658611+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "using equity (TopCo and project level) and project-level debt, including co-investments and secondaries in renewables and infrastructure [1].",
+                "state": "observed",
+                "value": "instr:equity",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              },
+              {
+                "max": null,
+                "min": null,
+                "slot": null,
+                "as_of": null,
+                "quote": "using equity (TopCo and project level) and project-level debt, including co-investments and secondaries in renewables and infrastructure [1].",
+                "state": "observed",
+                "value": "instr:senior_debt",
+                "polarity": "allows",
+                "confidence": "medium",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "desk_research"
+              }
+            ],
+            "ticket_usd": [
+              {
+                "max": 17900028,
+                "min": 14353200,
+                "slot": "instr:fund_equity",
+                "as_of": null,
+                "quote": "10th-90th percentile of 4 deal amounts, undated; observed range, not a stated limit",
+                "state": "observed",
+                "value": null,
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              },
+              {
+                "max": 42905381,
+                "min": 8937647,
+                "slot": "instr:senior_debt",
+                "as_of": "2025-07-22",
+                "quote": "10th-90th percentile of 24 deal amounts, 2022-2025; observed range, not a stated limit",
+                "state": "observed",
+                "value": null,
+                "polarity": "allows",
+                "confidence": "high",
+                "captured_at": "2026-11-12T09:12:54.01284+00:00",
+                "source_kind": "observed_deal"
+              }
+            ]
+          }
+        }
+      },
+      "evidence_available": true
+    }
+  ]
+}

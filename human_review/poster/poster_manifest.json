@@ -6,7 +6,7 @@
     24
   ],
   "editable_shapes": 344,
-  "visible_word_count": 417,
+  "visible_word_count": 415,
   "bounds_issues": [],
   "chart_values": {
     "top10_recall_percent": {
@@ -28,6 +28,15 @@
   },
   "grounding_units": "claim-level supported share; 88 rationales per method",
   "human_results": "PENDING: no data marks, values, confidence intervals or numerical axes",
+  "human_review_design": {
+    "unique_rationales": 12,
+    "required_ratings_per_rationale": 2,
+    "method_count": 3,
+    "brief_count": 4,
+    "slot_count": 4,
+    "repeat_count": 0,
+    "design": "Identity-masked, single-author exploratory spot-check"
+  },
   "qr_url": "https://gaia-224v.pages.dev/",
   "qr_matrix_modules": 29
 }

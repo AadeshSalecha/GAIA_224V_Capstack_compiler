@@ -1,49 +1,50 @@
 {
-  "url": "https://gaia-capital-stack.pages.dev/review",
-  "worker": "gaia-capital-stack-internal",
-  "version_id": "4cd57b97-822a-476c-a272-b4b6b1c836c7",
-  "deployment_event": "cc3c2d6d-fc09-4396-9ff0-68f1c4f1cb0b",
-  "deployed_at": "2026-11-26T16:49:30.778504Z",
+  "deployed": true,
+  "version_id": "20980c99-f248-412c-b8a7-3222942909ea",
   "traffic": 100,
-  "worker_bytes": 367678,
-  "worker_sha256": "e565265eb9634ae2ae65798d6c2eece9e1994c519fb79df1092a527b7c06c8a2",
-  "private_bucket": true,
-  "workers_dev": {
-    "enabled": false,
-    "previews_enabled": false
+  "deployment_event": "446bd08c-58f7-4613-b49a-4a8468f7831a",
+  "created_on": "2026-11-27T08:31:52.937904Z",
+  "url": "https://gaia-capital-stack.pages.dev/review",
+  "worker_bytes": 364376,
+  "worker_sha256": "2dba7e969429434964b019e6e70bd07a8f750614adecdbc309d6cfd292d41bf5",
+  "study_id": "human-rationale-224v-compact-v2",
+  "protocol_version": "2.0",
+  "source_hash": "60cbf9be7b335887852aaa9c98e593b8b51303324e0c3529a34bcd42ddbc54b9",
+  "items": 12,
+  "required_ratings_per_item": 2,
+  "briefs": 4,
+  "slots": 4,
+  "methods": 3,
+  "repeats": 0,
+  "migration": {
+    "migrated_items": 1,
+    "migrated_complete_items": 1,
+    "source_revision": 6,
+    "v1_state_unchanged": true,
+    "ratings_created_by_ai": 0
   },
-  "study_id": "human-rationale-224v-v1",
-  "source_hash": "70f846dd867c33f9f002bd3bb3be430876121392455f5d35e20c8a2cbb0c129a",
   "frozen_objects": [
     {
       "name": "reviewer.json",
-      "bytes": 1339482,
-      "sha256": "bc4fc2005547b63bc6ed7792f66f6f965d6cd1cf402a67e8bb5bd27c57ae2310",
-      "uploaded": true
+      "bytes": 197807,
+      "sha256": "c35692fc3d9806af4222ba48f7c063bbe352021758af9faf0681a78e9300c066"
     },
     {
       "name": "manifest.json",
-      "bytes": 30846,
-      "sha256": "5fedf48c2f0d9bbd0c1b5cd5f99d09fc8090b618c0ff8d4d46dd37d6abf8e061",
-      "uploaded": true
+      "bytes": 5583,
+      "sha256": "03dd9c17b08019d149a1e95502920e0dc65d5283f1cb98c19ed3a9a4a4e67d7d"
     },
     {
       "name": "protocol.json",
-      "bytes": 6509,
-      "sha256": "d58654f5a5ee3d9a02b42f4a7aadd9987b07aaf4178bba3dcd6ab8916ffdaedf",
-      "uploaded": true
+      "bytes": 4902,
+      "sha256": "d671db7162971e43f8074f9ae909aa8f4027dd239f2e37355e81ece40b7b670a"
     }
   ],
-  "no_human_state_at_postdeploy": true,
-  "normal_user_first_save": "Pending actual reviewer; no authentication bypass introduced",
-  "ui_verification": "57 synthetic browser checks plus actual packet GET-only local DOM check",
-  "node_checks": 118,
-  "python_checks": {
-    "existing_passed": 95,
-    "unchanged_scratch_integration_skipped": 1,
-    "audit_passed": 4
-  },
-  "unsigned_routes_access_redirect_302": 8,
+  "node_checks": 121,
+  "python_audit_checks": 8,
+  "browser_checks": 72,
   "public_demo_status": 200,
-  "http_client": "curl with inherited proxy and TLS verification"
+  "unsigned_review_routes_access_redirect_302": 6,
+  "retained_original_prefix": "human-review/v1/",
+  "active_prefix": "human-review/v2/"
 }

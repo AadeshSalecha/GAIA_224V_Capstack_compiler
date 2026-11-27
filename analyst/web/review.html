@@ -17,7 +17,7 @@
   </header>
   <main id="review-main" tabindex="-1">
     <div class="page-heading">
-      <div><p class="eyebrow">CS224V / HUMAN EVALUATION</p><h1>Read. Check. Review.</h1><p class="lead">Your judgment, before the method names.</p></div>
+      <div><p class="eyebrow">CS224V / HUMAN EVALUATION</p><h1>Read. Check. Review.</h1><p class="lead">Your judgment, before the method names.</p><p class="study-scope" id="study-scope">12 rationales · 2 ratings each</p></div>
       <div class="save-indicator" id="save-state" role="status" aria-live="polite">Connecting to your review…</div>
     </div>
 
@@ -28,16 +28,16 @@
     </section>
 
     <section class="guide" id="guide" aria-labelledby="guide-title">
-      <div class="guide-main"><p class="eyebrow">BEFORE YOU START</p><h2 id="guide-title">A single-author, identity-masked review</h2><p>Complete this yourself as the project author. Method labels and previous model grades are hidden until you lock your ratings. Writing style may still give clues.</p></div>
-      <ol><li><strong>Read the brief and rationale.</strong> Rate how useful the recommendation would be for screening this financing slot.</li><li><strong>Open the source evidence.</strong> Check factual support, contradictions, and how the rationale handles unknowns.</li><li><strong>Continue at your own pace.</strong> Ratings save automatically. Download a backup whenever you need one.</li></ol>
-      <details><summary>Review scope and scoring guide</summary><div class="guide-details"><p>This review assesses sampled rationale quality, not complete ranking quality. Source support means consistency with the evidence available to the writer; it does not establish independent real-world truth. Use only the supplied material for source checks, and do not look up the originating methods or previous grades during review.</p><p>Usefulness: <strong>0</strong> irrelevant, <strong>1</strong> generic, <strong>2</strong> relevant but incomplete, <strong>3</strong> specific and actionable. “Fully supported” means every substantive claim is supported by the archived deal context or source packet available to the writer. Additional details in the common opportunity brief were not necessarily available to the writer. A claim can be unsupported without being contradicted. Choose “Not assessable” when necessary evidence is unavailable, rather than guessing.</p><p>Use “Not applicable” for uncertainty handling only when there is no material unknown or assumption to handle. Method identities are masked, but perfect blinding is not guaranteed.</p></div></details>
+      <div class="guide-main"><p class="eyebrow">BEFORE YOU START</p><h2 id="guide-title">A short author spot check</h2><p>Two ratings per rationale; notes are optional. Complete this yourself as the project author. Method labels and previous model grades stay hidden until you lock the review.</p></div>
+      <ol><li><strong>Rate usefulness, 0–3.</strong> Read the brief and rationale before opening the evidence.</li><li><strong>Check source support.</strong> Open the writer’s evidence, then choose Yes, No, or Not assessable.</li><li><strong>Save and continue.</strong> Your inputs save automatically. You can pause and return.</li></ol>
+      <details><summary>Scoring guide and limits</summary><div class="guide-details"><p>Usefulness: <strong>0</strong> irrelevant, <strong>1</strong> generic, <strong>2</strong> relevant but incomplete, <strong>3</strong> specific and actionable. “Fully supported” means every substantive claim is supported by the archived deal context or source packet. Additional facts in the common brief were not necessarily available to the writer. Choose “Not assessable” when necessary evidence is unavailable.</p><p>This is a small, exploratory single-author check of rationale quality, not a ranking benchmark or independent validation. Source support does not establish real-world truth. Writing style may reveal clues despite hidden method labels. Use only the supplied material for source checks; do not consult previous grades or method identities before locking.</p></div></details>
       <button class="primary" id="start-review" type="button" disabled>Start review</button>
     </section>
 
     <section class="review-workspace" id="review-workspace" hidden aria-label="Rationale review">
       <div class="progress-area">
-        <div class="progress-copy"><span id="progress-text">0 ratings saved</span><span id="item-counter"></span></div>
-        <progress id="review-progress" max="72" value="0" aria-label="Completed ratings saved"></progress>
+        <div class="progress-copy"><span id="progress-text">0 of 12 rationales saved</span><span id="item-counter"></span></div>
+        <progress id="review-progress" max="12" value="0" aria-label="Rationales with both ratings saved"></progress>
       </div>
       <div class="review-grid">
         <div class="reading-column">
@@ -47,7 +47,7 @@
         </div>
 
         <form class="rating-column" id="rating-form" aria-labelledby="rating-heading">
-          <div class="rating-header"><p class="eyebrow">YOUR ASSESSMENT</p><h2 id="rating-heading">Rate this rationale</h2><span class="item-status" id="item-status">Not yet complete</span></div>
+          <div class="rating-header"><p class="eyebrow">YOUR ASSESSMENT</p><h2 id="rating-heading">Just two ratings</h2><span class="item-status" id="item-status">0 of 2 ratings</span></div>
           <fieldset id="usefulness-field"><legend><span class="field-step">01</span> How useful is it?</legend><p class="field-help">Judge screening value before opening the evidence.</p><div class="choices usefulness-choices">
             <label><input type="radio" name="usefulness" value="0"><span><strong>0 · Irrelevant</strong><small>No useful fit for this slot.</small></span></label>
             <label><input type="radio" name="usefulness" value="1"><span><strong>1 · Generic</strong><small>Broad claims, little screening value.</small></span></label>
@@ -55,11 +55,9 @@
             <label><input type="radio" name="usefulness" value="3"><span><strong>3 · Specific and actionable</strong><small>Clear fit and practical checks.</small></span></label>
           </div></fieldset>
           <button id="inspect-evidence-mobile" class="mobile-evidence" type="button" disabled>Inspect source evidence</button>
-          <div class="grounding-lock" id="grounding-lock">Open the source evidence to complete the checks below.</div>
+          <div class="grounding-lock" id="grounding-lock">Open the source evidence to give your second rating.</div>
           <fieldset id="support-field" disabled><legend id="support-heading" tabindex="-1"><span class="field-step">02</span> Fully supported?</legend><p class="field-help">Every substantive claim is supported by the archived deal context or source packet.</p><div class="choices compact"><label><input type="radio" name="fully_supported" value="yes"><span>Yes</span></label><label><input type="radio" name="fully_supported" value="no"><span>No</span></label><label><input type="radio" name="fully_supported" value="not_assessable"><span>Not assessable</span></label></div></fieldset>
-          <fieldset id="contradiction-field" disabled><legend><span class="field-step">03</span> Any contradiction?</legend><p class="field-help">A claim conflicts with the supplied evidence, rather than simply lacking support.</p><div class="choices compact"><label><input type="radio" name="contradiction" value="no"><span>No</span></label><label><input type="radio" name="contradiction" value="yes"><span>Yes</span></label><label><input type="radio" name="contradiction" value="not_assessable"><span>Not assessable</span></label></div><p class="consistency-note" id="consistency-note" role="status" hidden></p></fieldset>
-          <fieldset id="uncertainty-field" disabled><legend><span class="field-step">04</span> Handles uncertainty?</legend><p class="field-help">Does it distinguish known facts from assumptions, unknowns, and needed checks?</p><div class="choices compact uncertainty-choices"><label><input type="radio" name="uncertainty" value="clear"><span>Clearly</span></label><label><input type="radio" name="uncertainty" value="partial"><span>Partly</span></label><label><input type="radio" name="uncertainty" value="poor"><span>Poorly</span></label><label><input type="radio" name="uncertainty" value="not_applicable"><span>Not applicable</span></label></div></fieldset>
-          <div class="notes-field"><label for="review-notes">Notes <span class="secondary">(optional)</span></label><textarea id="review-notes" rows="3" maxlength="3000" placeholder="A claim to flag, a missing check, or why you chose your rating."></textarea><span class="notes-limit">Up to 3,000 characters. Do not add personal contact information.</span></div>
+          <div class="notes-field"><label for="review-notes">Notes <span class="secondary">(optional)</span></label><textarea id="review-notes" rows="2" maxlength="3000" placeholder="Anything you want to flag? You can leave this blank."></textarea><span class="notes-limit">Up to 3,000 characters. Do not add personal contact information.</span></div>
         </form>
       </div>
       <div class="navigation"><button id="previous-item" type="button">Previous</button><div class="navigation-middle"><button id="next-unrated" type="button">Next incomplete</button><button id="toggle-item-list" class="quiet" type="button" aria-expanded="false" aria-controls="item-list">Review all items</button></div><button class="primary" id="next-item" type="button">Save &amp; next</button></div>

@@ -1,0 +1,147 @@
+{
+  "study_id": "human-rationale-224v-compact-v2",
+  "protocol_version": "2.0",
+  "source_hash": "60cbf9be7b335887852aaa9c98e593b8b51303324e0c3529a34bcd42ddbc54b9",
+  "reviewer_sha256": "1eec9392b4df9326cccb53a1452c2b38737363805cc3d6436370a96d6ffc1235",
+  "parent_study_id": "human-rationale-224v-v1",
+  "parent_source_hash": "70f846dd867c33f9f002bd3bb3be430876121392455f5d35e20c8a2cbb0c129a",
+  "method_labels": {
+    "full": "SatIR@300 → VERDICT",
+    "llm_judge": "SatIR@20 → LLM",
+    "agent": "LLM agent (SQL + web)"
+  },
+  "items": {
+    "R-b336e5e28d80b209": {
+      "brief": "aetp",
+      "slot": "instr:fund_equity",
+      "rank": 7,
+      "method": "full",
+      "repeat_of": null,
+      "provider_key": "TARA-01063",
+      "grounding_task_id": "gr-00366",
+      "rationale_sha256": "8538192e2d7abddb800e732f837bb9732ccdfbdaee92b8a115861b62a3a04a73",
+      "evidence_sha256": "25b77cfd7cb3ec4182f2a0628dc73918238ebc540e7f9273db24e6c40d7551d2"
+    },
+    "R-d5681729cc87f926": {
+      "brief": "oyika",
+      "slot": "instr:equity",
+      "rank": 6,
+      "method": "agent",
+      "repeat_of": null,
+      "provider_key": "TARA-00509",
+      "grounding_task_id": "gr-00637",
+      "rationale_sha256": "ceffd09d8704ab365a5114db06b9d54fa892b3f100598cef6a302916d4cda65f",
+      "evidence_sha256": "be110b9bb3c77b44c6d5e85d039f326dd71fc466775ce6fe3bd480c1663c368f"
+    },
+    "R-1188de0acd313cdd": {
+      "brief": "aetp",
+      "slot": "instr:fund_equity",
+      "rank": 7,
+      "method": "agent",
+      "repeat_of": null,
+      "provider_key": "TARA-02087",
+      "grounding_task_id": "gr-00398",
+      "rationale_sha256": "4e6be056f29ff0c7a7fefb25559b9e99181d66a726ac7cd030ea402175ebfd89",
+      "evidence_sha256": "93a096409b68b7c400afc5061fa22334a09a8b271ffbe6f0c43774a58a63148c"
+    },
+    "R-e6f4819c9772fc53": {
+      "brief": "gridless",
+      "slot": "instr:debt",
+      "rank": 2,
+      "method": "full",
+      "repeat_of": null,
+      "provider_key": "TARA-01993",
+      "grounding_task_id": "gr-00521",
+      "rationale_sha256": "5ff67415b9399f864afb5b30c51b05a520de7dea1cf757cbca85fbd37bd08ff6",
+      "evidence_sha256": "3796c22b87825c902b1bdc158e5922ab596877ecd341ec210caed23a3d6029d9"
+    },
+    "R-316c2c7513b57a96": {
+      "brief": "oyika",
+      "slot": "instr:equity",
+      "rank": 6,
+      "method": "full",
+      "repeat_of": null,
+      "provider_key": "TARA-02594",
+      "grounding_task_id": "gr-00573",
+      "rationale_sha256": "4d73cd319f0020bd979deeb492a5236946bdf923bcb10395610b9c6bf1cecab4",
+      "evidence_sha256": "394cd0fcab2b075df480fabe29e837ceece249cc7b62f5736a0490e755f34f87"
+    },
+    "R-7d8ac1d6880ea894": {
+      "brief": "gridless",
+      "slot": "instr:debt",
+      "rank": 2,
+      "method": "agent",
+      "repeat_of": null,
+      "provider_key": "TARA-01188",
+      "grounding_task_id": "gr-00553",
+      "rationale_sha256": "8cfc6b444fca6808aedcb17c6ddb79ebf1c15eed55f8a8f0feedd931693f9122",
+      "evidence_sha256": "15a6cccabfcf8892a1d96bcac91cec8b1bb6c09e9eaae3b6f36c1944146b7246"
+    },
+    "R-7f37477ab1adc0a8": {
+      "brief": "oyika",
+      "slot": "instr:equity",
+      "rank": 6,
+      "method": "llm_judge",
+      "repeat_of": null,
+      "provider_key": "TARA-03354",
+      "grounding_task_id": "gr-00589",
+      "rationale_sha256": "9c72f62dd7599a85c411fbc6dae20eb0fb4d4c9b807c73b1edd05514ee08bbe8",
+      "evidence_sha256": "4acfe14c3ac185b197f62541203d462f5df005e58e9cff6615372ff0b16c1789"
+    },
+    "R-7a43d93642c42373": {
+      "brief": "basigo",
+      "slot": "instr:equity",
+      "rank": 5,
+      "method": "full",
+      "repeat_of": null,
+      "provider_key": "TARA-00391",
+      "grounding_task_id": "gr-00404",
+      "rationale_sha256": "a7aefb6006ccb4b12a1f65a240b47d80ac0d9b048ac0e67323d416d85dbc92ac",
+      "evidence_sha256": "bb9f0ac9d8f962c352b58a6e478d94a38812e066b85b3de93c423ba6cc0d1f68"
+    },
+    "R-5dd886f66c8857f2": {
+      "brief": "aetp",
+      "slot": "instr:fund_equity",
+      "rank": 7,
+      "method": "llm_judge",
+      "repeat_of": null,
+      "provider_key": "TARA-02387",
+      "grounding_task_id": "gr-00374",
+      "rationale_sha256": "c037a12195f8257cbdde3aecb55cc945938fd09fc22e69255321201ca40706ae",
+      "evidence_sha256": "5e565f60cd30eac3466d0befb5aa83b706d57d0c56e5dff06f5f622c432d4b23"
+    },
+    "R-a23ea37156fbb36b": {
+      "brief": "basigo",
+      "slot": "instr:equity",
+      "rank": 5,
+      "method": "llm_judge",
+      "repeat_of": null,
+      "provider_key": "TARA-01136",
+      "grounding_task_id": "gr-00412",
+      "rationale_sha256": "d861e3bbcb12eee85d945c5aeccac929d5ab3d73f6fe106f25c0d25e1999f58b",
+      "evidence_sha256": "c3a59826d570e30ea432f6a464666e9c0d42871878c0b049710e0895cbe26aa3"
+    },
+    "R-876effadd715aecc": {
+      "brief": "basigo",
+      "slot": "instr:equity",
+      "rank": 5,
+      "method": "agent",
+      "repeat_of": null,
+      "provider_key": "TARA-02594",
+      "grounding_task_id": "gr-00436",
+      "rationale_sha256": "90462031284b4953a9b59f9a21e86a1c9333bc37363fdbce118049e7a069994b",
+      "evidence_sha256": "946d86f3691def001747c27e712520dbfa180f4221bff8192a3e5a0ef7e9a97b"
+    },
+    "R-364e7ccaa4f019d5": {
+      "brief": "gridless",
+      "slot": "instr:debt",
+      "rank": 2,
+      "method": "llm_judge",
+      "repeat_of": null,
+      "provider_key": "TARA-01063",
+      "grounding_task_id": "gr-00529",
+      "rationale_sha256": "cd2e9b0ca119ef307b2bd682a567975a64003ba59ae7903b062634c4474328da",
+      "evidence_sha256": "069025066e7bed5af98178739f7eb8d69fa1acb94b08757302ee74b672e1c659"
+    }
+  }
+}

@@ -6,10 +6,12 @@
 import { AppError } from "./store.mjs";
 
 export const REVIEW_KEYS = Object.freeze({
-  reviewer: "human-review/v1/reviewer.json",
-  manifest: "human-review/v1/manifest.json",
-  state: "human-review/v1/state.json",
+  reviewer: "human-review/v2/reviewer.json",
+  manifest: "human-review/v2/manifest.json",
+  state: "human-review/v2/state.json",
 });
+export const REVIEW_STUDY_ID = "human-rationale-224v-compact-v2";
+export const REVIEW_PROTOCOL_VERSION = "2.0";
 const MAX_REQUEST_BYTES = 500_000;
 const HEADERS = {
   "Cache-Control": "no-store",
@@ -18,9 +20,8 @@ const HEADERS = {
   "Referrer-Policy": "no-referrer",
 };
 const SUPPORT = new Set(["yes", "no", "not_assessable"]);
-const UNCERTAINTY = new Set(["clear", "partial", "poor", "not_applicable"]);
 const RATING_KEYS = new Set([
-  "usefulness", "fully_supported", "contradiction", "uncertainty", "notes", "evidence_opened",
+  "usefulness", "fully_supported", "notes", "evidence_opened",
 ]);
 const response = (value, status = 200, extra = {}) =>
   Response.json(value, { status, headers: { ...HEADERS, ...extra } });
@@ -50,10 +51,11 @@ async function storedJson(bucket, key, maxBytes, optional = false) {
 async function dataset(bucket) {
   const { value } = await storedJson(bucket, REVIEW_KEYS.reviewer, 12_000_000);
   if (!object(value?.study) || !Array.isArray(value.items) ||
-      value.items.length !== value.study.total || value.items.length !== 72 ||
-      typeof value.study.id !== "string" || !value.study.id ||
+      value.items.length !== value.study.total || value.items.length !== 12 ||
+      value.study.id !== REVIEW_STUDY_ID || value.study.protocol_version !== REVIEW_PROTOCOL_VERSION ||
+      value.study.unique_count !== 12 || value.study.repeat_count !== 0 ||
       typeof value.study.source_hash !== "string" || !value.study.source_hash ||
-      new Set(value.items.map((item) => item.id)).size !== 72 ||
+      new Set(value.items.map((item) => item.id)).size !== 12 ||
       value.items.some((item) => !object(item) || typeof item.id !== "string" || !/^[A-Za-z0-9_-]{1,100}$/.test(item.id)))
     fail("The frozen review packet is invalid.", 503, "review_storage_error");
   return value;
@@ -62,6 +64,7 @@ async function dataset(bucket) {
 function initialState(study) {
   return {
     study_id: study.id,
+    protocol_version: study.protocol_version,
     source_hash: study.source_hash,
     ratings: {}, revision: 0, locked: false,
     finalized_at: null, updated_at: null,
@@ -84,31 +87,24 @@ function validateRatings(ratings, items, complete = false) {
     const r = {
       usefulness: rating.usefulness ?? null,
       fully_supported: rating.fully_supported ?? null,
-      contradiction: rating.contradiction ?? null,
-      uncertainty: rating.uncertainty ?? null,
       notes: rating.notes ?? "",
       evidence_opened: rating.evidence_opened ?? false,
     };
     if ((r.usefulness !== null && (!Number.isInteger(r.usefulness) || r.usefulness < 0 || r.usefulness > 3)) ||
         (r.fully_supported !== null && !SUPPORT.has(r.fully_supported)) ||
-        (r.contradiction !== null && !SUPPORT.has(r.contradiction)) ||
-        (r.uncertainty !== null && !UNCERTAINTY.has(r.uncertainty)) ||
         typeof r.notes !== "string" || r.notes.length > 3000 ||
         typeof r.evidence_opened !== "boolean")
       fail("A rating is outside the review rubric or note limit.");
-    if ((r.evidence_opened || r.fully_supported !== null || r.contradiction !== null || r.uncertainty !== null) && r.usefulness === null)
+    if ((r.evidence_opened || r.fully_supported !== null) && r.usefulness === null)
       fail("Rate usefulness before inspecting source evidence.");
-    if ((r.fully_supported !== null || r.contradiction !== null || r.uncertainty !== null) && !r.evidence_opened)
+    if (r.fully_supported !== null && !r.evidence_opened)
       fail("Inspect the supplied evidence before scoring its support.");
-    if (r.fully_supported === "yes" && r.contradiction === "yes")
-      fail("A rationale with a contradicted claim cannot also be fully supported.");
     clean[id] = r;
   }
   if (complete && items.some(({ id }) => {
     const r = clean[id];
-    return !r || r.usefulness === null || r.fully_supported === null ||
-      r.contradiction === null || r.uncertainty === null || !r.evidence_opened;
-  })) fail("Complete all 72 review screens before locking your ratings.", 400, "review_incomplete");
+    return !r || r.usefulness === null || r.fully_supported === null || !r.evidence_opened;
+  })) fail("Complete all 12 review screens before locking your ratings.", 400, "review_incomplete");
   return clean;
 }
 
@@ -116,7 +112,8 @@ async function savedState(bucket, packet) {
   const saved = await storedJson(bucket, REVIEW_KEYS.state, MAX_REQUEST_BYTES, true);
   if (!saved.value) return { value: initialState(packet.study), etag: null };
   const value = saved.value;
-  if (value.study_id !== packet.study.id || value.source_hash !== packet.study.source_hash ||
+  if (value.study_id !== packet.study.id || value.protocol_version !== packet.study.protocol_version ||
+      value.source_hash !== packet.study.source_hash ||
       !Number.isSafeInteger(value.revision) || value.revision < 1 ||
       typeof value.locked !== "boolean" || (value.locked && typeof value.finalized_at !== "string"))
     fail("Saved ratings belong to a different or invalid study snapshot.", 409, "review_snapshot_changed");
@@ -168,6 +165,8 @@ async function writeState(bucket, current, next) {
 function publicState(packet, state, includeItems = true) {
   return {
     study: packet.study,
+    study_id: packet.study.id,
+    protocol_version: packet.study.protocol_version,
     ...(includeItems ? { items: packet.items } : {}),
     ratings: state.ratings,
     revision: state.revision,
@@ -204,13 +203,13 @@ function normalizedManifest(manifest, packet) {
   return { ...manifest, items };
 }
 
-/** Equal weight to slots within each brief, then equal weight to the seven briefs. */
+/** Four frozen briefs, one shared slot/rank per brief, equal weight per brief. */
 export function summarizeReview(packet, state, rawManifest) {
   validateRatings(state.ratings, packet.items, true);
   const manifest = normalizedManifest(rawManifest, packet);
-  const unique = manifest.items.filter((row) => !row.repeat_of && !row.is_repeat);
-  const repeated = manifest.items.filter((row) => row.repeat_of || row.is_repeat);
-  if (unique.length !== 66 || repeated.length !== 6 || new Set(unique.map((row) => row.brief)).size !== 7)
+  const unique = manifest.items;
+  if (unique.length !== 12 || unique.some((row) => row.repeat_of || row.is_repeat) ||
+      new Set(unique.map((row) => row.brief)).size !== 4)
     fail("The frozen sampling counts do not match the review protocol.", 503, "review_storage_error");
   const methodNames = [...new Set(unique.map((row) => row.method))];
   if (methodNames.length !== 3) fail("The review needs its three prespecified methods.", 503, "review_storage_error");
@@ -218,8 +217,7 @@ export function summarizeReview(packet, state, rawManifest) {
   for (const method of methodNames) {
     const rows = unique.filter((row) => row.method === method);
     const sample = rows.map((row) => JSON.stringify([row.brief, row.slot, row.rank])).sort();
-    if (new Set(rows.map((row) => row.brief)).size !== 7 ||
-        repeated.filter((row) => row.method === method).length !== 2 ||
+    if (rows.length !== 4 || new Set(rows.map((row) => row.brief)).size !== 4 ||
         sample.length !== new Set(sample).size ||
         rows.some((row) => !Number.isInteger(row.rank) || row.rank < 1 || row.rank > 8) ||
         (sharedSample !== null && JSON.stringify(sharedSample) !== JSON.stringify(sample)))
@@ -237,8 +235,8 @@ export function summarizeReview(packet, state, rawManifest) {
       const key = JSON.stringify([row.brief, row.slot]);
       slotCounts.set(key, (slotCounts.get(key) || 0) + 1);
     }
-    if (rows.length !== 22 || slotCounts.size !== 11 || [...slotCounts.values()].some((count) => count !== 2))
-      fail("The sampled method is not balanced over all financing slots.", 503, "review_storage_error");
+    if (rows.length !== 4 || slotCounts.size !== 4 || [...slotCounts.values()].some((count) => count !== 1))
+      fail("The sampled method is not balanced over the four financing slots.", 503, "review_storage_error");
     const briefs = [...new Set(rows.map((row) => row.brief))].map((brief) => {
       const br = rows.filter((row) => row.brief === brief);
       const slots = [...new Set(br.map((row) => String(row.slot)))].map((slot) => {
@@ -269,36 +267,21 @@ export function summarizeReview(packet, state, rawManifest) {
       assessable_count: rs.filter((r) => r.fully_supported !== "not_assessable").length,
       not_assessable_count: rs.filter((r) => r.fully_supported === "not_assessable").length,
       assessable_brief_count: briefs.filter((brief) => brief.fully_supported_share !== null).length,
-      contradiction_count: rs.filter((r) => r.contradiction === "yes").length,
-      contradiction_assessable_count: rs.filter((r) => r.contradiction !== "not_assessable").length,
       briefs,
     };
-  });
-  const fields = ["usefulness", "fully_supported", "contradiction", "uncertainty"];
-  const pairs = repeated.map((row) => {
-    const original = manifest.items.find((item) => item.id === row.repeat_of);
-    if (!original || original.repeat_of || original.method !== row.method || original.brief !== row.brief || String(original.slot) !== String(row.slot))
-      fail("A hidden repeat does not match its original item.", 503, "review_storage_error");
-    const same = Object.fromEntries(fields.map((field) => [field, state.ratings[row.id][field] === state.ratings[original.id][field]]));
-    return { item_id: row.id, original_item_id: original.id, ...same, all_fields: fields.every((field) => same[field]) };
   });
   return {
     study: packet.study,
     finalized_at: state.finalized_at,
     methods,
-    repeat_agreement: {
-      pairs: pairs.length,
-      exact_all_fields: pairs.filter((pair) => pair.all_fields).length,
-      ...Object.fromEntries(fields.map((field) => [field, pairs.filter((pair) => pair[field]).length])),
-      comparisons: pairs,
-    },
     limitations: [
       "Identity-masked, single-author rationale review; the author may recognize system style.",
       "Scores describe sampled rationale quality, not full ranking quality or human nDCG.",
       "Source support is consistency with the writer's supplied evidence, not independently verified real-world truth.",
-      "Methods receive equal weight per brief after averaging within slots. Seven briefs support descriptive comparisons only.",
+      "This compact audit samples four briefs, one shared financing slot and rank per brief across three methods; each brief receives equal weight. Four briefs support descriptive comparisons only.",
+      "This is an exploratory spot-check: one previously started case was retained using completion metadata, and three other briefs were sampled without consulting rating values.",
       "Not-assessable support ratings are excluded from support denominators; their counts are shown. Briefs with no assessable source support are omitted from that metric.",
-      "The six hidden repeats are excluded from performance estimates; repeat agreement is descriptive, not inter-rater reliability.",
+      "There are no repeat items or inter-rater reliability estimates in this compact audit.",
       "Fully supported rationale share differs from supported-claim percentages in the existing GPT evaluation.",
     ],
   };
@@ -325,7 +308,11 @@ export async function handleReview(request, env) {
     return response(summarizeReview(packet, state, manifest));
   }
   const input = await requestJson(request);
-  const inputKeys = path === "/api/review/finalize" ? new Set(["revision"]) : new Set(["revision", "ratings"]);
+  // Explicit binding prevents a previously opened v1 tab from overwriting v2.
+  // No v1 object is read, migrated or modified by this handler.
+  if (input.study_id !== packet.study.id || input.protocol_version !== packet.study.protocol_version)
+    fail("This review screen uses an older study or rubric. Download your draft, then reload the current review.", 409, "review_protocol_changed");
+  const inputKeys = path === "/api/review/finalize" ? new Set(["study_id", "protocol_version", "revision"]) : new Set(["study_id", "protocol_version", "revision", "ratings"]);
   if (Object.keys(input).some((key) => !inputKeys.has(key))) fail("Unexpected review save field.");
   validRevision(input.revision);
   if (state.locked) fail("This review is locked. Its ratings cannot be changed.", 409, "review_locked");
